@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ilnam Jeong | Mathematics Lecturer — CSUF</title>
+  <meta name="description" content="Ilnam Jeong — Part-Time Mathematics Lecturer at California State University, Fullerton (CSUF). Teaching philosophy, courses, education, and research." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #00274c;       /* CSUF-inspired deep navy */
+      --orange: #e17000;     /* CSUF-inspired warm accent */
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --soft-blue: #eff6ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { color: var(--orange); }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav a { color: var(--muted); transition: color 0.15s ease; }
+    nav a:hover { color: var(--navy); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #001f3d 0%, #00274c 60%, #0b3b69 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.5rem 4rem;
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fdba74;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      max-width: 680px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero blockquote {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      border-left: 3px solid var(--orange);
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #c96200; color: #ffffff; }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
+
+    /* Main Layout */
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4.5rem;
+      display: grid;
+      gap: 3.5rem;
+    }
+
+    section h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.75rem;
+      color: var(--navy);
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lead {
+      font-size: 1.04rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .card .meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 0.45rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      background: var(--soft-blue);
+      color: var(--navy);
+      border: 1px solid #dbeafe;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Timeline / Experience */
+    .timeline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .exp-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-header h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .exp-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--orange);
+    }
+
+    .exp-role {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+
+    .exp-item ul {
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Awards */
+    .award-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .award-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.2rem;
+      display: flex;
+      gap: 0.9rem;
+      align-items: baseline;
+    }
+
+    .award-year {
+      font-weight: 700;
+      color: var(--orange);
+      min-width: 48px;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer a { color: #fdba74; }
+
+    @media (max-width: 640px) {
+      .nav-inner { flex-direction: column; align-items: flex-start; }
+      nav { gap: 1rem; }
+      .hero { padding: 3.2rem 1.25rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">Ilnam Jeong</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#honors">Research &amp; Honors</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">California State University, Fullerton · Department of Mathematics</span>
+      <h1>Ilnam Jeong</h1>
+      <p class="subtitle">
+        Part-Time Mathematics Lecturer &amp; Graph Theory Researcher dedicated to inclusive, active mathematics education and ongoing research on firecracker trees.
+      </p>
+      <blockquote>“Be the change that you want to see in the world.”</blockquote>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:redew72@gmail.com">Contact via Email</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/ilnam-jeong-548339162/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about">
+      <h2>About &amp; Teaching Philosophy</h2>
+      <p class="lead">
+        I am a Mathematics Lecturer at California State University, Fullerton (CSUF) with an M.S. in Applied Mathematics and a California Single Subject Teaching Credential in Mathematics from Cal State LA. Since 2017, I have taught and mentored students across four-year universities, community colleges, and Los Angeles public schools.
+      </p>
+      <p class="lead">
+        My teaching philosophy centers on demystifying challenging mathematical ideas, reducing math anxiety, and fostering a growth mindset. I combine scaffolded instruction, flipped classroom models, and Universal Design for Learning (UDL) principles—supported by interactive tools such as Desmos, TikZ, MyOpenMath, and LaTeX—so every learner can build confidence and succeed.
+      </p>
+      <div class="pill-list">
+        <span class="pill">Active &amp; Flipped Learning</span>
+        <span class="pill">Universal Design for Learning (UDL)</span>
+        <span class="pill">Accessible Course Design (CSUF)</span>
+        <span class="pill">Desmos · TikZ · MyOpenMath · LaTeX</span>
+        <span class="pill">Bilingual: English &amp; Korean</span>
+      </div>
+    </section>
+
+    <section id="courses">
+      <h2>Courses Taught at CSUF</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="meta">MATH 115A &amp; 115B</div>
+          <h3>College Algebra A &amp; B</h3>
+          <p>Foundational algebraic reasoning, functions, modeling, and quantitative problem-solving.</p>
+        </div>
+        <div class="card">
+          <div class="meta">MATH 125</div>
+          <h3>Precalculus</h3>
+          <p>Polynomial, rational, exponential, logarithmic, and trigonometric functions preparing students for calculus.</p>
+        </div>
+        <div class="card">
+          <div class="meta">MATH 170A</div>
+          <h3>Mathematical Structures I</h3>
+          <p>Discrete mathematics, logic, sets, relations, combinatorics, and foundational proof techniques.</p>
+        </div>
+        <div class="card">
+          <div class="meta">MATH 250A</div>
+          <h3>Calculus III</h3>
+          <p>Multivariable calculus, vectors, partial derivatives, multiple integrals, and vector analysis.</p>
+        </div>
+        <div class="card">
+          <div class="meta">MATH 250B</div>
+          <h3>Differential Equations &amp; Linear Algebra</h3>
+          <p>Ordinary differential equations, systems, eigenvalues, and matrix methods for STEM majors.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Teaching Experience</h2>
+      <div class="timeline">
+        <div class="exp-item">
+          <div class="exp-header">
+            <h3>California State University, Fullerton</h3>
+            <span class="exp-date">Aug. 2023 – Present</span>
+          </div>
+          <div class="exp-role">Mathematics Instructor · Fullerton, CA</div>
+          <ul>
+            <li>Instructing undergraduate courses including MATH 115A, 115B, 125, 170A, 250A, and 250B.</li>
+            <li>Completed CSUF’s Accessible Course Design Workshop and Flipped Training Course.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <h3>Jaime Escalante Math Program (ELAC &amp; LAUSD High Schools)</h3>
+            <span class="exp-date">2019 – 2025</span>
+          </div>
+          <div class="exp-role">Mathematics Instructor · Los Angeles, CA</div>
+          <ul>
+            <li>Taught Pre-Algebra, Algebra 1, Algebra 2, and Geometry AB across Alliance Gertz-Ressler Richard Merkin 6–12 Complex, Manual Arts High School, East LA College, John C. Fremont High School, and Felicitas &amp; Gonzalo Mendez High School.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <h3>Santee Education Complex (LAUSD)</h3>
+            <span class="exp-date">Aug. 2022 – Dec. 2022</span>
+          </div>
+          <div class="exp-role">Student Teacher (Grades 9–11) · Los Angeles, CA</div>
+          <ul>
+            <li>Designed and delivered Geometry and Precalculus unit plans, scaffolded lessons, and after-school tutoring.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <h3>California State University, Los Angeles</h3>
+            <span class="exp-date">Jan. 2019 – Dec. 2020</span>
+          </div>
+          <div class="exp-role">Teaching Associate (Mathematics Instructor) · Los Angeles, CA</div>
+          <ul>
+            <li>Taught Precalculus and Trigonometry for undergraduate students.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <h3>CAP Consulting Institute &amp; Heart of Los Angeles (HOLA)</h3>
+            <span class="exp-date">Jan. 2017 – Sep. 2018</span>
+          </div>
+          <div class="exp-role">Mathematics Instructor &amp; Volunteer Tutor · Los Angeles, CA</div>
+          <ul>
+            <li>Instructed and tutored AP Calculus, College Algebra, Trigonometry, and Geometry.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education &amp; Credentials</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="meta">Aug. 2020 – Dec. 2022</div>
+          <h3>Single Subject Credential in Mathematics</h3>
+          <p>California State University, Los Angeles</p>
+        </div>
+        <div class="card">
+          <div class="meta">Aug. 2018 – May 2021</div>
+          <h3>M.S. in Applied Mathematics</h3>
+          <p>California State University, Los Angeles</p>
+        </div>
+        <div class="card">
+          <div class="meta">Mar. 2014 – May 2018</div>
+          <h3>B.S. in Mathematics</h3>
+          <p>California State University, Los Angeles</p>
+        </div>
+        <div class="card">
+          <div class="meta">Mar. 2012 – May 2014</div>
+          <h3>A.A. in Liberal Arts: Natural Sciences &amp; Mathematics</h3>
+          <p>Los Angeles City College</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="honors">
+      <h2>Research &amp; Honors</h2>
+      <div class="card" style="border-left: 4px solid var(--orange); margin-bottom: 1.25rem;">
+        <div class="meta">Featured Research Focus · Graph Theory</div>
+        <h3>Firecrackers &amp; Extension Firecracker Trees in Graph Theory</h3>
+        <p style="margin-bottom: 0.65rem;">
+          My research explores structural and labeling properties of <strong>firecracker trees</strong> and <strong>extension firecracker trees</strong> in graph theory—including investigating non-LBT properties of extended firecracker families.
+        </p>
+        <p>
+          This work earned the <strong>Outstanding Presentation Award</strong> at the 2019 Cal State LA Annual Research Symposium (Physical &amp; Mathematical Sciences) and was presented at the 2019 MAA Southern California–Nevada Spring Meeting, followed by continued research as a 2020 NASA DIRECT-STEM Research Student. I welcome future research collaborations and discussions in graph theory.
+        </p>
+      </div>
+      <ul class="award-list">
+        <li>
+          <span class="award-year">2020</span>
+          <div><strong>NASA DIRECT-STEM Research Student</strong> — <em>Find Non-LBT of Extension Firecracker Trees</em>, Los Angeles, CA.</div>
+        </li>
+        <li>
+          <span class="award-year">2019</span>
+          <div><strong>NASA DIRECT-STEM Pre-Trainee Program</strong> — Summer Research Workshop, Los Angeles, CA.</div>
+        </li>
+        <li>
+          <span class="award-year">2019</span>
+          <div><strong>Mathematical Association of America (MAA) SoCal–Nevada Spring Meeting</strong> — Presenter, <em>Extension of Firecracker Tree</em>.</div>
+        </li>
+        <li>
+          <span class="award-year">2019</span>
+          <div><strong>Annual Research Symposium Winner</strong> — Outstanding Presentation in Physical and Mathematical Sciences, Cal State LA.</div>
+        </li>
+        <li>
+          <span class="award-year">2017</span>
+          <div><strong>Dean’s List</strong> — California State University, Los Angeles.</div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p>
+          For course inquiries, academic collaboration, or tutoring opportunities, feel free to reach out:
+        </p>
+        <p style="margin-top: 0.75rem;">
+          <strong>Email:</strong> <a href="mailto:redew72@gmail.com">redew72@gmail.com</a><br />
+          <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ilnam-jeong-548339162/" target="_blank" rel="noopener noreferrer">linkedin.com/in/ilnam-jeong-548339162</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ilnam Jeong · Department of Mathematics, California State University, Fullerton</p>
+  </footer>
+
+</body>
+</html>
