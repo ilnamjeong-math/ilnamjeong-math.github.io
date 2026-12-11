@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research | Ilnam Jeong — Graph Theory</title>
+  <meta name="description" content="Research by Ilnam Jeong on firecracker trees and extension firecracker trees in graph theory — the non-LBT property, 2019 Cal State LA Outstanding Presentation Award, 2019 MAA SoCal–Nevada talk, and 2020 NASA DIRECT-STEM research." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Ilnam Jeong</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-band">
+    <div class="inner">
+      <a class="back-link" href="index.html">← Back to home</a>
+      <span class="eyebrow">Research · Graph Theory</span>
+      <h1>Firecracker Trees &amp; Their Extensions</h1>
+      <p class="page-sub">Structural and labeling properties of firecracker trees, and the non-LBT property of their extensions.</p>
+    </div>
+  </section>
+
+  <main>
+    <section>
+      <h2>Research Interests</h2>
+      <p class="lead">
+        My work sits in graph theory, on the structure of <strong>firecracker trees</strong> and <strong>extension firecracker trees</strong>.
+        A firecracker tree is built from a spine path whose vertices are each joined to the center of a star; extending that family by
+        attaching further pendant vertices gives the extension firecracker trees. I study the structural and labeling properties of
+        these families, including investigating the non-LBT property of extended firecracker trees.
+      </p>
+      <p class="lead">
+        I am glad to talk about this work with students and colleagues, and I welcome future research collaborations in graph theory.
+      </p>
+    </section>
+
+    <section>
+      <h2>The Figure</h2>
+      <div class="card emphasis">
+        <div class="meta">Featured Research Focus · Graph Theory</div>
+        <h3>Firecrackers &amp; Extension Firecracker Trees</h3>
+        <p style="margin-bottom: 0.65rem;">
+          The diagram below shows the firecracker tree F<sub>4,5</sub>: a spine path P<sub>4</sub> on four vertices, each one joined to
+          the center of a five-leaf star K<sub>1,5</sub> — 28 vertices and 27 edges in all.
+        </p>
+        <p>
+          This work earned the <strong>Outstanding Presentation Award</strong> at the 2019 Cal State LA Annual Research Symposium
+          (Physical &amp; Mathematical Sciences) and was presented at the 2019 MAA Southern California–Nevada Spring Meeting, followed
+          by continued research as a 2020 NASA DIRECT-STEM Research Student.
+        </p>
+
+        <figure class="figure">
+          <svg viewBox="0 0 880 300" role="img" aria-labelledby="fcTitle fcDesc" xmlns="http://www.w3.org/2000/svg">
+            <title id="fcTitle">Firecracker tree F(4,5): a spine path on four vertices, each vertex joined to the center of a five-leaf star</title>
+            <desc id="fcDesc">Four navy spine vertices v1 through v4 lie in a horizontal path. Below each spine vertex, a short edge leads to an orange star center c1 through c4. Each star center has five short edges fanning out to five white leaf vertices. The tree has 28 vertices and 27 edges.</desc>
+
+            <!-- spine edges -->
+            <g stroke="#00274c" stroke-width="2.6" stroke-linecap="round">
+              <line x1="130" y1="56" x2="340" y2="56" />
+              <line x1="340" y1="56" x2="550" y2="56" />
+              <line x1="550" y1="56" x2="760" y2="56" />
+            </g>
+
+            <!-- spokes from spine vertices to star centers -->
+            <g stroke="#e17000" stroke-width="2.2" stroke-linecap="round">
+              <line x1="130" y1="56" x2="130" y2="150" />
+              <line x1="340" y1="56" x2="340" y2="150" />
+              <line x1="550" y1="56" x2="550" y2="150" />
+              <line x1="760" y1="56" x2="760" y2="150" />
+            </g>
+
+            <!-- star 1 leaves -->
+            <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
+              <line x1="130" y1="150" x2="75.3" y2="179.1" /><line x1="130" y1="150" x2="98.1" y2="203.1" />
+              <line x1="130" y1="150" x2="130" y2="212" /><line x1="130" y1="150" x2="161.9" y2="203.1" />
+              <line x1="130" y1="150" x2="184.7" y2="179.1" />
+            </g>
+            <!-- star 2 leaves -->
+            <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
+              <line x1="340" y1="150" x2="285.3" y2="179.1" /><line x1="340" y1="150" x2="308.1" y2="203.1" />
+              <line x1="340" y1="150" x2="340" y2="212" /><line x1="340" y1="150" x2="371.9" y2="203.1" />
+              <line x1="340" y1="150" x2="394.7" y2="179.1" />
+            </g>
+            <!-- star 3 leaves -->
+            <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
+              <line x1="550" y1="150" x2="495.3" y2="179.1" /><line x1="550" y1="150" x2="518.1" y2="203.1" />
+              <line x1="550" y1="150" x2="550" y2="212" /><line x1="550" y1="150" x2="581.9" y2="203.1" />
+              <line x1="550" y1="150" x2="604.7" y2="179.1" />
+            </g>
+            <!-- star 4 leaves -->
+            <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
+              <line x1="760" y1="150" x2="705.3" y2="179.1" /><line x1="760" y1="150" x2="728.1" y2="203.1" />
+              <line x1="760" y1="150" x2="760" y2="212" /><line x1="760" y1="150" x2="791.9" y2="203.1" />
+              <line x1="760" y1="150" x2="814.7" y2="179.1" />
+            </g>
+
+            <!-- leaves -->
+            <g fill="#ffffff" stroke="#7f8ea3" stroke-width="1.6">
+              <circle cx="75.3" cy="179.1" r="5" /><circle cx="98.1" cy="203.1" r="5" /><circle cx="130" cy="212" r="5" /><circle cx="161.9" cy="203.1" r="5" /><circle cx="184.7" cy="179.1" r="5" />
+              <circle cx="285.3" cy="179.1" r="5" /><circle cx="308.1" cy="203.1" r="5" /><circle cx="340" cy="212" r="5" /><circle cx="371.9" cy="203.1" r="5" /><circle cx="394.7" cy="179.1" r="5" />
+              <circle cx="495.3" cy="179.1" r="5" /><circle cx="518.1" cy="203.1" r="5" /><circle cx="550" cy="212" r="5" /><circle cx="581.9" cy="203.1" r="5" /><circle cx="604.7" cy="179.1" r="5" />
+              <circle cx="705.3" cy="179.1" r="5" /><circle cx="728.1" cy="203.1" r="5" /><circle cx="760" cy="212" r="5" /><circle cx="791.9" cy="203.1" r="5" /><circle cx="814.7" cy="179.1" r="5" />
+            </g>
+
+            <!-- star centers -->
+            <g fill="#e17000" stroke="#ffffff" stroke-width="1.6">
+              <circle cx="130" cy="150" r="6.5" /><circle cx="340" cy="150" r="6.5" />
+              <circle cx="550" cy="150" r="6.5" /><circle cx="760" cy="150" r="6.5" />
+            </g>
+
+            <!-- spine vertices -->
+            <g fill="#00274c" stroke="#ffffff" stroke-width="1.8">
+              <circle cx="130" cy="56" r="7.5" /><circle cx="340" cy="56" r="7.5" />
+              <circle cx="550" cy="56" r="7.5" /><circle cx="760" cy="56" r="7.5" />
+            </g>
+
+            <!-- labels -->
+            <g font-family="Inter, -apple-system, sans-serif" font-size="15" fill="#00274c" font-weight="600" text-anchor="middle">
+              <text x="130" y="38">v₁</text>
+              <text x="340" y="38">v₂</text>
+              <text x="550" y="38">v₃</text>
+              <text x="760" y="38">v₄</text>
+            </g>
+            <g font-family="Inter, -apple-system, sans-serif" font-size="14" fill="#b35a00" font-weight="600">
+              <text x="142" y="146">c₁</text>
+              <text x="352" y="146">c₂</text>
+              <text x="562" y="146">c₃</text>
+              <text x="772" y="146">c₄</text>
+            </g>
+            <text x="445" y="105" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#64748b" font-style="italic">spine  P₄</text>
+            <text x="445" y="252" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#64748b">each star K<tspan baseline-shift="sub" font-size="10">1,5</tspan> = one center + five leaves</text>
+            <text x="445" y="278" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#94a3b8">F<tspan baseline-shift="sub" font-size="10">4,5</tspan>  ·  28 vertices, 27 edges</text>
+          </svg>
+          <figcaption class="figcap">
+            <strong>Figure 1. A firecracker tree F<sub>4,5</sub>.</strong> Built on a spine path P₄, where each spine vertex is joined to the center of a star K<sub>1,5</sub>: 28 vertices and 27 edges. An <em>extension firecracker tree</em> is obtained by adding further pendant vertices to a firecracker; that extended family is where I studied the non-LBT property.
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Presentations &amp; Honors</h2>
+      <ul class="award-list">
+        <li>
+          <span class="award-year">2020</span>
+          <div><strong>NASA DIRECT-STEM Research Student</strong> — <em>Find Non-LBT of Extension Firecracker Trees</em>, Los Angeles, CA.</div>
+        </li>
+        <li>
+          <span class="award-year">2019</span>
+          <div><strong>NASA DIRECT-STEM Pre-Trainee Program</strong> — Summer Research Workshop, Los Angeles, CA.</div>
+        </li>
+        <li>
+          <span class="award-year">2019</span>
+          <div><strong>Mathematical Association of America (MAA) SoCal–Nevada Spring Meeting</strong> — Presenter, <em>Extension of Firecracker Tree</em>.</div>
+        </li>
+        <li>
+          <span class="award-year">2019</span>
+          <div><strong>Annual Research Symposium Winner</strong> — Outstanding Presentation in Physical and Mathematical Sciences, Cal State LA.</div>
+        </li>
+        <li>
+          <span class="award-year">2017</span>
+          <div><strong>Dean’s List</strong> — California State University, Los Angeles.</div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="foot-nav" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="resources.html">Resources</a>
+      <a href="about.html">About</a>
+    </nav>
+    <p class="copy">&copy; 2026 Ilnam Jeong · Department of Mathematics, California State University, Fullerton</p>
+  </footer>
+
+</body>
+</html>
