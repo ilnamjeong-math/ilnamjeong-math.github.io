@@ -368,9 +368,11 @@
     footer a { color: #fdba74; }
 
     @media (max-width: 720px) {
+      html { scroll-padding-top: 9.5rem; }
       .nav-inner { flex-direction: column; align-items: flex-start; }
-      nav { gap: 0.85rem; font-size: 0.85rem; }
+      nav { gap: 0.7rem 0.85rem; font-size: 0.85rem; }
       .hero { padding: 3.2rem 1.25rem 3rem; }
+      .figure { padding: 0.75rem 0.5rem 0.75rem; }
     }
   </style>
 </head>
@@ -706,8 +708,8 @@
               <text x="772" y="146">c₄</text>
             </g>
             <text x="445" y="105" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#64748b" font-style="italic">spine  P₄</text>
-            <text x="445" y="252" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#64748b">each star K₁,₅ = one center + five leaves</text>
-            <text x="445" y="278" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#94a3b8">F₄,₅  ·  28 vertices, 27 edges</text>
+            <text x="445" y="252" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#64748b">each star K<tspan baseline-shift="sub" font-size="10">1,5</tspan> = one center + five leaves</text>
+            <text x="445" y="278" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#94a3b8">F<tspan baseline-shift="sub" font-size="10">4,5</tspan>  ·  28 vertices, 27 edges</text>
           </svg>
           <figcaption class="figcap">
             <strong>Figure 1. A firecracker tree F<sub>4,5</sub>.</strong> Built on a spine path P₄, where each spine vertex is joined to the center of a star K<sub>1,5</sub>: 28 vertices and 27 edges. An <em>extension firecracker tree</em> is obtained by adding further pendant vertices to a firecracker; that extended family is where I studied the non-LBT property.
