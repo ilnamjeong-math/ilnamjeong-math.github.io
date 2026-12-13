@@ -85,7 +85,7 @@
     <section class="formula-section" id="formulas">
       <h2>Where Formulas Come From</h2>
       <p class="intro">
-        A formula you understand is a formula you can rebuild on an exam — and remember years later. These are the four that
+        A formula you understand is a formula you can rebuild on an exam — and remember years later. These are the ones
         students most often memorize without seeing, with the <strong>reasoning</strong> and the <strong>picture</strong> behind
         each one. Tap a card to open the derivation; every step is one line on purpose.
       </p>
@@ -93,7 +93,7 @@
       <div class="deriv-toolbar">
         <button class="btn-quiet" type="button" id="expand-all">Expand all</button>
         <button class="btn-quiet" type="button" id="collapse-all">Collapse all</button>
-        <span class="badge b-orange">4 derivations</span>
+        <span class="badge b-orange">5 derivations</span>
       </div>
 
       <div class="deriv-list">
@@ -182,6 +182,140 @@
               </svg>
               <figcaption>The corner <span class="math">t²</span> is the piece we <em>add</em> — and it is exactly <span class="math">(b/2a)²</span>.</figcaption>
             </figure>
+            <div>
+              <p class="proof-start">How to read the formula · inside the square root</p>
+              <p class="deriv-why">
+                <strong>How many roots? Look under the radical.</strong> The ± is what produces two answers: it runs the same
+                calculation twice, once with <span class="math">+√(b² − 4ac)</span> and once with
+                <span class="math">−√(b² − 4ac)</span>. So "how many roots?" is really the question "does that ± survive?" The
+                number <span class="math">b² − 4ac</span> — the <strong>discriminant</strong> — is what answers it.
+              </p>
+              <p class="deriv-why">
+                <strong>If <span class="math">b² − 4ac = 0</span>, there is exactly one real root.</strong> The term becomes
+                <span class="math">±√0 = ±0 = 0</span>, so the plus-minus vanishes completely and both branches of the formula land
+                on the same number:
+                <span class="math-block">x = <span class="frac"><span class="num">−b ± √0</span><span class="den">2a</span></span> = <span class="frac"><span class="num">−b</span><span class="den">2a</span></span></span>
+                Nothing is left to split it, so one root is the only possibility — and on the graph the parabola touches the x-axis at
+                exactly one point.
+              </p>
+              <p class="deriv-why">
+                <strong>If <span class="math">b² − 4ac &gt; 0</span>, there are two different real roots.</strong> Now
+                <span class="math">√(b² − 4ac)</span> is a positive real number, so the ± does not collapse: it stays, and the one
+                formula keeps both branches, <span class="math">−b + √(b² − 4ac)</span> and
+                <span class="math">−b − √(b² − 4ac)</span>, which are two different values. Two roots are the only possibility, and
+                the parabola crosses the x-axis twice.
+              </p>
+              <p class="deriv-why">
+                <strong>If <span class="math">b² − 4ac &lt; 0</span>, there are no real roots.</strong> The square root of a
+                negative number is not a real number at all, so neither branch produces a real value. There cannot be a real
+                solution, and the parabola never meets the x-axis.
+              </p>
+              <div class="deriv-note">
+                <strong>One more thing the discriminant tells you.</strong> When <span class="math">b² − 4ac</span> is a perfect
+                square (and a, b, c are whole numbers), <span class="math">√(b² − 4ac)</span> is a whole number too, so both roots
+                come out rational — the case where the quadratic "factors nicely."
+              </div>
+            </div>
+
+            <div>
+              <figure class="deriv-figure">
+                <svg viewBox="0 0 440 350" role="img" aria-labelledby="discTitle discDesc" xmlns="http://www.w3.org/2000/svg">
+                  <title id="discTitle">Three parabolas showing the three cases of the discriminant</title>
+                  <desc id="discDesc">The same downward-opening parabola drawn at three heights on one set of axes. The lowest one cuts the x-axis at two points when b squared minus 4ac is greater than zero; the middle one touches the x-axis at one point when it equals zero; the top one stays below the x-axis and never reaches it when it is less than zero.</desc>
+
+                  <!-- axes -->
+                  <line x1="20" y1="200" x2="428" y2="200" stroke="#77879a" stroke-width="1.4" />
+                  <text x="418" y="218" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="12" font-style="italic" fill="#4b5d6e">x</text>
+
+                  <!-- b^2-4ac > 0 : two roots -->
+                  <path d="M 20 310.0 L 24 302.1 L 28 294.3 L 32 286.7 L 36 279.3 L 40 272.0 L 44 264.9 L 48 257.9 L 52 251.1 L 56 244.5 L 60 238.0 L 64 231.7 L 68 225.5 L 72 219.5 L 76 213.7 L 80 208.0 L 84 202.5 L 88 197.1 L 92 191.9 L 96 186.9 L 100 182.0 L 104 177.3 L 108 172.7 L 112 168.3 L 116 164.1 L 120 160.0 L 124 156.1 L 128 152.3 L 132 148.7 L 136 145.3 L 140 142.0 L 144 138.9 L 148 135.9 L 152 133.1 L 156 130.5 L 160 128.0 L 164 125.7 L 168 123.5 L 172 121.5 L 176 119.7 L 180 118.0 L 184 116.5 L 188 115.1 L 192 113.9 L 196 112.9 L 200 112.0 L 204 111.3 L 208 110.7 L 212 110.3 L 216 110.1 L 220 110.0 L 224 110.1 L 228 110.3 L 232 110.7 L 236 111.3 L 240 112.0 L 244 112.9 L 248 113.9 L 252 115.1 L 256 116.5 L 260 118.0 L 264 119.7 L 268 121.5 L 272 123.5 L 276 125.7 L 280 128.0 L 284 130.5 L 288 133.1 L 292 135.9 L 296 138.9 L 300 142.0 L 304 145.3 L 308 148.7 L 312 152.3 L 316 156.1 L 320 160.0 L 324 164.1 L 328 168.3 L 332 172.7 L 336 177.3 L 340 182.0 L 344 186.9 L 348 191.9 L 352 197.1 L 356 202.5 L 360 208.0 L 364 213.7 L 368 219.5 L 372 225.5 L 376 231.7 L 380 238.0 L 384 244.5 L 388 251.1 L 392 257.9 L 396 264.9 L 400 272.0 L 404 279.3 L 408 286.7 L 412 294.3 L 416 302.1 L 420 310.0 L 424 318.1 L 428 326.3" fill="none" stroke="#00274c" stroke-width="2.4" stroke-linecap="round" />
+
+                  <!-- b^2-4ac = 0 : one root -->
+                  <path d="M 56 334.5 L 60 328.0 L 64 321.7 L 68 315.5 L 72 309.5 L 76 303.7 L 80 298.0 L 84 292.5 L 88 287.1 L 92 281.9 L 96 276.9 L 100 272.0 L 104 267.3 L 108 262.7 L 112 258.3 L 116 254.1 L 120 250.0 L 124 246.1 L 128 242.3 L 132 238.7 L 136 235.3 L 140 232.0 L 144 228.9 L 148 225.9 L 152 223.1 L 156 220.5 L 160 218.0 L 164 215.7 L 168 213.5 L 172 211.5 L 176 209.7 L 180 208.0 L 184 206.5 L 188 205.1 L 192 203.9 L 196 202.9 L 200 202.0 L 204 201.3 L 208 200.7 L 212 200.3 L 216 200.1 L 220 200.0 L 224 200.1 L 228 200.3 L 232 200.7 L 236 201.3 L 240 202.0 L 244 202.9 L 248 203.9 L 252 205.1 L 256 206.5 L 260 208.0 L 264 209.7 L 268 211.5 L 272 213.5 L 276 215.7 L 280 218.0 L 284 220.5 L 288 223.1 L 292 225.9 L 296 228.9 L 300 232.0 L 304 235.3 L 308 238.7 L 312 242.3 L 316 246.1 L 320 250.0 L 324 254.1 L 328 258.3 L 332 262.7 L 336 267.3 L 340 272.0 L 344 276.9 L 348 281.9 L 352 287.1 L 356 292.5 L 360 298.0 L 364 303.7 L 368 309.5 L 372 315.5 L 376 321.7 L 380 328.0 L 384 334.5" fill="none" stroke="#e85d04" stroke-width="2.4" stroke-linecap="round" />
+
+                  <!-- b^2-4ac < 0 : no roots -->
+                  <path d="M 100 340.0 L 104 335.3 L 108 330.7 L 112 326.3 L 116 322.1 L 120 318.0 L 124 314.1 L 128 310.3 L 132 306.7 L 136 303.3 L 140 300.0 L 144 296.9 L 148 293.9 L 152 291.1 L 156 288.5 L 160 286.0 L 164 283.7 L 168 281.5 L 172 279.5 L 176 277.7 L 180 276.0 L 184 274.5 L 188 273.1 L 192 271.9 L 196 270.9 L 200 270.0 L 204 269.3 L 208 268.7 L 212 268.3 L 216 268.1 L 220 268.0 L 224 268.1 L 228 268.3 L 232 268.7 L 236 269.3 L 240 270.0 L 244 270.9 L 248 271.9 L 252 273.1 L 256 274.5 L 260 276.0 L 264 277.7 L 268 279.5 L 272 281.5 L 276 283.7 L 280 286.0 L 284 288.5 L 288 291.1 L 292 293.9 L 296 296.9 L 300 300.0 L 304 303.3 L 308 306.7 L 312 310.3 L 316 314.1 L 320 318.0 L 324 322.1 L 328 326.3 L 332 330.7 L 336 335.3 L 340 340.0" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round" />
+
+                  <!-- two roots -->
+                  <circle cx="85.8" cy="200" r="4.2" fill="#00274c" stroke="#ffffff" stroke-width="1.8" />
+                  <circle cx="354.2" cy="200" r="4.2" fill="#00274c" stroke="#ffffff" stroke-width="1.8" />
+                  <text x="220" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#00274c">b² − 4ac &gt; 0</text>
+                  <text x="220" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#4b5d6e">two real roots</text>
+
+                  <!-- one root -->
+                  <circle cx="220" cy="200" r="4.2" fill="#e85d04" stroke="#ffffff" stroke-width="1.8" />
+                  <text x="220" y="176" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#c24b00">b² − 4ac = 0</text>
+                  <text x="220" y="190" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#4b5d6e">one real root</text>
+
+                  <!-- no roots -->
+                  <text x="220" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#0b7c72">b² − 4ac &lt; 0</text>
+                  <text x="220" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#4b5d6e">no real roots</text>
+                </svg>
+                <figcaption>One parabola shape at three heights: it cuts the x-axis twice, grazes it once, or misses it entirely — the three cases of <span class="math">b² − 4ac</span>.</figcaption>
+              </figure>
+            </div>
+
+            <div>
+              <p class="proof-start">How to read the formula · outside the square root</p>
+              <p class="deriv-why">
+                <strong>The number in front is the middle of the two roots.</strong> The formula starts with
+                <span class="math">−b / 2a</span>, and that is the parabola's <strong>axis of symmetry</strong> — the x-value of its
+                <strong>vertex</strong>, the point where the curve turns around. Calling that value
+                <span class="math">h = −b/2a</span>, everything after it is one distance, added and subtracted:
+                <span class="math-block">x = h ± <span class="frac"><span class="num">√(b² − 4ac)</span><span class="den">2a</span></span></span>
+              </p>
+              <p class="deriv-why">
+                <strong>So the two roots are mirror images of each other.</strong> They sit the same distance
+                <span class="math">√(b² − 4ac) / 2a</span> to the left and to the right of <span class="math">h</span>, which makes
+                <span class="math">−b / 2a</span> the exact midpoint of the two roots. And that is why the vertex sits at
+                <span class="math">x = −b/2a</span>: the highest (or lowest) point of a parabola is always halfway between its two
+                crossings. The vertex is the point <span class="math">(h, k)</span>, with <span class="math">k = f(h)</span>.
+              </p>
+            </div>
+
+            <div>
+              <figure class="deriv-figure">
+                <svg viewBox="0 0 440 340" role="img" aria-labelledby="axisTitle axisDesc" xmlns="http://www.w3.org/2000/svg">
+                  <title id="axisTitle">A parabola with its axis of symmetry, vertex, and two roots</title>
+                  <desc id="axisDesc">An upward-opening parabola crossing the x-axis at two points. A dashed vertical line through the vertex is labelled x equals minus b over 2a, also called h. The vertex is marked at h comma k. Below the axis, each root is labelled h minus or h plus the square root of b squared minus 4ac over 2a, and equal-length markers show that the two roots are the same distance from the axis.</desc>
+
+                  <!-- x-axis -->
+                  <line x1="24" y1="230" x2="428" y2="230" stroke="#77879a" stroke-width="1.4" />
+                  <text x="418" y="248" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="12" font-style="italic" fill="#4b5d6e">x</text>
+
+                  <!-- parabola -->
+                  <path d="M 20 48.4 L 24 57.2 L 28 65.8 L 32 74.2 L 36 82.4 L 40 90.5 L 44 98.4 L 48 106.1 L 52 113.6 L 56 121.0 L 60 128.2 L 64 135.2 L 68 142.0 L 72 148.7 L 76 155.1 L 80 161.4 L 84 167.5 L 88 173.5 L 92 179.2 L 96 184.8 L 100 190.2 L 104 195.5 L 108 200.5 L 112 205.4 L 116 210.1 L 120 214.6 L 124 218.9 L 128 223.1 L 132 227.1 L 136 230.9 L 140 234.5 L 144 238.0 L 148 241.3 L 152 244.4 L 156 247.3 L 160 250.1 L 164 252.6 L 168 255.0 L 172 257.2 L 176 259.3 L 180 261.1 L 184 262.8 L 188 264.3 L 192 265.7 L 196 266.8 L 200 267.8 L 204 268.6 L 208 269.2 L 212 269.6 L 216 269.9 L 220 270.0 L 224 269.9 L 228 269.6 L 232 269.2 L 236 268.6 L 240 267.8 L 244 266.8 L 248 265.7 L 252 264.3 L 256 262.8 L 260 261.1 L 264 259.3 L 268 257.2 L 272 255.0 L 276 252.6 L 280 250.1 L 284 247.3 L 288 244.4 L 292 241.3 L 296 238.0 L 300 234.5 L 304 230.9 L 308 227.1 L 312 223.1 L 316 218.9 L 320 214.6 L 324 210.1 L 328 205.4 L 332 200.5 L 336 195.5 L 340 190.2 L 344 184.8 L 348 179.2 L 352 173.5 L 356 167.5 L 360 161.4 L 364 155.1 L 368 148.7 L 372 142.0 L 376 135.2 L 380 128.2 L 384 121.0 L 388 113.6 L 392 106.1 L 396 98.4 L 400 90.5 L 404 82.4 L 408 74.2 L 412 65.8 L 416 57.2 L 420 48.4" fill="none" stroke="#00274c" stroke-width="2.4" stroke-linecap="round" />
+
+                  <!-- axis of symmetry -->
+                  <line x1="220" y1="44" x2="220" y2="300" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="6 5" />
+                  <text x="230" y="56" font-family="Newsreader, Georgia, serif" font-size="11.5" font-style="italic" fill="#0b7c72">x = −b/2a  (= h)</text>
+
+                  <!-- equal distance markers -->
+                  <line x1="135" y1="214" x2="215" y2="214" stroke="#c24b00" stroke-width="1.3" />
+                  <line x1="225" y1="214" x2="305" y2="214" stroke="#c24b00" stroke-width="1.3" />
+                  <path d="M135 214 l 6 -3 v 6 z" fill="#c24b00" />
+                  <path d="M215 214 l -6 -3 v 6 z" fill="#c24b00" />
+                  <path d="M225 214 l 6 -3 v 6 z" fill="#c24b00" />
+                  <path d="M305 214 l -6 -3 v 6 z" fill="#c24b00" />
+                  <line x1="135" y1="206" x2="135" y2="222" stroke="#c24b00" stroke-width="1.3" />
+                  <line x1="220" y1="206" x2="220" y2="222" stroke="#c24b00" stroke-width="1.3" />
+                  <line x1="305" y1="206" x2="305" y2="222" stroke="#c24b00" stroke-width="1.3" />
+                  <text x="175" y="206" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="11.5" font-style="italic" fill="#c24b00">d</text>
+                  <text x="265" y="206" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="11.5" font-style="italic" fill="#c24b00">d</text>
+
+                  <!-- roots -->
+                  <circle cx="135" cy="230" r="4" fill="#00274c" stroke="#ffffff" stroke-width="1.8" />
+                  <circle cx="305" cy="230" r="4" fill="#00274c" stroke="#ffffff" stroke-width="1.8" />
+                  <text x="135" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#0b7c72">h − √(b²−4ac)/2a</text>
+                  <text x="305" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#0b7c72">h + √(b²−4ac)/2a</text>
+
+                  <!-- vertex -->
+                  <circle cx="220" cy="240" r="4.5" fill="#e85d04" stroke="#ffffff" stroke-width="1.8" />
+                  <text x="232" y="296" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#c24b00">vertex (h, k)</text>
+                </svg>
+                <figcaption>The two roots balance around <span class="math">x = −b/2a</span> — the same distance <span class="math">d</span> on each side — so that value is the axis of symmetry and the x-coordinate of the vertex.</figcaption>
+              </figure>
+            </div>
           </div>
         </details>
 
@@ -470,6 +604,238 @@
           </div>
         </details>
 
+
+        <!-- 5. The unit circle: 30-45-60 -->
+        <details class="deriv" id="deriv-unitcircle">
+          <summary>
+            <span class="deriv-num" aria-hidden="true">5</span>
+            <span class="deriv-title">The unit circle — where sin 30°, 45°, and 60° come from</span>
+            <span class="badge sm b-teal">Precalculus</span>
+            <span class="deriv-chev" aria-hidden="true">Open</span>
+          </summary>
+          <div class="deriv-body">
+            <div>
+              <p class="deriv-why">
+                <strong>Start with SOH-CAH-TOA.</strong> In a right triangle,
+                <span class="math">sin θ = opposite / hypotenuse</span>,
+                <span class="math">cos θ = adjacent / hypotenuse</span>, and
+                <span class="math">tan θ = opposite / adjacent</span>. Those three ratios are the whole toolbox, and this card is the
+                story of what happens when the hypotenuse is made exactly <span class="math">1</span>.
+              </p>
+
+              <p class="deriv-why">
+                <strong>45° — cut a square in half.</strong> A square 1 unit on a side, cut along its diagonal, gives a right triangle
+                whose two legs are both 1. Pythagoras gives the hypotenuse, <span class="math">1² + 1² = 2</span>, so the hypotenuse
+                is <span class="math">√2</span>. Both acute angles are 45°, so the opposite and adjacent sides are the same length —
+                which is why sine and cosine come out equal, and tangent comes out 1.
+                <span class="math-block">sin 45° = <span class="frac"><span class="num">1</span><span class="den">√2</span></span> = <span class="frac"><span class="num">√2</span><span class="den">2</span></span>&nbsp;&nbsp;&nbsp;cos 45° = <span class="frac"><span class="num">1</span><span class="den">√2</span></span> = <span class="frac"><span class="num">√2</span><span class="den">2</span></span>&nbsp;&nbsp;&nbsp;tan 45° = <span class="frac"><span class="num">1</span><span class="den">1</span></span> = 1</span>
+              </p>
+
+              <p class="deriv-why">
+                <strong>30° and 60° — cut an equilateral triangle in half.</strong> Start with an equilateral triangle whose sides are
+                each 2, and cut it straight down the middle. Each half is a right triangle: the hypotenuse is the original side,
+                <span class="math">2</span>, and the short leg is half of a side, <span class="math">1</span>. Pythagoras gives the
+                long leg: <span class="math">2² − 1² = 3</span>, so it is <span class="math">√3</span>. The angle opposite the short
+                leg is 30°, and the angle opposite the long leg is 60°, so this one triangle produces all six special values.
+                <span class="math-block">sin 30° = <span class="frac"><span class="num">1</span><span class="den">2</span></span>&nbsp;&nbsp;&nbsp;cos 30° = <span class="frac"><span class="num">√3</span><span class="den">2</span></span>&nbsp;&nbsp;&nbsp;tan 30° = <span class="frac"><span class="num">1</span><span class="den">√3</span></span> = <span class="frac"><span class="num">√3</span><span class="den">3</span></span></span>
+                <span class="math-block">sin 60° = <span class="frac"><span class="num">√3</span><span class="den">2</span></span>&nbsp;&nbsp;&nbsp;cos 60° = <span class="frac"><span class="num">1</span><span class="den">2</span></span>&nbsp;&nbsp;&nbsp;tan 60° = <span class="frac"><span class="num">√3</span><span class="den">1</span></span> = √3</span>
+              </p>
+
+              <p class="deriv-why">
+                <strong>Put it on the unit circle — and see why cos is x and sin is y.</strong> Take any one of those triangles and
+                scale it so that the hypotenuse becomes 1: divide all three sides by the hypotenuse. Do that on the axes and the
+                corner that used to be at the right angle lands on the circle of radius 1, at a point we can call
+                <span class="math">(x, y)</span>. Now draw the radius from the origin to that point and drop a perpendicular straight
+                down to the x-axis. A right triangle appears again, and its three sides are:
+              </p>
+              <p class="deriv-why">
+                the horizontal leg is exactly <span class="math">x</span> (that is the <em>adjacent</em> side),
+                the vertical leg is exactly <span class="math">y</span> (that is the <em>opposite</em> side), and the hypotenuse is
+                exactly <span class="math">1</span> (that is the radius). SOH-CAH-TOA then says, in one line each:
+                <span class="math-block">cos θ = <span class="frac"><span class="num">adjacent</span><span class="den">hypotenuse</span></span> = <span class="frac"><span class="num">x</span><span class="den">1</span></span> = x&nbsp;&nbsp;&nbsp;&nbsp;sin θ = <span class="frac"><span class="num">opposite</span><span class="den">hypotenuse</span></span> = <span class="frac"><span class="num">y</span><span class="den">1</span></span> = y</span>
+                <strong>"Cosine is x" is not a separate rule to memorize.</strong> It is what SOH-CAH-TOA turns into the moment the
+                hypotenuse is 1 — the coordinates on the unit circle <em>are</em> the cosine and sine.
+              </p>
+            </div>
+
+            <div>
+              <figure class="deriv-figure">
+                <svg viewBox="0 0 440 400" role="img" aria-labelledby="uc30Title uc30Desc" xmlns="http://www.w3.org/2000/svg">
+                  <title id="uc30Title">The unit circle with the 30, 45, and 60 degree points</title>
+                  <desc id="uc30Desc">A circle of radius one centred at the origin. Three radii reach the circle at 30, 45, and 60 degrees. From each point a dashed vertical line drops to the x-axis, and each point is labelled with its coordinates: square root of 3 over 2 comma 1 over 2; square root of 2 over 2 comma square root of 2 over 2; and 1 over 2 comma square root of 3 over 2.</desc>
+
+                  <!-- axes -->
+                  <line x1="40" y1="215" x2="378" y2="215" stroke="#c3cedb" stroke-width="1.3" />
+                  <line x1="200" y1="42" x2="200" y2="378" stroke="#c3cedb" stroke-width="1.3" />
+
+                  <!-- circle -->
+                  <circle cx="200" cy="215" r="145" fill="#f8fbff" stroke="#00274c" stroke-width="2.2" />
+
+                  <!-- perpendiculars -->
+                  <line x1="325.6" y1="142.5" x2="325.6" y2="215" stroke="#e85d04" stroke-width="1.4" stroke-dasharray="4 4" />
+                  <line x1="302.5" y1="112.5" x2="302.5" y2="215" stroke="#e85d04" stroke-width="1.4" stroke-dasharray="4 4" />
+                  <line x1="272.5" y1="89.4" x2="272.5" y2="215" stroke="#e85d04" stroke-width="1.4" stroke-dasharray="4 4" />
+
+                  <!-- radii -->
+                  <line x1="200" y1="215" x2="325.6" y2="142.5" stroke="#0d9488" stroke-width="2.2" />
+                  <line x1="200" y1="215" x2="302.5" y2="112.5" stroke="#0d9488" stroke-width="2.2" />
+                  <line x1="200" y1="215" x2="272.5" y2="89.4" stroke="#0d9488" stroke-width="2.2" />
+                  <line x1="200" y1="215" x2="345" y2="215" stroke="#0d9488" stroke-width="2.2" />
+
+                  <!-- angle arc -->
+                  <path d="M 270 215 A 70 70 0 0 0 235 154.4" fill="none" stroke="#77879a" stroke-width="1.4" />
+                  <text x="245" y="203" font-family="Newsreader, Georgia, serif" font-size="12" font-style="italic" fill="#4b5d6e">θ</text>
+
+                  <!-- angle labels along each radius -->
+                  <text x="269.3" y="175" text-anchor="middle" transform="rotate(-30 269.3 175)" font-family="Inter, sans-serif" font-size="9.5" fill="#0b7c72">30°</text>
+                  <text x="267.2" y="147.8" text-anchor="middle" transform="rotate(-45 267.2 147.8)" font-family="Inter, sans-serif" font-size="9.5" fill="#0b7c72">45°</text>
+                  <text x="247.5" y="132.7" text-anchor="middle" transform="rotate(-60 247.5 132.7)" font-family="Inter, sans-serif" font-size="9.5" fill="#0b7c72">60°</text>
+
+                  <!-- points -->
+                  <circle cx="325.6" cy="142.5" r="4.6" fill="#e85d04" stroke="#ffffff" stroke-width="1.8" />
+                  <circle cx="302.5" cy="112.5" r="4.6" fill="#e85d04" stroke="#ffffff" stroke-width="1.8" />
+                  <circle cx="272.5" cy="89.4" r="4.6" fill="#e85d04" stroke="#ffffff" stroke-width="1.8" />
+
+                  <!-- leg labels -->
+                  <text x="262" y="230" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="12" font-style="italic" fill="#c24b00">x</text>
+                  <text x="334" y="182" font-family="Newsreader, Georgia, serif" font-size="12" font-style="italic" fill="#c24b00">y</text>
+                  <text x="282" y="82" font-family="Newsreader, Georgia, serif" font-size="12" font-style="italic" fill="#0b7c72">1</text>
+
+                  <!-- coordinate labels -->
+                  <text x="266" y="80" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#00274c">(1/2, √3/2)</text>
+                  <text x="310" y="108" font-family="Inter, sans-serif" font-size="9.5" fill="#00274c">(√2/2, √2/2)</text>
+                  <text x="333" y="150" font-family="Inter, sans-serif" font-size="9.5" fill="#00274c">(√3/2, 1/2)</text>
+                </svg>
+                <figcaption>Every radius has length 1, so the coordinates of each point <em>are</em> <span class="math">(cos θ, sin θ)</span>.</figcaption>
+              </figure>
+
+              <figure class="deriv-figure">
+                <svg viewBox="0 0 440 340" role="img" aria-labelledby="quadTitle quadDesc" xmlns="http://www.w3.org/2000/svg">
+                  <title id="quadTitle">One point reflected into all four quadrants</title>
+                  <desc id="quadDesc">A circle with a point at 30 degrees in the first quadrant, where both coordinates are positive. That point reflected into the second quadrant gives 150 degrees, where the first coordinate is negative and the second positive; into the third quadrant gives 210 degrees, both negative; and into the fourth quadrant gives 330 degrees, first positive and second negative.</desc>
+
+                  <!-- axes -->
+                  <line x1="24" y1="170" x2="420" y2="170" stroke="#c3cedb" stroke-width="1.3" />
+                  <line x1="220" y1="18" x2="220" y2="322" stroke="#c3cedb" stroke-width="1.3" />
+
+                  <!-- circle -->
+                  <circle cx="220" cy="170" r="140" fill="#f8fbff" stroke="#00274c" stroke-width="2" />
+
+                  <!-- reflections box -->
+                  <rect x="98.8" y="100" width="242.4" height="140" fill="none" stroke="#77879a" stroke-width="1.3" stroke-dasharray="5 4" />
+
+                  <!-- radii -->
+                  <line x1="220" y1="170" x2="341.2" y2="100" stroke="#0d9488" stroke-width="1.6" />
+                  <line x1="220" y1="170" x2="98.8" y2="100" stroke="#0d9488" stroke-width="1.6" />
+                  <line x1="220" y1="170" x2="98.8" y2="240" stroke="#0d9488" stroke-width="1.6" />
+                  <line x1="220" y1="170" x2="341.2" y2="240" stroke="#0d9488" stroke-width="1.6" />
+
+                  <!-- points -->
+                  <circle cx="341.2" cy="100" r="4.6" fill="#e85d04" stroke="#ffffff" stroke-width="1.8" />
+                  <circle cx="98.8" cy="100" r="4.6" fill="#00274c" stroke="#ffffff" stroke-width="1.8" />
+                  <circle cx="98.8" cy="240" r="4.6" fill="#0d9488" stroke="#ffffff" stroke-width="1.8" />
+                  <circle cx="341.2" cy="240" r="4.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.8" />
+
+                  <!-- labels -->
+                  <text x="352" y="92" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#c24b00">30° (+, +)</text>
+                  <text x="88" y="92" text-anchor="end" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#00274c">150° (−, +)</text>
+                  <text x="88" y="258" text-anchor="end" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0b7c72">210° (−, −)</text>
+                  <text x="352" y="258" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#5b21b6">330° (+, −)</text>
+                  <text x="228" y="28" font-family="Inter, sans-serif" font-size="9.5" fill="#77879a">(cos θ, sin θ)</text>
+                </svg>
+                <figcaption>The same 30° triangle, reflected into the other quadrants: the sizes never change, only the signs — read as <span class="math">(cos θ, sin θ)</span>.</figcaption>
+              </figure>
+            </div>
+
+            <div style="grid-column: 1 / -1;">
+              <p class="proof-start">The table everyone memorizes · and why it works</p>
+              <p class="deriv-why">
+                <strong>One pattern writes the whole sin row.</strong> Walking from 90° down to 0°, put
+                <span class="math">√0, √1, √2, √3, √4</span> in the numerator and <span class="math">2</span> in every denominator.
+                <span class="math">cos</span> is the same list read backwards — which makes sense, because on the circle the point at
+                <span class="math">θ</span> from the y-axis is the point at <span class="math">90° − θ</span> from the x-axis. And
+                <span class="math">tan</span> is just <span class="math">sin ÷ cos</span>, so it needs no memory of its own.
+              </p>
+
+              <div style="margin-top: 0.9rem; overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; background: #ffffff; border: 1px solid #e7e2d7;">
+                  <thead>
+                    <tr style="background: linear-gradient(180deg, #eef4fa 0%, #e9f0f7 100%);">
+                      <th scope="col" style="text-align: left; padding: 0.5rem 0.6rem; font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: #00274c; border-bottom: 2px solid #d6e3f0;">θ</th>
+                      <th scope="col" style="padding: 0.5rem 0.6rem; font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: #00274c; border-bottom: 2px solid #d6e3f0;">0°</th>
+                      <th scope="col" style="padding: 0.5rem 0.6rem; font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: #00274c; border-bottom: 2px solid #d6e3f0;">30°</th>
+                      <th scope="col" style="padding: 0.5rem 0.6rem; font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: #00274c; border-bottom: 2px solid #d6e3f0;">45°</th>
+                      <th scope="col" style="padding: 0.5rem 0.6rem; font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: #00274c; border-bottom: 2px solid #d6e3f0;">60°</th>
+                      <th scope="col" style="padding: 0.5rem 0.6rem; font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: #00274c; border-bottom: 2px solid #d6e3f0;">90°</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row" style="text-align: left; padding: 0.5rem 0.6rem; font-family: 'Newsreader', Georgia, serif; font-size: 1rem; color: #00274c; border-bottom: 1px solid #e7e2d7;">sin θ</th>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e; border-bottom: 1px solid #e7e2d7;">√0/2 = 0</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e; border-bottom: 1px solid #e7e2d7;">√1/2 = 1/2</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e; border-bottom: 1px solid #e7e2d7;">√2/2</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e; border-bottom: 1px solid #e7e2d7;">√3/2</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e; border-bottom: 1px solid #e7e2d7;">√4/2 = 1</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" style="text-align: left; padding: 0.5rem 0.6rem; font-family: 'Newsreader', Georgia, serif; font-size: 1rem; color: #00274c; border-bottom: 1px solid #e7e2d7;">cos θ</th>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e; border-bottom: 1px solid #e7e2d7;">√4/2 = 1</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e; border-bottom: 1px solid #e7e2d7;">√3/2</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e; border-bottom: 1px solid #e7e2d7;">√2/2</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e; border-bottom: 1px solid #e7e2d7;">√1/2 = 1/2</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e; border-bottom: 1px solid #e7e2d7;">√0/2 = 0</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" style="text-align: left; padding: 0.5rem 0.6rem; font-family: 'Newsreader', Georgia, serif; font-size: 1rem; color: #00274c;">tan θ</th>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e;">0</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e;">√3/3</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e;">1</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #4b5d6e;">√3</td>
+                      <td style="padding: 0.5rem 0.6rem; text-align: center; color: #c24b00;">undefined</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="deriv-why" style="margin-top: 0.7rem;">
+                At <span class="math">90°</span> the cosine is <span class="math">0</span>, so
+                <span class="math">tan 90° = 1 ÷ 0</span> has no value — that is the one empty entry in the table.
+              </p>
+
+              <p class="proof-start" style="margin-top: 1.4rem;">Other quadrants · same triangle, different signs</p>
+              <p class="deriv-why">
+                The <strong>reference angle</strong> is the acute angle the radius makes with the x-axis. If two angles share a
+                reference angle, they share the same triangle — so the <em>sizes</em> of sine, cosine, and tangent stay the same and
+                only their <em>signs</em> can change. That is the whole story of the other three quadrants.
+              </p>
+              <p class="deriv-why">
+                <strong>QII (90°–180°).</strong> The angles 120°, 135°, and 150° mirror 60°, 45°, and 30°. The point is now to the
+                left of the y-axis and still above the x-axis, so the x-coordinate turns negative while the y-coordinate stays
+                positive: <span class="math">sin 150° = 1/2</span> (unchanged), but
+                <span class="math">cos 150° = −√3/2</span> and <span class="math">tan 150° = −√3/3</span>. So in the second quadrant
+                it is <em>cosine and tangent</em> that flip sign — sine keeps its sign.
+              </p>
+              <p class="deriv-why">
+                <strong>QIII (180°–270°).</strong> The angles 210°, 225°, and 240° put the point left of the y-axis and below the
+                x-axis, so both coordinates are negative: <span class="math">sin 210° = −1/2</span>,
+                <span class="math">cos 210° = −√3/2</span>. Dividing two negatives gives a positive, so
+                <span class="math">tan 210° = +√3/3</span>.
+              </p>
+              <p class="deriv-why">
+                <strong>QIV (270°–360°).</strong> The angles 300°, 315°, and 330° put the point right of the y-axis and below the
+                x-axis, so only the x-coordinate is positive: <span class="math">cos 330° = √3/2</span>, but
+                <span class="math">sin 330° = −1/2</span> and <span class="math">tan 330° = −√3/3</span>.
+              </p>
+              <div class="deriv-note">
+                <strong>One line to remember it by.</strong> <em>All Students Take Calculus</em> — Quadrant I: <strong>A</strong>ll
+                three positive; Quadrant II: <strong>S</strong>ine only; Quadrant III: <strong>T</strong>angent only; Quadrant IV:
+                <strong>C</strong>osine only. Each quadrant has exactly one positive ratio, and the pattern never breaks: the
+                reference angle gives the size, the quadrant gives the sign.
+              </div>
+            </div>
+          </div>
+        </details>
+
       </div>
     </section>
 
@@ -504,53 +870,150 @@
           <div class="deriv-body">
             <div>
               <p class="deriv-why">
-                To prove something <em>cannot</em> happen, assume it can and follow the consequences until they collide. Here the
-                collision is that the same fraction would have to be simultaneously in lowest terms and not in lowest terms.
+                To prove that something <em>cannot</em> happen, assume it can — then follow that assumption honestly until it breaks.
+                This is a <strong>proof by contradiction</strong> (also called <em>reductio ad absurdum</em>, "reduction to
+                absurdity"): we suppose the opposite of what we want, and show that the supposition destroys itself.
               </p>
 
               <div class="def-box">
                 <span class="label-mini">Definition</span>
                 <p>
-                  A real number <span class="math">r</span> is <strong>rational</strong> if
-                  <span class="math">r = p/q</span> for some integers <span class="math">p</span> and
-                  <span class="math">q</span> with <span class="math">q ≠ 0</span>. A real number that is not rational is
+                  A number is <strong>rational</strong> if it can be written as one whole number divided by another:
+                  <span class="math">r = p/q</span>, where <span class="math">p</span> and <span class="math">q</span> are whole
+                  numbers and <span class="math">q</span> is not 0. A number that cannot be written that way is
                   <strong>irrational</strong>.
                 </p>
               </div>
 
               <div class="claim-box">
                 <span class="label-mini">Claim</span>
-                <p><span class="math">√2</span> is irrational.</p>
+                <p><span class="math">√2</span> is irrational — no fraction of whole numbers equals it.</p>
+              </div>
+
+              <div class="def-box">
+                <span class="label-mini">Four words in plain language</span>
+                <p>
+                  <strong>Whole number (integer):</strong> a number like 7, 0, or −3 — no fractions, no decimals.<br />
+                  <strong>Even:</strong> a multiple of 2 — it splits into two equal whole-number piles (4, 8, 12 …).<br />
+                  <strong>Odd:</strong> one more than a multiple of 2 (3, 7, 11 …). Every whole number is one or the other.<br />
+                  <strong>Common factor:</strong> a number that divides both. 6 and 9 share the factor 3; 7 and 9 share only 1.
+                </p>
+              </div>
+
+              <div class="def-box">
+                <span class="label-mini">Lemma · the tool this proof needs</span>
+                <p><strong>If <span class="math">n²</span> is even, then <span class="math">n</span> is even.</strong></p>
+                <p>
+                  Why believe it? Try it: 7 is odd and <span class="math">7² = 49</span> is odd; 8 is even and
+                  <span class="math">8² = 64</span> is even. Squaring never turns an odd number into an even one. Here is that
+                  observation proved once, for every whole number at the same time.
+                </p>
+                <p>
+                  <strong>Step 1.</strong> Suppose <span class="math">n</span> is odd. "Odd" means one more than a multiple of 2, so
+                  <span class="math">n = 2k + 1</span> for some whole number <span class="math">k</span>.
+                </p>
+                <p>
+                  <strong>Step 2.</strong> Square it and multiply every term out:
+                  <span class="math-block">n² = (2k + 1)² = 4k² + 4k + 1</span>
+                </p>
+                <p>
+                  <strong>Step 3.</strong> Group the first two terms, which both contain a 2:
+                  <span class="math-block">4k² + 4k + 1 = 2(2k² + 2k) + 1</span>
+                  The bracket <span class="math">2k² + 2k</span> is a whole number, so the whole expression is "2 × (a whole number)
+                  + 1". That is exactly what odd means — so <span class="math">n²</span> is odd, never even.
+                </p>
+                <p>
+                  <strong>Step 4.</strong> So: <em>if <span class="math">n</span> is odd, then <span class="math">n²</span> is
+                  odd.</em> Flip that sentence around — "if the square is even, the number was not odd" — and it says: if
+                  <span class="math">n²</span> is even, then <span class="math">n</span> is even. (Flipping a sentence this way is
+                  called taking the contrapositive; it never changes whether the sentence is true.) <span aria-hidden="true">∎</span>
+                </p>
+                <p>
+                  <strong>Why we have to prove it instead of just saying it.</strong> "p² is even" is a sentence about
+                  <span class="math">p²</span>, not about <span class="math">p</span>. Nothing about a square being even says
+                  anything about the number itself until someone proves the bridge. The lemma is that bridge, and the proof below
+                  crosses it twice.
+                </p>
               </div>
 
               <p class="proof-start">Proof · by contradiction</p>
               <ol class="steps">
                 <li>
-                  <strong>Assume the opposite.</strong> Suppose <span class="math">√2</span> is rational, so
-                  <span class="math">√2 = p/q</span> with integers <span class="math">p</span> and <span class="math">q</span>,
-                  <span class="math">q ≠ 0</span>, and the fraction already reduced (no common factor).
+                  <strong>Step 0 · The plan.</strong> Suppose the opposite of what we want to prove. Reason from it honestly. If the
+                  supposition forces something impossible, the only way out is that the supposition was false — so the claim is
+                  true. Here the claim is "√2 is irrational", so we suppose "√2 is rational".
                 </li>
                 <li>
-                  Square both sides: <span class="math">2 = p²/q²</span>, hence
-                  <span class="math-block">p² = 2q²</span>
+                  <strong>Assume.</strong> Suppose <span class="math">√2</span> is a fraction, say
+                  <span class="math-block">√2 = <span class="frac"><span class="num">p</span><span class="den">q</span></span></span>
+                  where <span class="math">p</span> and <span class="math">q</span> are whole numbers and <span class="math">q</span>
+                  is not 0. Any fraction can be reduced: divide the top and the bottom by their common factors until none is left.
+                  Reducing does not change the value, so we may choose <span class="math">p</span> and <span class="math">q</span>
+                  already reduced — <strong>in lowest terms</strong>, which means <span class="math">gcd(p, q) = 1</span>: no number
+                  bigger than 1 divides both (they do not both divide by 2, or by 3, or by 5 …).
+                  <strong>This is the condition the whole proof turns on.</strong>
                 </li>
                 <li>
-                  So <span class="math">p²</span> is even, which forces <strong><span class="math">p</span> itself to be even</strong>
-                  (the square of an odd number is odd). Write <span class="math">p = 2k</span>.
+                  <strong>Derive.</strong> Square both sides. Squaring keeps an equality true:
+                  <span class="math-block">2 = <span class="frac"><span class="num">p²</span><span class="den">q²</span></span></span>
                 </li>
                 <li>
-                  Substitute: <span class="math">4k² = 2q²</span>, so <span class="math">q² = 2k²</span>. The same reasoning now makes
-                  <span class="math">q</span> even as well.
+                  <strong>Multiply.</strong> Multiply both sides by <span class="math">q²</span>. This is allowed because
+                  <span class="math">q</span> is not 0, so <span class="math">q²</span> is not 0, and multiplying both sides by the
+                  same nonzero number keeps them equal. It also clears the fraction:
+                  <span class="math-block">2q² = p²</span>
                 </li>
                 <li>
-                  <strong>Contradiction.</strong> <span class="math">p</span> and <span class="math">q</span> share the factor 2,
-                  contradicting the assumption that the fraction was reduced. Therefore <span class="math">√2</span> is irrational.
+                  <strong>Derive.</strong> Look at the left side. <span class="math">q²</span> is a whole number, so
+                  <span class="math">2q²</span> is 2 times a whole number — an even number. The two sides are equal, so
+                  <span class="math">p²</span> is even too. By the lemma, <strong><span class="math">p</span> is even</strong>. Being
+                  even means being twice something, so <span class="math">p = 2k</span> for some whole number
+                  <span class="math">k</span>.
+                </li>
+                <li>
+                  <strong>Multiply (again).</strong> Put <span class="math">p = 2k</span> into <span class="math">2q² = p²</span>:
+                  <span class="math-block">2q² = (2k)² = 4k²</span>
+                  Both sides are still equal, so divide both by 2:
+                  <span class="math-block">q² = 2k²</span>
+                </li>
+                <li>
+                  <strong>Derive.</strong> Now the right side, <span class="math">2k²</span>, is 2 times a whole number, so it is
+                  even; therefore <span class="math">q²</span> is even. The same lemma gives the same answer as before:
+                  <strong><span class="math">q</span> is even</strong>.
+                </li>
+                <li>
+                  <strong>Contradiction.</strong> <span class="math">p</span> is even and <span class="math">q</span> is even, so
+                  both can be divided by 2 — they share the factor 2. But step 2 chose them with
+                  <span class="math">gcd(p, q) = 1</span>: no number bigger than 1 divides both. Both cannot be true. That clash is
+                  the contradiction, and it came from nothing except the assumption.
+                </li>
+                <li>
+                  <strong>Conclude.</strong> The assumption has contradicted itself, so it is false. Therefore
+                  <span class="math">√2</span> cannot be written as a fraction of whole numbers — and by the definition above, that
+                  makes <span class="math">√2</span> irrational. <span aria-hidden="true">∎</span>
                 </li>
               </ol>
+
+              <p class="deriv-why">
+                <strong>The whole proof in plain words.</strong> We supposed that √2 could be written as a fraction in lowest terms.
+                That forced the top number to be even — and then it forced the bottom number to be even as well. But a fraction in
+                lowest terms cannot have an even top and an even bottom, because you would just divide both by 2. So the supposition
+                was wrong: √2 is not a fraction. It is irrational.
+              </p>
+
               <div class="deriv-note">
-                <strong>The reusable move.</strong> Step 3 is the contrapositive in disguise: “if <span class="math">n²</span> is
-                even then <span class="math">n</span> is even” is the same statement as “if <span class="math">n</span> is odd then
-                <span class="math">n²</span> is odd.” Spotting that equivalence is most of the work.
+                <strong>The same argument works for every prime.</strong> Nothing in the proof used 2 as anything more than "a
+                prime". What the lemma really shows is: if a prime divides a square, it divides the number being squared. So the
+                identical steps give <span class="math">√3</span>, <span class="math">√5</span>, <span class="math">√7</span> and
+                every other prime root as irrational. Perfect squares are the exception, and only because their roots are whole
+                numbers: <span class="math">√4 = 2</span> and <span class="math">√9 = 3</span> are rational — the very first step,
+                writing the root as a reduced fraction, is already satisfied by a whole number.
+              </div>
+              <div class="deriv-note">
+                <strong>Why anyone cared.</strong> The diagonal of a 1 × 1 square is a length you can draw with a ruler, yet it
+                cannot be written exactly as a fraction of whole numbers. The story goes that the discovery unsettled the
+                Pythagorean school, which held that whole numbers and their ratios describe everything — this is the first proof that
+                they do not.
               </div>
             </div>
 
@@ -990,8 +1453,8 @@
             </svg>
           </span>
           <span class="ws-body">
-            <span class="ws-code">College Algebra · Free PDF</span>
-            <span class="ws-title">Formula Summary &amp; Sample Practice</span>
+            <span class="ws-code">Free PDF · formula summary</span>
+            <span class="ws-title">College Algebra — Sample Practice</span>
             <span class="ws-desc">Exponents and radicals, factoring, the quadratic formula, parabolas, lines, and distance.</span>
             <span class="ws-cta">Download PDF ↓</span>
           </span>
@@ -1007,8 +1470,8 @@
             </svg>
           </span>
           <span class="ws-body">
-            <span class="ws-code">Precalculus · Free PDF</span>
-            <span class="ws-title">Formula Summary &amp; Sample Practice</span>
+            <span class="ws-code">Free PDF · formula summary</span>
+            <span class="ws-title">Precalculus — Sample Practice</span>
             <span class="ws-desc">Functions and inverses, polynomial and rational functions, exponential and log laws, trig identities.</span>
             <span class="ws-cta">Download PDF ↓</span>
           </span>
@@ -1024,8 +1487,8 @@
             </svg>
           </span>
           <span class="ws-body">
-            <span class="ws-code">Discrete Math &amp; Proofs · Free PDF</span>
-            <span class="ws-title">Proof Techniques &amp; Practice Set</span>
+            <span class="ws-code">Free PDF · formula summary</span>
+            <span class="ws-title">Discrete Math &amp; Proofs — Sample Practice</span>
             <span class="ws-desc">Logic, proof methods, sets, functions and relations, and counting — with the proof patterns to match.</span>
             <span class="ws-cta">Download PDF ↓</span>
           </span>
@@ -1041,8 +1504,8 @@
             </svg>
           </span>
           <span class="ws-body">
-            <span class="ws-code">Calculus III · Free PDF</span>
-            <span class="ws-title">Formula Summary &amp; Sample Practice</span>
+            <span class="ws-code">Free PDF · formula summary</span>
+            <span class="ws-title">Calculus III — Sample Practice</span>
             <span class="ws-desc">Vectors, partial derivatives, multiple integrals, and vector fields for multivariable calculus.</span>
             <span class="ws-cta">Download PDF ↓</span>
           </span>
