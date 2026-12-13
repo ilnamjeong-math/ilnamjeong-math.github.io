@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Resources | Ilnam Jeong</title>
-  <meta name="description" content="Free math resources recommended by Ilnam Jeong for CSUF students: Desmos, OpenStax, Paul's Online Math Notes, MyOpenMath, and the Youth Abacus &amp; Mental Math (주산) curriculum." />
+  <meta name="description" content="Free math resources from Ilnam Jeong for CSUF students: Desmos, OpenStax, Paul's Online Math Notes, MyOpenMath, course formula summaries and sample practice worksheets (PDF), interactive derivations of classic formulas, and short proofs for MATH 170A." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -29,39 +29,48 @@
       <a class="back-link" href="index.html">← Back to home</a>
       <span class="eyebrow">For Students · Free Tools &amp; Materials</span>
       <h1>Student Resources</h1>
-      <p class="page-sub">Free, high-quality tools I use in my own classes — each one works on a phone, a tablet, or a library computer, at no cost.</p>
+      <p class="page-sub">Free, high-quality tools I use in my own classes — each one works on a phone, a tablet, or a library computer, at no cost. Plus formula guides, proofs, and practice worksheets I wrote for my students.</p>
+      <div class="jump-chips" aria-label="On this page">
+        <a class="badge b-blue" href="#tools">Tools</a>
+        <a class="badge b-orange" href="#formulas">Where formulas come from</a>
+        <a class="badge b-teal" href="#proofs">Proofs</a>
+        <a class="badge b-emerald" href="#worksheets">Worksheets</a>
+        <a class="badge b-violet" href="#abacus">주산 curriculum</a>
+      </div>
     </div>
   </section>
 
   <main>
-    <section>
+
+    <!-- ============================ TOOLS ============================ -->
+    <section id="tools">
       <h2>Tools I Recommend</h2>
       <p class="lead">
         Recommended for students in MATH 115A/B, 125, 170A, 250A, and 250B. None of them requires a purchase.
       </p>
       <div class="grid-2">
-        <div class="card">
+        <div class="card stack">
           <div class="meta">Graphing &amp; Exploration</div>
           <h3>Desmos Graphing Calculator</h3>
           <p>Graph functions, build tables, and explore transformations visually—the same tool we use for in-class activities and concept checks.</p>
           <a class="res-link" href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer">Open Desmos →</a>
           <span class="res-url">desmos.com/calculator</span>
         </div>
-        <div class="card">
+        <div class="card stack">
           <div class="meta">Free Textbooks</div>
           <h3>OpenStax Mathematics</h3>
           <p>Peer-reviewed, openly licensed textbooks—College Algebra, Precalculus, Calculus, and more—free to read online or download as a PDF.</p>
           <a class="res-link" href="https://openstax.org/subjects/math" target="_blank" rel="noopener noreferrer">Browse OpenStax Math →</a>
           <span class="res-url">openstax.org/subjects/math</span>
         </div>
-        <div class="card">
+        <div class="card stack">
           <div class="meta">Notes &amp; Worked Practice</div>
           <h3>Paul’s Online Math Notes</h3>
           <p>Clear, worked-through notes and practice problems for algebra, trigonometry, calculus, and differential equations—useful when a topic needs a second explanation.</p>
           <a class="res-link" href="https://tutorial.math.lamar.edu/" target="_blank" rel="noopener noreferrer">Visit Paul’s Notes →</a>
           <span class="res-url">tutorial.math.lamar.edu</span>
         </div>
-        <div class="card">
+        <div class="card stack">
           <div class="meta">Online Homework</div>
           <h3>MyOpenMath</h3>
           <p>Free, open online homework with instant feedback and unlimited practice—used in my courses so students can retry until an idea clicks.</p>
@@ -71,9 +80,984 @@
       </div>
     </section>
 
-    <section>
+    <!-- ==================== WHERE FORMULAS COME FROM ==================== -->
+    <section class="formula-section" id="formulas">
+      <h2>Where Formulas Come From</h2>
+      <p class="intro">
+        A formula you understand is a formula you can rebuild on an exam — and remember years later. These are the four that
+        students most often memorize without seeing, with the <strong>reasoning</strong> and the <strong>picture</strong> behind
+        each one. Tap a card to open the derivation; every step is one line on purpose.
+      </p>
+
+      <div class="deriv-toolbar">
+        <button class="btn-quiet" type="button" id="expand-all">Expand all</button>
+        <button class="btn-quiet" type="button" id="collapse-all">Collapse all</button>
+        <span class="badge b-orange">4 derivations</span>
+      </div>
+
+      <div class="deriv-list">
+
+        <!-- 1. Quadratic formula -->
+        <details class="deriv" id="deriv-quadratic" open>
+          <summary>
+            <span class="deriv-num" aria-hidden="true">1</span>
+            <span class="deriv-title">The quadratic formula — by completing the square</span>
+            <span class="badge sm b-orange">MATH 115A · 125</span>
+            <span class="deriv-chev" aria-hidden="true">Open</span>
+          </summary>
+          <div class="deriv-body">
+            <div>
+              <p class="deriv-why">
+                Start with <em>any</em> quadratic and divide by <span class="math">a</span>. The x² now has coefficient 1, so the
+                left side can be turned into a perfect square by adding one number to both sides. That is the whole idea — the
+                formula is just “complete the square once, for every quadratic at the same time.”
+              </p>
+              <ol class="steps">
+                <li>
+                  Begin with <span class="math">ax² + bx + c = 0</span>, where <span class="math">a ≠ 0</span>.
+                </li>
+                <li>
+                  Divide every term by <span class="math">a</span>:
+                  <span class="math-block">x² + <span class="frac"><span class="num">b</span><span class="den">a</span></span>&#8201;x + <span class="frac"><span class="num">c</span><span class="den">a</span></span> = 0</span>
+                </li>
+                <li>
+                  Move the constant to the right and add the square of <strong>half the x-coefficient</strong>,
+                  <span class="math">(b / 2a)²</span>, to both sides:
+                  <span class="math-block">x² + <span class="frac"><span class="num">b</span><span class="den">a</span></span>&#8201;x + <span class="frac"><span class="num">b²</span><span class="den">4a²</span></span> = <span class="frac"><span class="num">b² − 4ac</span><span class="den">4a²</span></span></span>
+                </li>
+                <li>
+                  The left side is now a perfect square, so take the square root of both sides:
+                  <span class="math-block">x + <span class="frac"><span class="num">b</span><span class="den">2a</span></span> = ±<span class="frac"><span class="num">√(b² − 4ac)</span><span class="den">2a</span></span></span>
+                </li>
+                <li>
+                  Subtract <span class="math">b / 2a</span> and combine the fractions:
+                  <span class="math-block hero-math">x = <span class="frac"><span class="num">−b ± √(b² − 4ac)</span><span class="den">2a</span></span></span>
+                </li>
+              </ol>
+              <div class="deriv-note">
+                <strong>Then the discriminant means something.</strong> The ± is where the two roots come from. When
+                <span class="math">b² − 4ac</span> is negative, the square root is not real — so “no real solutions” is not a rule
+                to memorize either, it is what happens when the square you completed cannot close.
+              </div>
+            </div>
+
+            <figure class="deriv-figure">
+              <svg viewBox="0 0 380 320" role="img" aria-labelledby="sqTitle sqDesc" xmlns="http://www.w3.org/2000/svg">
+                <title id="sqTitle">Completing the square as a picture</title>
+                <desc id="sqDesc">A large square of side x plus t is divided into a square of area x squared, two rectangles of area t times x, and a small corner square of area t squared. The small corner is the piece that completes the square.</desc>
+
+                <!-- dimension line -->
+                <line x1="50" y1="28" x2="230" y2="28" stroke="#77879a" stroke-width="1" />
+                <line x1="230" y1="28" x2="290" y2="28" stroke="#77879a" stroke-width="1" />
+                <line x1="50" y1="22" x2="50" y2="34" stroke="#77879a" stroke-width="1" />
+                <line x1="230" y1="22" x2="230" y2="34" stroke="#77879a" stroke-width="1" />
+                <line x1="290" y1="22" x2="290" y2="34" stroke="#77879a" stroke-width="1" />
+                <text x="140" y="18" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="15" font-style="italic" fill="#17293b">x</text>
+                <text x="260" y="18" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="15" font-style="italic" fill="#c24b00">t</text>
+
+                <!-- x squared -->
+                <rect x="50" y="50" width="180" height="180" fill="#e9f0f7" stroke="#b9cde4" stroke-width="1.4" />
+                <text x="140" y="145" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="26" font-style="italic" fill="#00274c">x²</text>
+
+                <!-- top-right strip -->
+                <rect x="230" y="50" width="60" height="180" fill="#ffeddd" stroke="#f2c9a5" stroke-width="1.4" />
+                <text x="260" y="140" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="17" font-style="italic" fill="#c24b00">tx</text>
+
+                <!-- bottom-left strip -->
+                <rect x="50" y="230" width="180" height="60" fill="#ffeddd" stroke="#f2c9a5" stroke-width="1.4" />
+                <text x="140" y="266" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="17" font-style="italic" fill="#c24b00">tx</text>
+
+                <!-- corner -->
+                <rect x="230" y="230" width="60" height="60" fill="#ff6b00" stroke="#c24b00" stroke-width="1.4" />
+                <text x="260" y="267" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="17" font-style="italic" fill="#ffffff">t²</text>
+
+                <!-- left dimension + label -->
+                <line x1="34" y1="50" x2="34" y2="290" stroke="#77879a" stroke-width="1" />
+                <line x1="28" y1="50" x2="40" y2="50" stroke="#77879a" stroke-width="1" />
+                <line x1="28" y1="290" x2="40" y2="290" stroke="#77879a" stroke-width="1" />
+                <text x="22" y="176" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="15" font-style="italic" fill="#17293b" transform="rotate(-90 22 176)">x + t</text>
+
+                <text x="290" y="310" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#77879a">t = b / 2a</text>
+              </svg>
+              <figcaption>The corner <span class="math">t²</span> is the piece we <em>add</em> — and it is exactly <span class="math">(b/2a)²</span>.</figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <!-- 2. Pythagorean identity -->
+        <details class="deriv" id="deriv-pythag">
+          <summary>
+            <span class="deriv-num" aria-hidden="true">2</span>
+            <span class="deriv-title">Why sin²θ + cos²θ = 1 — the unit circle</span>
+            <span class="badge sm b-teal">MATH 125</span>
+            <span class="deriv-chev" aria-hidden="true">Open</span>
+          </summary>
+          <div class="deriv-body">
+            <div>
+              <p class="deriv-why">
+                This identity is not a separate fact to memorize next to the Pythagorean theorem — it <em>is</em> the Pythagorean
+                theorem, applied to a triangle whose hypotenuse is the radius of the unit circle.
+              </p>
+              <ol class="steps">
+                <li>
+                  On the unit circle, the point at angle <span class="math">θ</span> is <strong>defined</strong> to be
+                  <span class="math">(cos θ, sin θ)</span> — the x- and y-coordinates are the cosine and sine.
+                </li>
+                <li>
+                  Drop a segment from that point straight down to the x-axis. It forms a right triangle with legs
+                  <span class="math">|cos θ|</span> and <span class="math">|sin θ|</span>, and a hypotenuse of length
+                  <span class="math">1</span> (the radius).
+                </li>
+                <li>
+                  Apply the Pythagorean theorem to that triangle:
+                  <span class="math-block">(cos θ)² + (sin θ)² = 1²</span>
+                </li>
+                <li>
+                  Writing powers of sine and cosine the usual way gives the identity:
+                  <span class="math-block hero-math">sin²θ + cos²θ = 1</span>
+                </li>
+              </ol>
+              <div class="deriv-note">
+                <strong>Why it holds in every quadrant.</strong> For obtuse angles the coordinates are negative, but they are
+                <em>squared</em> — so the identity never breaks as the angle turns. Dividing by <span class="math">cos²θ</span>
+                gives the companion identity <span class="math">1 + tan²θ = sec²θ</span> in one line.
+              </div>
+            </div>
+
+            <figure class="deriv-figure">
+              <svg viewBox="0 0 340 300" role="img" aria-labelledby="ucTitle ucDesc" xmlns="http://www.w3.org/2000/svg">
+                <title id="ucTitle">The unit circle with a right triangle</title>
+                <desc id="ucDesc">A circle of radius one centered at the origin. A point at angle theta is connected to the origin by a radius of length one, and a dashed vertical segment drops from the point to the x-axis, with horizontal leg cosine theta and vertical leg sine theta.</desc>
+
+                <!-- axes -->
+                <line x1="18" y1="175" x2="320" y2="175" stroke="#c3cedb" stroke-width="1.3" />
+                <line x1="150" y1="292" x2="150" y2="48" stroke="#c3cedb" stroke-width="1.3" />
+
+                <!-- circle -->
+                <circle cx="150" cy="175" r="112" fill="#f8fbff" stroke="#00274c" stroke-width="2.2" />
+
+                <!-- legs -->
+                <line x1="150" y1="175" x2="240.6" y2="175" stroke="#0d9488" stroke-width="2.6" stroke-dasharray="6 4" />
+                <line x1="240.6" y1="175" x2="240.6" y2="109.2" stroke="#0d9488" stroke-width="2.6" stroke-dasharray="6 4" />
+
+                <!-- right angle mark -->
+                <path d="M228.6 175 L228.6 163 L240.6 163" fill="none" stroke="#0d9488" stroke-width="1.5" />
+
+                <!-- radius -->
+                <line x1="150" y1="175" x2="240.6" y2="109.2" stroke="#e85d04" stroke-width="2.8" />
+
+                <!-- angle arc -->
+                <path d="M190 175 A40 40 0 0 0 182.4 151.5" fill="none" stroke="#00274c" stroke-width="1.7" />
+                <text x="196" y="169" font-family="Newsreader, Georgia, serif" font-size="16" font-style="italic" fill="#00274c">θ</text>
+
+                <!-- point -->
+                <circle cx="240.6" cy="109.2" r="6" fill="#e85d04" stroke="#ffffff" stroke-width="2.2" />
+
+                <!-- labels -->
+                <text x="195" y="199" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="15" font-style="italic" fill="#0b7c72">cos θ</text>
+                <text x="233" y="150" text-anchor="end" font-family="Newsreader, Georgia, serif" font-size="15" font-style="italic" fill="#0b7c72">sin θ</text>
+                <text x="185" y="133" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="15" font-style="italic" fill="#c24b00" transform="rotate(-36 185 133)">1</text>
+                <text x="248" y="96" font-family="Inter, sans-serif" font-size="11.5" fill="#00274c">(cos θ, sin θ)</text>
+              </svg>
+              <figcaption>Radius 1, legs <span class="math">cos θ</span> and <span class="math">sin θ</span> — Pythagoras does the rest.</figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <!-- 3. Distance formula -->
+        <details class="deriv" id="deriv-distance">
+          <summary>
+            <span class="deriv-num" aria-hidden="true">3</span>
+            <span class="deriv-title">The distance formula &amp; the dot product</span>
+            <span class="badge sm b-blue">MATH 250A</span>
+            <span class="deriv-chev" aria-hidden="true">Open</span>
+          </summary>
+          <div class="deriv-body">
+            <div>
+              <p class="deriv-why">
+                Two points and a straight line between them — the distance formula is Pythagoras on the horizontal and vertical
+                gaps. The dot product is the same idea written for vectors, which is why <span class="math">v · v</span> gives a
+                length squared.
+              </p>
+              <ol class="steps">
+                <li>
+                  Take <span class="math">P₁(x₁, y₁)</span> and <span class="math">P₂(x₂, y₂)</span>. Their horizontal gap is
+                  <span class="math">Δx = x₂ − x₁</span> and their vertical gap is <span class="math">Δy = y₂ − y₁</span>.
+                </li>
+                <li>
+                  Those gaps are the legs of a right triangle whose hypotenuse is the segment <span class="math">P₁P₂</span>:
+                  <span class="math-block">d² = Δx² + Δy²</span>
+                </li>
+                <li>
+                  Take the positive square root, since distance is never negative:
+                  <span class="math-block hero-math">d = √((x₂ − x₁)² + (y₂ − y₁)²)</span>
+                </li>
+                <li>
+                  Now read the same triangle as a vector <span class="math">v = ⟨Δx, Δy⟩</span>. A vector dotted with itself is
+                  the sum of its squared components, so
+                  <span class="math-block">v · v = Δx² + Δy² = d², &nbsp; hence &nbsp; d = √(v · v)</span>
+                </li>
+                <li>
+                  In general <span class="math">a · b = |a||b| cos θ</span>. That single line explains both the projection of one
+                  vector onto another and the “perpendicular means dot product zero” test.
+                </li>
+              </ol>
+              <div class="deriv-note">
+                <strong>Why this matters in MATH 250A.</strong> Lengths, unit vectors, projection, and orthogonality all come from
+                this one identity — the dot product is a length formula wearing a different hat.
+              </div>
+            </div>
+
+            <div>
+              <figure class="deriv-figure">
+                <svg viewBox="0 0 340 290" role="img" aria-labelledby="distTitle distDesc" xmlns="http://www.w3.org/2000/svg">
+                  <title id="distTitle">Distance between two points as a right triangle</title>
+                  <desc id="distDesc">The points P1 and P2 with a horizontal leg labelled delta x and a vertical leg labelled delta y, and the segment between them as the hypotenuse labelled d.</desc>
+
+                  <!-- grid -->
+                  <g stroke="#eaf0f6" stroke-width="1">
+                    <line x1="55" y1="45" x2="325" y2="45" /><line x1="55" y1="85" x2="325" y2="85" />
+                    <line x1="55" y1="125" x2="325" y2="125" /><line x1="55" y1="165" x2="325" y2="165" />
+                    <line x1="55" y1="205" x2="325" y2="205" />
+                    <line x1="95" y1="30" x2="95" y2="255" /><line x1="135" y1="30" x2="135" y2="255" />
+                    <line x1="175" y1="30" x2="175" y2="255" /><line x1="215" y1="30" x2="215" y2="255" />
+                    <line x1="255" y1="30" x2="255" y2="255" /><line x1="295" y1="30" x2="295" y2="255" />
+                  </g>
+
+                  <!-- axes -->
+                  <line x1="55" y1="255" x2="325" y2="255" stroke="#77879a" stroke-width="1.4" />
+                  <line x1="55" y1="255" x2="55" y2="30" stroke="#77879a" stroke-width="1.4" />
+
+                  <!-- legs -->
+                  <line x1="120" y1="200" x2="250" y2="200" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="5 4" />
+                  <line x1="250" y1="200" x2="250" y2="110" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="5 4" />
+
+                  <!-- right angle -->
+                  <path d="M240 200 L240 190 L250 190" fill="none" stroke="#0d9488" stroke-width="1.4" />
+
+                  <!-- hypotenuse -->
+                  <line x1="120" y1="200" x2="250" y2="110" stroke="#e85d04" stroke-width="2.8" />
+
+                  <!-- points -->
+                  <circle cx="120" cy="200" r="5.5" fill="#00274c" stroke="#ffffff" stroke-width="2" />
+                  <circle cx="250" cy="110" r="5.5" fill="#00274c" stroke="#ffffff" stroke-width="2" />
+
+                  <text x="108" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#00274c" font-weight="600">P₁(x₁, y₁)</text>
+                  <text x="258" y="98" font-family="Inter, sans-serif" font-size="12" fill="#00274c" font-weight="600">P₂(x₂, y₂)</text>
+
+                  <text x="185" y="192" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="13" font-style="italic" fill="#0b7c72">Δx = x₂ − x₁</text>
+                  <text x="258" y="160" font-family="Newsreader, Georgia, serif" font-size="13" font-style="italic" fill="#0b7c72">Δy</text>
+                  <text x="172" y="150" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="15" font-style="italic" fill="#c24b00" transform="rotate(-34 172 150)">d</text>
+                </svg>
+                <figcaption>Pythagoras, once, gives the distance formula.</figcaption>
+              </figure>
+
+              <figure class="deriv-figure">
+                <svg viewBox="0 0 300 210" role="img" aria-labelledby="projTitle projDesc" xmlns="http://www.w3.org/2000/svg">
+                  <title id="projTitle">Projection of vector a onto vector b</title>
+                  <desc id="projDesc">Vector a points up and to the right from the origin, vector b points to the right. A dashed perpendicular drops from the tip of a to b, marking the projection of a onto b.</desc>
+
+                  <line x1="50" y1="180" x2="265" y2="180" stroke="#e85d04" stroke-width="2.6" />
+                  <line x1="50" y1="180" x2="165" y2="84" stroke="#00274c" stroke-width="2.6" />
+                  <line x1="165" y1="84" x2="165" y2="180" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="4 4" />
+                  <path d="M50 180 m 40 0 a 40 40 0 0 0 -13.4 -26" fill="none" stroke="#77879a" stroke-width="1.4" />
+
+                  <circle cx="50" cy="180" r="4" fill="#17293b" />
+                  <circle cx="165" cy="180" r="3.4" fill="#0d9488" />
+
+                  <text x="170" y="176" font-family="Newsreader, Georgia, serif" font-size="15" font-style="italic" fill="#c24b00">b</text>
+                  <text x="158" y="76" font-family="Newsreader, Georgia, serif" font-size="15" font-style="italic" fill="#00274c">a</text>
+                  <text x="172" y="120" font-family="Inter, sans-serif" font-size="11" fill="#0b7c72">|a| cos θ</text>
+                  <text x="70" y="172" font-family="Newsreader, Georgia, serif" font-size="12" font-style="italic" fill="#4b5d6e">θ</text>
+                </svg>
+                <figcaption><span class="math">a · b = |a||b| cos θ</span> measures how much of <span class="math">a</span> points along <span class="math">b</span>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </details>
+
+        <!-- 4. Derivative -->
+        <details class="deriv" id="deriv-derivative">
+          <summary>
+            <span class="deriv-num" aria-hidden="true">4</span>
+            <span class="deriv-title">The derivative — a secant line that keeps sliding</span>
+            <span class="badge sm b-rose">MATH 250A · 250B</span>
+            <span class="deriv-chev" aria-hidden="true">Open</span>
+          </summary>
+          <div class="deriv-body">
+            <div>
+              <p class="deriv-why">
+                Slope is <em>rise over run</em>. Between two points on a curve that gives an <em>average</em> rate of change. The
+                derivative is what happens to that average when the two points are allowed to collapse into one.
+              </p>
+              <ol class="steps">
+                <li>
+                  Pick a point <span class="math">x</span> and a second point <span class="math">h</span> to its right. The rise is
+                  <span class="math">f(x + h) − f(x)</span> and the run is <span class="math">h</span>.
+                </li>
+                <li>
+                  That quotient is the slope of the <strong>secant line</strong> — a genuine average rate of change:
+                  <span class="math-block">m<sub>sec</sub> = <span class="frac"><span class="num">f(x + h) − f(x)</span><span class="den">h</span></span></span>
+                </li>
+                <li>
+                  Now slide the second point toward the first, letting <span class="math">h → 0</span>. The secant line pivots about
+                  <span class="math">x</span> and settles onto the line that just touches the curve — the <strong>tangent</strong>.
+                </li>
+                <li>
+                  What the slopes approach is the instantaneous rate of change, and that limit is the definition of the derivative:
+                  <span class="math-block hero-math">f′(x) = lim<sub>h→0</sub> <span class="frac"><span class="num">f(x + h) − f(x)</span><span class="den">h</span></span></span>
+                </li>
+              </ol>
+              <div class="deriv-note">
+                <strong>Where every rule comes from.</strong> The power rule, product rule, and chain rule are all this limit applied
+                to a particular kind of function. Substituting <span class="math">f(x) = x²</span> and simplifying, for example, gives
+                <span class="math">2x</span> — the limit itself produces the shortcut.
+              </div>
+            </div>
+
+            <figure class="deriv-figure">
+              <svg viewBox="0 0 380 280" role="img" aria-labelledby="dqTitle dqDesc" xmlns="http://www.w3.org/2000/svg">
+                <title id="dqTitle">Secant line approaching the tangent line</title>
+                <desc id="dqDesc">A rising curve with a point P at x equals a and a second point Q at x equals a plus h. A secant line passes through P and Q while a dashed tangent line touches the curve at P, showing the secant pivoting toward the tangent as h shrinks.</desc>
+
+                <!-- axes -->
+                <line x1="28" y1="235" x2="358" y2="235" stroke="#77879a" stroke-width="1.3" />
+                <line x1="42" y1="262" x2="42" y2="32" stroke="#77879a" stroke-width="1.3" />
+
+                <!-- tangent (dashed) -->
+                <line x1="60" y1="226.4" x2="340" y2="105.9" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4" />
+
+                <!-- secant -->
+                <line x1="70" y1="234.9" x2="340" y2="74.7" stroke="#e85d04" stroke-width="2.4" />
+
+                <!-- curve -->
+                <path d="M40 210 Q180 210 320 59.2" fill="none" stroke="#00274c" stroke-width="2.8" stroke-linecap="round" />
+
+                <!-- guide lines -->
+                <line x1="152" y1="186" x2="152" y2="235" stroke="#a9b6c4" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="236" y1="136" x2="236" y2="235" stroke="#a9b6c4" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="236" y1="136" x2="236" y2="186" stroke="#0d9488" stroke-width="1.2" />
+
+                <!-- h bracket -->
+                <line x1="152" y1="222" x2="236" y2="222" stroke="#4b5d6e" stroke-width="1.2" />
+                <path d="M152 222 l 7 -3 v 6 z" fill="#4b5d6e" />
+                <path d="M236 222 l -7 -3 v 6 z" fill="#4b5d6e" />
+                <text x="194" y="216" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="14" font-style="italic" fill="#4b5d6e">h</text>
+
+                <!-- delta y -->
+                <text x="246" y="203" font-family="Newsreader, Georgia, serif" font-size="12" font-style="italic" fill="#0b7c72">f(a+h) − f(a)</text>
+
+                <!-- points -->
+                <circle cx="152" cy="186" r="5" fill="#00274c" stroke="#ffffff" stroke-width="2" />
+                <circle cx="236" cy="136" r="5" fill="#e85d04" stroke="#ffffff" stroke-width="2" />
+
+                <text x="140" y="180" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#00274c">P</text>
+                <text x="231" y="160" text-anchor="end" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#c24b00">Q</text>
+                <text x="152" y="252" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="12.5" font-style="italic" fill="#4b5d6e">a</text>
+                <text x="236" y="252" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="12.5" font-style="italic" fill="#4b5d6e">a + h</text>
+
+                <!-- legend -->
+                <g font-family="Inter, sans-serif" font-size="11" fill="#4b5d6e">
+                  <line x1="238" y1="42" x2="262" y2="42" stroke="#e85d04" stroke-width="2.4" />
+                  <text x="268" y="46">secant</text>
+                  <line x1="238" y1="60" x2="262" y2="60" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4" />
+                  <text x="268" y="64">tangent</text>
+                </g>
+              </svg>
+              <figcaption>As <span class="math">h → 0</span>, the orange secant becomes the teal tangent.</figcaption>
+            </figure>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- ============================ PROOFS ============================ -->
+    <section class="formula-section proof-section" id="proofs">
+      <h2>Proofs &amp; Mathematical Reasoning</h2>
+      <p class="intro">
+        A proof is not a formality — it is an <strong>argument you can check</strong>. These five come straight from my courses:
+        two that open <strong>MATH 170A (Mathematical Structures I)</strong>, one from <strong>MATH 250A</strong>, one from
+        <strong>MATH 250B</strong>, and one from graph theory — my own research area. Each is short enough to hold in your head and
+        deep enough to show how mathematicians actually think. Every card follows the same three moves:
+        <strong>Definition → Claim → Proof</strong>.
+      </p>
+
+      <div class="deriv-toolbar">
+        <span class="badge sm b-violet">MATH 170A · 2</span>
+        <span class="badge sm b-blue">MATH 250A · 1</span>
+        <span class="badge sm b-emerald">MATH 250B · 1</span>
+        <span class="badge sm b-teal">Graph theory · 1</span>
+      </div>
+
+      <div class="deriv-list">
+
+        <!-- 1. sqrt 2 -->
+        <details class="deriv" id="proof-sqrt2">
+          <summary>
+            <span class="deriv-num" aria-hidden="true">1</span>
+            <span class="deriv-title">√2 is irrational — proof by contradiction</span>
+            <span class="badge sm b-violet">MATH 170A</span>
+            <span class="deriv-chev" aria-hidden="true">Open</span>
+          </summary>
+          <div class="deriv-body">
+            <div>
+              <p class="deriv-why">
+                To prove something <em>cannot</em> happen, assume it can and follow the consequences until they collide. Here the
+                collision is that the same fraction would have to be simultaneously in lowest terms and not in lowest terms.
+              </p>
+
+              <div class="def-box">
+                <span class="label-mini">Definition</span>
+                <p>
+                  A real number <span class="math">r</span> is <strong>rational</strong> if
+                  <span class="math">r = p/q</span> for some integers <span class="math">p</span> and
+                  <span class="math">q</span> with <span class="math">q ≠ 0</span>. A real number that is not rational is
+                  <strong>irrational</strong>.
+                </p>
+              </div>
+
+              <div class="claim-box">
+                <span class="label-mini">Claim</span>
+                <p><span class="math">√2</span> is irrational.</p>
+              </div>
+
+              <p class="proof-start">Proof · by contradiction</p>
+              <ol class="steps">
+                <li>
+                  <strong>Assume the opposite.</strong> Suppose <span class="math">√2</span> is rational, so
+                  <span class="math">√2 = p/q</span> with integers <span class="math">p</span> and <span class="math">q</span>,
+                  <span class="math">q ≠ 0</span>, and the fraction already reduced (no common factor).
+                </li>
+                <li>
+                  Square both sides: <span class="math">2 = p²/q²</span>, hence
+                  <span class="math-block">p² = 2q²</span>
+                </li>
+                <li>
+                  So <span class="math">p²</span> is even, which forces <strong><span class="math">p</span> itself to be even</strong>
+                  (the square of an odd number is odd). Write <span class="math">p = 2k</span>.
+                </li>
+                <li>
+                  Substitute: <span class="math">4k² = 2q²</span>, so <span class="math">q² = 2k²</span>. The same reasoning now makes
+                  <span class="math">q</span> even as well.
+                </li>
+                <li>
+                  <strong>Contradiction.</strong> <span class="math">p</span> and <span class="math">q</span> share the factor 2,
+                  contradicting the assumption that the fraction was reduced. Therefore <span class="math">√2</span> is irrational.
+                </li>
+              </ol>
+              <div class="deriv-note">
+                <strong>The reusable move.</strong> Step 3 is the contrapositive in disguise: “if <span class="math">n²</span> is
+                even then <span class="math">n</span> is even” is the same statement as “if <span class="math">n</span> is odd then
+                <span class="math">n²</span> is odd.” Spotting that equivalence is most of the work.
+              </div>
+            </div>
+
+            <figure class="deriv-figure">
+              <svg viewBox="0 0 300 250" role="img" aria-labelledby="sqrtTitle sqrtDesc" xmlns="http://www.w3.org/2000/svg">
+                <title id="sqrtTitle">The diagonal of a unit square</title>
+                <desc id="sqrtDesc">A square with side length one, with its diagonal labelled the square root of two.</desc>
+
+                <rect x="70" y="40" width="150" height="150" fill="#e9f0f7" stroke="#00274c" stroke-width="2" />
+                <line x1="70" y1="190" x2="220" y2="40" stroke="#e85d04" stroke-width="3" />
+
+                <!-- right angle -->
+                <path d="M70 180 L80 180 L80 190" fill="none" stroke="#77879a" stroke-width="1.3" />
+
+                <text x="145" y="214" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16" font-style="italic" fill="#00274c">1</text>
+                <text x="234" y="120" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16" font-style="italic" fill="#00274c">1</text>
+                <text x="145" y="124" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="17" font-style="italic" fill="#c24b00" stroke="#ffffff" stroke-width="7" paint-order="stroke">√2</text>
+              </svg>
+              <figcaption>A 1 × 1 square; its diagonal has length <span class="math">√2</span> — a length no fraction can equal exactly.</figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <!-- 2. Infinitely many primes -->
+        <details class="deriv" id="proof-primes">
+          <summary>
+            <span class="deriv-num" aria-hidden="true">2</span>
+            <span class="deriv-title">Infinitely many primes — Euclid’s construction</span>
+            <span class="badge sm b-violet">MATH 170A</span>
+            <span class="deriv-chev" aria-hidden="true">Open</span>
+          </summary>
+          <div class="deriv-body">
+            <div>
+              <p class="deriv-why">
+                Also a contradiction, but with a constructive twist: from any supposed complete list of primes we <em>build</em> a
+                number that escapes it. Two thousand years old and still the cleanest proof in the subject.
+              </p>
+
+              <div class="def-box">
+                <span class="label-mini">Definition</span>
+                <p>
+                  A natural number <span class="math">p &gt; 1</span> is <strong>prime</strong> if its only positive divisors are
+                  <span class="math">1</span> and <span class="math">p</span>. A number greater than 1 that is not prime is
+                  <strong>composite</strong>, and every composite number has at least one prime divisor.
+                </p>
+              </div>
+
+              <div class="claim-box">
+                <span class="label-mini">Claim</span>
+                <p>There are infinitely many primes.</p>
+              </div>
+
+              <p class="proof-start">Proof · by contradiction, with an explicit construction</p>
+              <ol class="steps">
+                <li>
+                  <strong>Assume the opposite.</strong> Suppose there are only finitely many primes, and
+                  <span class="math">p₁, p₂, …, pₙ</span> is the complete list.
+                </li>
+                <li>
+                  <strong>Build the number</strong> that is the product of every prime on the list, plus 1:
+                  <span class="math-block">N = p₁p₂⋯pₙ + 1</span>
+                </li>
+                <li>
+                  <span class="math">N</span> is larger than every <span class="math">pᵢ</span>, so <span class="math">N</span>
+                  is not on the list. If <span class="math">N</span> is prime, it is a prime missing from the list — already a
+                  contradiction.
+                </li>
+                <li>
+                  Otherwise <span class="math">N</span> is composite, so it has a prime divisor <span class="math">q</span>.
+                  Could <span class="math">q</span> be one of the <span class="math">pᵢ</span>? No: dividing
+                  <span class="math">N</span> by any <span class="math">pᵢ</span> leaves remainder <span class="math">1</span>.
+                </li>
+                <li>
+                  So <span class="math">q</span> is a prime not on the list, contradicting that the list was complete. Hence there
+                  are infinitely many primes. <span aria-hidden="true">∎</span>
+                </li>
+              </ol>
+              <div class="deriv-note">
+                <strong>Try it with a short list.</strong> From <span class="math">2, 3, 5, 7, 11</span> we get
+                <span class="math">N = 2311</span>, which happens to be prime. From <span class="math">2, 3, 5, 7, 11, 13</span> we
+                get <span class="math">N = 30031 = 59 × 509</span> — composite, and both of its prime factors are new. The argument
+                works either way, which is exactly why it is a proof and not an example.
+              </div>
+            </div>
+
+            <figure class="deriv-figure">
+              <svg viewBox="0 0 380 240" role="img" aria-labelledby="primeTitle primeDesc" xmlns="http://www.w3.org/2000/svg">
+                <title id="primeTitle">Euclid’s construction builds a number outside the list</title>
+                <desc id="primeDesc">Boxes labelled 2, 3, 5, 7, and 11 are multiplied, then one is added, producing N. An arrow points to a note saying that any prime factor of N is a new prime.</desc>
+
+                <g font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#00274c" text-anchor="middle">
+                  <rect x="14" y="34" width="34" height="30" rx="7" fill="#e9f0f7" stroke="#c9d9ea" />
+                  <text x="31" y="54">2</text>
+                  <rect x="62" y="34" width="34" height="30" rx="7" fill="#e9f0f7" stroke="#c9d9ea" />
+                  <text x="79" y="54">3</text>
+                  <rect x="110" y="34" width="34" height="30" rx="7" fill="#e9f0f7" stroke="#c9d9ea" />
+                  <text x="127" y="54">5</text>
+                  <rect x="158" y="34" width="34" height="30" rx="7" fill="#e9f0f7" stroke="#c9d9ea" />
+                  <text x="175" y="54">7</text>
+                  <rect x="206" y="34" width="40" height="30" rx="7" fill="#e9f0f7" stroke="#c9d9ea" />
+                  <text x="226" y="54">11</text>
+                </g>
+
+                <g font-family="Inter, sans-serif" font-size="15" fill="#77879a" text-anchor="middle">
+                  <text x="53" y="55">×</text><text x="101" y="55">×</text><text x="149" y="55">×</text><text x="197" y="55">×</text>
+                  <text x="258" y="55">+</text>
+                </g>
+
+                <rect x="272" y="34" width="34" height="30" rx="7" fill="#ffeddd" stroke="#f2c9a5" />
+                <text x="289" y="54" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#c24b00" text-anchor="middle">1</text>
+
+                <text x="338" y="54" font-family="Newsreader, Georgia, serif" font-size="17" font-style="italic" fill="#00274c" text-anchor="middle">N</text>
+
+                <path d="M190 74 L190 108" stroke="#77879a" stroke-width="1.3" />
+                <path d="M186 104 l 4 6 l 4 -6 z" fill="#77879a" />
+
+                <rect x="30" y="112" width="320" height="40" rx="10" fill="#ddf3ef" stroke="#bfe7df" />
+                <text x="190" y="137" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#0b3d39">No prime on the list divides N — every one leaves remainder 1</text>
+
+                <path d="M190 158 L190 182" stroke="#77879a" stroke-width="1.3" />
+                <path d="M186 178 l 4 6 l 4 -6 z" fill="#77879a" />
+
+                <text x="190" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#c24b00">any prime divisor of N is a new prime</text>
+                <text x="190" y="220" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#c24b00">→ the list was never complete</text>
+              </svg>
+              <figcaption>One number outside the list is enough to break the assumption.</figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <!-- 3. Handshaking lemma -->
+        <details class="deriv" id="proof-handshaking">
+          <summary>
+            <span class="deriv-num" aria-hidden="true">3</span>
+            <span class="deriv-title">The Handshaking Lemma — Σ deg(v) = 2|E|</span>
+            <span class="badge sm b-teal">Graph theory</span>
+            <span class="deriv-chev" aria-hidden="true">Open</span>
+          </summary>
+          <div class="deriv-body">
+            <div>
+              <p class="deriv-why">
+                Count the same thing two different ways and the two counts must agree. That is the whole proof — and it is the
+                technique behind a large part of graph theory, including the degree and leaf counting used to study tree families
+                such as firecracker trees.
+              </p>
+
+              <div class="def-box">
+                <span class="label-mini">Definition</span>
+                <p>
+                  Let <span class="math">G = (V, E)</span> be a graph and <span class="math">v ∈ V</span> a vertex. The
+                  <strong>degree</strong> <span class="math">deg(v)</span> is the number of edges incident with
+                  <span class="math">v</span> (a loop contributes 2). A vertex of odd degree is called an
+                  <strong>odd-degree vertex</strong>.
+                </p>
+              </div>
+
+              <div class="claim-box">
+                <span class="label-mini">Claim</span>
+                <p>
+                  For every finite graph, <span class="math">Σ<sub>v∈V</sub> deg(v) = 2|E|</span>. Consequently, the number of
+                  odd-degree vertices is even.
+                </p>
+              </div>
+
+              <p class="proof-start">Proof · double counting</p>
+              <ol class="steps">
+                <li>
+                  In a graph <span class="math">G = (V, E)</span>, count <strong>incidences</strong>: pairs (vertex, edge) where the
+                  vertex is an endpoint of the edge.
+                </li>
+                <li>
+                  <strong>Count by edges.</strong> Every edge has exactly two endpoints, so the number of incidences is
+                  <span class="math">2|E|</span>.
+                </li>
+                <li>
+                  <strong>Count by vertices.</strong> A vertex <span class="math">v</span> is an endpoint of exactly
+                  <span class="math">deg(v)</span> edges, so the number of incidences is <span class="math">Σ deg(v)</span>.
+                </li>
+                <li>
+                  Both counts describe the same set of pairs, so they are equal:
+                  <span class="math-block hero-math">Σ<sub>v∈V</sub> deg(v) = 2|E|</span>
+                </li>
+                <li>
+                  <strong>Consequence (parity).</strong> The right side is even, so the sum of the degrees is even. A sum of
+                  integers is even only if it has an even number of odd terms — therefore <em>every graph has an even number of
+                  odd-degree vertices</em>.
+                </li>
+              </ol>
+              <div class="deriv-note">
+                <strong>Why this is worth knowing.</strong> In a tree with <span class="math">n</span> vertices and
+                <span class="math">n − 1</span> edges, this identity immediately constrains how many leaves can exist. Arguments of
+                exactly this kind — double counting plus parity — are how tree families get characterized.
+              </div>
+            </div>
+
+            <figure class="deriv-figure">
+              <svg viewBox="0 0 320 300" role="img" aria-labelledby="hsTitle hsDesc" xmlns="http://www.w3.org/2000/svg">
+                <title id="hsTitle">A small graph with degrees written at each vertex</title>
+                <desc id="hsDesc">Five vertices A through E with five edges. Degrees are 2, 2, 3, 2 and 1, summing to 10, which is twice the number of edges. The two odd-degree vertices C and E are highlighted in orange.</desc>
+
+                <!-- edges -->
+                <g stroke="#8fa2b5" stroke-width="2.4" stroke-linecap="round">
+                  <line x1="80" y1="70" x2="220" y2="60" />
+                  <line x1="220" y1="60" x2="292" y2="160" />
+                  <line x1="292" y1="160" x2="80" y2="70" />
+                  <line x1="292" y1="160" x2="190" y2="232" />
+                  <line x1="190" y1="232" x2="70" y2="196" />
+                </g>
+
+                <!-- vertices -->
+                <g stroke="#ffffff" stroke-width="2">
+                  <circle cx="80" cy="70" r="9" fill="#00274c" />
+                  <circle cx="220" cy="60" r="9" fill="#00274c" />
+                  <circle cx="292" cy="160" r="10" fill="#e85d04" />
+                  <circle cx="190" cy="232" r="9" fill="#00274c" />
+                  <circle cx="70" cy="196" r="10" fill="#e85d04" />
+                </g>
+
+                <g font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#17293b" text-anchor="middle">
+                  <text x="80" y="52">A · 2</text>
+                  <text x="220" y="42">B · 2</text>
+                  <text x="292" y="142">C · 3</text>
+                  <text x="190" y="256">D · 2</text>
+                  <text x="70" y="224">E · 1</text>
+                </g>
+
+                <g font-family="Newsreader, Georgia, serif" font-size="14" fill="#00274c" text-anchor="middle">
+                  <text x="160" y="284">2 + 2 + 3 + 2 + 1 = 10 = 2 × 5 edges</text>
+                </g>
+              </svg>
+              <figcaption>Two odd-degree vertices (C and E) — an even count, as the lemma requires.</figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <!-- 4. Dot product (MATH 250A) -->
+        <details class="deriv" id="proof-dotproduct">
+          <summary>
+            <span class="deriv-num" aria-hidden="true">4</span>
+            <span class="deriv-title">u · v = ‖u‖‖v‖ cos θ — the Law of Cosines</span>
+            <span class="badge sm b-blue">MATH 250A</span>
+            <span class="deriv-chev" aria-hidden="true">Open</span>
+          </summary>
+          <div class="deriv-body">
+            <div>
+              <p class="deriv-why">
+                In MATH 250A the dot product appears twice: first as a string of products, then as a statement about angles. The
+                bridge between the two is the Law of Cosines — one triangle, one expansion, and the two definitions turn out to be
+                the same thing.
+              </p>
+
+              <div class="def-box">
+                <span class="label-mini">Definition</span>
+                <p>
+                  For vectors <span class="math">u, v</span> in <span class="math">ℝⁿ</span>, the
+                  <strong>dot product</strong> is <span class="math">u · v = Σ uᵢvᵢ</span> and the <strong>length</strong> is
+                  <span class="math">‖u‖ = √(u · u)</span>. For nonzero <span class="math">u</span> and
+                  <span class="math">v</span>, let <span class="math">θ</span> be the angle between them.
+                </p>
+              </div>
+
+              <div class="claim-box">
+                <span class="label-mini">Claim</span>
+                <p><span class="math">u · v = ‖u‖ ‖v‖ cos θ</span>.</p>
+              </div>
+
+              <p class="proof-start">Proof · Law of Cosines</p>
+              <ol class="steps">
+                <li>
+                  Place <span class="math">u</span> and <span class="math">v</span> with their tails at the same point. Together
+                  with the vector <span class="math">u − v</span> joining their tips, they form a triangle with angle
+                  <span class="math">θ</span> between <span class="math">u</span> and <span class="math">v</span>.
+                </li>
+                <li>
+                  Apply the Law of Cosines to the side opposite <span class="math">θ</span>:
+                  <span class="math-block">‖u − v‖² = ‖u‖² + ‖v‖² − 2‖u‖‖v‖ cos θ</span>
+                </li>
+                <li>
+                  Expand the left side with bilinearity of the dot product:
+                  <span class="math-block">‖u − v‖² = u·u − 2u·v + v·v = ‖u‖² + ‖v‖² − 2u·v</span>
+                </li>
+                <li>
+                  The two expressions for <span class="math">‖u − v‖²</span> must be equal, so the first and last terms cancel
+                  and <span class="math">−2u·v = −2‖u‖‖v‖ cos θ</span>. Dividing by <span class="math">−2</span>:
+                  <span class="math-block hero-math qed-block">u · v = ‖u‖ ‖v‖ cos θ</span>
+                </li>
+              </ol>
+              <div class="deriv-note">
+                <strong>Why the plane argument is enough.</strong> Even for vectors in <span class="math">ℝ³</span> or
+                <span class="math">ℝⁿ</span>, <span class="math">u</span> and <span class="math">v</span> span a flat plane, and the
+                whole triangle lives inside it — so one two-dimensional theorem settles every dimension. And because
+                <span class="math">cos 90° = 0</span>, orthogonality is now measurable: <span class="math">u · v = 0</span> exactly
+                when the vectors meet at a right angle.
+              </div>
+            </div>
+
+            <figure class="deriv-figure">
+              <svg viewBox="0 0 340 230" role="img" aria-labelledby="dotTitle dotDesc" xmlns="http://www.w3.org/2000/svg">
+                <title id="dotTitle">The triangle formed by u, v and u minus v</title>
+                <desc id="dotDesc">Vectors u and v start at the same point with angle theta between them. The segment joining their tips is u minus v, and the Law of Cosines applies to that triangle.</desc>
+
+                <!-- triangle sides -->
+                <line x1="46" y1="188" x2="302" y2="188" stroke="#00274c" stroke-width="2.8" />
+                <line x1="46" y1="188" x2="207.5" y2="61.8" stroke="#e85d04" stroke-width="2.8" />
+                <line x1="207.5" y1="61.8" x2="302" y2="188" stroke="#0d9488" stroke-width="2.6" stroke-dasharray="7 5" />
+
+                <!-- angle arc -->
+                <path d="M108 188 A62 62 0 0 0 94.9 149.8" fill="none" stroke="#77879a" stroke-width="1.6" />
+                <text x="102" y="183" font-family="Newsreader, Georgia, serif" font-size="14" font-style="italic" fill="#4b5d6e">θ</text>
+
+                <!-- arrowheads -->
+                <path d="M302 188 l -13 -5.5 v 11 z" fill="#00274c" />
+                <path d="M207.5 61.8 L200.4 73.7 L194.2 65.9 Z" fill="#e85d04" />
+
+                <circle cx="46" cy="188" r="4" fill="#17293b" />
+
+                <text x="174" y="210" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="17" font-style="italic" fill="#00274c">u</text>
+                <text x="116" y="118" text-anchor="end" font-family="Newsreader, Georgia, serif" font-size="17" font-style="italic" fill="#c24b00">v</text>
+                <text x="250" y="106" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="14" font-style="italic" fill="#0b7c72" transform="rotate(53 250 106)">u − v</text>
+              </svg>
+              <figcaption>One triangle, and the dot product stops being a mystery.</figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <!-- 5. Eigenvectors (MATH 250B) -->
+        <details class="deriv" id="proof-eigen">
+          <summary>
+            <span class="deriv-num" aria-hidden="true">5</span>
+            <span class="deriv-title">Eigenvectors of a symmetric matrix are orthogonal</span>
+            <span class="badge sm b-emerald">MATH 250B</span>
+            <span class="deriv-chev" aria-hidden="true">Open</span>
+          </summary>
+          <div class="deriv-body">
+            <div>
+              <p class="deriv-why">
+                In MATH 250B this is the result that makes diagonalization of symmetric matrices work — and the one that explains
+                why the “principal axes” of a quadratic form come out perpendicular. The proof is four lines of bookkeeping.
+              </p>
+
+              <div class="def-box">
+                <span class="label-mini">Definition</span>
+                <p>
+                  A square matrix <span class="math">A</span> is <strong>symmetric</strong> if
+                  <span class="math">Aᵀ = A</span>. A vector <span class="math">v ≠ 0</span> is an
+                  <strong>eigenvector</strong> of <span class="math">A</span> with eigenvalue
+                  <span class="math">λ</span> if <span class="math">Av = λv</span>. Two vectors are
+                  <strong>orthogonal</strong> if <span class="math">v · w = 0</span>.
+                </p>
+              </div>
+
+              <div class="claim-box">
+                <span class="label-mini">Claim</span>
+                <p>
+                  Let <span class="math">A</span> be symmetric. If <span class="math">Av = λv</span> and
+                  <span class="math">Aw = μw</span> with <span class="math">λ ≠ μ</span>, then
+                  <span class="math nw">v · w = 0</span>.
+                </p>
+              </div>
+
+              <p class="proof-start">Proof · compare two ways of computing a product</p>
+              <ol class="steps">
+                <li>
+                  Start from <span class="math">λ(v · w)</span> and use <span class="math">Av = λv</span>:
+                  <span class="math-block">λ(v · w) = (λv) · w = (Av) · w</span>
+                </li>
+                <li>
+                  Rewrite that as a matrix product and use symmetry, <span class="math">Aᵀ = A</span>:
+                  <span class="math-block">(Av) · w = (Av)ᵀw = vᵀAᵀw = vᵀAw = v · (Aw)</span>
+                </li>
+                <li>
+                  Now use <span class="math">Aw = μw</span>, so the same quantity equals
+                  <span class="math">μ(v · w)</span>. Comparing:
+                  <span class="math-block">λ(v · w) = μ(v · w) &nbsp;⟹&nbsp; (λ − μ)(v · w) = 0</span>
+                </li>
+                <li>
+                  Since <span class="math">λ ≠ μ</span>, the factor <span class="math">(λ − μ)</span> is not zero, so
+                  <span class="math">v · w = 0</span>:
+                  <span class="math-block hero-math qed-block">v · w = 0</span>
+                </li>
+              </ol>
+              <div class="deriv-note">
+                <strong>Where symmetry is actually used.</strong> Only in step 2, where <span class="math">Aᵀ = A</span> lets
+                <span class="math">vᵀAᵀw</span> become <span class="math">vᵀAw</span>. Drop symmetry and the conclusion can fail —
+                which is exactly why symmetric matrices get their own theorem (the spectral theorem) and why orthogonal
+                diagonalization is available for them and not in general.
+              </div>
+            </div>
+
+            <figure class="deriv-figure">
+              <svg viewBox="0 0 300 220" role="img" aria-labelledby="eigTitle eigDesc" xmlns="http://www.w3.org/2000/svg">
+                <title id="eigTitle">Two perpendicular eigenvectors</title>
+                <desc id="eigDesc">Two arrows leave the origin at a right angle, one labelled v with eigenvalue lambda and one labelled w with eigenvalue mu, showing that eigenvectors for distinct eigenvalues of a symmetric matrix are perpendicular.</desc>
+
+                <line x1="140" y1="190" x2="276" y2="190" stroke="#059669" stroke-width="2.8" />
+                <line x1="140" y1="190" x2="140" y2="52" stroke="#1d4ed8" stroke-width="2.8" />
+
+                <!-- right angle -->
+                <path d="M140 174 L156 174 L156 190" fill="none" stroke="#77879a" stroke-width="1.5" />
+
+                <!-- arrowheads -->
+                <path d="M276 190 l -10 -4 v 8 z" fill="#059669" />
+                <path d="M140 52 l -4 10 l 8 0 z" fill="#1d4ed8" />
+
+                <circle cx="140" cy="190" r="4" fill="#17293b" />
+
+                <text x="212" y="182" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16" font-style="italic" fill="#047857">v</text>
+                <text x="150" y="86" font-family="Newsreader, Georgia, serif" font-size="16" font-style="italic" fill="#1e40af">w</text>
+
+                <text x="212" y="208" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#047857">Av = λv</text>
+                <text x="150" y="42" font-family="Inter, sans-serif" font-size="11.5" fill="#1e40af">Aw = μw</text>
+              </svg>
+              <figcaption>Distinct eigenvalues of a symmetric matrix → perpendicular eigenvectors, so <span class="math">v · w = 0</span>.</figcaption>
+            </figure>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- ========================== WORKSHEETS ========================== -->
+    <section id="worksheets">
+      <h2>Course Formula Summaries &amp; Sample Practice Worksheets</h2>
+      <p class="lead">
+        Printable PDFs I give my own students: a box of the key formulas and concepts for the course, a full practice set, and a
+        complete answer key with brief solutions. Free to download, print, and share.
+      </p>
+
+      <div class="ws-grid">
+        <a class="ws-card" href="files/MATH115A_Sample_Practice.pdf" download>
+          <span class="ws-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+              <path d="M14 2.5v5h5" />
+              <line x1="8.5" y1="13" x2="15.5" y2="13" />
+              <line x1="8.5" y1="17" x2="13" y2="17" />
+            </svg>
+          </span>
+          <span class="ws-body">
+            <span class="ws-code">MATH 115A · College Algebra</span>
+            <span class="ws-title">Formula Summary &amp; Sample Practice</span>
+            <span class="ws-desc">Exponents and radicals, factoring, the quadratic formula, parabolas, lines, and distance.</span>
+            <span class="ws-cta">Download PDF ↓</span>
+          </span>
+        </a>
+
+        <a class="ws-card" href="files/MATH125_Sample_Practice.pdf" download>
+          <span class="ws-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+              <path d="M14 2.5v5h5" />
+              <line x1="8.5" y1="13" x2="15.5" y2="13" />
+              <line x1="8.5" y1="17" x2="13" y2="17" />
+            </svg>
+          </span>
+          <span class="ws-body">
+            <span class="ws-code">MATH 125 · Precalculus</span>
+            <span class="ws-title">Formula Summary &amp; Sample Practice</span>
+            <span class="ws-desc">Functions and inverses, polynomial and rational functions, exponential and log laws, trig identities.</span>
+            <span class="ws-cta">Download PDF ↓</span>
+          </span>
+        </a>
+
+        <a class="ws-card" href="files/MATH170A_Sample_Practice.pdf" download>
+          <span class="ws-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+              <path d="M14 2.5v5h5" />
+              <line x1="8.5" y1="13" x2="15.5" y2="13" />
+              <line x1="8.5" y1="17" x2="13" y2="17" />
+            </svg>
+          </span>
+          <span class="ws-body">
+            <span class="ws-code">MATH 170A · Mathematical Structures I</span>
+            <span class="ws-title">Proof Techniques &amp; Practice Set</span>
+            <span class="ws-desc">Logic, proof methods, sets, functions and relations, and counting — with the proof patterns to match.</span>
+            <span class="ws-cta">Download PDF ↓</span>
+          </span>
+        </a>
+
+        <a class="ws-card" href="files/MATH250A_Sample_Practice.pdf" download>
+          <span class="ws-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+              <path d="M14 2.5v5h5" />
+              <line x1="8.5" y1="13" x2="15.5" y2="13" />
+              <line x1="8.5" y1="17" x2="13" y2="17" />
+            </svg>
+          </span>
+          <span class="ws-body">
+            <span class="ws-code">MATH 250A · Calculus III</span>
+            <span class="ws-title">Formula Summary &amp; Sample Practice</span>
+            <span class="ws-desc">Vectors, partial derivatives, multiple integrals, and vector fields for multivariable calculus.</span>
+            <span class="ws-cta">Download PDF ↓</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="section-note">
+        <strong>Using these with your own class?</strong> You are welcome to print and adapt them for teaching — just
+        <a href="mailto:ijeong@fullerton.edu?subject=Worksheet%20Use">let me know how they work</a>.
+      </p>
+    </section>
+
+    <!-- =========================== CURRICULUM =========================== -->
+    <section id="abacus">
       <h2>Curriculum Project</h2>
-      <div class="card" style="border-left: 4px solid var(--navy);">
+      <div class="card" style="border-left: 4px solid var(--violet);">
         <div class="meta">주산 교재 · Youth Abacus &amp; Mental Math</div>
         <h3>Youth Abacus &amp; Mental Math Curriculum</h3>
         <p>
@@ -106,6 +1090,41 @@
 
   <!-- GoatCounter analytics (privacy-friendly, no cookies) -->
   <script data-goatcounter="https://ilnamjeong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+  <script>
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll('details.deriv'));
+      if (!items.length) return;
+
+      var openAll = document.getElementById('expand-all');
+      var closeAll = document.getElementById('collapse-all');
+
+      if (openAll) {
+        openAll.addEventListener('click', function () {
+          items.forEach(function (d) { d.open = true; });
+        });
+      }
+      if (closeAll) {
+        closeAll.addEventListener('click', function () {
+          items.forEach(function (d) { d.open = false; });
+        });
+      }
+
+      // Open the section a visitor jumped to, so #deriv-... and #proof-... links land expanded.
+      function openFromHash() {
+        var id = window.location.hash.slice(1);
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (target && target.tagName === 'DETAILS') {
+          target.open = true;
+          target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      }
+
+      window.addEventListener('hashchange', openFromHash);
+      openFromHash();
+    })();
+  </script>
 
 </body>
 </html>
