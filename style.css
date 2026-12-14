@@ -1562,7 +1562,8 @@ section[id], h2[id], h3[id], article[id] { scroll-margin-top: 110px; }
 /* Nothing may push the page wider than the screen */
 body { overflow-wrap: break-word; }
 
-main, section, .card, .course-card, .entry-card, .feature, .ws-card, .def-box,
+main { max-width: min(1020px, 100%); min-width: 0; }
+section, .card, .course-card, .entry-card, .feature, .ws-card, .def-box,
 .claim-box, .plain, .section-note, .contact-row, .formula-section, .figure { max-width: 100%; min-width: 0; }
 
 main > *, .grid-2 > *, .grid-3 > *, .entry-grid > *, .course-card-grid > *,
