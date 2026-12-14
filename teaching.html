@@ -84,6 +84,17 @@
 
     .courses-table tbody tr { transition: background 0.15s ease; }
     .courses-table tbody tr:hover { background: #fffaf4; }
+
+    /* Where a course was taught, on a course card */
+    .course-card .where {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--faint);
+    }
+
   </style>
 </head>
 <body>
@@ -109,7 +120,7 @@
       <h1>Teaching Approach &amp; Equity</h1>
       <p class="page-sub">High-support pathways into transfer-level mathematics, built on zero-cost materials and accessible design.</p>
       <div class="jump-chips" aria-label="On this page">
-        <a class="badge b-orange" href="#courses">Courses at CSUF</a>
+        <a class="badge b-orange" href="#courses">Courses I teach</a>
         <a class="badge b-blue" href="#how-i-teach">How I teach</a>
         <a class="badge b-violet" href="#courses-taught">Full teaching record</a>
       </div>
@@ -120,10 +131,12 @@
 
     <!-- ===================== COURSE CARDS ===================== -->
     <section id="courses">
-      <h2>Courses at Cal State Fullerton</h2>
+      <h2>Courses I Teach</h2>
       <p class="lead">
-        The courses I teach, from foundational algebra through multivariable calculus — each with the free formula guide and
-        practice set I hand out in class.
+        The courses I teach, from foundational algebra through multivariable calculus and differential equations — each with
+        the free formula guide and practice set I hand out in class. Most are courses I currently teach at Cal State
+        Fullerton; Trigonometry is one I taught as its own course at Cal State LA, and at Fullerton it lives inside
+        Precalculus.
       </p>
 
       <div class="course-card-grid">
@@ -140,6 +153,24 @@
         <a class="course-card" href="resources.html#worksheets" style="--c:#0d9488;">
           <h3>Precalculus</h3>
           <p>Polynomial, rational, exponential, logarithmic, and trigonometric functions — the bridge into calculus.</p>
+          <span class="cc-link">Formula summary &amp; practice →</span>
+        </a>
+        <a class="course-card" href="resources.html#deriv-unitcircle" style="--c:#0891b2;">
+          <h3>Trigonometry</h3>
+          <p>Angles and radian measure, the unit circle, the six trigonometric functions, identities, and the laws of sines
+            and cosines — the course where triangles, circles, and waves turn out to be the same idea.</p>
+          <span class="cc-link">Where the unit circle comes from →</span>
+          <span class="where">Taught as its own course at Cal State LA (2019); at Fullerton it is part of Precalculus.</span>
+        </a>
+        <a class="course-card" href="resources.html#worksheets" style="--c:#334155;">
+          <h3>Calculus I</h3>
+          <p>Limits and continuity, the derivative and its applications, and the definite integral — the course the whole
+            calculus sequence stands on.</p>
+          <span class="cc-link">Formula summary &amp; practice →</span>
+        </a>
+        <a class="course-card" href="resources.html#worksheets" style="--c:#475569;">
+          <h3>Calculus II</h3>
+          <p>Techniques of integration, applications of the integral, and sequences and series with their convergence tests.</p>
           <span class="cc-link">Formula summary &amp; practice →</span>
         </a>
         <a class="course-card" href="resources.html#proofs" style="--c:#7c3aed;">
