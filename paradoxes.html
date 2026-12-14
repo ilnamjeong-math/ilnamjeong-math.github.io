@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paradoxes | Ilnam Jeong — Eight That Look Like Magic</title>
+  <meta name="description" content="Eight mathematical paradoxes explained with pictures: the spear-and-shield 矛盾 story, the Painter's Paradox (Gabriel's horn), Curry's missing square, Riemann's rearrangement, the staircase that makes √2 = 2 and π = 4, Hilbert's grand hotel, the birthday paradox, Monty Hall, and Simpson's paradox. Four of them from my 2018 MATH 4900 capstone at Cal State LA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* page only: paradoxes.html */
+    .part {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding: 0.2rem 0 0.9rem;
+      border-bottom: 2px solid var(--border);
+      position: relative;
+    }
+    .part::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 96px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange-bright), var(--teal));
+      border-radius: 2px;
+    }
+    .part .part-label {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      background: var(--navy);
+      border-radius: 999px;
+      padding: 0.18rem 0.85rem;
+    }
+    .part h2 {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    .part h2::after { display: none; }
+    .part p {
+      width: 100%;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 0.4rem;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat b {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.34rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .stat span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 0.4rem 0 1rem;
+    }
+    .data-table caption {
+      caption-side: top;
+      text-align: left;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-bottom: 0.45rem;
+    }
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.42rem 0.5rem;
+      text-align: right;
+    }
+    .data-table th:first-child,
+    .data-table td:first-child { text-align: left; }
+    .data-table thead th {
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--faint);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .data-table tbody tr.lose td { color: var(--rose); font-weight: 600; }
+    .data-table tbody tr.win td { color: var(--teal-dark); font-weight: 600; }
+    .data-table tfoot td {
+      font-weight: 600;
+      color: var(--navy);
+      border-top: 2px solid var(--border-strong);
+      border-bottom: 0;
+    }
+
+    .fig-wide { margin: 1.25rem 0 0.4rem; }
+    .fig-narrow svg { max-width: 560px; margin: 0 auto; }
+
+    .note {
+      background: var(--soft-gold);
+      border: 1px solid #f0e0a8;
+      border-radius: 11px;
+      padding: 0.8rem 1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 1rem 0 0.3rem;
+    }
+    .note b { color: var(--navy); }
+
+    .ref-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .ref-list li { padding-left: 1.6rem; position: relative; }
+    .ref-list li::before {
+      content: attr(data-n);
+      position: absolute;
+      left: 0;
+      color: var(--orange-dark);
+      font-weight: 600;
+      font-size: 0.8rem;
+      top: 0.12rem;
+    }
+    .ref-list em { color: var(--navy); }
+
+    @media (max-width: 720px) {
+      .stat-row { grid-template-columns: 1fr; }
+      .part { gap: 0.5rem; }
+      .part h2 { font-size: 1.3rem; }
+      .data-table { font-size: 0.8rem; }
+      .data-table th, .data-table td { padding: 0.38rem 0.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Ilnam Jeong</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="research.html">Research</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="resources.html">Resources</a>
+        <a href="abacus.html">Abacus</a>
+        <a href="paradoxes.html" aria-current="page">Paradoxes</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-band">
+    <div class="inner">
+      <a class="back-link" href="index.html">← Back to home</a>
+      <span class="eyebrow">Mathematics · paradoxes · from a 2018 capstone</span>
+      <h1>Paradoxes That Look Like Magic</h1>
+      <p class="page-sub">
+        Eight puzzles in which mathematics seems to break — a horn you can fill but cannot paint, a triangle with a
+        square missing, a proof that 2 = 1. Each one gives way to a single hidden idea.
+      </p>
+      <div class="jump-chips" aria-label="On this page">
+        <a class="badge b-orange" href="#intro">Introduction</a>
+        <a class="badge b-teal" href="#painter">1 · Painter's</a>
+        <a class="badge b-violet" href="#curry">2 · Curry's</a>
+        <a class="badge b-rose" href="#riemann">3 · Riemann's</a>
+        <a class="badge b-blue" href="#diagonal">4 · Diagonal</a>
+        <a class="badge b-emerald" href="#hilbert">5 · Hilbert's</a>
+        <a class="badge b-orange" href="#birthday">6 · Birthday</a>
+        <a class="badge b-teal" href="#monty">7 · Monty Hall</a>
+        <a class="badge b-violet" href="#simpson">8 · Simpson's</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ============================================================ INTRO -->
+    <section id="intro">
+      <h2>Introduction · What Is a Paradox?</h2>
+      <p class="lead">
+        The clearest picture of a paradox I know comes from a market stall in ancient China, and it comes in two
+        objects: a spear and a shield.
+      </p>
+      <p>
+        A man was selling both. He held up a shield and told the crowd that this 盾 <em>dùn</em> was the hardest thing
+        in the world — no blade, no arrow, nothing sharp could get through it. Then he lifted a spear and said that
+        this 矛 <em>máo</em> was the sharpest thing in the world — it could go through anything at all, no matter how
+        hard. A passer-by asked the obvious question: <em>what happens if you use your spear on your own shield?</em>
+        The seller had nothing to say. The two claims cannot both be true, and Chinese names the situation with the two
+        objects themselves — 矛盾 (<em>máodùn</em>, "spear-shield"), the ordinary modern word for a contradiction.
+      </p>
+
+      <figure class="figure fig-narrow">
+        <svg viewBox="0 0 760 400" role="img" aria-label="A shield labelled 盾 dùn and a spear labelled 矛 máo pointing at it, with a large orange question mark between them." xmlns="http://www.w3.org/2000/svg"><path d="M210 46 C246 62 278 68 292 68 L292 168 C292 232 256 278 210 300 C164 278 128 232 128 168 L128 68 C142 68 174 62 210 46 Z" fill="#e9f0f7" stroke="#00274c" stroke-width="4" stroke-linejoin="round"/><path d="M210 58 L210 288" stroke="#ffffff" stroke-width="7"/><rect x="134" y="152" width="152" height="26" rx="4" fill="#c9d9ea"/><circle cx="210" cy="165" r="19" fill="#ffffff" stroke="#00274c" stroke-width="3"/><text x="210.0" y="172.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" font-style="normal" fill="#00274c">盾</text><text x="210.0" y="350.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" font-style="normal" fill="#00274c">盾 dùn</text><text x="210.0" y="378.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#4b5d6e">the shield — nothing can pierce it</text><line x1="742" y1="238" x2="404" y2="176" stroke="#a1682f" stroke-width="9" stroke-linecap="round"/><line x1="742" y1="238" x2="404" y2="176" stroke="#c98a4b" stroke-width="3" stroke-linecap="round"/><path d="M404 166 L326 162 L404 187 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2.4" stroke-linejoin="round"/><line x1="404" y1="164" x2="404" y2="189" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><text x="560.0" y="120.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" font-style="normal" fill="#00274c">矛 máo</text><text x="560.0" y="148.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#4b5d6e">the spear — it pierces everything</text><text x="560.0" y="330.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="86" font-weight="600" font-style="normal" fill="#e85d04">?</text><text x="560.0" y="372.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="17" font-weight="400" font-style="italic" fill="#4b5d6e">“Use your spear on your own shield.”</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 1. 矛盾 — the spear and the shield.</strong> Two promises that cannot both hold. The seller is
+          not lying about either one in particular; he simply never put them next to each other. Most mathematical
+          paradoxes are built the same way.
+        </figcaption>
+      </figure>
+
+      <p>
+        In mathematics a paradox is usually not a broken proof or a lie. It is a statement that sounds impossible
+        until you find the <strong>hidden assumption</strong> it is standing on. Sometimes that assumption is false, and
+        the paradox evaporates; sometimes it is true but not what we expected, and the subject is richer for it. The
+        word itself is Greek: <em>para</em>, beside or beyond, and <em>doxa</em>, opinion — a claim that runs against
+        what we believe.
+      </p>
+
+      <div class="def-box">
+        <span class="label-mini">How this page works</span>
+        <p>
+          Each section gives the setup, then the mathematics that settles it, then what the puzzle was really
+          telling us. Every figure is drawn here in the page itself, so nothing depends on an image loading.
+          Every number quoted — every area, every percentage, every partial sum — was checked by computation
+          while the page was written.
+        </p>
+      </div>
+
+      <p>
+        The first four paradoxes are the ones I studied in 2018 in my MATH 4900 capstone at Cal State LA, with
+        Professor Anthony Shaheen: Torricelli's horn, Curry's missing square, Riemann's rearrangement, and the
+        staircase that tries to make √2 equal 2. The last four are the ones I most enjoy putting on the board for
+        students, because each of them turns on a single sentence that changes everything.
+      </p>
+    </section>
+
+    <!-- ============================================================ PART 1 -->
+    <section id="part1" aria-label="Part 1">
+      <div class="part">
+        <span class="part-label">Part 1</span>
+        <h2>Four Paradoxes from My MATH 4900 Capstone</h2>
+        <p>Cal State LA, spring 2018 — the paper was titled simply “Paradox.”</p>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- 1 PAINTER -->
+    <section id="painter">
+      <h2>1 · The Painter's Paradox — a horn you can fill but cannot paint</h2>
+      <p class="lead">
+        Take the curve <span class="math">y = 1/x</span> and let it sweep around the x-axis for all
+        <span class="math">x ≥ 1</span>. What you get is a trumpet that opens with a mouth of radius 1 and narrows
+        forever without ever closing. It is called Gabriel's horn, and Evangelista Torricelli was studying it in the
+        1640s.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 430" role="img" aria-label="Graph of y = 1/x for x from 1 onward, mirrored below the x-axis so that it outlines a horn narrowing forever to the right. Callouts give the volume as pi, about 3.14, and the surface area as infinite." xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hornfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffdcbc" stop-opacity="0.95"/><stop offset="55%" stop-color="#ffe7d2" stop-opacity="0.85"/><stop offset="100%" stop-color="#ffe7d2" stop-opacity="0.12"/></linearGradient></defs><path d="M 180.0 150.0 L 182.1 152.1 L 184.2 154.1 L 186.3 156.1 L 188.4 157.9 L 190.6 159.7 L 192.7 161.4 L 194.8 163.1 L 196.9 164.7 L 199.0 166.2 L 201.1 167.7 L 203.2 169.2 L 205.3 170.5 L 207.4 171.9 L 209.6 173.2 L 211.7 174.4 L 213.8 175.6 L 215.9 176.8 L 218.0 177.9 L 220.1 179.0 L 222.2 180.1 L 224.3 181.1 L 226.4 182.2 L 228.5 183.1 L 230.7 184.1 L 232.8 185.0 L 234.9 185.9 L 237.0 186.8 L 239.1 187.6 L 241.2 188.4 L 243.3 189.3 L 245.4 190.0 L 247.5 190.8 L 249.7 191.5 L 251.8 192.3 L 253.9 193.0 L 256.0 193.7 L 258.1 194.3 L 260.2 195.0 L 262.3 195.7 L 264.4 196.3 L 266.5 196.9 L 268.7 197.5 L 270.8 198.1 L 272.9 198.7 L 275.0 199.2 L 277.1 199.8 L 279.2 200.3 L 281.3 200.8 L 283.4 201.3 L 285.5 201.9 L 287.6 202.3 L 289.8 202.8 L 291.9 203.3 L 294.0 203.8 L 296.1 204.2 L 298.2 204.7 L 300.3 205.1 L 302.4 205.5 L 304.5 206.0 L 306.6 206.4 L 308.8 206.8 L 310.9 207.2 L 313.0 207.6 L 315.1 208.0 L 317.2 208.3 L 319.3 208.7 L 321.4 209.1 L 323.5 209.4 L 325.6 209.8 L 327.8 210.1 L 329.9 210.5 L 332.0 210.8 L 334.1 211.1 L 336.2 211.4 L 338.3 211.8 L 340.4 212.1 L 342.5 212.4 L 344.6 212.7 L 346.8 213.0 L 348.9 213.3 L 351.0 213.6 L 353.1 213.8 L 355.2 214.1 L 357.3 214.4 L 359.4 214.7 L 361.5 214.9 L 363.6 215.2 L 365.7 215.5 L 367.9 215.7 L 370.0 216.0 L 372.1 216.2 L 374.2 216.5 L 376.3 216.7 L 378.4 216.9 L 380.5 217.2 L 382.6 217.4 L 384.7 217.6 L 386.9 217.9 L 389.0 218.1 L 391.1 218.3 L 393.2 218.5 L 395.3 218.7 L 397.4 218.9 L 399.5 219.1 L 401.6 219.3 L 403.7 219.5 L 405.9 219.7 L 408.0 219.9 L 410.1 220.1 L 412.2 220.3 L 414.3 220.5 L 416.4 220.7 L 418.5 220.9 L 420.6 221.1 L 422.7 221.2 L 424.8 221.4 L 427.0 221.6 L 429.1 221.8 L 431.2 221.9 L 433.3 222.1 L 435.4 222.3 L 437.5 222.4 L 439.6 222.6 L 441.7 222.8 L 443.8 222.9 L 446.0 223.1 L 448.1 223.2 L 450.2 223.4 L 452.3 223.5 L 454.4 223.7 L 456.5 223.8 L 458.6 224.0 L 460.7 224.1 L 462.8 224.3 L 465.0 224.4 L 467.1 224.5 L 469.2 224.7 L 471.3 224.8 L 473.4 225.0 L 475.5 225.1 L 477.6 225.2 L 479.7 225.4 L 481.8 225.5 L 484.0 225.6 L 486.1 225.7 L 488.2 225.9 L 490.3 226.0 L 492.4 226.1 L 494.5 226.2 L 496.6 226.4 L 498.7 226.5 L 500.8 226.6 L 502.9 226.7 L 505.1 226.8 L 507.2 227.0 L 509.3 227.1 L 511.4 227.2 L 513.5 227.3 L 515.6 227.4 L 517.7 227.5 L 519.8 227.6 L 521.9 227.7 L 524.1 227.8 L 526.2 227.9 L 528.3 228.0 L 530.4 228.1 L 532.5 228.2 L 534.6 228.3 L 536.7 228.4 L 538.8 228.5 L 540.9 228.6 L 543.1 228.7 L 545.2 228.8 L 547.3 228.9 L 549.4 229.0 L 551.5 229.1 L 553.6 229.2 L 555.7 229.3 L 557.8 229.4 L 559.9 229.5 L 562.0 229.6 L 564.2 229.7 L 566.3 229.8 L 568.4 229.9 L 570.5 229.9 L 572.6 230.0 L 574.7 230.1 L 576.8 230.2 L 578.9 230.3 L 581.0 230.4 L 583.2 230.4 L 585.3 230.5 L 587.4 230.6 L 589.5 230.7 L 591.6 230.8 L 593.7 230.8 L 595.8 230.9 L 597.9 231.0 L 600.0 231.1 L 602.2 231.2 L 604.3 231.2 L 606.4 231.3 L 608.5 231.4 L 610.6 231.5 L 612.7 231.5 L 614.8 231.6 L 616.9 231.7 L 619.0 231.8 L 621.2 231.8 L 623.3 231.9 L 625.4 232.0 L 627.5 232.0 L 629.6 232.1 L 631.7 232.2 L 633.8 232.2 L 635.9 232.3 L 638.0 232.4 L 640.1 232.4 L 642.3 232.5 L 644.4 232.6 L 646.5 232.6 L 648.6 232.7 L 650.7 232.8 L 652.8 232.8 L 654.9 232.9 L 657.0 233.0 L 659.1 233.0 L 661.3 233.1 L 663.4 233.1 L 665.5 233.2 L 667.6 233.3 L 669.7 233.3 L 671.8 233.4 L 673.9 233.4 L 676.0 233.5 L 678.1 233.6 L 680.3 233.6 L 682.4 233.7 L 684.5 233.7 L 686.6 233.8 L 688.7 233.8 L 690.8 233.9 L 692.9 234.0 L 695.0 234.0 L 697.1 234.1 L 699.2 234.1 L 701.4 234.2 L 703.5 234.2 L 705.6 234.3 L 707.7 234.3 L 709.8 234.4 L 711.9 234.4 L 714.0 234.5 L 716.1 234.5 L 718.2 234.6 L 720.4 234.6 L 722.5 234.7 L 724.6 234.7 L 726.7 234.8 L 728.8 234.8 L 728.8 265.2 L 726.7 265.2 L 724.6 265.3 L 722.5 265.3 L 720.4 265.4 L 718.2 265.4 L 716.1 265.5 L 714.0 265.5 L 711.9 265.6 L 709.8 265.6 L 707.7 265.7 L 705.6 265.7 L 703.5 265.8 L 701.4 265.8 L 699.2 265.9 L 697.1 265.9 L 695.0 266.0 L 692.9 266.0 L 690.8 266.1 L 688.7 266.2 L 686.6 266.2 L 684.5 266.3 L 682.4 266.3 L 680.3 266.4 L 678.1 266.4 L 676.0 266.5 L 673.9 266.6 L 671.8 266.6 L 669.7 266.7 L 667.6 266.7 L 665.5 266.8 L 663.4 266.9 L 661.3 266.9 L 659.1 267.0 L 657.0 267.0 L 654.9 267.1 L 652.8 267.2 L 650.7 267.2 L 648.6 267.3 L 646.5 267.4 L 644.4 267.4 L 642.3 267.5 L 640.1 267.6 L 638.0 267.6 L 635.9 267.7 L 633.8 267.8 L 631.7 267.8 L 629.6 267.9 L 627.5 268.0 L 625.4 268.0 L 623.3 268.1 L 621.2 268.2 L 619.0 268.2 L 616.9 268.3 L 614.8 268.4 L 612.7 268.5 L 610.6 268.5 L 608.5 268.6 L 606.4 268.7 L 604.3 268.8 L 602.2 268.8 L 600.0 268.9 L 597.9 269.0 L 595.8 269.1 L 593.7 269.2 L 591.6 269.2 L 589.5 269.3 L 587.4 269.4 L 585.3 269.5 L 583.2 269.6 L 581.0 269.6 L 578.9 269.7 L 576.8 269.8 L 574.7 269.9 L 572.6 270.0 L 570.5 270.1 L 568.4 270.1 L 566.3 270.2 L 564.2 270.3 L 562.0 270.4 L 559.9 270.5 L 557.8 270.6 L 555.7 270.7 L 553.6 270.8 L 551.5 270.9 L 549.4 271.0 L 547.3 271.1 L 545.2 271.2 L 543.1 271.3 L 540.9 271.4 L 538.8 271.5 L 536.7 271.6 L 534.6 271.7 L 532.5 271.8 L 530.4 271.9 L 528.3 272.0 L 526.2 272.1 L 524.1 272.2 L 521.9 272.3 L 519.8 272.4 L 517.7 272.5 L 515.6 272.6 L 513.5 272.7 L 511.4 272.8 L 509.3 272.9 L 507.2 273.0 L 505.1 273.2 L 502.9 273.3 L 500.8 273.4 L 498.7 273.5 L 496.6 273.6 L 494.5 273.8 L 492.4 273.9 L 490.3 274.0 L 488.2 274.1 L 486.1 274.3 L 484.0 274.4 L 481.8 274.5 L 479.7 274.6 L 477.6 274.8 L 475.5 274.9 L 473.4 275.0 L 471.3 275.2 L 469.2 275.3 L 467.1 275.5 L 465.0 275.6 L 462.8 275.7 L 460.7 275.9 L 458.6 276.0 L 456.5 276.2 L 454.4 276.3 L 452.3 276.5 L 450.2 276.6 L 448.1 276.8 L 446.0 276.9 L 443.8 277.1 L 441.7 277.2 L 439.6 277.4 L 437.5 277.6 L 435.4 277.7 L 433.3 277.9 L 431.2 278.1 L 429.1 278.2 L 427.0 278.4 L 424.8 278.6 L 422.7 278.8 L 420.6 278.9 L 418.5 279.1 L 416.4 279.3 L 414.3 279.5 L 412.2 279.7 L 410.1 279.9 L 408.0 280.1 L 405.9 280.3 L 403.7 280.5 L 401.6 280.7 L 399.5 280.9 L 397.4 281.1 L 395.3 281.3 L 393.2 281.5 L 391.1 281.7 L 389.0 281.9 L 386.9 282.1 L 384.7 282.4 L 382.6 282.6 L 380.5 282.8 L 378.4 283.1 L 376.3 283.3 L 374.2 283.5 L 372.1 283.8 L 370.0 284.0 L 367.9 284.3 L 365.7 284.5 L 363.6 284.8 L 361.5 285.1 L 359.4 285.3 L 357.3 285.6 L 355.2 285.9 L 353.1 286.2 L 351.0 286.4 L 348.9 286.7 L 346.8 287.0 L 344.6 287.3 L 342.5 287.6 L 340.4 287.9 L 338.3 288.2 L 336.2 288.6 L 334.1 288.9 L 332.0 289.2 L 329.9 289.5 L 327.8 289.9 L 325.6 290.2 L 323.5 290.6 L 321.4 290.9 L 319.3 291.3 L 317.2 291.7 L 315.1 292.0 L 313.0 292.4 L 310.9 292.8 L 308.8 293.2 L 306.6 293.6 L 304.5 294.0 L 302.4 294.5 L 300.3 294.9 L 298.2 295.3 L 296.1 295.8 L 294.0 296.2 L 291.9 296.7 L 289.8 297.2 L 287.6 297.7 L 285.5 298.1 L 283.4 298.7 L 281.3 299.2 L 279.2 299.7 L 277.1 300.2 L 275.0 300.8 L 272.9 301.3 L 270.8 301.9 L 268.7 302.5 L 266.5 303.1 L 264.4 303.7 L 262.3 304.3 L 260.2 305.0 L 258.1 305.7 L 256.0 306.3 L 253.9 307.0 L 251.8 307.7 L 249.7 308.5 L 247.5 309.2 L 245.4 310.0 L 243.3 310.7 L 241.2 311.6 L 239.1 312.4 L 237.0 313.2 L 234.9 314.1 L 232.8 315.0 L 230.7 315.9 L 228.5 316.9 L 226.4 317.8 L 224.3 318.9 L 222.2 319.9 L 220.1 321.0 L 218.0 322.1 L 215.9 323.2 L 213.8 324.4 L 211.7 325.6 L 209.6 326.8 L 207.4 328.1 L 205.3 329.5 L 203.2 330.8 L 201.1 332.3 L 199.0 333.8 L 196.9 335.3 L 194.8 336.9 L 192.7 338.6 L 190.6 340.3 L 188.4 342.1 L 186.3 343.9 L 184.2 345.9 L 182.1 347.9 L 180.0 350.0 Z" fill="url(#hornfade)"/><line x1="70" y1="250.0" x2="742" y2="250.0" stroke="#77879a" stroke-width="1.6" stroke-dasharray="6 6"/><line x1="110" y1="60" x2="110" y2="384" stroke="#77879a" stroke-width="1.6"/><text x="110.0" y="52.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" font-style="italic" fill="#77879a">y</text><text x="744.0" y="278.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" font-style="italic" fill="#77879a">x</text><ellipse cx="307.4" cy="250.0" rx="8" ry="43.5" fill="#e85d04" opacity="0.18" stroke="#e85d04" stroke-width="1.6" stroke-dasharray="4 4"/><text x="331.4" y="238.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#e85d04">a thin disc: area π(1/x)²</text><line x1="180.0" y1="134.0" x2="180.0" y2="368.0" stroke="#00274c" stroke-width="2" stroke-dasharray="5 5"/><text x="180.0" y="398.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#00274c">x = 1</text><rect x="96" y="64" width="286" height="68" rx="10" fill="#ffffff" stroke="#c8e8e1" stroke-width="1.6"/><text x="114.0" y="92.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="600" font-style="normal" fill="#0d9488">Volume = π ≈ 3.14</text><text x="114.0" y="118.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">finite — the horn holds π of paint</text><rect x="430" y="298" width="288" height="68" rx="10" fill="#ffffff" stroke="#f7c7dd" stroke-width="1.6"/><text x="448.0" y="326.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="600" font-style="normal" fill="#db2777">Surface area = ∞</text><text x="448.0" y="352.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">infinite — no paint can coat it</text><line x1="366.2" y1="209.5" x2="420.1" y2="150" stroke="#00274c" stroke-width="1.3"/><text x="425.0" y="146.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="20" font-weight="400" font-style="italic" fill="#00274c">y = 1/x</text><text x="742.0" y="244.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400" font-style="italic" fill="#4b5d6e">the horn goes on forever</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 2. Gabriel's horn.</strong> The solid is the region between <span class="math">y = 1/x</span>
+          and its mirror image below the axis. Its volume is exactly <span class="math">π</span>, and its surface area
+          is infinite. The dashed disc shows what the volume integral adds up: at position <span class="math">x</span>
+          a slice of radius <span class="math">1/x</span>, so of area <span class="math">π/x²</span>.
+        </figcaption>
+      </figure>
+
+      <p><strong>The volume is finite.</strong> Slicing the horn into thin discs and adding them up:</p>
+      <span class="math-block">
+        V = π ∫<sub>1</sub><sup>∞</sup> <span class="frac"><span class="num">1</span><span class="den">x²</span></span> dx
+        = π [ −1/x ]<sub>1</sub><sup>∞</sup> = π ( 0 + 1 ) = π ≈ 3.14.
+      </span>
+      <p>
+        One π of paint would fill the horn exactly. The shell method gives the same π, which is a good sign: slicing
+        the solid across the axis, a shell at radius <span class="math">y</span> has height
+        <span class="math">1/y − 1</span>, so
+        <span class="math">2π∫<sub>0</sub><sup>1</sup> y(1/y − 1) dy = 2π∫<sub>0</sub><sup>1</sup>(1 − y)dy = π</span>.
+      </p>
+
+      <p><strong>The surface area is infinite.</strong> The area of the surface of revolution is</p>
+      <span class="math-block">
+        A = 2π ∫<sub>1</sub><sup>∞</sup> <span class="frac"><span class="num">1</span><span class="den">x</span></span>
+        √(1 + 1/x⁴) dx &nbsp;&gt;&nbsp;
+        2π ∫<sub>1</sub><sup>∞</sup> <span class="frac"><span class="num">1</span><span class="den">x</span></span> dx
+        = 2π · ∞.
+      </span>
+      <p>
+        The inequality is the whole story: <span class="math">√(1 + 1/x⁴) &gt; 1</span> always, so the integrand is
+        bigger than <span class="math">1/x</span>, and <span class="math">∫ dx/x</span> is the logarithm, which grows
+        without bound. The surface cannot be covered with any finite amount of paint.
+      </p>
+
+      <div class="claim-box">
+        <span class="label-mini">The paradox</span>
+        <p>
+          π of paint fills the horn, and every point of the inside surface is touched by that paint. So π of paint
+          painted the whole inside — of a surface that needs infinite paint. Both statements are true. What is going
+          on?
+        </p>
+      </div>
+
+      <p>
+        <strong>The resolution: paint has a thickness, and a mathematical surface does not.</strong> Filling the horn
+        puts paint everywhere, but the layer gets thinner and thinner as the horn narrows: at position
+        <span class="math">x</span> the coat has thickness about <span class="math">1/x</span>, which tends to zero.
+        Painting, in the everyday sense, means leaving a coat of some fixed thickness at every point — and that is
+        where the infinity lives. A finite amount of paint can indeed cover an infinite area, as long as the coat is
+        allowed to become arbitrarily thin:
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 290" role="img" aria-label="A row of eight unit tiles. The paint on the first tile is one unit thick, on the second a half, on the third a quarter, halving each time, so the total volume of paint never exceeds 2." xmlns="http://www.w3.org/2000/svg"><text x="380.0" y="36.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" font-style="normal" fill="#00274c">Paint each unit tile thinner than the one before</text><text x="380.0" y="104.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="21" font-weight="600" font-style="normal" fill="#00274c">volume = 1 + ½ + ¼ + ⅛ + ⋯ = 2</text><text x="380.0" y="130.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">two units of paint, spread thinner and thinner, cover infinitely many tiles</text><rect x="44" y="214" width="62" height="16" rx="2" fill="#f3f8fd" stroke="#00274c" stroke-width="1.6"/><rect x="44" y="152.0" width="62" height="62.0" fill="#e85d04" opacity="0.55" stroke="#e85d04" stroke-width="1.2"/><text x="75.0" y="254.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">1</text><text x="75.0" y="276.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#77879a">tile 1</text><rect x="128" y="214" width="62" height="16" rx="2" fill="#f3f8fd" stroke="#00274c" stroke-width="1.6"/><rect x="128" y="183.0" width="62" height="31.0" fill="#e85d04" opacity="0.55" stroke="#e85d04" stroke-width="1.2"/><text x="159.0" y="254.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">½</text><text x="159.0" y="276.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#77879a">tile 2</text><rect x="212" y="214" width="62" height="16" rx="2" fill="#f3f8fd" stroke="#00274c" stroke-width="1.6"/><rect x="212" y="198.5" width="62" height="15.5" fill="#e85d04" opacity="0.55" stroke="#e85d04" stroke-width="1.2"/><text x="243.0" y="254.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">¼</text><text x="243.0" y="276.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#77879a">tile 3</text><rect x="296" y="214" width="62" height="16" rx="2" fill="#f3f8fd" stroke="#00274c" stroke-width="1.6"/><rect x="296" y="206.2" width="62" height="7.8" fill="#e85d04" opacity="0.55" stroke="#e85d04" stroke-width="1.2"/><text x="327.0" y="254.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">⅛</text><text x="327.0" y="276.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#77879a">tile 4</text><rect x="380" y="214" width="62" height="16" rx="2" fill="#f3f8fd" stroke="#00274c" stroke-width="1.6"/><rect x="380" y="210.1" width="62" height="3.9" fill="#e85d04" opacity="0.55" stroke="#e85d04" stroke-width="1.2"/><text x="411.0" y="254.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">1/16</text><text x="411.0" y="276.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#77879a">tile 5</text><rect x="464" y="214" width="62" height="16" rx="2" fill="#f3f8fd" stroke="#00274c" stroke-width="1.6"/><rect x="464" y="212.0" width="62" height="2.0" fill="#e85d04" opacity="0.55" stroke="#e85d04" stroke-width="1.2"/><text x="495.0" y="254.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">1/32</text><text x="495.0" y="276.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#77879a">tile 6</text><rect x="548" y="214" width="62" height="16" rx="2" fill="#f3f8fd" stroke="#00274c" stroke-width="1.6"/><rect x="548" y="212.0" width="62" height="2.0" fill="#e85d04" opacity="0.55" stroke="#e85d04" stroke-width="1.2"/><text x="579.0" y="254.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">1/64</text><text x="579.0" y="276.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#77879a">tile 7</text><rect x="632" y="214" width="62" height="16" rx="2" fill="#f3f8fd" stroke="#00274c" stroke-width="1.6"/><rect x="632" y="212.0" width="62" height="2.0" fill="#e85d04" opacity="0.55" stroke="#e85d04" stroke-width="1.2"/><text x="663.0" y="254.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">…</text><text x="663.0" y="276.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#77879a">tile 8</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 3. Finite paint, infinite tiles.</strong> Unit tiles laid in an endless row, painted 1, then
+          ½, then ¼, then ⅛ thick. The total volume is <span class="math">1 + ½ + ¼ + ⋯ = 2</span>, even though the
+          row of tiles never ends. This is the same idea as the horn, with the arithmetic made visible.
+        </figcaption>
+      </figure>
+
+      <p>
+        So there is no contradiction, only a word doing two jobs. "Enough paint to fill" and "enough paint to coat"
+        are different amounts, and the horn sits exactly in the gap between them. Torricelli's contemporaries found
+        this hard to accept, and they were right to: it is the first place where an infinite object turns out to have
+        a finite measure.
+      </p>
+    </section>
+
+    <!-- ---------------------------------------------------------- 2 CURRY -->
+    <section id="curry">
+      <h2>2 · Curry's Paradox — the square that goes missing</h2>
+      <p class="lead">
+        In 1953 a New York magician named Paul Curry sold a puzzle made of four pieces. Lay them out and they form a
+        13 × 5 right triangle. Swap the two triangles, slide the other two pieces, and the same four pieces form the
+        same triangle again — except that this time there is a hole in the middle, one square big.
+      </p>
+
+      <p>
+        The pieces are a right triangle with legs 8 and 3, a right triangle with legs 5 and 2, and two stepped pieces
+        of 7 and 8 unit squares. Their areas add up honestly:
+      </p>
+      <span class="math-block">
+        A = ½(8·3) + ½(5·2) + 7 + 8 = 12 + 5 + 7 + 8 = 32.
+      </span>
+      <p>
+        But the triangle they are supposed to fill has area <span class="math">½(13·5) = 32.5</span>. The pieces are
+        half a square short of the outline — and yet one arrangement shows no gap at all, while the other shows a
+        whole square. A square cannot appear out of half a square.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 530" role="img" aria-label="Two arrangements of the same four pieces over a 13 by 5 grid. In both, the sloping edge is bent at the join of the two shallow triangles instead of running straight. Below them a graph shows the two bent edges lying on opposite sides of the true diagonal, each enclosing half a square, which together account for the one missing square." xmlns="http://www.w3.org/2000/svg"><line x1="60.0" y1="90.0" x2="60.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="80.0" y1="90.0" x2="80.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="100.0" y1="90.0" x2="100.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="120.0" y1="90.0" x2="120.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="140.0" y1="90.0" x2="140.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="160.0" y1="90.0" x2="160.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="180.0" y1="90.0" x2="180.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="200.0" y1="90.0" x2="200.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="220.0" y1="90.0" x2="220.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="240.0" y1="90.0" x2="240.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="260.0" y1="90.0" x2="260.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="280.0" y1="90.0" x2="280.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="300.0" y1="90.0" x2="300.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="320.0" y1="90.0" x2="320.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="60.0" y1="190.0" x2="320.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="60.0" y1="170.0" x2="320.0" y2="170.0" stroke="#eef1f5" stroke-width="1"/><line x1="60.0" y1="150.0" x2="320.0" y2="150.0" stroke="#eef1f5" stroke-width="1"/><line x1="60.0" y1="130.0" x2="320.0" y2="130.0" stroke="#eef1f5" stroke-width="1"/><line x1="60.0" y1="110.0" x2="320.0" y2="110.0" stroke="#eef1f5" stroke-width="1"/><line x1="60.0" y1="90.0" x2="320.0" y2="90.0" stroke="#eef1f5" stroke-width="1"/><polygon points="60.0,190.0 220.0,130.0 320.0,90.0 320.0,190.0" fill="#e9f0f7"/><polygon points="60,190 220.0,190 220.0,130.0" fill="#e8827a" opacity="0.92"/><polygon points="220.0,190 320.0,190 320.0,150.0" fill="#7fb3e0"/><polygon points="220.0,190 220.0,130.0 320.0,90.0 320.0,150.0" fill="#cfdcb9"/><text x="140.0" y="176.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#7f2b23">12</text><text x="270.0" y="178.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#1c4a75">5</text><text x="268.0" y="132.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#3f5a2a">7 + 8</text><line x1="60.0" y1="190.0" x2="320.0" y2="90.0" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="7 5"/><polyline points="60.0,190.0 220.0,130.0 320.0,90.0" fill="none" stroke="#e85d04" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><line x1="60.0" y1="190.0" x2="320.0" y2="190.0" stroke="#00274c" stroke-width="2"/><line x1="420.0" y1="90.0" x2="420.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="440.0" y1="90.0" x2="440.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="460.0" y1="90.0" x2="460.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="480.0" y1="90.0" x2="480.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="500.0" y1="90.0" x2="500.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="520.0" y1="90.0" x2="520.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="540.0" y1="90.0" x2="540.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="560.0" y1="90.0" x2="560.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="580.0" y1="90.0" x2="580.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="600.0" y1="90.0" x2="600.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="620.0" y1="90.0" x2="620.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="640.0" y1="90.0" x2="640.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="660.0" y1="90.0" x2="660.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="680.0" y1="90.0" x2="680.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="420.0" y1="190.0" x2="680.0" y2="190.0" stroke="#eef1f5" stroke-width="1"/><line x1="420.0" y1="170.0" x2="680.0" y2="170.0" stroke="#eef1f5" stroke-width="1"/><line x1="420.0" y1="150.0" x2="680.0" y2="150.0" stroke="#eef1f5" stroke-width="1"/><line x1="420.0" y1="130.0" x2="680.0" y2="130.0" stroke="#eef1f5" stroke-width="1"/><line x1="420.0" y1="110.0" x2="680.0" y2="110.0" stroke="#eef1f5" stroke-width="1"/><line x1="420.0" y1="90.0" x2="680.0" y2="90.0" stroke="#eef1f5" stroke-width="1"/><polygon points="420.0,190.0 520.0,150.0 680.0,90.0 680.0,190.0" fill="#e9f0f7"/><polygon points="420,190 520.0,190 520.0,150.0" fill="#7fb3e0"/><polygon points="520.0,190 680.0,190 680.0,130.0" fill="#e8827a" opacity="0.92"/><polygon points="520.0,190 520.0,150.0 680.0,90.0 680.0,130.0" fill="#cfdcb9"/><text x="470.0" y="181.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#1c4a75">5</text><text x="610.0" y="176.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#7f2b23">12</text><text x="608.0" y="132.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#3f5a2a">7 + 8</text><rect x="560.0" y="140.0" width="20.0" height="20.0" fill="#ffffff" stroke="#db2777" stroke-width="2.2" stroke-dasharray="4 3"/><line x1="420.0" y1="190.0" x2="680.0" y2="90.0" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="7 5"/><polyline points="420.0,190.0 520.0,150.0 680.0,90.0" fill="none" stroke="#e85d04" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><line x1="420.0" y1="190.0" x2="680.0" y2="190.0" stroke="#00274c" stroke-width="2"/><text x="60.0" y="40.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" font-style="normal" fill="#00274c">Arrangement A</text><text x="60.0" y="66.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#4b5d6e">the four pieces fill it exactly — no gap</text><text x="420.0" y="40.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" font-style="normal" fill="#00274c">Arrangement B</text><text x="420.0" y="66.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#4b5d6e">the same pieces, one square left over</text><text x="60.0" y="220.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="400" font-style="normal" fill="#4b5d6e">area 32</text><text x="420.0" y="220.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="400" font-style="normal" fill="#4b5d6e">area 33</text><line x1="60" y1="236" x2="96" y2="236" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="7 5"/><text x="102.0" y="241.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#0d9488">the true diagonal (slope 5/13)</text><line x1="330" y1="236" x2="366" y2="236" stroke="#e85d04" stroke-width="4"/><text x="372.0" y="241.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#e85d04">the real edge: 3/8 then 2/5</text><line x1="82.0" y1="386.0" x2="708.0" y2="386.0" stroke="#00274c" stroke-width="2"/><text x="74.0" y="391.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#4b5d6e">0</text><text x="714.0" y="391.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" font-style="italic" fill="#4b5d6e">x</text><line x1="84.0" y1="302.9" x2="706.0" y2="302.9" stroke="#e7e2d7" stroke-width="1"/><text x="74.0" y="306.9" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#4b5d6e">0.077</text><line x1="84.0" y1="469.1" x2="706.0" y2="469.1" stroke="#e7e2d7" stroke-width="1"/><text x="74.0" y="473.1" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#4b5d6e">−0.077</text><polygon points="100.0,386.0 109.1,382.7 118.2,379.4 127.2,376.0 136.3,372.7 145.4,369.4 154.5,366.1 163.5,362.7 172.6,359.4 181.7,356.1 190.8,352.8 199.8,349.4 208.9,346.1 218.0,342.8 227.1,339.5 236.2,336.2 245.2,332.8 254.3,329.5 263.4,326.2 272.5,322.9 281.5,319.5 290.6,316.2 299.7,312.9 308.8,309.6 317.8,306.2 326.9,302.9 336.0,305.0 345.1,307.1 354.2,309.2 363.2,311.2 372.3,313.3 381.4,315.4 390.5,317.5 399.5,319.5 408.6,321.6 417.7,323.7 426.8,325.8 435.8,327.8 444.9,329.9 454.0,332.0 463.1,334.1 472.2,336.2 481.2,338.2 490.3,340.3 499.4,342.4 508.5,344.5 517.5,346.5 526.6,348.6 535.7,350.7 544.8,352.8 553.8,354.8 562.9,356.9 572.0,359.0 581.1,361.1 590.2,363.2 599.2,365.2 608.3,367.3 617.4,369.4 626.5,371.5 635.5,373.5 644.6,375.6 653.7,377.7 662.8,379.8 671.8,381.8 680.9,383.9 690.0,386.0 690.0,386.0 100.0,386.0" fill="#cfe9f0"/><polyline points="100.0,386.0 109.1,382.7 118.2,379.4 127.2,376.0 136.3,372.7 145.4,369.4 154.5,366.1 163.5,362.7 172.6,359.4 181.7,356.1 190.8,352.8 199.8,349.4 208.9,346.1 218.0,342.8 227.1,339.5 236.2,336.2 245.2,332.8 254.3,329.5 263.4,326.2 272.5,322.9 281.5,319.5 290.6,316.2 299.7,312.9 308.8,309.6 317.8,306.2 326.9,302.9 336.0,305.0 345.1,307.1 354.2,309.2 363.2,311.2 372.3,313.3 381.4,315.4 390.5,317.5 399.5,319.5 408.6,321.6 417.7,323.7 426.8,325.8 435.8,327.8 444.9,329.9 454.0,332.0 463.1,334.1 472.2,336.2 481.2,338.2 490.3,340.3 499.4,342.4 508.5,344.5 517.5,346.5 526.6,348.6 535.7,350.7 544.8,352.8 553.8,354.8 562.9,356.9 572.0,359.0 581.1,361.1 590.2,363.2 599.2,365.2 608.3,367.3 617.4,369.4 626.5,371.5 635.5,373.5 644.6,375.6 653.7,377.7 662.8,379.8 671.8,381.8 680.9,383.9 690.0,386.0" fill="none" stroke="#0d9488" stroke-width="2.4"/><text x="395.0" y="288.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" font-style="normal" fill="#0d9488">½ square above the true edge</text><polygon points="100.0,386.0 109.1,388.1 118.2,390.2 127.2,392.2 136.3,394.3 145.4,396.4 154.5,398.5 163.5,400.5 172.6,402.6 181.7,404.7 190.8,406.8 199.8,408.8 208.9,410.9 218.0,413.0 227.1,415.1 236.2,417.2 245.2,419.2 254.3,421.3 263.4,423.4 272.5,425.5 281.5,427.5 290.6,429.6 299.7,431.7 308.8,433.8 317.8,435.8 326.9,437.9 336.0,440.0 345.1,442.1 354.2,444.2 363.2,446.2 372.3,448.3 381.4,450.4 390.5,452.5 399.5,454.5 408.6,456.6 417.7,458.7 426.8,460.8 435.8,462.8 444.9,464.9 454.0,467.0 463.1,469.1 472.2,465.8 481.2,462.4 490.3,459.1 499.4,455.8 508.5,452.5 517.5,449.1 526.6,445.8 535.7,442.5 544.8,439.2 553.8,435.8 562.9,432.5 572.0,429.2 581.1,425.9 590.2,422.6 599.2,419.2 608.3,415.9 617.4,412.6 626.5,409.3 635.5,405.9 644.6,402.6 653.7,399.3 662.8,396.0 671.8,392.6 680.9,389.3 690.0,386.0 690.0,386.0 100.0,386.0" fill="#ffd9bd"/><polyline points="100.0,386.0 109.1,388.1 118.2,390.2 127.2,392.2 136.3,394.3 145.4,396.4 154.5,398.5 163.5,400.5 172.6,402.6 181.7,404.7 190.8,406.8 199.8,408.8 208.9,410.9 218.0,413.0 227.1,415.1 236.2,417.2 245.2,419.2 254.3,421.3 263.4,423.4 272.5,425.5 281.5,427.5 290.6,429.6 299.7,431.7 308.8,433.8 317.8,435.8 326.9,437.9 336.0,440.0 345.1,442.1 354.2,444.2 363.2,446.2 372.3,448.3 381.4,450.4 390.5,452.5 399.5,454.5 408.6,456.6 417.7,458.7 426.8,460.8 435.8,462.8 444.9,464.9 454.0,467.0 463.1,469.1 472.2,465.8 481.2,462.4 490.3,459.1 499.4,455.8 508.5,452.5 517.5,449.1 526.6,445.8 535.7,442.5 544.8,439.2 553.8,435.8 562.9,432.5 572.0,429.2 581.1,425.9 590.2,422.6 599.2,419.2 608.3,415.9 617.4,412.6 626.5,409.3 635.5,405.9 644.6,402.6 653.7,399.3 662.8,396.0 671.8,392.6 680.9,389.3 690.0,386.0" fill="none" stroke="#e85d04" stroke-width="2.4"/><text x="395.0" y="512.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" font-style="normal" fill="#e85d04">½ square below the true edge</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 4. The missing square.</strong> In both arrangements the sloping edge is not one straight
+          line: it is the hypotenuse of the 8 × 3 triangle (slope 3/8 = 0.375) followed by the hypotenuse of the
+          5 × 2 triangle (slope 2/5 = 0.400). In the first arrangement the join lies <em>below</em> the true
+          diagonal, so the shape loses ½ square and the pieces fill it exactly. In the second the join lies
+          <em>above</em>, the shape gains ½ square, and the difference between the two outlines is the one square that
+          seems to appear. The graph underneath shows this directly: each bent edge encloses half a square against the
+          true diagonal, and ½ + ½ = 1.
+        </figcaption>
+      </figure>
+
+      <p><strong>The resolution: the big shape is not a triangle.</strong> A real 13 × 5 right triangle has slope
+        <span class="math">5/13 ≈ 0.3846</span>. The two small triangles have slopes 0.375 and 0.400 — one shallower,
+        one steeper. They cannot both lie along the same straight line, so no 13 × 5 right triangle can be cut into
+        them. The eye completes the near-straight edge into a perfect hypotenuse, and the 0.077-of-a-cell sag that
+        follows is invisible at that scale. Cross-multiplying makes the mismatch exact:</p>
+      <span class="math-block">
+        2·13 = 26 ≠ 25 = 5·5 &nbsp;&nbsp;&nbsp;and&nbsp;&nbsp;&nbsp; 5·8 = 40 ≠ 39 = 13·3.
+      </span>
+      <p>
+        In other words <span class="math">2/5 &gt; 5/13 &gt; 3/8</span>, and that sandwich is what the puzzle is
+        made of.
+      </p>
+
+      <p><strong>Where the numbers come from.</strong> The legs are (5, 2), (8, 3) and (13, 5): consecutive Fibonacci
+        numbers. Cassini's identity says that for Fibonacci numbers,</p>
+      <span class="math-block">
+        F<sub>n</sub>² − F<sub>n+1</sub>F<sub>n−1</sub> = (−1)<sup>n−1</sup>,
+      </span>
+      <p>
+        so the two products always differ by exactly 1 — for <span class="math">n = 6</span>,
+        <span class="math">8² − 13·5 = 64 − 65 = −1</span>. That ±1 is the missing square, and its smallness is why
+        the trick works: an error of one square hidden inside 65. Choose larger Fibonacci numbers and the slant
+        becomes almost perfectly straight; choose smaller ones and the puzzle becomes obvious. The puzzle is a
+        visualisation of Cassini's identity.
+      </p>
+    </section>
+
+    <!-- ---------------------------------------------------------- 3 RIEMANN -->
+    <section id="riemann">
+      <h2>3 · Riemann's Rearrangement — a proof that 2 = 1</h2>
+      <p class="lead">
+        The alternating harmonic series converges, and its sum is the natural logarithm of 2:
+      </p>
+      <span class="math-block">
+        S = 1 − ½ + ⅓ − ¼ + ⅕ − ⅙ + ⋯ = ln 2 ≈ 0.6931.
+      </span>
+      <p>
+        Now add the same numbers in a different order — one positive term, then two negative ones:
+      </p>
+      <span class="math-block">
+        T = 1 − ½ − ¼ + ⅓ − ⅙ − ⅛ + ⅕ − 1/10 − 1/12 + ⋯
+      </span>
+      <p>
+        Nothing was removed and nothing was added; every term of S appears exactly once. Group each triple and it
+        collapses neatly:
+      </p>
+      <span class="math-block">
+        <span class="frac"><span class="num">1</span><span class="den">2k−1</span></span> −
+        <span class="frac"><span class="num">1</span><span class="den">4k−2</span></span> −
+        <span class="frac"><span class="num">1</span><span class="den">4k</span></span>
+        = ½ ( <span class="frac"><span class="num">1</span><span class="den">2k−1</span></span> −
+        <span class="frac"><span class="num">1</span><span class="den">2k</span></span> ).
+      </span>
+      <p>
+        Each block is exactly half of the corresponding block of S, so
+        <span class="math">T = ½ S = ½ ln 2 ≈ 0.3466</span>. And there is the trap: if rearranging did not change the
+        sum, then <span class="math">S = T = ½S</span>, which forces <span class="math">S = 0</span> and, dividing out
+        the S, gives the famous <span class="math">2 = 1</span>.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 400" role="img" aria-label="Two curves of partial sums over the first forty terms. The alternating harmonic series in its usual order oscillates down to about 0.693, the natural logarithm of 2. The same terms arranged one positive then two negatives settle at about 0.347, half of that." xmlns="http://www.w3.org/2000/svg"><line x1="110" y1="330.0" x2="670" y2="330.0" stroke="#eef1f5" stroke-width="1"/><text x="98.0" y="335.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">0.0</text><line x1="110" y1="280.1" x2="670" y2="280.1" stroke="#eef1f5" stroke-width="1"/><text x="98.0" y="285.1" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">0.2</text><line x1="110" y1="230.2" x2="670" y2="230.2" stroke="#eef1f5" stroke-width="1"/><text x="98.0" y="235.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">0.4</text><line x1="110" y1="180.3" x2="670" y2="180.3" stroke="#eef1f5" stroke-width="1"/><text x="98.0" y="185.3" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">0.6</text><line x1="110" y1="130.4" x2="670" y2="130.4" stroke="#eef1f5" stroke-width="1"/><text x="98.0" y="135.4" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">0.8</text><line x1="110" y1="80.5" x2="670" y2="80.5" stroke="#eef1f5" stroke-width="1"/><text x="98.0" y="85.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">1.0</text><line x1="110" y1="330" x2="682" y2="330" stroke="#00274c" stroke-width="1.6"/><line x1="110" y1="75.5" x2="110" y2="330" stroke="#00274c" stroke-width="1.6"/><line x1="110" y1="157.0" x2="670" y2="157.0" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="7 5"/><line x1="110" y1="243.5" x2="670" y2="243.5" stroke="#db2777" stroke-width="1.8" stroke-dasharray="7 5"/><polyline points="110.0,80.5 124.4,205.2 138.7,122.1 153.1,184.4 167.4,134.5 181.8,176.1 196.2,140.5 210.5,171.7 224.9,143.9 239.2,168.9 253.6,146.2 267.9,167.0 282.3,147.8 296.7,165.6 311.0,149.0 325.4,164.6 339.7,149.9 354.1,163.8 368.5,150.6 382.8,163.1 397.2,151.2 411.5,162.6 425.9,151.7 440.3,162.1 454.6,152.2 469.0,161.7 483.3,152.5 497.7,161.4 512.1,152.8 526.4,161.1 540.8,153.1 555.1,160.9 569.5,153.3 583.8,160.7 598.2,153.5 612.6,160.5 626.9,153.7 641.3,160.3 655.6,153.9 670.0,160.1" fill="none" stroke="#00274c" stroke-width="2.1"/><polyline points="110.0,80.5 124.4,205.2 138.7,267.6 153.1,184.4 167.4,226.0 181.8,257.2 196.2,207.3 210.5,232.3 224.9,253.1 239.2,217.4 253.6,235.2 267.9,250.8 282.3,223.1 296.7,237.0 311.0,249.4 325.4,226.8 339.7,238.1 354.1,248.5 368.5,229.3 382.8,238.9 397.2,247.8 411.5,231.2 425.9,239.5 440.3,247.3 454.6,232.6 469.0,240.0 483.3,246.9 497.7,233.8 512.1,240.3 526.4,246.6 540.8,234.7 555.1,240.6 569.5,246.3 583.8,235.4 598.2,240.9 612.6,246.1 626.9,236.1 641.3,241.1 655.6,245.9 670.0,236.6" fill="none" stroke="#e85d04" stroke-width="2.6"/><circle cx="110.0" cy="80.5" r="2.4" fill="#00274c"/><circle cx="124.4" cy="205.2" r="2.4" fill="#00274c"/><circle cx="138.7" cy="122.1" r="2.4" fill="#00274c"/><circle cx="153.1" cy="184.4" r="2.4" fill="#00274c"/><circle cx="167.4" cy="134.5" r="2.4" fill="#00274c"/><circle cx="181.8" cy="176.1" r="2.4" fill="#00274c"/><circle cx="196.2" cy="140.5" r="2.4" fill="#00274c"/><circle cx="210.5" cy="171.7" r="2.4" fill="#00274c"/><circle cx="224.9" cy="143.9" r="2.4" fill="#00274c"/><circle cx="239.2" cy="168.9" r="2.4" fill="#00274c"/><circle cx="253.6" cy="146.2" r="2.4" fill="#00274c"/><circle cx="267.9" cy="167.0" r="2.4" fill="#00274c"/><circle cx="282.3" cy="147.8" r="2.4" fill="#00274c"/><circle cx="296.7" cy="165.6" r="2.4" fill="#00274c"/><circle cx="311.0" cy="149.0" r="2.4" fill="#00274c"/><circle cx="325.4" cy="164.6" r="2.4" fill="#00274c"/><circle cx="339.7" cy="149.9" r="2.4" fill="#00274c"/><circle cx="354.1" cy="163.8" r="2.4" fill="#00274c"/><circle cx="368.5" cy="150.6" r="2.4" fill="#00274c"/><circle cx="382.8" cy="163.1" r="2.4" fill="#00274c"/><circle cx="397.2" cy="151.2" r="2.4" fill="#00274c"/><circle cx="411.5" cy="162.6" r="2.4" fill="#00274c"/><circle cx="425.9" cy="151.7" r="2.4" fill="#00274c"/><circle cx="440.3" cy="162.1" r="2.4" fill="#00274c"/><circle cx="454.6" cy="152.2" r="2.4" fill="#00274c"/><circle cx="469.0" cy="161.7" r="2.4" fill="#00274c"/><circle cx="483.3" cy="152.5" r="2.4" fill="#00274c"/><circle cx="497.7" cy="161.4" r="2.4" fill="#00274c"/><circle cx="512.1" cy="152.8" r="2.4" fill="#00274c"/><circle cx="526.4" cy="161.1" r="2.4" fill="#00274c"/><circle cx="540.8" cy="153.1" r="2.4" fill="#00274c"/><circle cx="555.1" cy="160.9" r="2.4" fill="#00274c"/><circle cx="569.5" cy="153.3" r="2.4" fill="#00274c"/><circle cx="583.8" cy="160.7" r="2.4" fill="#00274c"/><circle cx="598.2" cy="153.5" r="2.4" fill="#00274c"/><circle cx="612.6" cy="160.5" r="2.4" fill="#00274c"/><circle cx="626.9" cy="153.7" r="2.4" fill="#00274c"/><circle cx="641.3" cy="160.3" r="2.4" fill="#00274c"/><circle cx="655.6" cy="153.9" r="2.4" fill="#00274c"/><circle cx="670.0" cy="160.1" r="2.4" fill="#00274c"/><circle cx="110.0" cy="80.5" r="2.4" fill="#e85d04"/><circle cx="124.4" cy="205.2" r="2.4" fill="#e85d04"/><circle cx="138.7" cy="267.6" r="2.4" fill="#e85d04"/><circle cx="153.1" cy="184.4" r="2.4" fill="#e85d04"/><circle cx="167.4" cy="226.0" r="2.4" fill="#e85d04"/><circle cx="181.8" cy="257.2" r="2.4" fill="#e85d04"/><circle cx="196.2" cy="207.3" r="2.4" fill="#e85d04"/><circle cx="210.5" cy="232.3" r="2.4" fill="#e85d04"/><circle cx="224.9" cy="253.1" r="2.4" fill="#e85d04"/><circle cx="239.2" cy="217.4" r="2.4" fill="#e85d04"/><circle cx="253.6" cy="235.2" r="2.4" fill="#e85d04"/><circle cx="267.9" cy="250.8" r="2.4" fill="#e85d04"/><circle cx="282.3" cy="223.1" r="2.4" fill="#e85d04"/><circle cx="296.7" cy="237.0" r="2.4" fill="#e85d04"/><circle cx="311.0" cy="249.4" r="2.4" fill="#e85d04"/><circle cx="325.4" cy="226.8" r="2.4" fill="#e85d04"/><circle cx="339.7" cy="238.1" r="2.4" fill="#e85d04"/><circle cx="354.1" cy="248.5" r="2.4" fill="#e85d04"/><circle cx="368.5" cy="229.3" r="2.4" fill="#e85d04"/><circle cx="382.8" cy="238.9" r="2.4" fill="#e85d04"/><circle cx="397.2" cy="247.8" r="2.4" fill="#e85d04"/><circle cx="411.5" cy="231.2" r="2.4" fill="#e85d04"/><circle cx="425.9" cy="239.5" r="2.4" fill="#e85d04"/><circle cx="440.3" cy="247.3" r="2.4" fill="#e85d04"/><circle cx="454.6" cy="232.6" r="2.4" fill="#e85d04"/><circle cx="469.0" cy="240.0" r="2.4" fill="#e85d04"/><circle cx="483.3" cy="246.9" r="2.4" fill="#e85d04"/><circle cx="497.7" cy="233.8" r="2.4" fill="#e85d04"/><circle cx="512.1" cy="240.3" r="2.4" fill="#e85d04"/><circle cx="526.4" cy="246.6" r="2.4" fill="#e85d04"/><circle cx="540.8" cy="234.7" r="2.4" fill="#e85d04"/><circle cx="555.1" cy="240.6" r="2.4" fill="#e85d04"/><circle cx="569.5" cy="246.3" r="2.4" fill="#e85d04"/><circle cx="583.8" cy="235.4" r="2.4" fill="#e85d04"/><circle cx="598.2" cy="240.9" r="2.4" fill="#e85d04"/><circle cx="612.6" cy="246.1" r="2.4" fill="#e85d04"/><circle cx="626.9" cy="236.1" r="2.4" fill="#e85d04"/><circle cx="641.3" cy="241.1" r="2.4" fill="#e85d04"/><circle cx="655.6" cy="245.9" r="2.4" fill="#e85d04"/><circle cx="670.0" cy="236.6" r="2.4" fill="#e85d04"/><text x="114.0" y="358.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">1</text><text x="670.0" y="358.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">40 terms</text><rect x="430" y="44" width="290" height="88" rx="10" fill="#ffffff" stroke="#e6edf4" stroke-width="1.4"/><line x1="448" y1="70" x2="482" y2="70" stroke="#00274c" stroke-width="2.4"/><circle cx="465" cy="70" r="2.8" fill="#00274c"/><text x="492.0" y="75.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#00274c">usual order  =  ln 2</text><line x1="448" y1="108" x2="482" y2="108" stroke="#e85d04" stroke-width="2.8"/><circle cx="465" cy="108" r="2.8" fill="#e85d04"/><text x="492.0" y="113.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#e85d04">rearranged  =  ½ ln 2</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 5. Same terms, different order.</strong> The partial sums of the series in its usual order
+          oscillate down to <span class="math">ln 2</span>. The same terms arranged one positive then two negatives
+          settle at half that. Each series converges; the limits disagree.
+        </figcaption>
+      </figure>
+
+      <p><strong>The resolution: addition is only commutative for finitely many terms.</strong> The step that fails is
+        the assumption that a convergent series may be reordered at will. It may — but only if the series is
+        <em>absolutely</em> convergent, meaning <span class="math">Σ|a<sub>n</sub>|</span> also converges. Here the
+        absolute version is the harmonic series:</p>
+      <span class="math-block">
+        Σ|a<sub>n</sub>| = 1 + ½ + ⅓ + ¼ + ⋯ = ∞,
+      </span>
+      <p>
+        which diverges. Such a series is called <em>conditionally</em> convergent, and Riemann proved in the 1850s
+        what that costs us: <strong>if a series converges but not absolutely, then for any real number L — or for
+        +∞ or −∞ — there is a rearrangement of its terms that converges to L.</strong> Not just to half the sum:
+        to anything.
+      </p>
+      <p>
+        The proof is a recipe that fits the puzzle exactly. Split the series into its positive terms and its negative
+        terms. Neither part can converge: if both did, the series would be absolutely convergent; if exactly one did,
+        the whole series would diverge, contradicting convergence. So both diverge — the positives climb to
+        <span class="math">+∞</span> and the negatives sink to <span class="math">−∞</span>. To reach a target
+        <span class="math">L</span>: add positive terms until the partial sum passes <span class="math">L</span>, then
+        negative terms until it drops below <span class="math">L</span>, then positives again, and keep alternating.
+        Each overshoot is no larger than the last term used, and those terms tend to 0, so the sums are squeezed to
+        <span class="math">L</span>. The series can be steered anywhere.
+      </p>
+
+      <div class="note">
+        <b>A useful reflex.</b> Whenever a calculation with infinitely many terms produces a contradiction, look for
+        a reordering, a regrouping, or a limit taken under the wrong sign. Conditional convergence is the usual
+        hiding place, and it is why analysis is careful about the difference between a series and its sum.
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- 4 DIAGONAL -->
+    <section id="diagonal">
+      <h2>4 · The Diagonal Paradox — √2 = 2, and π = 4</h2>
+      <p class="lead">
+        Cut across a unit square in steps instead of straight, and something strange happens to the length. A
+        staircase of <span class="math">n</span> steps goes <span class="math">1/n</span> across and
+        <span class="math">1/n</span> up at every step, so each step is <span class="math">2/n</span> long and the
+        whole path measures <span class="math">n · (2/n) = 2</span> — no matter how large
+        <span class="math">n</span> is. The diagonal it imitates is only
+        <span class="math">√2 ≈ 1.414</span>.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 380" role="img" aria-label="Left: a unit square with a four-step staircase running from corner to corner beside the straight diagonal. Right: a circle inside a square whose corners are pushed inward in two rounds of steps; the stepped outline stays 4 while the circle is about 3.14." xmlns="http://www.w3.org/2000/svg"><rect x="70" y="100" width="200" height="200" fill="#f8fafc" stroke="#e7e2d7" stroke-width="1.4"/><polyline points="70,300 120,300 120,250 170,250 170,200 220,200 220,150 270,150 270,100" fill="none" stroke="#e85d04" stroke-width="3.4"/><line x1="70" y1="300" x2="270" y2="100" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="6 5"/><text x="170.0" y="332.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#e85d04">staircase: 2.000</text><text x="170.0" y="358.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#0d9488">diagonal: √2 ≈ 1.414</text><text x="170.0" y="80.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">unit square, 4 steps</text><circle cx="560" cy="200" r="100" fill="#f8fafc" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="6 5"/><polygon points="460.0,186.0 481.2,134.8 494.8,121.2 546.0,100.0 574.0,100.0 625.2,121.2 638.8,134.8 660.0,186.0 660.0,214.0 638.8,265.2 625.2,278.8 574.0,300.0 546.0,300.0 494.8,278.8 481.2,265.2 460.0,214.0" fill="none" stroke="#e85d04" stroke-width="3.2" stroke-linejoin="round"/><rect x="460" y="100" width="200" height="200" fill="none" stroke="#e7e2d7" stroke-width="1.2" stroke-dasharray="3 4"/><text x="560.0" y="348.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#e85d04">steps cut in: 4.000</text><text x="560.0" y="374.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#0d9488">circle: π ≈ 3.142</text><text x="560.0" y="74.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">the same trick, with a circle</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 6. A staircase that never shortens.</strong> Left: the staircase from corner to corner of a
+          unit square always has length 2, while the diagonal is <span class="math">√2 ≈ 1.414</span>. Right: the
+          square around a circle has perimeter 4; push each corner inward in steps and the perimeter stays 4 while the
+          curve it hugs is a circle of circumference <span class="math">π ≈ 3.142</span>.
+        </figcaption>
+      </figure>
+
+      <p>
+        As <span class="math">n</span> grows the staircase lies closer and closer to the diagonal — no point of it is
+        ever more than <span class="math">1/n</span> away. So the lengths should converge too. They do not: the limit
+        of the lengths is 2, and the length of the limit is <span class="math">√2</span>. The same argument on the
+        circle gives <span class="math">π = 4</span>.
+      </p>
+
+      <p>
+        <strong>The resolution: length is not continuous in this sense, because it depends on the slopes and the
+        slopes do not converge.</strong> The length of a graph is an integral that reads the derivative:
+      </p>
+      <span class="math-block">
+        L = ∫ √(1 + (y′)²) dx.
+      </span>
+      <p>
+        Every segment of the staircase is either horizontal or vertical. Its slope is 0 or undefined — never anything
+        near the diagonal's slope 1. Look at what the integral sees: across the horizontal pieces it accumulates
+        <span class="math">√(1+0) = 1</span> per unit of <span class="math">x</span>, which gives total length 1; the
+        vertical drops have no extent in <span class="math">x</span> at all, so the integral charges nothing for them.
+        The area under a step function is blind to the jumps — and the staircase is all jumps. To measure that kind of
+        path you must use a parametrisation and add both <span class="math">dx</span> and <span class="math">dy</span>:</p>
+      <span class="math-block">
+        L = ∫ √((dx/dt)² + (dy/dt)²) dt,
+      </span>
+      <p>
+        which gives 2 for the staircase and <span class="math">√2</span> for the diagonal. Nothing mysterious: the
+        staircase really is longer. A zigzag between two points is longer than the straight line between them, and it
+        stays longer no matter how fine the zigzag gets. What fails is not the length but our expectation that
+        "converges as a set of points" should imply "converges in length."
+      </p>
+
+      <p><strong>Checking it on the circle.</strong> With radius <span class="math">r</span> and
+        <span class="math">y = √(r² − x²)</span>, the derivative is
+        <span class="math">y′ = −x/√(r² − x²)</span>, and</p>
+      <span class="math-block">
+        1 + (y′)² = 1 + <span class="frac"><span class="num">x²</span><span class="den">r²−x²</span></span> =
+        <span class="frac"><span class="num">r²</span><span class="den">r²−x²</span></span>,
+      </span>
+      <p>
+        so the upper semicircle has length
+        <span class="math">∫<sub>−r</sub><sup>r</sup> r/√(r²−x²) dx = r·π</span> — and the whole circle,
+        <span class="math">2πr</span>. For <span class="math">r = ½</span> that is π; the staircase said 4. The gap
+        between 3.1416 and 4 is the area the steps cut off, and it never disappears.
+      </p>
+    </section>
+
+    <!-- ============================================================ PART 2 -->
+    <section id="part2" aria-label="Part 2">
+      <div class="part">
+        <span class="part-label">Part 2</span>
+        <h2>Four More Classic Paradoxes</h2>
+        <p>Four I keep coming back to with students, because each one turns on a single sentence.</p>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- 5 HILBERT -->
+    <section id="hilbert">
+      <h2>5 · Hilbert's Grand Hotel — checking in to a full hotel</h2>
+      <p class="lead">
+        David Hilbert's hotel has infinitely many rooms, numbered 1, 2, 3, and so on, and every single one of them is
+        occupied. A traveller arrives and asks for a room. The clerk says yes.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 420" role="img" aria-label="A row of hotel room doors numbered 1 to 8, all occupied, with an arrow in every gap showing each guest moving one room along. Below, an infinite bus whose guest k moves into room 2k, leaving every odd room free." xmlns="http://www.w3.org/2000/svg"><text x="380.0" y="40.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" font-style="normal" fill="#00274c">Hotel ∞ — every room is taken</text><rect x="50" y="96" width="60" height="92" rx="5" fill="#e9f0f7" stroke="#00274c" stroke-width="2"/><circle cx="98" cy="142.0" r="3.2" fill="#00274c"/><text x="76.0" y="214.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#00274c">1</text><path d="M 114 142.0 L 132 142.0" stroke="#e85d04" stroke-width="2.2"/><path d="M 125 137.0 L 132 142.0 L 125 147.0" fill="none" stroke="#e85d04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="136" y="96" width="60" height="92" rx="5" fill="#e9f0f7" stroke="#00274c" stroke-width="2"/><circle cx="184" cy="142.0" r="3.2" fill="#00274c"/><text x="162.0" y="214.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#00274c">2</text><path d="M 200 142.0 L 218 142.0" stroke="#e85d04" stroke-width="2.2"/><path d="M 211 137.0 L 218 142.0 L 211 147.0" fill="none" stroke="#e85d04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="222" y="96" width="60" height="92" rx="5" fill="#e9f0f7" stroke="#00274c" stroke-width="2"/><circle cx="270" cy="142.0" r="3.2" fill="#00274c"/><text x="248.0" y="214.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#00274c">3</text><path d="M 286 142.0 L 304 142.0" stroke="#e85d04" stroke-width="2.2"/><path d="M 297 137.0 L 304 142.0 L 297 147.0" fill="none" stroke="#e85d04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="308" y="96" width="60" height="92" rx="5" fill="#e9f0f7" stroke="#00274c" stroke-width="2"/><circle cx="356" cy="142.0" r="3.2" fill="#00274c"/><text x="334.0" y="214.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#00274c">4</text><path d="M 372 142.0 L 390 142.0" stroke="#e85d04" stroke-width="2.2"/><path d="M 383 137.0 L 390 142.0 L 383 147.0" fill="none" stroke="#e85d04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="394" y="96" width="60" height="92" rx="5" fill="#e9f0f7" stroke="#00274c" stroke-width="2"/><circle cx="442" cy="142.0" r="3.2" fill="#00274c"/><text x="420.0" y="214.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#00274c">5</text><path d="M 458 142.0 L 476 142.0" stroke="#e85d04" stroke-width="2.2"/><path d="M 469 137.0 L 476 142.0 L 469 147.0" fill="none" stroke="#e85d04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="480" y="96" width="60" height="92" rx="5" fill="#e9f0f7" stroke="#00274c" stroke-width="2"/><circle cx="528" cy="142.0" r="3.2" fill="#00274c"/><text x="506.0" y="214.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#00274c">6</text><path d="M 544 142.0 L 562 142.0" stroke="#e85d04" stroke-width="2.2"/><path d="M 555 137.0 L 562 142.0 L 555 147.0" fill="none" stroke="#e85d04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="566" y="96" width="60" height="92" rx="5" fill="#e9f0f7" stroke="#00274c" stroke-width="2"/><circle cx="614" cy="142.0" r="3.2" fill="#00274c"/><text x="592.0" y="214.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#00274c">7</text><path d="M 630 142.0 L 648 142.0" stroke="#e85d04" stroke-width="2.2"/><path d="M 641 137.0 L 648 142.0 L 641 147.0" fill="none" stroke="#e85d04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="652" y="96" width="60" height="92" rx="5" fill="#e9f0f7" stroke="#00274c" stroke-width="2"/><circle cx="700" cy="142.0" r="3.2" fill="#00274c"/><text x="678.0" y="214.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#00274c">8</text><text x="718.0" y="214.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="400" font-style="normal" fill="#4b5d6e">…</text><text x="380.0" y="244.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" font-style="normal" fill="#e85d04">every guest moves one room along — n → n + 1 — so room 1 is free</text><rect x="40" y="300" width="322" height="86" rx="10" fill="#dcf5ea" stroke="#059669" stroke-width="2"/><text x="58.0" y="330.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="600" font-style="normal" fill="#047857">Bus ∞</text><text x="58.0" y="356.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#4b5d6e">infinitely many new guests</text><circle cx="242" cy="330" r="8" fill="#ffffff" stroke="#059669" stroke-width="2"/><circle cx="268" cy="330" r="8" fill="#ffffff" stroke="#059669" stroke-width="2"/><circle cx="294" cy="330" r="8" fill="#ffffff" stroke="#059669" stroke-width="2"/><circle cx="320" cy="330" r="8" fill="#ffffff" stroke="#059669" stroke-width="2"/><text x="242.0" y="370.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#4b5d6e">guest 1, 2, 3, . . .</text><path d="M 378 343 L 452 343" stroke="#059669" stroke-width="2.6"/><path d="M 444 336 l 10 7 l -10 7" fill="none" stroke="#059669" stroke-width="2.6"/><text x="482.0" y="326.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" font-style="normal" fill="#047857">guest k takes room 2k</text><text x="482.0" y="352.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">1 → 2, 2 → 4, 3 → 6, . . .</text><text x="482.0" y="378.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#4b5d6e">every odd room now stands empty</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 7. Hilbert's hotel.</strong> Above: every guest moves from room <span class="math">n</span> to
+          room <span class="math">n + 1</span>, which frees room 1 for the newcomer. Below: an infinitely long bus
+          arrives, and guest <span class="math">k</span> moves into room <span class="math">2k</span>, leaving every
+          odd-numbered room empty — infinitely many free rooms.
+        </figcaption>
+      </figure>
+
+      <p>
+        The clerk makes one announcement: everyone please move to the room with the next number. The guest in room 1
+        goes to 2, the guest in 2 to 3, and so on. Nobody is left without a room, no room holds two people, and room 1
+        is now free. Then a bus arrives carrying infinitely many passengers. The clerk moves the guest in room
+        <span class="math">n</span> to room <span class="math">2n</span>, which empties all the odd rooms — and
+        infinite ones is enough for the bus. Infinitely many such buses can be handled too, by pairing up the buses
+        with the primes, or by walking the grid of (bus, seat) pairs diagonally.
+      </p>
+
+      <div class="def-box">
+        <span class="label-mini">The resolution</span>
+        <p>
+          "Full" for an infinite set does not mean "no room left." A set is infinite exactly when it can be put in
+          one-to-one correspondence with a proper part of itself — the map <span class="math">n → n + 1</span> from
+          all the rooms to all the rooms except room 1. For finite sets that is impossible, which is why the hotel
+          feels wrong; for infinite sets it is the definition. Mathematicians call a set with this property
+          Dedekind-infinite.
+        </p>
+      </div>
+
+      <p>
+        Nothing is contradictory here — every guest has exactly one room and every room has at most one guest. What
+        breaks is the habit of measuring "how many" by counting up and comparing endpoints. With infinite sets we
+        compare by matching, and when you match, the whole can be the same size as a part of itself.
+      </p>
+    </section>
+
+    <!-- ---------------------------------------------------------- 6 BIRTHDAY -->
+    <section id="birthday">
+      <h2>6 · The Birthday Paradox — why 23 people is enough</h2>
+      <p class="lead">
+        Put 23 people in a room. The chance that two of them share a birthday is slightly more than one half. Most
+        people guess something like one in twelve, because 23 feels tiny next to 365.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 420" role="img" aria-label="Left: twenty-three dots in a ring with straight lines joining them, standing for the 253 pairs among 23 people. Right: the probability that two people share a birthday rises with the number of people, crossing 50 percent at 23 and reaching 99 percent at 57." xmlns="http://www.w3.org/2000/svg"><line x1="160.0" y1="110.0" x2="187.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="212.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="233.1" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="248.8" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="257.9" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="259.8" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="254.2" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="241.7" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="223.1" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="199.8" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="173.6" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="160.0" y1="110.0" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="212.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="233.1" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="248.8" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="257.9" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="259.8" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="254.2" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="241.7" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="223.1" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="199.8" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="173.6" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="187.0" y1="113.7" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="233.1" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="248.8" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="257.9" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="259.8" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="254.2" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="241.7" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="223.1" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="199.8" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="173.6" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="212.0" y1="124.6" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="248.8" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="257.9" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="259.8" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="254.2" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="241.7" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="223.1" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="199.8" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="173.6" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="233.1" y1="141.7" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="257.9" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="259.8" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="254.2" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="241.7" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="223.1" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="199.8" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="173.6" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="248.8" y1="164.0" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="259.8" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="254.2" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="241.7" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="223.1" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="199.8" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="173.6" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="257.9" y1="189.7" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="254.2" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="241.7" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="223.1" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="199.8" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="173.6" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="259.8" y1="216.8" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="241.7" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="223.1" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="199.8" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="173.6" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="254.2" y1="243.5" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="223.1" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="199.8" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="173.6" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="241.7" y1="267.7" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="199.8" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="173.6" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="223.1" y1="287.6" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="173.6" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="199.8" y1="301.7" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="173.6" y1="309.1" x2="146.4" y2="309.1" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="173.6" y1="309.1" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="173.6" y1="309.1" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="173.6" y1="309.1" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="173.6" y1="309.1" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="173.6" y1="309.1" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="173.6" y1="309.1" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="173.6" y1="309.1" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="173.6" y1="309.1" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="173.6" y1="309.1" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="173.6" y1="309.1" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="146.4" y1="309.1" x2="120.2" y2="301.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="146.4" y1="309.1" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="146.4" y1="309.1" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="146.4" y1="309.1" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="146.4" y1="309.1" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="146.4" y1="309.1" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="146.4" y1="309.1" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="146.4" y1="309.1" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="146.4" y1="309.1" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="146.4" y1="309.1" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="120.2" y1="301.7" x2="96.9" y2="287.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="120.2" y1="301.7" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="120.2" y1="301.7" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="120.2" y1="301.7" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="120.2" y1="301.7" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="120.2" y1="301.7" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="120.2" y1="301.7" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="120.2" y1="301.7" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="120.2" y1="301.7" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="96.9" y1="287.6" x2="78.3" y2="267.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="96.9" y1="287.6" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="96.9" y1="287.6" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="96.9" y1="287.6" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="96.9" y1="287.6" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="96.9" y1="287.6" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="96.9" y1="287.6" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="96.9" y1="287.6" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="78.3" y1="267.7" x2="65.8" y2="243.5" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="78.3" y1="267.7" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="78.3" y1="267.7" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="78.3" y1="267.7" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="78.3" y1="267.7" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="78.3" y1="267.7" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="78.3" y1="267.7" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="65.8" y1="243.5" x2="60.2" y2="216.8" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="65.8" y1="243.5" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="65.8" y1="243.5" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="65.8" y1="243.5" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="65.8" y1="243.5" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="65.8" y1="243.5" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="60.2" y1="216.8" x2="62.1" y2="189.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="60.2" y1="216.8" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="60.2" y1="216.8" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="60.2" y1="216.8" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="60.2" y1="216.8" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="62.1" y1="189.7" x2="71.2" y2="164.0" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="62.1" y1="189.7" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="62.1" y1="189.7" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="62.1" y1="189.7" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="71.2" y1="164.0" x2="86.9" y2="141.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="71.2" y1="164.0" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="71.2" y1="164.0" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="86.9" y1="141.7" x2="108.0" y2="124.6" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="86.9" y1="141.7" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><line x1="108.0" y1="124.6" x2="133.0" y2="113.7" stroke="#db2777" stroke-width="0.55" opacity="0.30"/><circle cx="160.0" cy="110.0" r="4.2" fill="#00274c"/><circle cx="187.0" cy="113.7" r="4.2" fill="#00274c"/><circle cx="212.0" cy="124.6" r="4.2" fill="#00274c"/><circle cx="233.1" cy="141.7" r="4.2" fill="#00274c"/><circle cx="248.8" cy="164.0" r="4.2" fill="#00274c"/><circle cx="257.9" cy="189.7" r="4.2" fill="#00274c"/><circle cx="259.8" cy="216.8" r="4.2" fill="#00274c"/><circle cx="254.2" cy="243.5" r="4.2" fill="#00274c"/><circle cx="241.7" cy="267.7" r="4.2" fill="#00274c"/><circle cx="223.1" cy="287.6" r="4.2" fill="#00274c"/><circle cx="199.8" cy="301.7" r="4.2" fill="#00274c"/><circle cx="173.6" cy="309.1" r="4.2" fill="#00274c"/><circle cx="146.4" cy="309.1" r="4.2" fill="#00274c"/><circle cx="120.2" cy="301.7" r="4.2" fill="#00274c"/><circle cx="96.9" cy="287.6" r="4.2" fill="#00274c"/><circle cx="78.3" cy="267.7" r="4.2" fill="#00274c"/><circle cx="65.8" cy="243.5" r="4.2" fill="#00274c"/><circle cx="60.2" cy="216.8" r="4.2" fill="#00274c"/><circle cx="62.1" cy="189.7" r="4.2" fill="#00274c"/><circle cx="71.2" cy="164.0" r="4.2" fill="#00274c"/><circle cx="86.9" cy="141.7" r="4.2" fill="#00274c"/><circle cx="108.0" cy="124.6" r="4.2" fill="#00274c"/><circle cx="133.0" cy="113.7" r="4.2" fill="#00274c"/><text x="160.0" y="56.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" font-style="normal" fill="#00274c">23 people</text><text x="160.0" y="352.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="600" font-style="normal" fill="#db2777">253 pairs to check</text><text x="160.0" y="376.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">C(23,2) = 23 × 22 / 2</text><line x1="424" y1="340.0" x2="720" y2="340.0" stroke="#eef1f5" stroke-width="1"/><text x="414.0" y="345.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">0%</text><line x1="424" y1="275.5" x2="720" y2="275.5" stroke="#eef1f5" stroke-width="1"/><text x="414.0" y="280.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">25%</text><line x1="424" y1="211.0" x2="720" y2="211.0" stroke="#eef1f5" stroke-width="1"/><text x="414.0" y="216.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">50%</text><line x1="424" y1="146.5" x2="720" y2="146.5" stroke="#eef1f5" stroke-width="1"/><text x="414.0" y="151.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">75%</text><line x1="424" y1="82.0" x2="720" y2="82.0" stroke="#eef1f5" stroke-width="1"/><text x="414.0" y="87.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#77879a">100%</text><line x1="424" y1="340" x2="728" y2="340" stroke="#00274c" stroke-width="1.6"/><line x1="424" y1="62.0" x2="424" y2="340" stroke="#00274c" stroke-width="1.6"/><polyline points="428.9,340.0 433.9,339.3 438.8,337.9 443.7,335.8 448.7,333.0 453.6,329.6 458.5,325.5 463.5,320.8 468.4,315.6 473.3,309.8 478.3,303.6 483.2,296.9 488.1,289.8 493.1,282.4 498.0,274.8 502.9,266.8 507.9,258.7 512.8,250.5 517.7,242.2 522.7,233.8 527.6,225.5 532.5,217.3 537.5,209.1 542.4,201.1 547.3,193.3 552.3,185.7 557.2,178.3 562.1,171.1 567.1,164.3 572.0,157.8 576.9,151.5 581.9,145.6 586.8,140.1 591.7,134.8 596.7,129.9 601.6,125.3 606.5,121.0 611.5,117.1 616.4,113.4 621.3,110.1 626.3,107.0 631.2,104.2 636.1,101.6 641.1,99.3 646.0,97.2 650.9,95.4 655.9,93.7 660.8,92.2 665.7,90.8 670.7,89.6 675.6,88.6 680.5,87.7 685.5,86.9 690.4,86.2 695.3,85.5 700.3,85.0 705.2,84.5 710.1,84.2 715.1,83.8 720.0,83.5" fill="none" stroke="#e85d04" stroke-width="2.8"/><line x1="537.5" y1="209.2" x2="537.5" y2="340" stroke="#db2777" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="537.5" cy="209.1" r="5" fill="#db2777"/><circle cx="705.2" cy="84.5" r="5" fill="#0d9488"/><text x="516.7" y="154.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#db2777">23 people: 50.7%</text><text x="699.2" y="114.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#0d9488">57: 99%</text><text x="720.0" y="366.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#4b5d6e">people</text><text x="420.0" y="48.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#4b5d6e">chance of a shared birthday</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 8. Twenty-three people, 253 pairs.</strong> Left: every pair among 23 people, drawn as a
+          chord — there are <span class="math">C(23,2) = 253</span> of them. Right: the probability that some pair
+          shares a birthday, as the room fills. It passes 50% at 23 people and 99% at 57.
+        </figcaption>
+      </figure>
+
+      <p><strong>The count that matters is pairs, not people.</strong> A shared birthday is a property of a pair, so
+        the question is how many pairs are on the table:</p>
+      <span class="math-block">
+        C(23,2) = <span class="frac"><span class="num">23 · 22</span><span class="den">2</span></span> = 253 pairs.
+      </span>
+      <p>
+        Each pair matches with probability <span class="math">1/365</span>, so the expected number of matching pairs
+        is <span class="math">253/365 ≈ 0.69</span> — right around the value where matches stop being rare. The exact
+        calculation multiplies the chance that each new person misses all the birthdays already present:
+      </p>
+      <span class="math-block">
+        P(no shared birthday) = <span class="frac"><span class="num">365</span><span class="den">365</span></span> ·
+        <span class="frac"><span class="num">364</span><span class="den">365</span></span> · ⋯ ·
+        <span class="frac"><span class="num">343</span><span class="den">365</span></span> ≈ 0.4927,
+      </span>
+      <p>
+        so <span class="math">P(shared) ≈ 1 − 0.4927 = 50.7%</span>. Approximating the product by
+        <span class="math">e<sup>−253/365</sup></span> gives 50.0%, which is close enough to see the machine at work.
+      </p>
+
+      <div class="stat-row">
+        <div class="stat"><b>23</b><span>people for a 50.7% chance</span></div>
+        <div class="stat"><b>57</b><span>people for a 99% chance</span></div>
+        <div class="stat"><b>253</b><span>pairs among just 23 people</span></div>
+      </div>
+
+      <p><strong>The resolution: it is not a paradox, it is a counting error.</strong> We compare 23 people with 365
+        days and feel safe. The right comparison is 253 pairs with 365 days, and 253 is a large fraction of 365. The
+        number of pairs grows like the square of the number of people, which is why the probability climbs so much
+        faster than intuition allows.
+      </p>
+      <p>
+        One honest caveat: a different question has a very different answer. The chance that someone in the room
+        shares <em>your</em> birthday is <span class="math">1 − (364/365)<sup>22</sup> ≈ 5.9%</span>. Same room, same
+        people — but only 22 comparisons instead of 253.
+      </p>
+    </section>
+
+    <!-- ---------------------------------------------------------- 7 MONTY -->
+    <section id="monty">
+      <h2>7 · Monty Hall — the door you did not pick</h2>
+      <p class="lead">
+        Three doors, one car, two goats. You pick a door. The host, who knows where the car is, opens one of the two
+        doors you did not pick and shows you a goat. Then he offers you a choice: keep your door, or switch to the
+        only other closed door. Should you switch?
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 420" role="img" aria-label="Three doors. You picked door 1, the host opened door 3 to show a goat, and the car is behind door 2. Bars at the bottom show the chance of winning: one third if you stay, two thirds if you switch." xmlns="http://www.w3.org/2000/svg"><text x="380.0" y="36.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" font-style="normal" fill="#00274c">one car, two goats, three doors</text><rect x="70" y="62" width="150" height="188" rx="6" fill="#fff8ef" stroke="#00274c" stroke-width="3"/><rect x="84" y="76" width="122" height="160" rx="3" fill="none" stroke="#f3ddc2" stroke-width="2"/><text x="100.0" y="106.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" font-style="normal" fill="#00274c">1</text><circle cx="202" cy="184" r="4.4" fill="#00274c"/><rect x="300" y="62" width="150" height="188" rx="6" fill="#fff8ef" stroke="#00274c" stroke-width="3"/><rect x="314" y="76" width="122" height="160" rx="3" fill="none" stroke="#f3ddc2" stroke-width="2"/><text x="330.0" y="106.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" font-style="normal" fill="#00274c">2</text><circle cx="432" cy="184" r="4.4" fill="#00274c"/><rect x="530" y="62" width="150" height="188" rx="6" fill="#fff8ef" stroke="#00274c" stroke-width="3"/><rect x="544" y="76" width="122" height="160" rx="3" fill="none" stroke="#f3ddc2" stroke-width="2"/><text x="560.0" y="106.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" font-style="normal" fill="#00274c">3</text><circle cx="662" cy="184" r="4.4" fill="#00274c"/><g><rect x="318" y="146" width="114" height="38" rx="9" fill="#0d9488"/><rect x="334" y="130" width="66" height="24" rx="7" fill="#0d9488"/><circle cx="338" cy="188" r="9" fill="#00274c"/><circle cx="412" cy="188" r="9" fill="#00274c"/></g><g><ellipse cx="600" cy="166" rx="28" ry="18" fill="#ded7c8"/><circle cx="628" cy="146" r="12" fill="#ded7c8"/><path d="M622 135 q -8 -12 -1 -16 q 5 7 3 15" fill="#a89f8c"/><path d="M632 134 q 8 -12 1 -16 q -5 7 -3 15" fill="#a89f8c"/><circle cx="633" cy="146" r="1.8" fill="#5b5346"/><line x1="592" y1="182" x2="588" y2="200" stroke="#a89f8c" stroke-width="4"/><line x1="610" y1="182" x2="614" y2="200" stroke="#a89f8c" stroke-width="4"/></g><text x="598.0" y="224.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#7a6f5c">goat</text><text x="375.0" y="224.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" font-style="normal" fill="#0d9488">car</text><text x="145.0" y="286.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" font-style="normal" fill="#00274c">you pick door 1</text><text x="145.0" y="310.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#4b5d6e">chance the car is here: 1/3</text><text x="605.0" y="286.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" font-style="normal" fill="#db2777">host opens door 3</text><text x="605.0" y="310.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#4b5d6e">he always shows a goat</text><text x="375.0" y="286.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" font-style="normal" fill="#0d9488">switch to door 2</text><text x="375.0" y="310.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#4b5d6e">chance the car is here: 2/3</text><text x="60.0" y="342.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">win if you stay</text><rect x="60" y="352" width="300" height="22" rx="4" fill="#f3f4f6"/><rect x="60" y="352" width="100" height="22" rx="4" fill="#e85d04"/><text x="172.0" y="369.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#e85d04">1/3</text><text x="400.0" y="342.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">win if you switch</text><rect x="400" y="352" width="300" height="22" rx="4" fill="#f3f4f6"/><rect x="400" y="352" width="200" height="22" rx="4" fill="#0d9488"/><text x="612.0" y="369.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#0d9488">2/3</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 9. The doors.</strong> You pick door 1. The host opens door 3 to show a goat, so the car is
+          either behind door 1 (where you started) or door 2 (the door nobody has touched). Staying wins one time in
+          three; switching wins two times in three.
+        </figcaption>
+      </figure>
+
+      <p>
+        Yes — and the switch doubles your chance, from 1/3 to 2/3. The reason is that the host's action is not
+        random. He cannot open your door, and he cannot open the door with the car. So:
+      </p>
+      <ol class="steps">
+        <li>
+          <strong>Your first pick is right with probability 1/3.</strong> Then the two other doors hold two goats,
+          the host can open either one, and switching loses.
+        </li>
+        <li>
+          <strong>Your first pick is wrong with probability 2/3.</strong> Then one of the other doors has the car and
+          the other has a goat — and the host has no choice at all. He must open the goat door, which leaves the car
+          behind the door he did not open.
+        </li>
+        <li>
+          <strong>So switching wins exactly when your first pick was wrong</strong> — which happens 2/3 of the time.
+        </li>
+      </ol>
+      <p>
+        The tempting answer, "two doors left, so 1/2 each," ignores what the host knows. His choice of which door to
+        open is a signal: it was constrained by where the car is not. Your original door was protected from that
+        information, so it keeps its 1/3; the whole remaining 2/3 gets pushed onto the one door he left closed.
+      </p>
+      <p>
+        You can check it by playing: in 300,000 simulated games, staying won 33.4% of the time and switching 66.7%.
+        (The simulation is in the notes for this page.)
+      </p>
+
+      <div class="note">
+        <b>The assumption really matters.</b> The 2/3 answer depends on the rules: the host knows where the car is,
+        always opens a goat door, and always offers the switch. If instead he opens a door at random and happens to
+        reveal a goat, the odds become 1/2 each. Same picture, different protocol, different answer — a good reminder
+        to state the rules before arguing about the probability.
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- 8 SIMPSON -->
+    <section id="simpson">
+      <h2>8 · Simpson's Paradox — when every group disagrees with the total</h2>
+      <p class="lead">
+        Here is a real table from a 1986 study of kidney-stone treatment. Two procedures: open surgery (A) and a
+        newer, less invasive one (B). For small stones A succeeds more often. For large stones A succeeds more often.
+        Put all the patients together, and B wins.
+      </p>
+
+      <table class="data-table">
+        <caption>Success rates, by stone size. Figures as reported by Charig, Webb and Payne (1986).</caption>
+        <thead>
+          <tr>
+            <th scope="col">Group</th>
+            <th scope="col">A — open surgery</th>
+            <th scope="col">B — newer procedure</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Small stones</th>
+            <td>81/87 · 93.1%</td>
+            <td>234/270 · 86.7%</td>
+          </tr>
+          <tr>
+            <th scope="row">Large stones</th>
+            <td>192/263 · 73.0%</td>
+            <td>55/80 · 68.8%</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">All patients</th>
+            <td class="lose">273/350 · 78.0%</td>
+            <td class="win">289/350 · 82.6%</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <figure class="figure">
+        <svg viewBox="0 0 760 440" role="img" aria-label="Bar chart in three groups. For small kidney stones open surgery succeeds 93.1 percent of the time and the newer procedure 86.7 percent; for large stones 73.0 percent against 68.8 percent. Over all patients open surgery is 78.0 percent and the newer procedure 82.6 percent, so the newer procedure wins although it loses in both groups." xmlns="http://www.w3.org/2000/svg"><text x="380.0" y="38.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" font-style="normal" fill="#00274c">Success rate: open surgery (A) vs the newer procedure (B)</text><rect x="92" y="119.8" width="58" height="186.2" rx="4" fill="#00274c"/><text x="121.0" y="110.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#00274c">93.1%</text><text x="121.0" y="326.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#4b5d6e">81/87</text><rect x="166" y="132.7" width="58" height="173.3" rx="4" fill="#e85d04"/><text x="195.0" y="123.7" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#e85d04">86.7%</text><text x="195.0" y="326.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#4b5d6e">234/270</text><text x="154.0" y="352.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" font-style="normal" fill="#00274c">small stones</text><line x1="54" y1="306" x2="254" y2="306" stroke="#e7e2d7" stroke-width="1.4"/><rect x="324" y="160.0" width="58" height="146.0" rx="4" fill="#00274c"/><text x="353.0" y="151.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#00274c">73.0%</text><text x="353.0" y="326.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#4b5d6e">192/263</text><rect x="398" y="168.5" width="58" height="137.5" rx="4" fill="#e85d04"/><text x="427.0" y="159.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#e85d04">68.8%</text><text x="427.0" y="326.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#4b5d6e">55/80</text><text x="386.0" y="352.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" font-style="normal" fill="#00274c">large stones</text><line x1="286" y1="306" x2="486" y2="306" stroke="#e7e2d7" stroke-width="1.4"/><rect x="556" y="150.0" width="58" height="156.0" rx="4" fill="#00274c"/><text x="585.0" y="141.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#00274c">78.0%</text><text x="585.0" y="326.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#4b5d6e">273/350</text><rect x="630" y="140.9" width="58" height="165.1" rx="4" fill="#e85d04"/><text x="659.0" y="131.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" font-style="normal" fill="#e85d04">82.6%</text><text x="659.0" y="326.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#4b5d6e">289/350</text><text x="618.0" y="352.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" font-style="normal" fill="#00274c">all patients</text><line x1="518" y1="306" x2="718" y2="306" stroke="#e7e2d7" stroke-width="1.4"/><rect x="524" y="48" width="182" height="52" rx="10" fill="#fff5f9" stroke="#db2777" stroke-width="2" stroke-dasharray="6 5"/><text x="615.0" y="70.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#db2777">the reversal</text><text x="615.0" y="90.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="400" font-style="normal" fill="#db2777">B leads overall</text><rect x="70" y="366" width="16" height="16" rx="3" fill="#00274c"/><text x="94.0" y="379.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">A — open surgery</text><rect x="240" y="366" width="16" height="16" rx="3" fill="#e85d04"/><text x="264.0" y="379.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400" font-style="normal" fill="#4b5d6e">B — newer procedure</text><text x="70.0" y="412.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#4b5d6e">who got which stones:</text><rect x="252" y="400" width="170" height="14" fill="#00274c" opacity="0.3"/><rect x="252" y="400" width="43" height="14" fill="#00274c"/><text x="432.0" y="412.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#4b5d6e">A: 25% small / 75% large</text><rect x="252" y="422" width="170" height="14" fill="#e85d04" opacity="0.3"/><rect x="252" y="422" width="131" height="14" fill="#e85d04"/><text x="432.0" y="434.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400" font-style="normal" fill="#4b5d6e">B: 77% small / 23% large</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 10. Two groups, one reversal.</strong> A is ahead in both rows of the table, but loses the
+          total. The reason is at the bottom: three quarters of A's patients had large stones, the hard cases, while
+          more than three quarters of B's had small ones, the easy cases. The total is an average of two mixtures with
+          very different recipes.
+        </figcaption>
+      </figure>
+
+      <p><strong>The resolution: an overall rate is a weighted average, and the weights are part of the answer.</strong>
+        Writing the sizes out, the totals are just the group rates blended by who was in each group:</p>
+      <span class="math-block">
+        A: 0.931 · <span class="frac"><span class="num">87</span><span class="den">350</span></span>
+        + 0.730 · <span class="frac"><span class="num">263</span><span class="den">350</span></span> = 0.780
+        &nbsp;&nbsp;&nbsp;
+        B: 0.867 · <span class="frac"><span class="num">270</span><span class="den">350</span></span>
+        + 0.688 · <span class="frac"><span class="num">80</span><span class="den">350</span></span> = 0.826.
+      </span>
+      <p>
+        The numbers are all correct. What fails is the comparison: treatment B was chosen mostly for the easy cases,
+        so its blended rate is dominated by its strong group, while A carried the hard cases. Stone size is a
+        <em>confounding variable</em> — it influences both which treatment was used and how likely success was, and
+        mixing groups that differ in it produces a comparison of the patients rather than of the treatments.
+      </p>
+      <p>
+        The cure is not arithmetic but design: compare like with like. Split by stone size and compare within the
+        groups (A wins both), or randomise the treatment so that the mix is the same on both sides. This is precisely
+        why randomised controlled trials exist, and why "the overall rate went up" is never the end of a medical
+        argument. The effect is old and general — it appears in admissions data, in batting averages, in wage
+        statistics — and it is not a trick. It is arithmetic telling us that an average can hide the structure it is
+        averaging over.
+      </p>
+    </section>
+
+    <!-- ---------------------------------------------------------- CLOSING -->
+    <section id="closing">
+      <h2>What the Eight Have in Common</h2>
+      <p class="lead">
+        Every one of these puzzles is settled by naming a single hidden assumption: that π of paint is enough to coat
+        a surface; that a shape that looks like a triangle is one; that an infinite sum may be reordered; that a
+        sequence of paths converging as sets converges in length; that "full" means "no room"; that 23 is small next
+        to 365; that a choice between two doors is a coin flip; that an average can be compared without asking who
+        was averaged.
+      </p>
+      <p>
+        That is what a paradox is for. It does not break mathematics; it shows you where your picture of mathematics
+        was drawn too quickly. The 矛盾 of the spear and the shield has the same lesson as the missing square: the
+        two claims were each fine on their own, and the contradiction was in the seam between them.
+      </p>
+      <div class="contact-row">
+        <span class="contact-title">Related</span>
+        <a href="research.html">My research in graph theory</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="resources.html#proofs">Five classic proofs</a>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- REFERENCES -->
+    <section id="references">
+      <h2>Sources</h2>
+      <p class="lead">Sections 1 to 4 follow my 2018 capstone paper and the works it cites; sections 5 to 8 are
+        standard results, with the sources I checked while writing.</p>
+      <ol class="ref-list">
+        <li data-n="[1]">
+          Jeong, I. <em>Paradox.</em> Final paper, MATH 4900, California State University, Los Angeles, March 2018
+          (supervisor: Prof. Anthony Shaheen). The source of sections 1 to 4.
+        </li>
+        <li data-n="[2]">
+          Bunch, B. <em>Mathematical Fallacies and Paradoxes.</em> Dover, 1982.
+        </li>
+        <li data-n="[3]">
+          Kasner, E. and Newman, J. R. “Paradox Lost and Paradox Regained,” in <em>Mathematics and the Imagination.</em>
+          Tempus Books, 1989, pp. 193–222.
+        </li>
+        <li data-n="[4]">
+          Erickson, G. W. and Fossa, J. A. <em>Dictionary of Paradox.</em> University Press of America, 1998.
+        </li>
+        <li data-n="[5]">
+          Torricelli's trumpet: the finite-volume, infinite-area solid of revolution of
+          <span class="math">y = 1/x</span>, studied by Evangelista Torricelli in the 1640s.
+        </li>
+        <li data-n="[6]">
+          Cassini's identity <span class="math">F<sub>n</sub>² − F<sub>n+1</sub>F<sub>n−1</sub> = (−1)<sup>n−1</sup></span>
+          and Curry's 1953 dissection of the 13 × 5 triangle.
+        </li>
+        <li data-n="[7]">
+          Riemann's rearrangement theorem (1854; published 1867), and Dirichlet's theorem that absolutely convergent
+          series may be reordered freely.
+        </li>
+        <li data-n="[8]">
+          Hilbert's hotel: the analogy David Hilbert used in his 1924–25 lectures on the infinite.
+        </li>
+        <li data-n="[9]">
+          The birthday problem, in Mosteller, F. <em>Fifty Challenging Problems in Probability.</em> Addison-Wesley,
+          1965.
+        </li>
+        <li data-n="[10]">
+          Monty Hall: Selvin, S. “A problem in probability,” <em>The American Statistician</em> 29(1), 1975; and
+          vos Savant, M. “Ask Marilyn,” <em>Parade</em>, 1990.
+        </li>
+        <li data-n="[11]">
+          Simpson's paradox: Charig, C. R., Webb, D. R. and Payne, S. R. “Comparison of treatment of renal calculi by
+          open surgery, percutaneous nephrolithotomy, and extracorporeal shock-wave lithotripsy,”
+          <em>British Medical Journal</em> 292 (1986), 879–882. The table in section 8 is from this paper.
+        </li>
+      </ol>
+      <p class="lead" style="margin-top:1.2rem;font-size:0.88rem;">
+        All arithmetic on this page — the integrals, the areas, the series, the probabilities, the simulation and the
+        table — was recomputed while the page was written.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <nav class="foot-nav" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="resources.html">Resources</a>
+      <a href="abacus.html">Abacus</a>
+      <a href="paradoxes.html">Paradoxes</a>
+      <a href="about.html">About</a>
+    </nav>
+    <p class="copy">&copy; 2026 Ilnam Jeong · Department of Mathematics, California State University, Fullerton</p>
+  </footer>
+
+  <!-- GoatCounter analytics (privacy-friendly, no cookies) -->
+  <script data-goatcounter="https://ilnamjeong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+</body>
+</html>
