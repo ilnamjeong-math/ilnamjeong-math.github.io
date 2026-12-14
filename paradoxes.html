@@ -153,6 +153,8 @@
     .ref-list em { color: var(--navy); }
 
     @media (max-width: 720px) {
+      .math-block { font-size: 0.84rem; line-height: 1.95; }
+      .math { font-size: 0.98rem; }
       .stat-row { grid-template-columns: 1fr; }
       .part { gap: 0.5rem; }
       .part h2 { font-size: 1.3rem; }
@@ -285,7 +287,8 @@
       <p><strong>The volume is finite.</strong> Slicing the horn into thin discs and adding them up:</p>
       <span class="math-block">
         V = π ∫<sub>1</sub><sup>∞</sup> <span class="frac"><span class="num">1</span><span class="den">x²</span></span> dx
-        = π [ −1/x ]<sub>1</sub><sup>∞</sup> = π ( 0 + 1 ) = π ≈ 3.14.
+        = π [ −1/x ]<sub>1</sub><sup>∞</sup><br />
+        = π ( 0 + 1 ) = π ≈ 3.14.
       </span>
       <p>
         One π of paint would fill the horn exactly. The shell method gives the same π, which is a good sign: slicing
@@ -297,14 +300,20 @@
       <p><strong>The surface area is infinite.</strong> The area of the surface of revolution is</p>
       <span class="math-block">
         A = 2π ∫<sub>1</sub><sup>∞</sup> <span class="frac"><span class="num">1</span><span class="den">x</span></span>
-        √(1 + 1/x⁴) dx &nbsp;&gt;&nbsp;
-        2π ∫<sub>1</sub><sup>∞</sup> <span class="frac"><span class="num">1</span><span class="den">x</span></span> dx
-        = 2π · ∞.
+        √(1 + 1/x⁴) dx.
       </span>
       <p>
-        The inequality is the whole story: <span class="math">√(1 + 1/x⁴) &gt; 1</span> always, so the integrand is
-        bigger than <span class="math">1/x</span>, and <span class="math">∫ dx/x</span> is the logarithm, which grows
-        without bound. The surface cannot be covered with any finite amount of paint.
+        The inequality is the whole story. Since <span class="math">√(1 + 1/x⁴) &gt; 1</span> everywhere, the
+        integrand is bigger than <span class="math">1/x</span>, so for any upper limit
+        <span class="math">b</span>:
+      </p>
+      <span class="math-block">
+        A &gt; 2π ∫<sub>1</sub><sup>b</sup>
+        <span class="frac"><span class="num">1</span><span class="den">x</span></span> dx = 2π ln b,
+      </span>
+      <p>
+        and <span class="math">ln b</span> grows without bound as <span class="math">b → ∞</span>. The surface cannot
+        be covered with any finite amount of paint.
       </p>
 
       <div class="claim-box">
@@ -383,7 +392,8 @@
         them. The eye completes the near-straight edge into a perfect hypotenuse, and the 0.077-of-a-cell sag that
         follows is invisible at that scale. Cross-multiplying makes the mismatch exact:</p>
       <span class="math-block">
-        2·13 = 26 ≠ 25 = 5·5 &nbsp;&nbsp;&nbsp;and&nbsp;&nbsp;&nbsp; 5·8 = 40 ≠ 39 = 13·3.
+        2·13 = 26 ≠ 25 = 5·5<br />
+        and&nbsp;&nbsp; 5·8 = 40 ≠ 39 = 13·3.
       </span>
       <p>
         In other words <span class="math">2/5 &gt; 5/13 &gt; 3/8</span>, and that sandwich is what the puzzle is
@@ -426,7 +436,7 @@
       <span class="math-block">
         <span class="frac"><span class="num">1</span><span class="den">2k−1</span></span> −
         <span class="frac"><span class="num">1</span><span class="den">4k−2</span></span> −
-        <span class="frac"><span class="num">1</span><span class="den">4k</span></span>
+        <span class="frac"><span class="num">1</span><span class="den">4k</span></span><br />
         = ½ ( <span class="frac"><span class="num">1</span><span class="den">2k−1</span></span> −
         <span class="frac"><span class="num">1</span><span class="den">2k</span></span> ).
       </span>
@@ -627,7 +637,8 @@
         calculation multiplies the chance that each new person misses all the birthdays already present:
       </p>
       <span class="math-block">
-        P(no shared birthday) = <span class="frac"><span class="num">365</span><span class="den">365</span></span> ·
+        P(no shared birthday) =<br />
+        <span class="frac"><span class="num">365</span><span class="den">365</span></span> ·
         <span class="frac"><span class="num">364</span><span class="den">365</span></span> · ⋯ ·
         <span class="frac"><span class="num">343</span><span class="den">365</span></span> ≈ 0.4927,
       </span>
@@ -761,8 +772,7 @@
         Writing the sizes out, the totals are just the group rates blended by who was in each group:</p>
       <span class="math-block">
         A: 0.931 · <span class="frac"><span class="num">87</span><span class="den">350</span></span>
-        + 0.730 · <span class="frac"><span class="num">263</span><span class="den">350</span></span> = 0.780
-        &nbsp;&nbsp;&nbsp;
+        + 0.730 · <span class="frac"><span class="num">263</span><span class="den">350</span></span> = 0.780<br />
         B: 0.867 · <span class="frac"><span class="num">270</span><span class="den">350</span></span>
         + 0.688 · <span class="frac"><span class="num">80</span><span class="den">350</span></span> = 0.826.
       </span>
