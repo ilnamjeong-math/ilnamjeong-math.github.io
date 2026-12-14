@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Research | Ilnam Jeong — Graph Theory</title>
-  <meta name="description" content="Research by Ilnam Jeong on firecracker trees and extension firecracker trees in graph theory — the non-LBT property, 2019 Cal State LA Outstanding Presentation Award, 2019 MAA SoCal–Nevada talk, and 2020 NASA DIRECT-STEM research." />
+  <meta name="description" content="Research by Ilnam Jeong on firecracker trees and extension firecracker trees in graph theory: definitions, radio labelings and the radio number, the known formula for F(n,k), and the extended family Fₘ(n,k) — from the 2019 Cal State LA Outstanding Presentation Award and the 2019 MAA SoCal–Nevada talk." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -30,11 +30,14 @@
       <a class="back-link" href="index.html">← Back to home</a>
       <span class="eyebrow">Research · Graph Theory</span>
       <h1>Firecracker Trees &amp; Their Extensions</h1>
-      <p class="page-sub">Structural and labeling properties of firecracker trees, and the non-LBT property of their extensions.</p>
+      <p class="page-sub">From the definition of a firecracker tree, through radio labelings and the known radio number, to the family F<sub>m</sub>(n,k) I studied in 2019.</p>
       <div class="jump-chips" aria-label="On this page">
-        <a class="badge b-orange" href="#interests">Research interests</a>
-        <a class="badge b-teal" href="#figure">The figure</a>
-        <a class="badge b-violet" href="#honors">Honors</a>
+        <a class="badge b-teal" href="#definition">1 · Definition</a>
+        <a class="badge b-orange" href="#radio-labeling">2 · Radio labeling</a>
+        <a class="badge b-violet" href="#lower-bound">3 · Lower bound</a>
+        <a class="badge b-blue" href="#known-result">4 · Known result</a>
+        <a class="badge b-emerald" href="#new-result">5 · New result</a>
+        <a class="badge b-rose" href="#honors">Honors</a>
       </div>
     </div>
   </section>
@@ -43,10 +46,15 @@
     <section id="interests">
       <h2>Research Interests</h2>
       <p class="lead">
-        My work sits in graph theory, on the structure of <strong>firecracker trees</strong> and <strong>extension firecracker trees</strong>.
-        A firecracker tree is built from a spine path whose vertices are each joined to the center of a star; extending that family by
-        attaching further pendant vertices gives the extension firecracker trees. I study the structural and labeling properties of
-        these families, including investigating the non-LBT property of extended firecracker trees.
+        My work sits in graph theory, on the structure of <strong>firecracker trees</strong> and of the family obtained by
+        extending them. A firecracker tree is a path with a star hanging from every vertex of the path; the extensions I studied
+        attach several stars at each vertex of the path. The invariant I work with is the <strong>radio number</strong>, which
+        measures how few consecutive integers can be assigned to the vertices of such a tree so that vertices close together in
+        the tree receive integers far apart.
+      </p>
+      <p class="lead">
+        The sections below give the objects, the invariant, the known result from the literature, and the result on the extended
+        family that I presented in 2019, with the arithmetic carried out for small trees so that everything can be checked by hand.
       </p>
       <p class="lead">
         I am glad to talk about this work with students and colleagues, and I welcome future research collaborations in graph theory.
@@ -59,111 +67,613 @@
       </div>
     </section>
 
-    <section id="figure">
-      <h2>The Figure</h2>
-      <div class="card emphasis">
-        <div class="meta">Featured Research Focus · Graph Theory</div>
-        <h3>Firecrackers &amp; Extension Firecracker Trees</h3>
-        <p style="margin-bottom: 0.65rem;">
-          The diagram below shows the firecracker tree F<sub>4,5</sub>: a spine path P<sub>4</sub> on four vertices, each one joined to
-          the center of a five-leaf star K<sub>1,5</sub> — 28 vertices and 27 edges in all.
+    <!-- ============================================================ 1. DEFINITION -->
+    <section id="definition">
+      <h2>1 · What Is a Firecracker Tree?</h2>
+      <p class="lead">
+        A firecracker tree is a path with a star hanging from every vertex of the path. The path is called the
+        <em>spine</em>, and the name comes from the object it is shaped like: a string of firecrackers is one string with a
+        bundle of small crackers tied along it, each cracker bursting outward in a few sparks. Replace the string by a path
+        and each cracker by a star, and that is the tree.
+      </p>
+
+      <div class="def-box">
+        <span class="label-mini">Definition · the firecracker tree</span>
+        <p>
+          Let <span class="math">n ≥ 1</span> and <span class="math">k ≥ 2</span>. Take <span class="math">n</span> copies of the
+          star <span class="math">K<sub>1,k−1</sub></span> (one center joined to <span class="math">k − 1</span> leaves) and
+          identify one leaf of each copy with a different vertex of the path <span class="math">P<sub>n</sub></span>. The tree
+          that results is <span class="math">F(n,k)</span>.
         </p>
         <p>
-          This work earned the <strong>Outstanding Presentation Award</strong> at the 2019 Cal State LA Annual Research Symposium
-          (Physical &amp; Mathematical Sciences) and was presented at the 2019 MAA Southern California–Nevada Spring Meeting, followed
-          by continued research as a 2020 NASA DIRECT-STEM Research Student.
+          The family goes back to Chen, Lü and Yeh [3], who described a firecracker as a path together with a collection of
+          stars, where each vertex of the path is joined to the center of exactly one star. That is the same tree: the path
+          vertex plays the part of a leaf of its star, and the edge from a spine vertex to its star center <em>is</em> a leaf
+          edge of that star, not a spine edge.
         </p>
+      </div>
 
-        <figure class="figure">
-          <svg viewBox="0 0 880 300" role="img" aria-labelledby="fcTitle fcDesc" xmlns="http://www.w3.org/2000/svg">
-            <title id="fcTitle">Firecracker tree F(4,5): a spine path on four vertices, each vertex joined to the center of a five-leaf star</title>
-            <desc id="fcDesc">Four navy spine vertices v1 through v4 lie in a horizontal path. Below each spine vertex, a short edge leads to an orange star center c1 through c4. Each star center has five short edges fanning out to five white leaf vertices. The tree has 28 vertices and 27 edges.</desc>
+      <div class="def-box">
+        <span class="label-mini">The parts, and what I call them</span>
+        <p>
+          <strong>Spine.</strong> The path <span class="math">P<sub>n</sub></span>, with vertices
+          <span class="math">v<sub>1</sub>, …, v<sub>n</sub></span>.<br />
+          <strong>Star centers.</strong> The center <span class="math">c<sub>i</sub></span> of the star attached at
+          <span class="math">v<sub>i</sub></span>. Each center has degree <span class="math">k − 1</span>: one spine vertex and
+          <span class="math">k − 2</span> pendant vertices.<br />
+          <strong>Leaves, or sparks.</strong> The <span class="math">k − 2</span> pendant vertices at each center — the sparks
+          flying off a cracker. One of the <span class="math">k − 1</span> leaves of the star is the spine vertex itself.
+        </p>
+      </div>
 
-            <!-- spine edges -->
-            <g stroke="#00274c" stroke-width="2.6" stroke-linecap="round">
-              <line x1="130" y1="56" x2="340" y2="56" />
-              <line x1="340" y1="56" x2="550" y2="56" />
-              <line x1="550" y1="56" x2="760" y2="56" />
-            </g>
+      <figure class="figure">
+        <svg viewBox="0 0 880 300" role="img" aria-labeledby="fcTitle fcDesc" xmlns="http://www.w3.org/2000/svg">
+          <title id="fcTitle">Firecracker tree F(4,7): a spine path on four vertices, each joined to the center of a star with six leaves</title>
+          <desc id="fcDesc">Four navy spine vertices v1 through v4 lie in a horizontal path. Below each spine vertex, a short orange edge leads to an orange star center c1 through c4. Each star center has five short edges fanning out to five white leaf vertices, and its sixth leaf is the spine vertex above it. The tree has 28 vertices and 27 edges.</desc>
 
-            <!-- spokes from spine vertices to star centers -->
-            <g stroke="#e17000" stroke-width="2.2" stroke-linecap="round">
-              <line x1="130" y1="56" x2="130" y2="150" />
-              <line x1="340" y1="56" x2="340" y2="150" />
-              <line x1="550" y1="56" x2="550" y2="150" />
-              <line x1="760" y1="56" x2="760" y2="150" />
-            </g>
+          <!-- spine edges -->
+          <g stroke="#00274c" stroke-width="2.6" stroke-linecap="round">
+            <line x1="130" y1="56" x2="340" y2="56" />
+            <line x1="340" y1="56" x2="550" y2="56" />
+            <line x1="550" y1="56" x2="760" y2="56" />
+          </g>
 
-            <!-- star 1 leaves -->
-            <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
-              <line x1="130" y1="150" x2="75.3" y2="179.1" /><line x1="130" y1="150" x2="98.1" y2="203.1" />
-              <line x1="130" y1="150" x2="130" y2="212" /><line x1="130" y1="150" x2="161.9" y2="203.1" />
-              <line x1="130" y1="150" x2="184.7" y2="179.1" />
-            </g>
-            <!-- star 2 leaves -->
-            <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
-              <line x1="340" y1="150" x2="285.3" y2="179.1" /><line x1="340" y1="150" x2="308.1" y2="203.1" />
-              <line x1="340" y1="150" x2="340" y2="212" /><line x1="340" y1="150" x2="371.9" y2="203.1" />
-              <line x1="340" y1="150" x2="394.7" y2="179.1" />
-            </g>
-            <!-- star 3 leaves -->
-            <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
-              <line x1="550" y1="150" x2="495.3" y2="179.1" /><line x1="550" y1="150" x2="518.1" y2="203.1" />
-              <line x1="550" y1="150" x2="550" y2="212" /><line x1="550" y1="150" x2="581.9" y2="203.1" />
-              <line x1="550" y1="150" x2="604.7" y2="179.1" />
-            </g>
-            <!-- star 4 leaves -->
-            <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
-              <line x1="760" y1="150" x2="705.3" y2="179.1" /><line x1="760" y1="150" x2="728.1" y2="203.1" />
-              <line x1="760" y1="150" x2="760" y2="212" /><line x1="760" y1="150" x2="791.9" y2="203.1" />
-              <line x1="760" y1="150" x2="814.7" y2="179.1" />
-            </g>
+          <!-- spokes from spine vertices to star centers -->
+          <g stroke="#e17000" stroke-width="2.2" stroke-linecap="round">
+            <line x1="130" y1="56" x2="130" y2="150" />
+            <line x1="340" y1="56" x2="340" y2="150" />
+            <line x1="550" y1="56" x2="550" y2="150" />
+            <line x1="760" y1="56" x2="760" y2="150" />
+          </g>
 
-            <!-- leaves -->
-            <g fill="#ffffff" stroke="#7f8ea3" stroke-width="1.6">
-              <circle cx="75.3" cy="179.1" r="5" /><circle cx="98.1" cy="203.1" r="5" /><circle cx="130" cy="212" r="5" /><circle cx="161.9" cy="203.1" r="5" /><circle cx="184.7" cy="179.1" r="5" />
-              <circle cx="285.3" cy="179.1" r="5" /><circle cx="308.1" cy="203.1" r="5" /><circle cx="340" cy="212" r="5" /><circle cx="371.9" cy="203.1" r="5" /><circle cx="394.7" cy="179.1" r="5" />
-              <circle cx="495.3" cy="179.1" r="5" /><circle cx="518.1" cy="203.1" r="5" /><circle cx="550" cy="212" r="5" /><circle cx="581.9" cy="203.1" r="5" /><circle cx="604.7" cy="179.1" r="5" />
-              <circle cx="705.3" cy="179.1" r="5" /><circle cx="728.1" cy="203.1" r="5" /><circle cx="760" cy="212" r="5" /><circle cx="791.9" cy="203.1" r="5" /><circle cx="814.7" cy="179.1" r="5" />
-            </g>
+          <!-- star 1 leaves -->
+          <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
+            <line x1="130" y1="150" x2="75.3" y2="179.1" /><line x1="130" y1="150" x2="98.1" y2="203.1" />
+            <line x1="130" y1="150" x2="130" y2="212" /><line x1="130" y1="150" x2="161.9" y2="203.1" />
+            <line x1="130" y1="150" x2="184.7" y2="179.1" />
+          </g>
+          <!-- star 2 leaves -->
+          <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
+            <line x1="340" y1="150" x2="285.3" y2="179.1" /><line x1="340" y1="150" x2="308.1" y2="203.1" />
+            <line x1="340" y1="150" x2="340" y2="212" /><line x1="340" y1="150" x2="371.9" y2="203.1" />
+            <line x1="340" y1="150" x2="394.7" y2="179.1" />
+          </g>
+          <!-- star 3 leaves -->
+          <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
+            <line x1="550" y1="150" x2="495.3" y2="179.1" /><line x1="550" y1="150" x2="518.1" y2="203.1" />
+            <line x1="550" y1="150" x2="550" y2="212" /><line x1="550" y1="150" x2="581.9" y2="203.1" />
+            <line x1="550" y1="150" x2="604.7" y2="179.1" />
+          </g>
+          <!-- star 4 leaves -->
+          <g stroke="#7f8ea3" stroke-width="1.8" stroke-linecap="round">
+            <line x1="760" y1="150" x2="705.3" y2="179.1" /><line x1="760" y1="150" x2="728.1" y2="203.1" />
+            <line x1="760" y1="150" x2="760" y2="212" /><line x1="760" y1="150" x2="791.9" y2="203.1" />
+            <line x1="760" y1="150" x2="814.7" y2="179.1" />
+          </g>
 
-            <!-- star centers -->
-            <g fill="#e17000" stroke="#ffffff" stroke-width="1.6">
-              <circle cx="130" cy="150" r="6.5" /><circle cx="340" cy="150" r="6.5" />
-              <circle cx="550" cy="150" r="6.5" /><circle cx="760" cy="150" r="6.5" />
-            </g>
+          <!-- leaves -->
+          <g fill="#ffffff" stroke="#7f8ea3" stroke-width="1.6">
+            <circle cx="75.3" cy="179.1" r="5" /><circle cx="98.1" cy="203.1" r="5" /><circle cx="130" cy="212" r="5" /><circle cx="161.9" cy="203.1" r="5" /><circle cx="184.7" cy="179.1" r="5" />
+            <circle cx="285.3" cy="179.1" r="5" /><circle cx="308.1" cy="203.1" r="5" /><circle cx="340" cy="212" r="5" /><circle cx="371.9" cy="203.1" r="5" /><circle cx="394.7" cy="179.1" r="5" />
+            <circle cx="495.3" cy="179.1" r="5" /><circle cx="518.1" cy="203.1" r="5" /><circle cx="550" cy="212" r="5" /><circle cx="581.9" cy="203.1" r="5" /><circle cx="604.7" cy="179.1" r="5" />
+            <circle cx="705.3" cy="179.1" r="5" /><circle cx="728.1" cy="203.1" r="5" /><circle cx="760" cy="212" r="5" /><circle cx="791.9" cy="203.1" r="5" /><circle cx="814.7" cy="179.1" r="5" />
+          </g>
 
-            <!-- spine vertices -->
-            <g fill="#00274c" stroke="#ffffff" stroke-width="1.8">
-              <circle cx="130" cy="56" r="7.5" /><circle cx="340" cy="56" r="7.5" />
-              <circle cx="550" cy="56" r="7.5" /><circle cx="760" cy="56" r="7.5" />
-            </g>
+          <!-- star centers -->
+          <g fill="#e17000" stroke="#ffffff" stroke-width="1.6">
+            <circle cx="130" cy="150" r="6.5" /><circle cx="340" cy="150" r="6.5" />
+            <circle cx="550" cy="150" r="6.5" /><circle cx="760" cy="150" r="6.5" />
+          </g>
 
-            <!-- labels -->
-            <g font-family="Inter, -apple-system, sans-serif" font-size="15" fill="#00274c" font-weight="600" text-anchor="middle">
-              <text x="130" y="38">v₁</text>
-              <text x="340" y="38">v₂</text>
-              <text x="550" y="38">v₃</text>
-              <text x="760" y="38">v₄</text>
-            </g>
-            <g font-family="Inter, -apple-system, sans-serif" font-size="14" fill="#b35a00" font-weight="600">
-              <text x="142" y="146">c₁</text>
-              <text x="352" y="146">c₂</text>
-              <text x="562" y="146">c₃</text>
-              <text x="772" y="146">c₄</text>
-            </g>
-            <text x="445" y="105" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#64748b" font-style="italic">spine  P₄</text>
-            <text x="445" y="252" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#64748b">each star K<tspan baseline-shift="sub" font-size="10">1,5</tspan> = one center + five leaves</text>
-            <text x="445" y="278" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#94a3b8">F<tspan baseline-shift="sub" font-size="10">4,5</tspan>  ·  28 vertices, 27 edges</text>
-          </svg>
-          <figcaption class="figcap">
-            <strong>Figure 1. A firecracker tree F<sub>4,5</sub>.</strong> Built on a spine path P₄, where each spine vertex is joined to the center of a star K<sub>1,5</sub>: 28 vertices and 27 edges. An <em>extension firecracker tree</em> is obtained by adding further pendant vertices to a firecracker; that extended family is where I studied the non-LBT property.
-          </figcaption>
-        </figure>
+          <!-- spine vertices -->
+          <g fill="#00274c" stroke="#ffffff" stroke-width="1.8">
+            <circle cx="130" cy="56" r="7.5" /><circle cx="340" cy="56" r="7.5" />
+            <circle cx="550" cy="56" r="7.5" /><circle cx="760" cy="56" r="7.5" />
+          </g>
 
+          <!-- labels -->
+          <g font-family="Inter, -apple-system, sans-serif" font-size="15" fill="#00274c" font-weight="600" text-anchor="middle">
+            <text x="130" y="38">v₁</text>
+            <text x="340" y="38">v₂</text>
+            <text x="550" y="38">v₃</text>
+            <text x="760" y="38">v₄</text>
+          </g>
+          <g font-family="Inter, -apple-system, sans-serif" font-size="14" fill="#b35a00" font-weight="600">
+            <text x="142" y="146">c₁</text>
+            <text x="352" y="146">c₂</text>
+            <text x="562" y="146">c₃</text>
+            <text x="772" y="146">c₄</text>
+          </g>
+          <text x="445" y="105" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#64748b" font-style="italic">spine  P₄</text>
+          <text x="445" y="252" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#64748b">each star K<tspan baseline-shift="sub" font-size="10">1,6</tspan> = one center, five sparks and the spine vertex</text>
+          <text x="445" y="278" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#94a3b8">F(4,7)  ·  28 vertices, 27 edges</text>
+        </svg>
+        <figcaption class="figcap">
+          <strong>Figure 1. A firecracker tree, F(4,7).</strong> The spine is the path P₄ on four vertices (navy). Each spine
+          vertex is joined to the center of a star K<sub>1,6</sub> (orange); the six leaves of that star are the spine vertex
+          itself and five pendant vertices (white). Here n = 4 and k = 7, so the tree has nk = 28 vertices and 27 edges, and its
+          diameter is n + 3 = 7.
+        </figcaption>
+      </figure>
+
+      <figure class="figure">
+        <a href="files/firecrackers.jpg" target="_blank" rel="noopener" title="Open the full-size figure"><img src="files/firecrackers.jpg" alt="A bundle of red firecrackers tied in two rows along a single string, filling the frame." style="width:100%;height:auto;display:block;border-radius:10px;" /></a>
+        <figcaption class="figcap">
+          <strong>Figure 2. Why this tree is called a firecracker.</strong> A string of firecrackers is a string with small
+          crackers tied along it; each cracker sends out a few sparks. In the tree, the string is the spine, a cracker is a
+          star, and the sparks are the pendant leaves. Image: glocalkhabar.com, as the watermark in the photograph itself
+          indicates; it is shown here only to explain the name.
+        </figcaption>
+      </figure>
+
+      <h3 style="font-family: var(--serif); color: var(--navy); margin: 1.6rem 0 0.4rem;">Counts that follow from the definition</h3>
+      <p>
+        Three numbers describe every firecracker tree, and all three are read off the picture in Figure 1.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="meta">Order</div>
+          <p style="margin-bottom:0;"><span class="math">p = nk</span><br />Each star adds its center and k − 2 new leaves, so each of the n spine vertices ends up carrying k − 1 new vertices: n + n(k − 1) = nk. The number of edges is p − 1 = nk − 1.</p>
+        </div>
+        <div class="card">
+          <div class="meta">Diameter</div>
+          <p style="margin-bottom:0;"><span class="math">d = n + 3</span><br />The longest route runs from a spark of the first star to a spark of the last: 1 (spark to center) + 1 (center to v₁) + (n − 1) along the spine + 1 + 1 = n + 3.</p>
+        </div>
+        <div class="card">
+          <div class="meta">Weight centers</div>
+          <p style="margin-bottom:0;">One when n is odd (the middle spine vertex), two when n is even (the two middle spine vertices). We write ε = 1 for one center and ε = 0 for two.</p>
+        </div>
+      </div>
+
+      <p style="margin-top:1rem;">
+        For example, <span class="math">F(5,4)</span> has <span class="math">5 · 4 = 20</span> vertices and diameter 8, and
+        <span class="math">F(6,4)</span> has <span class="math">6 · 4 = 24</span> vertices and diameter 9. Which of the two
+        cases of the weight center applies is visible at once: with five stars the tree is symmetric about a middle vertex,
+        with six it is symmetric about a middle edge.
+      </p>
+
+      <figure class="figure">
+        <div class="grid-2">
+          <div>
+            <a href="files/firecracker-f54.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="files/firecracker-f54.png" alt="Firecracker tree F(5,4): five gray vertices in a horizontal path, each joined downward to a star center, and each center joined to two further gray leaves." style="width:100%;height:auto;display:block;" /></a>
+          </div>
+          <div>
+            <a href="files/firecracker-f64.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="files/firecracker-f64.png" alt="Firecracker tree F(6,4): six gray vertices in a horizontal path, each joined downward to a star center, and each center joined to two further gray leaves." style="width:100%;height:auto;display:block;" /></a>
+          </div>
+        </div>
+        <figcaption class="figcap">
+          <strong>Figure 3. F(5,4), left, and F(6,4), right.</strong> Two trees from the 2019 poster. Each spine vertex sits
+          above the center of its star and is one of that star's four leaves (k = 4), so each center carries two sparks. The
+          left tree is symmetric about its middle vertex and has diameter 8; the right tree is symmetric about its middle edge
+          and has diameter 9.
+        </figcaption>
+      </figure>
+
+      <div class="def-box">
+        <span class="label-mini">Where the family sits among trees</span>
+        <p>
+          With the usual convention that a 0-star is a single vertex, <span class="math">F(n,1)</span> is just the path
+          <span class="math">P<sub>n</sub></span>. <span class="math">F(n,2)</span> is a caterpillar: every spine vertex gets one
+          pendant vertex, and deleting all leaves leaves the path. For <span class="math">k ≥ 3</span> the tree is no longer a
+          caterpillar — deleting all leaves leaves the path together with the star centers, which is itself a caterpillar — so
+          <span class="math">F(n,k)</span> is a lobster. Every firecracker is therefore a tree, sometimes a path, always a lobster.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="meta">Notation · two conventions, one parameter apart</div>
+        <p>
+          This page follows the radio-number literature: <span class="math">F(n,k)</span> is built from copies of
+          <span class="math">K<sub>1,k−1</sub></span> and has <span class="math">nk</span> vertices. Parts of the labeling
+          literature write the same family as <span class="math">F<sub>n,k</sub></span> with copies of a <span class="math">k</span>-leaf
+          star, so that <span class="math">F<sub>n,k</sub></span> has <span class="math">n(k + 1)</span> vertices and is the tree
+          this page calls <span class="math">F(n, k + 1)</span>. MathWorld's <span class="math">(m,n)</span>-firecracker — m copies
+          of an n-vertex star — is <span class="math">F(m,n)</span> here. The same trees are also called <em>palm trees</em> [3].
+          Before comparing two formulas from different papers, check which convention each one uses; carried across unchanged,
+          either will be off by one in k.
+        </p>
       </div>
     </section>
 
+    <!-- ============================================================ 2. RADIO LABELING -->
+    <section id="radio-labeling">
+      <h2>2 · Radio Labeling</h2>
+      <p class="lead">
+        A radio labeling hands every vertex an integer — think of it as a channel — under a rule that pushes vertices which are
+        close together in the graph far apart in value. The quantity of interest is how few channels the whole tree needs.
+      </p>
+
+      <div class="def-box">
+        <span class="label-mini">Definition — radio labeling, span, radio number (Liu [2])</span>
+        <p>
+          Let <span class="math">G</span> be a connected graph. A <strong>radio labeling</strong> of <span class="math">G</span> is
+          a function <span class="math">f : V(G) → {0, 1, 2, …}</span> such that for every two distinct vertices
+          <span class="math">u</span> and <span class="math">v</span>,
+        </p>
+        <p>
+          <span class="math-block">|f(u) − f(v)| ≥ diam(G) − dist(u, v) + 1</span>
+        </p>
+        <p>
+          The <strong>span</strong> of <span class="math">f</span> is the largest integer it uses. The <strong>radio number</strong>
+          <span class="math">rn(G)</span> is the smallest span taken over all radio labelings of <span class="math">G</span>:
+          <span class="math">rn(G) = min { span(f) : f a radio labeling of G }</span>.
+        </p>
+      </div>
+
+      <p>
+        Read the inequality at its two ends and the rule becomes plain. For two vertices that are as far apart as the graph
+        allows, <span class="math">dist(u,v) = diam(G)</span>, the right-hand side is
+        <span class="math">diam − diam + 1 = 1</span>, so <em>any</em> two different integers are allowed. For two adjacent
+        vertices, <span class="math">dist(u,v) = 1</span>, it is <span class="math">diam − 1 + 1 = diam</span>, so neighbors must
+        carry labels at least <span class="math">diam(G)</span> apart. Each step a pair moves closer adds one to the gap it needs:
+        vertices two steps apart need a gap of <span class="math">diam − 1</span>, three steps a gap of
+        <span class="math">diam − 2</span>, and so on.
+      </p>
+      <p>
+        That is the whole idea of the name. In radio frequency assignment, two transmitters that are near each other interfere
+        and must be given frequencies far apart, while transmitters at opposite ends of the network can share neighboring
+        frequencies. The graph records which transmitters are close, its diameter measures how far apart the two most distant
+        ones are, and the span counts the channels the assignment consumes. Since only differences of labels matter, a labeling
+        can always be shifted so that its smallest label is 0, and then its span is simply the largest label used.
+      </p>
+
+      <figure class="figure">
+        <svg viewBox="0 0 880 300" role="img" aria-labeledby="rlTitle rlDesc" xmlns="http://www.w3.org/2000/svg">
+          <title id="rlTitle">The radio labeling condition at its two extremes: far vertices may differ by 1, adjacent vertices must differ by the diameter</title>
+          <desc id="rlDesc">Top band: two navy vertices at opposite ends of a long edge carry the labels 0 and 1; because their distance equals the diameter d, the condition only requires a gap of d − d + 1 = 1. Bottom band: two adjacent navy vertices carry the labels 0 and d; because they are one step apart, their labels must differ by at least d − 1 + 1 = d.</desc>
+
+          <rect x="14" y="28" width="852" height="106" rx="14" fill="#f8fafc" stroke="#e6edf4" />
+          <text x="40" y="54" font-family="Inter, -apple-system, sans-serif" font-size="11.5" letter-spacing="1.2" font-weight="700" fill="#0b7c72">FAR APART · distance d = diam(G)</text>
+          <line x1="175" y1="96" x2="705" y2="96" stroke="#b9c7d6" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="175" cy="96" r="7.5" fill="#00274c" />
+          <circle cx="705" cy="96" r="7.5" fill="#00274c" />
+          <text x="175" y="80" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#c24b00">0</text>
+          <text x="705" y="80" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#c24b00">1</text>
+          <text x="440" y="126" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13.5" fill="#00274c">|f(u) − f(v)| ≥ d − d + 1 = 1</text>
+
+          <rect x="14" y="158" width="852" height="126" rx="14" fill="#fff8f1" stroke="#f5dcc6" />
+          <text x="40" y="184" font-family="Inter, -apple-system, sans-serif" font-size="11.5" letter-spacing="1.2" font-weight="700" fill="#c24b00">NEIGHBORS · distance 1</text>
+          <line x1="235" y1="230" x2="305" y2="230" stroke="#b9c7d6" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="235" cy="230" r="7.5" fill="#00274c" />
+          <circle cx="305" cy="230" r="7.5" fill="#00274c" />
+          <text x="235" y="214" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#c24b00">0</text>
+          <text x="305" y="214" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#c24b00">d</text>
+          <text x="235" y="258" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="12" fill="#77879a">label 0</text>
+          <text x="305" y="258" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="12" fill="#77879a">label d</text>
+          <text x="600" y="224" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="13.5" fill="#00274c">|f(u) − f(v)| ≥ d − 1 + 1 = d</text>
+          <text x="600" y="248" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="12" fill="#77879a">the closest pairs force the widest gaps</text>
+        </svg>
+        <figcaption class="figcap">
+          <strong>Figure 4. The same rule at its two extremes.</strong> Two vertices at the diameter distance may take consecutive
+          labels, because the rule asks only for a gap of 1 there; two adjacent vertices must take labels at least
+          <span class="math">diam(G)</span> apart. Every other pair falls between these two cases, so the closest pairs are the
+          ones that force the span up.
+        </figcaption>
+      </figure>
+
+      <figure class="figure">
+        <a href="files/firecracker-f34-radio.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="files/firecracker-f34-radio.png" alt="A radio labeling of F(3,4): three spine vertices carry 27, 0 and 32 from left to right; the star centers below them carry 5, 9 and 13; the two leaves under each center carry 15 and 20, 17 and 22, and 19 and 24." style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto;" /></a>
+        <figcaption class="figcap">
+          <strong>Figure 5. A radio labeling of F(3,4), with span 32.</strong> F(3,4) has p = 12 vertices and diameter d = 6. The
+          labels run from 0 to 32; the three spine vertices carry 0, 27 and 32, and each star center and its two sparks carry the
+          rest. Adjacent vertices differ by at least 6, vertices two steps apart by at least 5. The lower bound of the next
+          section is 32 as well, so no labeling of this tree does better: rn(F(3,4)) = 32.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================ 3. LOWER BOUND -->
+    <section id="lower-bound">
+      <h2>3 · A Lower Bound, and Trees That Meet It</h2>
+      <p class="lead">
+        Before looking for the exact radio number of a family, it helps to have a floor that every labeling of every tree must
+        clear. Liu [2] proved one that is read off three numbers: the order, the diameter, and the distances of the vertices from
+        the middle of the tree.
+      </p>
+
+      <div class="def-box">
+        <span class="label-mini">Setting — weight center, level, total level</span>
+        <p>
+          Let <span class="math">G</span> be a tree with order <span class="math">p</span> and diameter
+          <span class="math">d ≥ 2</span>. The <strong>weight</strong> of a vertex is the sum of its distances to all vertices; a
+          vertex of smallest weight is a <strong>weight center</strong>. A tree has one weight center or two, and if two they are
+          adjacent. Put <span class="math nw">ε = 1</span> when there is one weight center and <span class="math nw">ε = 0</span> when
+          there are two. The <strong>level</strong> of a vertex is its distance to the nearest weight center, and the
+          <strong>total level</strong> <span class="math">L(G)</span> is the sum of the levels of all vertices.
+        </p>
+      </div>
+
+      <div class="claim-box">
+        <span class="label-mini">Theorem — Liu's lower bound [2]</span>
+        <p>
+          For every tree <span class="math">G</span> with order <span class="math">p</span> and diameter
+          <span class="math">d ≥ 2</span>,
+          <span class="math-block">rn(G) ≥ (p − 1)(d + ε) − 2L(G) + ε</span>
+        </p>
+      </div>
+
+      <p>
+        The bound is worth seeing on one small tree. Take <span class="math">F(3,4)</span>: order
+        <span class="math">p = 12</span>, diameter <span class="math">d = 6</span>, and one weight center, the middle spine
+        vertex <span class="math">v<sub>2</sub></span>, so <span class="math nw">ε = 1</span>. The levels of the twelve vertices are
+      </p>
+      <p>
+        <span class="math-block">level 1: v₁, v₃, c₂ &nbsp;(3 vertices) &nbsp;·&nbsp; level 2: c₁, c₃ and the two sparks of the middle star (4) &nbsp;·&nbsp; level 3: the other four sparks (4)</span>
+      </p>
+      <p>
+        so <span class="math">L(F(3,4)) = 1·3 + 2·4 + 3·4 = 3 + 8 + 12 = 23</span>, and
+      </p>
+      <p>
+        <span class="math-block">rn(F(3,4)) ≥ (12 − 1)(6 + 1) − 2·23 + 1<br />= 77 − 46 + 1 = 32</span>
+      </p>
+      <p>
+        Figure 5 attains exactly this value, so here the bound is not merely a floor but the answer.
+      </p>
+
+      <div class="def-box">
+        <span class="label-mini">Definition — lower-bound tight (LBT)</span>
+        <p>
+          A tree <span class="math">G</span> is <strong>lower-bound tight</strong> (LBT) when equality holds in Liu's bound,
+          that is when <span class="math">rn(G) = (p − 1)(d + ε) − 2L(G) + ε</span>. For such a tree the radio number needs no
+          separate search: the bound is the value.
+        </p>
+      </div>
+
+      <p>
+        Firecracker trees are LBT. Substituting <span class="math">p = nk</span>, <span class="math">d = n + 3</span> and the
+        total level of <span class="math">F(n,k)</span> into the bound turns it into the closed formula of the next section,
+        term for term — for odd n, with <span class="math nw">ε = 1</span>,
+      </p>
+      <p>
+        <span class="math-block">(nk − 1)(n + 4) − ½·(kn² + (8k − 12)n − k) + 1<br />= ½(n² + 1)k + 5n − 3,</span>
+      </p>
+      <p>
+        and for even n, with <span class="math nw">ε = 0</span>, the same substitution gives
+        <span class="math">½n²k + 5n − 3</span>. That is why the formula for <span class="math">rn(F(n,k))</span> can be stated
+        as a closed expression at all.
+      </p>
+      <p>
+        In 2020 I continued this line of work as a research student in the NASA DIRECT-STEM program, on a project titled
+        <em>Find Non-LBT of Extension Firecracker Trees</em>.
+      </p>
+    </section>
+
+    <!-- ============================================================ 4. KNOWN RESULT -->
+    <section id="known-result">
+      <h2>4 · Known Result: The Radio Number of F(n,k)</h2>
+      <p class="lead">
+        For the ordinary firecracker tree the radio number is known exactly. The formula is Bantva, Vaidya and Zhou's [1].
+      </p>
+
+      <div class="claim-box">
+        <span class="label-mini">Theorem — Bantva, Vaidya and Zhou [1]</span>
+        <p>
+          Let <span class="math">n, k ≥ 3</span> be integers, and let <span class="math nw">ε = 1</span> when
+          <span class="math">n</span> is odd and <span class="math nw">ε = 0</span> when <span class="math">n</span> is even. Then
+        </p>
+        <p>
+          <span class="math-block">rn(F(n,k)) = <span class="frac"><span class="num">(n² + ε)·k</span><span class="den">2</span></span> + 5n − 3.</span>
+        </p>
+        <p>
+          The total level it uses is
+        </p>
+        <p>
+          <span class="math-block">L(F(n,k)) = ¼(kn² + (8k − 12)n − k) &nbsp; for n odd,<br />L(F(n,k)) = ¼(kn² + 6n(k − 2)) &nbsp; for n even</span>
+        </p>
+      </div>
+
+      <p>
+        Two examples, with every step written out. Note that ε is decided by n alone, since the weight centers sit at the middle
+        of the spine.
+      </p>
+
+      <div class="grid-2">
+        <div class="card stack">
+          <div class="meta">Example · F(5,4)</div>
+          <h3>rn(F(5,4)) = 74</h3>
+          <p>
+            <span class="math">p = 5·4 = 20</span>, <span class="math">d = 5 + 3 = 8</span>, n = 5 is odd so <span class="math nw">ε = 1</span>.
+          </p>
+          <p style="margin-bottom:0;">
+            <span class="math-block">rn(F(5,4)) = <span class="frac"><span class="num">(5² + 1)·4</span><span class="den">2</span></span> + 5·5 − 3<br />= 52 + 25 − 3 = 74</span>
+          </p>
+        </div>
+        <div class="card stack">
+          <div class="meta">Example · F(6,4)</div>
+          <h3>rn(F(6,4)) = 99</h3>
+          <p>
+            <span class="math">p = 6·4 = 24</span>, <span class="math">d = 6 + 3 = 9</span>, n = 6 is even so <span class="math nw">ε = 0</span>.
+          </p>
+          <p style="margin-bottom:0;">
+            <span class="math-block">rn(F(6,4)) = <span class="frac"><span class="num">(6² + 0)·4</span><span class="den">2</span></span> + 5·6 − 3<br />= 72 + 30 − 3 = 99</span>
+          </p>
+        </div>
+      </div>
+
+      <p style="margin-top:1rem;">
+        The smallest case is a third check: <span class="math">F(3,4)</span> has <span class="math nw">ε = 1</span>, so the formula gives
+      </p>
+      <p>
+        <span class="math-block">(9 + 1)·4/2 + 15 − 3 = 20 + 15 − 3 = 32</span>
+      </p>
+      <p>
+        That is the span of the labeling in Figure 5, obtained without the formula. Figures 6 and 7 show labelings of the two
+        worked examples, with spans 74 and 99.
+      </p>
+
+      <figure class="figure">
+        <a href="files/firecracker-f54-radio.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="files/firecracker-f54-radio.png" alt="Radio labeling of F(5,4) with span 74: the spine vertices carry 68, 57, 0, 74 and 63; the star centers carry 6, 15, 24, 10 and 19; the leaves carry 28, 41, 33, 46, 38, 51, 30, 43, 35 and 48." style="width:100%;height:auto;display:block;" /></a>
+        <figcaption class="figcap">
+          <strong>Figure 6. A radio labeling of F(5,4), span 74.</strong> Spine labels 68, 57, 0, 74, 63; star centers 6, 15, 24,
+          10, 19; sparks 28, 41, 33, 46, 38, 51, 30, 43, 35, 48. Twenty labels, largest 74 — the value the theorem predicts, so
+          this labeling is optimal.
+        </figcaption>
+      </figure>
+
+      <figure class="figure">
+        <a href="files/firecracker-f64-radio.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="files/firecracker-f64-radio.png" alt="Radio labeling of F(6,4) with span 99: the spine vertices carry 73, 86, 99, 0, 79 and 92; the star centers carry 6, 17, 28, 11, 22 and 33; the leaves carry 35, 53, 42, 60, 49, 67, 38, 56, 45, 63, 52 and 70." style="width:100%;height:auto;display:block;" /></a>
+        <figcaption class="figcap">
+          <strong>Figure 7. A radio labeling of F(6,4), span 99.</strong> Spine labels 73, 86, 99, 0, 79, 92; star centers 6, 17,
+          28, 11, 22, 33; sparks 35, 53, 42, 60, 49, 67, 38, 56, 45, 63, 52, 70. Twenty-four labels, largest 99, again matching
+          the theorem.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================ 5. NEW RESULT -->
+    <section id="new-result">
+      <h2>5 · New Result: Adding More Branches, F<sub>m</sub>(n,k)</h2>
+      <p class="lead">
+        The extension I worked on in 2019 attaches more than one star at each spine vertex. Everything about the tree stays the
+        same as in the definition, except that the number of stars per spine vertex is now a parameter m; m = 1 gives the
+        ordinary firecracker back.
+      </p>
+
+      <div class="def-box">
+        <span class="label-mini">Definition · the extended family</span>
+        <p>
+          Let <span class="math">n, k ≥ 3</span> and <span class="math">m ≥ 1</span>. At each vertex of the path
+          <span class="math">P<sub>n</sub></span>, identify one leaf of each of <span class="math">m</span> copies of
+          <span class="math">K<sub>1,k−1</sub></span> with that vertex. The result is <span class="math">F<sub>m</sub>(n,k)</span>,
+          and <span class="math">F<sub>1</sub>(n,k) = F(n,k)</span>.
+        </p>
+        <p>
+          Each of the <span class="math">mn</span> star centers contributes its center and <span class="math">k − 2</span> new
+          sparks, so the order is <span class="math">p = n + mn(k − 2) + mn</span>, that is
+          <span class="math">p = mnk − n(m − 1)</span>. The diameter does not change, <span class="math">d = n + 3</span>:
+          the longest route still runs from a spark of a star at v₁ to a spark of a star at vₙ, and the extra stars hang beside
+          the spine without lengthening it. Nor do the weight centers move — the tree is still symmetric about the middle of the
+          spine — so <span class="math nw">ε = 1</span> for odd n and <span class="math nw">ε = 0</span> for even n, exactly as before.
+        </p>
+      </div>
+
+      <div class="claim-box">
+        <span class="label-mini">Theorem · the extended family, 2019 poster and talk</span>
+        <p>
+          With <span class="math">L(F(n,k))</span> the total level of the ordinary firecracker as in section 4, set
+        </p>
+        <p>
+          <span class="math-block">L(F<sub>m</sub>(n,k)) = m·L(F(n,k)) − ¼(m − 1)(n + ε)(n + ε − 2).</span>
+        </p>
+        <p>
+          Then
+        </p>
+        <p>
+          <span class="math-block">rn(F<sub>m</sub>(n,k)) = (p − 1)(d + ε) − 2·L(F<sub>m</sub>(n,k)) + ε,</span>
+        </p>
+        <p>
+          with <span class="math">p = mnk − n(m − 1)</span> and <span class="math">d = n + 3</span>. Written out, with the level
+          replaced by its definition, the same statement is
+        </p>
+        <p>
+          <span class="math-block">rn(F<sub>m</sub>(n,k)) = (mnk − mn + n − 1)(n + ε + 3) − 2m·L(F(n,k)) + ½(m − 1)(n + ε)(n + ε − 2) + ε.</span>
+        </p>
+        <p>
+          For m = 1 the correction term vanishes, <span class="math">L(F<sub>1</sub>) = L(F)</span>, and the statement becomes
+          the known theorem of section 4.
+        </p>
+      </div>
+
+      <figure class="figure">
+        <div class="grid-2">
+          <div>
+            <a href="files/firecracker-f234.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="files/firecracker-f234.png" alt="F2(3,4): three gray spine vertices in a row; at each, one star with two gray leaves and one added star, drawn in red, with two red leaves." style="width:100%;height:auto;display:block;" /></a>
+          </div>
+          <div>
+            <a href="files/firecracker-f334.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="files/firecracker-f334.png" alt="F3(3,4): three gray spine vertices; at each, one star with gray leaves, one added star drawn in red and a second added star drawn in blue, each with two leaves." style="width:100%;height:auto;display:block;" /></a>
+          </div>
+        </div>
+        <figcaption class="figcap">
+          <strong>Figure 8. The extension, on n = 3 and k = 4.</strong> Left, F₂(3,4): one added star per spine vertex (red)
+          beside the original one (gray), giving 21 vertices. Right, F₃(3,4): two added stars per spine vertex (red, then blue),
+          giving 30 vertices. In both pictures the spine vertex is a leaf of every star attached to it.
+        </figcaption>
+      </figure>
+
+      <p>
+        The worked example is the same tree as in Figure 5, with one more star at each spine vertex. Every number below is
+        computed from the definitions.
+      </p>
+
+      <div class="card emphasis">
+        <div class="meta">Worked example · F₂(3,4)</div>
+        <h3>rn(F₂(3,4)) = 53</h3>
+        <p>
+          <strong>Order.</strong> <span class="math">p = mnk − n(m − 1) = 2·3·4 − 3·(2 − 1) = 24 − 3 = 21</span>. (Three spine
+          vertices, six star centers, twelve sparks.)
+        </p>
+        <p>
+          <strong>Diameter and weight center.</strong> <span class="math">d = 3 + 3 = 6</span>; n = 3 is odd, so there is one
+          weight center, <span class="math">v<sub>2</sub></span>, and <span class="math nw">ε = 1</span>.
+        </p>
+        <p>
+          <strong>Level of the ordinary firecracker.</strong> From section 4 with n odd,
+          <span class="math">L(F(3,4)) = ¼(4·3² + (8·4 − 12)·3 − 4) = ¼(36 + 60 − 4) = ¼·92 = 23</span>.
+        </p>
+        <p>
+          <strong>Level of the extension.</strong>
+          <span class="math">L(F₂(3,4)) = 2·23 − ¼(2 − 1)(3 + 1)(3 + 1 − 2) = 46 − ¼·1·4·2 = 46 − 2 = 44</span>.
+          Counting the levels directly from <span class="math">v<sub>2</sub></span> gives the same total: 4 vertices at level 1,
+          8 at level 2 and 8 at level 3, so <span class="math">1·4 + 2·8 + 3·8 = 44</span>.
+        </p>
+        <p>
+          <strong>Radio number.</strong>
+        </p>
+        <p style="margin-bottom:0;">
+          <span class="math-block">rn(F₂(3,4)) = (21 − 1)(6 + 1) − 2·44 + 1<br />= 140 − 88 + 1 = 53</span>
+          In the expanded form the same value appears as <span class="math">140 − 92 + 4 + 1 = 53</span>.
+        </p>
+      </div>
+
+      <figure class="figure">
+        <a href="files/firecracker-f234-radio.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="files/firecracker-f234-radio.png" alt="Radio labeling of F2(3,4) with span 53, drawn from the middle spine vertex: that vertex carries 0; its four neighbors carry 48, 12, 23 and 53; the vertices below them carry 5, 16, 29, 39, 34, 44, 8 and 19; and the outermost leaves carry 26, 36, 31, 41, 27, 37, 32 and 42." style="width:100%;height:auto;display:block;" /></a>
+        <figcaption class="figcap">
+          <strong>Figure 9. A radio labeling of F₂(3,4), span 53.</strong> The tree is drawn from its middle spine vertex, which
+          carries 0; its neighbors carry 48, 12, 23 and 53, and the remaining vertices carry the other seventeen labels. The
+          largest label is 53, which is the value the theorem gives, so this labeling is optimal.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================ SCOPE -->
+    <section id="scope">
+      <h2>Scope and Sources</h2>
+      <p>
+        Sections 1 to 4 report definitions and results from the literature [1]–[3]. The new result of section 5 is from my 2019
+        work: it was presented as a poster, <em>Extension of Firecracker Trees</em>, at the 2019 Cal State LA Annual Research
+        Symposium, where it received the Outstanding Presentation Award in Physical and Mathematical Sciences, and as a talk of
+        the same title at the 2019 MAA Southern California–Nevada Spring Meeting. The work was done under the guidance of
+        Dr. Daphne Liu, and the 2020 NASA DIRECT-STEM project continued it. This page sets out what those presentations contain.
+      </p>
+      <p>
+        Every numerical value on this page was recomputed from the definitions: the order, diameter, weight centers and total
+        levels of each tree named, the arithmetic of each worked example, and the span of each labeling shown in a figure — each
+        of those labelings was checked against the inequality of section 2 for all pairs of vertices. Each figure also links to
+        its full-size image, which helps on a phone.
+      </p>
+    </section>
+
+    <!-- ============================================================ REFERENCES -->
+    <section id="references">
+      <h2>References</h2>
+      <div class="card">
+        <ol style="padding-left:1.2rem; display:grid; gap:0.55rem;">
+          <li>
+            D. Bantva, S. Vaidya, S. Zhou, <em>Radio number of trees</em>, Discrete Applied Mathematics 217 (2017) 110–122.
+          </li>
+          <li>
+            D. D.-F. Liu, <em>Radio number for trees</em>, Discrete Mathematics 308 (2008) 1153–1164.
+          </li>
+          <li>
+            W.-C. Chen, H.-I. Lü, Y.-N. Yeh, <em>Operations of interlaced trees and graceful trees</em>, Southeast Asian Bulletin
+            of Mathematics 21 (1997) 337–348.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================ HONORS -->
     <section id="honors">
       <h2>Presentations &amp; Honors</h2>
       <ul class="award-list">
