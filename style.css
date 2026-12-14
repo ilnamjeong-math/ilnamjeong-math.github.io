@@ -1528,3 +1528,153 @@ footer a.inline-mail { color: #ffc98f; }
   details.deriv { break-inside: avoid; }
   .hero, .page-band { background: #fff !important; color: #000 !important; }
 }
+
+/* ============================================================
+   Accessibility & responsive fixes — December 2026
+   Reworked from the site review: mobile overflow, anchored
+   headings under the sticky header, chip contrast, wide
+   figures and tables, worksheet metadata, footer note.
+   ============================================================ */
+
+/* Text for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* An anchored heading must land below the sticky header, not under it.
+   The old html { scroll-padding-top } is dropped so the two offsets
+   cannot add up to a large empty gap above the target. */
+html { scroll-padding-top: 0; }
+section[id], h2[id], h3[id], article[id] { scroll-margin-top: 110px; }
+@media (max-width: 720px) {
+  html { scroll-padding-top: 0; }
+  section[id], h2[id], h3[id], article[id] { scroll-margin-top: 130px; }
+}
+
+/* Nothing may push the page wider than the screen */
+body { overflow-wrap: break-word; }
+
+main, section, .card, .course-card, .entry-card, .feature, .ws-card, .def-box,
+.claim-box, .plain, .section-note, .contact-row, .formula-section, .figure { max-width: 100%; min-width: 0; }
+
+main > *, .grid-2 > *, .grid-3 > *, .entry-grid > *, .course-card-grid > *,
+.feature-strip > *, .ws-grid > *, .deriv-body > *, .badge-row > * { min-width: 0; }
+
+/* Wide tables scroll inside their own box instead of stretching the page */
+.table-wrap,
+.table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* A wide figure can be panned on a phone rather than shrunk to illegible */
+.figure-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.figure-scroll > svg,
+.figure-scroll > img,
+.figure-scroll > a > img { min-width: 520px; }
+
+/* Chip and badge text: at least 4.5:1 against its own tint */
+.badge.b-orange { color: #9a3f00; border-color: #eec59c; }
+.badge.b-teal   { color: #0a6b62; border-color: #b3ded5; }
+
+/* Course badges on the home hero are links to the matching resources */
+.hero-badges a.badge { text-decoration: none; }
+.hero-badges a.badge:hover,
+.hero-badges a.badge:focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* Home feature cards now carry h2 titles; keep the old look */
+.feature h2 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.22;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+/* One-column layout for a proof card whose figure sits in the text flow */
+.deriv-body.proof-single { grid-template-columns: minmax(0, 1fr); }
+.deriv-body.proof-single > figure.deriv-figure {
+  max-width: 540px;
+  width: 100%;
+  margin: 1.1rem auto 0.2rem;
+}
+
+/* Worksheet card metadata (pages, answer key, date) */
+.ws-meta {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--faint);
+}
+
+/* Footer: last update and alternative-format note */
+.foot-note {
+  max-width: 720px;
+  margin: 0.6rem auto 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #94a3b8;
+}
+.foot-note a { color: #ffc98f; }
+.foot-note a:hover { color: #ffffff; }
+
+/* Mobile navigation: one compact row that scrolls sideways */
+@media (max-width: 720px) {
+  .nav-inner { align-items: stretch; gap: 0.4rem; }
+  .main-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+  .main-nav a { flex: 0 0 auto; }
+}
+
+/* Figures stay readable on small screens without breaking the page width */
+@media (max-width: 720px) {
+  .figure { padding: 0.75rem 0.6rem 0.7rem; }
+  .figcap { font-size: 0.84rem; }
+}
+
+/* Wide diagrams: pan inside their own box on a phone instead of shrinking
+   every label to a blur. The caption stays pinned to the left edge. */
+@media (max-width: 720px) {
+  .figure,
+  .deriv-figure {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .figure > svg.svg-wide,
+  .figure > .grid-2,
+  .figure > .grid-3,
+  .deriv-figure > svg.svg-wide { min-width: 620px; }
+  .figure > .figcap,
+  .deriv-figure > figcaption { position: sticky; left: 0; }
+
+  /* tell a phone reader that the diagram can be dragged sideways */
+  .figure:has(> svg.svg-wide) > .figcap::before {
+    content: "↔ drag the diagram sideways to see all of it. ";
+    font-weight: 600;
+    color: var(--navy);
+  }
+}
