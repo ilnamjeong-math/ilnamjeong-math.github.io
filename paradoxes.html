@@ -1369,9 +1369,10 @@
         <p>
           The mechanism is the endless hotel again, with rotations instead of room numbers. Give every point a
           <em>word</em> — a recipe of rotations that carries it from one chosen reference point, the way a room number
-          says how far along the corridor a guest sits. Split the points by the first letter of the word, rotate one of
-          the groups so that a letter cancels, and that group lands on everything the whole ball covered. Do it twice,
-          with two different letters, and one ball's worth of points covers two balls.
+          says how far along the corridor a guest sits. Split the points by the first letter of the word and rotate one
+          of the groups so that its first letter cancels: what that group now covers is exactly what the other group
+          leaves uncovered, so the two together are the whole ball again. Do it a second time with the other letter, and
+          one ball's worth of points covers two balls.
         </p>
         <p>
           What stops it in the kitchen: a real ball is a finite pile of atoms, and no rearrangement of a finite pile
@@ -1427,34 +1428,43 @@
             is where the transcendental number 1/3 does its work), so they generate a free group
             <span class="math">F₂</span> on two generators <span class="math">a, b</span> — the same object as all
             finite words in two letters with cancellation. Write <span class="math">S(a)</span> for the reduced words
-            beginning with <span class="math">a</span>. Then
+            beginning with <span class="math">a</span>, and split the group by first letter:
           </p>
           <span class="math-block">
-            F₂ = {e} ⊔ S(a) ⊔ S(a<sup>−1</sup>) ⊔ S(b) ⊔ S(b<sup>−1</sup>)
+            F₂ = {e} ⊔ S(a) ⊔ S(a<sup>−1</sup>) ⊔ S(b) ⊔ S(b<sup>−1</sup>).
           </span>
           <p>
-            Multiplying on the left by <span class="math">a<sup>−1</sup></span> cancels a leading
-            <span class="math">a</span>, so <span class="math">a<sup>−1</sup>S(a) = {e} ⊔ S(a<sup>−1</sup>) ⊔ S(b) ⊔
-            S(b<sup>−1</sup>)</span>, and therefore
+            Multiplying <span class="math">S(a<sup>−1</sup>)</span> on the left by
+            <span class="math">a</span> cancels each leading <span class="math">a<sup>−1</sup></span>, so
           </p>
           <span class="math-block">
-            F₂ = S(a) ⊔ a<sup>−1</sup>S(a) = S(b) ⊔ b<sup>−1</sup>S(b).
+            a·S(a<sup>−1</sup>) = {e} ⊔ S(a<sup>−1</sup>) ⊔ S(b) ⊔ S(b<sup>−1</sup>),
+          </span>
+          <p>and therefore</p>
+          <span class="math-block">
+            F₂ = S(a) ⊔ a·S(a<sup>−1</sup>) = S(b) ⊔ b·S(b<sup>−1</sup>).
           </span>
           <p>
-            One copy of the set <span class="math">S(a)</span> and one rotated copy of it fill the whole group; the same
-            is true of <span class="math">S(b)</span>. Four pieces, and any two of them can be rotated onto the entire
-            group. That is a paradoxical decomposition of <span class="math">F₂</span>, and it is the engine of
-            everything that follows.
+            Four pieces, and two of them — the second one rotated — fill the whole group; the other two do the same.
+            That is a paradoxical decomposition of <span class="math">F₂</span>, and it is the engine of everything
+            that follows.
           </p>
           <h3>From the group to the ball</h3>
           <p>
             <span class="math">F₂</span> acts on the sphere <span class="math">S²</span>. Using the axiom of choice,
-            choose one point from each orbit and call the set of chosen points <span class="math">X</span>; let the
-            pieces be the unions <span class="math">g·X</span> over <span class="math">g</span> in each of the four word
-            sets. Rotating a piece multiplies its words on the left, so the two decompositions of
-            <span class="math">F₂</span> become a decomposition of the sphere. The poles of the rotations — a countable
-            set of fixed points — are removed first (this is Hausdorff's paradox) and put back at the end by a separate
-            absorbing trick. Thickening the sphere to a solid ball gives the theorem for the ball.
+            choose one point from each orbit, call the set of chosen points <span class="math">X</span>, and put
+            <span class="math">A = S(a)X</span>, <span class="math">B = S(a<sup>−1</sup>)X</span>,
+            <span class="math">C = S(b)X</span>, <span class="math">D = S(b<sup>−1</sup>)X</span>. The two
+            decompositions above say
+          </p>
+          <span class="math-block">
+            S² = A ⊔ aB = C ⊔ bD,
+          </span>
+          <p>
+            so four pieces and two rotations make two copies of the sphere. The poles of the rotations — a countable
+            set of fixed points, where the orbit bookkeeping fails — are removed first (Hausdorff's paradox) and
+            absorbed again at the end by a separate trick. Thickening the sphere to a solid ball gives the theorem for
+            the ball.
           </p>
           <h3>Why no volume can be assigned</h3>
           <p>
@@ -1918,9 +1928,9 @@
           </p>
           <h3>Unrestricted comprehension, and the repair</h3>
           <p>
-            Frege's Basic Law V allowed a set for every predicate: for any formula
-            <span class="math">φ</span>, the collection <span class="math">{x : φ(x)}</span> was a set. Zermelo's
-            separation schema keeps only
+            Frege's Basic Law V gave every predicate an extension — in effect, a set for every predicate: for any
+            formula <span class="math">φ</span>, the collection <span class="math">{x : φ(x)}</span> was a set.
+            Zermelo's separation schema keeps only
           </p>
           <span class="math-block">{ x ∈ A : φ(x) }</span>
           <p>
