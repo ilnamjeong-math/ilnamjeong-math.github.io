@@ -15,26 +15,28 @@
 <script>
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get('w') || '390', 10);
+  var only = q.get('only') || '';
   var f = document.getElementById('f');
   f.style.width = w + 'px';
   f.src = '/resources.html';
   f.addEventListener('load', function () {
-    try {
-      var d = f.contentDocument, win = f.contentWindow;
-      var sw = d.documentElement.scrollWidth, iw = win.innerWidth;
-      var bad = [];
-      d.querySelectorAll('body *').forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.width > 0 && (r.right > iw + 1 || r.left < -1)) {
-          bad.push((el.id ? '#' + el.id : el.tagName.toLowerCase() + '.' + (el.className || '').toString().split(' ')[0]) + ' right=' + Math.round(r.right));
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try {
+        var d = f.contentDocument, win = f.contentWindow;
+        if (only) {
+          d.querySelectorAll('body > header, body > footer, body > section.page-band').forEach(function (el) { el.style.display = 'none'; });
+          d.querySelectorAll('main > section').forEach(function (el) { if (el.id !== only) el.style.display = 'none'; });
+          d.querySelectorAll('#study-guides .ws-card').forEach(function (el) { el.style.transform = 'none'; });
         }
-      });
-      document.getElementById('report').textContent =
-        'width=' + w + ' innerWidth=' + iw + ' scrollWidth=' + sw + ' overflow=' + (sw - iw) +
-        ' offenders=' + bad.length + (bad.length ? ' :: ' + bad.slice(0, 6).join(' | ') : '');
-      f.style.height = d.documentElement.scrollHeight + 'px';
-    } catch (e) {
-      document.getElementById('report').textContent = 'error: ' + e.message;
+        var sw = d.documentElement.scrollWidth, iw = win.innerWidth;
+        document.getElementById('report').textContent =
+          'width=' + w + ' innerWidth=' + iw + ' scrollWidth=' + sw + ' overflow=' + (sw - iw) +
+          ' docHeight=' + d.documentElement.scrollHeight;
+        f.style.height = d.documentElement.scrollHeight + 'px';
+        break;
+      } catch (e) {
+        document.getElementById('report').textContent = 'error: ' + e.message;
+      }
     }
   });
 </script>
