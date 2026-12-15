@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paradoxes | Ilnam Jeong — Nine That Look Like Magic</title>
-  <meta name="description" content="Nine mathematical paradoxes explained in plain English with pictures, and the full mathematics one click away: a “proof” that 2 = 1, the spear-and-shield 矛盾 story, the Painter's Paradox (Gabriel's horn), Curry's missing square, Riemann's rearrangement, the staircase that makes √2 = 2 and π = 4, Hilbert's grand hotel, the birthday paradox, Monty Hall, and Simpson's paradox. Four of them from my 2018 MATH 4900 capstone at Cal State LA." />
+  <title>Paradoxes | Ilnam Jeong — Fourteen That Look Like Magic</title>
+  <meta name="description" content="Fourteen mathematical paradoxes explained in plain English with pictures, and the full mathematics one click away: a “proof” that 2 = 1, the spear-and-shield 矛盾 story, the Painter's Paradox (Gabriel's horn), Curry's missing square, Riemann's rearrangement, the staircase that makes √2 = 2 and π = 4, Hilbert's grand hotel, the birthday paradox, Monty Hall, Simpson's paradox, Banach–Tarski, the coastline, Bertrand's chord, Zeno's race, and Russell's paradox. Four of them from my 2018 MATH 4900 capstone at Cal State LA." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -323,9 +323,9 @@
       <span class="eyebrow">Mathematics · paradoxes · from a 2018 capstone</span>
       <h1>Paradoxes That Look Like Magic</h1>
       <p class="page-sub">
-        Nine puzzles where mathematics seems to break — a proof that 2 = 1, a horn you can fill but cannot paint, a
-        triangle with a square missing. Each one is told first in plain words, and the mathematics is one click away
-        underneath.
+        Fourteen puzzles where mathematics seems to break — a proof that 2 = 1, a horn you can fill but cannot paint, a
+        triangle with a square missing, a ball that cuts into two of itself. Each one is told first in plain words, and
+        the mathematics is one click away underneath.
       </p>
       <div class="jump-chips" aria-label="On this page">
         <a class="badge b-orange" href="#intro">Introduction</a>
@@ -338,6 +338,11 @@
         <a class="badge b-orange" href="#birthday">6 · Birthday</a>
         <a class="badge b-teal" href="#monty">7 · Monty Hall</a>
         <a class="badge b-violet" href="#simpson">8 · Simpson's</a>
+        <a class="badge b-blue" href="#banach">9 · Banach–Tarski</a>
+        <a class="badge b-emerald" href="#coastline">10 · Coastline</a>
+        <a class="badge b-rose" href="#bertrand">11 · Bertrand</a>
+        <a class="badge b-orange" href="#zeno">12 · Zeno</a>
+        <a class="badge b-violet" href="#russell">13 · Russell</a>
       </div>
     </div>
   </section>
@@ -389,8 +394,11 @@
       <p>
         The first four are the ones I studied in 2018 in my MATH 4900 capstone at Cal State LA with Professor Anthony
         Shaheen: Torricelli's horn, Curry's missing square, Riemann's rearrangement, and the staircase that tries to make
-        √2 equal 2. The last four are the ones I most enjoy putting on the board for students, because each of them turns
-        on a single sentence that changes everything.
+        √2 equal 2. The next four are the ones I most enjoy putting on the board for students, because each of them
+        turns on a single sentence that changes everything. The last five come from the foundations, and between them
+        they are the reason mathematicians now state their assumptions out loud: a ball that doubles, a coast with no
+        length, a chord with three probabilities, a race with infinitely many steps, and a set that cannot say whether it
+        contains itself.
       </p>
     </section>
 
@@ -1325,14 +1333,631 @@
       </details>
     </section>
 
+    <!-- ============================================================ PART 3 -->
+    <section id="part3" aria-label="Part 3">
+      <div class="part">
+        <span class="part-label">Part 3</span>
+        <h2>Five More Classic Paradoxes</h2>
+        <p>Five that each forced mathematics to build something new: the axiom of choice, the fractal, measure-theoretic probability, the limit, and a foundation for sets.</p>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- 9 BANACH-TARSKI -->
+    <section id="banach">
+      <h2>9 · The Banach–Tarski Paradox — one ball becomes two</h2>
+      <p class="lead">
+        Take a solid ball the size of an orange. Cut it into finitely many pieces — five will do. Now move the pieces
+        around, allowing yourself only rotations and translations: no stretching, no squeezing, no bending. They fit
+        back together into two solid balls, each exactly the size of the orange you started with.
+      </p>
+
+      <div class="plain">
+        <span class="label-mini">In plain words</span>
+        <p>
+          <strong>Nothing has been added, yet there are two.</strong> The sentence that makes this impossible is one we
+          learn early: cutting something up cannot change how much stuff there is. That sentence is true of every piece
+          you could pick up. The pieces in the Banach–Tarski theorem are not pieces you could pick up.
+        </p>
+        <p>
+          The cut does not produce chunks with a skin and an inside. Each piece is a scatter of points spread through the
+          whole ball — so fine that every region of the ball contains points of each of the five. There is no surface to
+          cut along and no thickness to measure. Ask “how much space does this piece fill?” and the honest answer is
+          that the question has none: the piece has no volume. Volume is defined only for sets that can be trapped
+          between two collections of ordinary shapes, and these pieces escape every trap. Five quantities that do not
+          exist are not obliged to add up to one.
+        </p>
+        <p>
+          The mechanism is the endless hotel again, with rotations instead of room numbers. Give every point a
+          <em>word</em> — a recipe of rotations that carries it from one chosen reference point, the way a room number
+          says how far along the corridor a guest sits. Split the points by the first letter of the word, rotate one of
+          the groups so that a letter cancels, and that group lands on everything the whole ball covered. Do it twice,
+          with two different letters, and one ball's worth of points covers two balls.
+        </p>
+        <p>
+          What stops it in the kitchen: a real ball is a finite pile of atoms, and no rearrangement of a finite pile
+          makes two piles — and at some size the pieces would have to be thinner than an atom. The theorem lives in the
+          continuum, where a ball is points with no smallest part, and it needs the axiom of choice: the licence to pick
+          one point from each of infinitely many collections at once, with no rule saying which. In 1970 Robert Solovay
+          showed that if you give up that licence, in a suitable model of set theory, every set of points can be given a
+          volume and the doubling becomes impossible. The paradox is not a crack in arithmetic; it is a fact about which
+          assumptions we are willing to make.
+        </p>
+      </div>
+
+      <figure class="figure">
+                <svg viewBox="0 0 720 420" role="img" aria-label="One ball is cut into five pieces; rotations and translations only, the pieces reassemble into two balls each of the same radius as the original." xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ballg" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#f2f8fd"/><stop offset="0.55" stop-color="#c6dbee"/><stop offset="1" stop-color="#8cb0cf"/></radialGradient></defs><defs><marker id="a3o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e85d04"/></marker></defs><circle cx="120" cy="205" r="66" fill="url(#ballg)" stroke="#00274c" stroke-width="3"/><path d="M 79.1 177.3 a 40.9 27.7 0 0 1 33.0 -14.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.75"/><path d="M 334.0 199.3 L 331.7 133.3 A 66 66 0 0 1 396.8 178.9 Z" fill="#cfe0f2" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/><path d="M 336.7 207.2 L 399.4 186.8 A 66 66 0 0 1 375.5 260.6 Z" fill="#cfeae4" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/><path d="M 330.0 212.0 L 368.8 265.4 A 66 66 0 0 1 291.2 265.4 Z" fill="#f7e7c8" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/><path d="M 323.3 207.2 L 284.5 260.6 A 66 66 0 0 1 260.6 186.8 Z" fill="#f4d7e3" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/><path d="M 325.8 199.4 L 263.0 179.0 A 66 66 0 0 1 323.5 133.4 Z" fill="#e1d9f7" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/><line x1="196.0" y1="205.0" x2="246.0" y2="205.0" stroke="#e85d04" stroke-width="3.4" stroke-linecap="round" marker-end="url(#a3o)"/><line x1="414.0" y1="205.0" x2="456.0" y2="205.0" stroke="#e85d04" stroke-width="3.4" stroke-linecap="round" marker-end="url(#a3o)"/><circle cx="512" cy="205" r="46.7" fill="url(#ballg)" stroke="#00274c" stroke-width="3"/><path d="M 483.0 185.4 a 29.0 19.6 0 0 1 23.4 -10.3" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.75"/><circle cx="616" cy="205" r="46.7" fill="url(#ballg)" stroke="#00274c" stroke-width="3"/><path d="M 587.0 185.4 a 29.0 19.6 0 0 1 23.4 -10.3" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.75"/><text x="330.0" y="62.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" font-style="normal" fill="#00274c">cut into 5 pieces</text><text x="430.0" y="118.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" font-style="normal" fill="#e85d04">rotate · translate</text><text x="120.0" y="302.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="23" font-weight="600" font-style="normal" fill="#00274c">1 ball</text><text x="120.0" y="330.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">the original</text><text x="330.0" y="302.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="23" font-weight="600" font-style="normal" fill="#00274c">5 pieces</text><text x="330.0" y="330.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">no volume each</text><text x="564.0" y="302.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="23" font-weight="600" font-style="normal" fill="#00274c">2 balls</text><text x="564.0" y="330.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">same radius</text><text x="360.0" y="382.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="20" font-weight="400" font-style="italic" fill="#42576a">every point is used exactly once — nothing is stretched or bent</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 11. One ball, five pieces, two balls.</strong> The cut is drawn the only way a cut can be drawn
+          — as neat wedges. The real pieces are nothing like this: each is a scatter of points with no volume and no
+          surface, which is exactly why the usual “the pieces must add up” objection does not reach them. Rotations and
+          translations only; nothing is stretched.
+        </figcaption>
+      </figure>
+
+      <div class="claim-box">
+        <span class="label-mini">The puzzle</span>
+        <p>
+          A ball has a volume. Cut it up and the volumes of the pieces add up to the volume of the ball. Yet the pieces
+          here reassemble into two balls of the same size. One of those three sentences has to give way.
+        </p>
+      </div>
+
+      <p>
+        <strong>What is really going on: the pieces have no volume, so there is no sum to preserve.</strong> Additivity
+        of volume is a theorem about measurable sets. Banach and Tarski's pieces are built by picking one representative
+        from each orbit of a free group of rotations, and a set built that way cannot be given a length, an area or a
+        volume without contradiction — if it could, the arithmetic would give 1 = 2. The volume argument does not fail;
+        it simply never gets started. What the theorem really shows is that volume is not a property of every set of
+        points, and that a choice principle far from geometry has consequences inside it.
+      </p>
+      <p>
+        Two honest footnotes. First, the pieces cannot be exhibited: no rule can describe them, because a rule that did
+        would let you measure them. They exist only as a consequence of the axiom of choice, and in a world without that
+        axiom this theorem is simply false. Second, the number five is sharp — Robinson showed in 1947 that five pieces
+        suffice and that four never do.
+      </p>
+
+      <details class="math-details">
+        <summary>See the math behind it</summary>
+        <div class="math-body">
+          <h3>The free group behind it</h3>
+          <p>
+            Take two rotations of the sphere about different axes, each through the angle
+            <span class="math">θ = arccos(1/3)</span>. No non-trivial word in these two rotations is the identity (this
+            is where the transcendental number 1/3 does its work), so they generate a free group
+            <span class="math">F₂</span> on two generators <span class="math">a, b</span> — the same object as all
+            finite words in two letters with cancellation. Write <span class="math">S(a)</span> for the reduced words
+            beginning with <span class="math">a</span>. Then
+          </p>
+          <span class="math-block">
+            F₂ = {e} ⊔ S(a) ⊔ S(a<sup>−1</sup>) ⊔ S(b) ⊔ S(b<sup>−1</sup>)
+          </span>
+          <p>
+            Multiplying on the left by <span class="math">a<sup>−1</sup></span> cancels a leading
+            <span class="math">a</span>, so <span class="math">a<sup>−1</sup>S(a) = {e} ⊔ S(a<sup>−1</sup>) ⊔ S(b) ⊔
+            S(b<sup>−1</sup>)</span>, and therefore
+          </p>
+          <span class="math-block">
+            F₂ = S(a) ⊔ a<sup>−1</sup>S(a) = S(b) ⊔ b<sup>−1</sup>S(b).
+          </span>
+          <p>
+            One copy of the set <span class="math">S(a)</span> and one rotated copy of it fill the whole group; the same
+            is true of <span class="math">S(b)</span>. Four pieces, and any two of them can be rotated onto the entire
+            group. That is a paradoxical decomposition of <span class="math">F₂</span>, and it is the engine of
+            everything that follows.
+          </p>
+          <h3>From the group to the ball</h3>
+          <p>
+            <span class="math">F₂</span> acts on the sphere <span class="math">S²</span>. Using the axiom of choice,
+            choose one point from each orbit and call the set of chosen points <span class="math">X</span>; let the
+            pieces be the unions <span class="math">g·X</span> over <span class="math">g</span> in each of the four word
+            sets. Rotating a piece multiplies its words on the left, so the two decompositions of
+            <span class="math">F₂</span> become a decomposition of the sphere. The poles of the rotations — a countable
+            set of fixed points — are removed first (this is Hausdorff's paradox) and put back at the end by a separate
+            absorbing trick. Thickening the sphere to a solid ball gives the theorem for the ball.
+          </p>
+          <h3>Why no volume can be assigned</h3>
+          <p>
+            If every piece had a Lebesgue measure, additivity would give <span class="math">1 = 2</span> for the unit
+            ball. So at least one piece is non-measurable: it has no Lebesgue measure at all. This is exactly where the
+            axiom of choice enters. Solovay (1970) built a model of ZF in which every set of reals is Lebesgue
+            measurable, and in that model no such decomposition exists; in ZFC the decomposition exists but no formula
+            can describe it.
+          </p>
+          <h3>Counting the pieces</h3>
+          <p>
+            Banach and Tarski (1924) used more pieces than five. Robinson (1947) reduced it to five for the solid ball,
+            showed that four pieces suffice for the sphere, and that the ball cannot be done with four. Five is the
+            minimum for a ball, and any proof of the theorem costs the axiom of choice.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ---------------------------------------------------------- 10 COASTLINE -->
+    <section id="coastline">
+      <h2>10 · The Coastline Paradox — a coast with no length</h2>
+      <p class="lead">
+        How long is the coast of Britain? Measured with a ruler 200 km long it comes out at about 2,400 km. Measured
+        with a ruler 50 km long, the same coast comes out at about 3,400 km. Nothing was added to the coast between the
+        two measurements. The shorter ruler simply found more of it.
+      </p>
+
+      <div class="plain">
+        <span class="label-mini">In plain words</span>
+        <p>
+          <strong>A straight line measures the same at every scale. A coastline does not.</strong> Lay a 200 km ruler
+          end to end along a smooth curve, then do it again with a 50 km ruler: the two answers agree, because the curve
+          has no detail smaller than the ruler that matters. Do it along a real coast and they do not agree. Every time
+          the ruler gets shorter it turns into bays it used to skip and follows headlands it used to cut across, so the
+          total goes up.
+        </p>
+        <p>
+          It never settles. Halve the ruler again and the total rises again, because the coast has wiggles at every
+          size — headlands with smaller headlands on them, bays with smaller bays inside. There is no smallest wiggle at
+          which the process stops. So “the length of the coastline” is not a number that belongs to the coast alone. It
+          belongs to the coast together with the ruler you chose.
+        </p>
+        <p>
+          The everyday version: walk a beach with a pedometer. Big strides cut across the small inlets; small steps
+          follow them. On a smooth path the two give the same distance. On a crumpled one the short steps always give
+          more. When a child asks how far it is around the lake, the honest answer begins “depends how you measure”.
+        </p>
+        <p>
+          Physics eventually stops the process: at the scale of sand grains there is nothing left to follow, so a real
+          coast does have a length at that scale. The paradox is about the limit before physics interrupts — a curve
+          with detail at every scale, which is what a coastline looks like before you decide how closely to look.
+        </p>
+      </div>
+
+      <figure class="figure">
+                <svg viewBox="0 0 720 420" role="img" aria-label="The same stretch of coast measured with a long ruler and with a short one; the short ruler follows hidden bays and measures a longer coastline." xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="seag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f9fd"/><stop offset="1" stop-color="#e7f1f8"/></linearGradient></defs><rect x="48" y="96" width="296" height="116" rx="10" fill="url(#seag)" stroke="#e2ddd1" stroke-width="1.5"/><path d="M 56.0 159.7 L 73.5 159.7 L 91.0 160.6 L 108.5 153.6 L 126.0 157.5 L 143.5 146.9 L 161.0 160.8 L 178.5 180.0 L 196.0 165.1 L 213.5 161.5 L 231.0 141.4 L 248.5 151.9 L 266.0 128.0 L 283.5 132.1 L 301.0 162.2 L 318.5 152.8 L 336.0 159.7" fill="none" stroke="#b9c6d2" stroke-width="3.4" stroke-linejoin="round"/><path d="M 56.0 159.7 L 91.0 160.6 L 126.0 157.5 L 161.0 160.8 L 196.0 165.1 L 231.0 141.4 L 266.0 128.0 L 301.0 162.2 L 336.0 159.7" fill="none" stroke="#e85d04" stroke-width="3.2" stroke-linejoin="round"/><circle cx="56.0" cy="159.7" r="3.6" fill="#e85d04"/><circle cx="91.0" cy="160.6" r="3.6" fill="#e85d04"/><circle cx="126.0" cy="157.5" r="3.6" fill="#e85d04"/><circle cx="161.0" cy="160.8" r="3.6" fill="#e85d04"/><circle cx="196.0" cy="165.1" r="3.6" fill="#e85d04"/><circle cx="231.0" cy="141.4" r="3.6" fill="#e85d04"/><circle cx="266.0" cy="128.0" r="3.6" fill="#e85d04"/><circle cx="301.0" cy="162.2" r="3.6" fill="#e85d04"/><circle cx="336.0" cy="159.7" r="3.6" fill="#e85d04"/><rect x="376" y="96" width="296" height="116" rx="10" fill="url(#seag)" stroke="#e2ddd1" stroke-width="1.5"/><path d="M 384.0 159.7 L 401.5 159.7 L 419.0 160.6 L 436.5 153.6 L 454.0 157.5 L 471.5 146.9 L 489.0 160.8 L 506.5 180.0 L 524.0 165.1 L 541.5 161.5 L 559.0 141.4 L 576.5 151.9 L 594.0 128.0 L 611.5 132.1 L 629.0 162.2 L 646.5 152.8 L 664.0 159.7" fill="none" stroke="#b9c6d2" stroke-width="3.4" stroke-linejoin="round"/><path d="M 384.0 159.7 L 401.5 159.7 L 419.0 160.6 L 436.5 153.6 L 454.0 157.5 L 471.5 146.9 L 489.0 160.8 L 506.5 180.0 L 524.0 165.1 L 541.5 161.5 L 559.0 141.4 L 576.5 151.9 L 594.0 128.0 L 611.5 132.1 L 629.0 162.2 L 646.5 152.8 L 664.0 159.7" fill="none" stroke="#0b8f84" stroke-width="3.2" stroke-linejoin="round"/><circle cx="384.0" cy="159.7" r="3.6" fill="#0b8f84"/><circle cx="401.5" cy="159.7" r="3.6" fill="#0b8f84"/><circle cx="419.0" cy="160.6" r="3.6" fill="#0b8f84"/><circle cx="436.5" cy="153.6" r="3.6" fill="#0b8f84"/><circle cx="454.0" cy="157.5" r="3.6" fill="#0b8f84"/><circle cx="471.5" cy="146.9" r="3.6" fill="#0b8f84"/><circle cx="489.0" cy="160.8" r="3.6" fill="#0b8f84"/><circle cx="506.5" cy="180.0" r="3.6" fill="#0b8f84"/><circle cx="524.0" cy="165.1" r="3.6" fill="#0b8f84"/><circle cx="541.5" cy="161.5" r="3.6" fill="#0b8f84"/><circle cx="559.0" cy="141.4" r="3.6" fill="#0b8f84"/><circle cx="576.5" cy="151.9" r="3.6" fill="#0b8f84"/><circle cx="594.0" cy="128.0" r="3.6" fill="#0b8f84"/><circle cx="611.5" cy="132.1" r="3.6" fill="#0b8f84"/><circle cx="629.0" cy="162.2" r="3.6" fill="#0b8f84"/><circle cx="646.5" cy="152.8" r="3.6" fill="#0b8f84"/><circle cx="664.0" cy="159.7" r="3.6" fill="#0b8f84"/><text x="24.0" y="44.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="25" font-weight="600" font-style="normal" fill="#00274c">The same coast, at two map scales</text><line x1="360" y1="86" x2="360" y2="316" stroke="#e2ddd1" stroke-width="2" stroke-dasharray="6 6"/><text x="196.0" y="250.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" font-style="normal" fill="#00274c">a 200 km ruler</text><text x="196.0" y="288.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" font-style="normal" fill="#e85d04">≈ 2,400 km</text><text x="524.0" y="250.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" font-style="normal" fill="#00274c">a 50 km ruler</text><text x="524.0" y="288.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" font-style="normal" fill="#0b8f84">≈ 3,400 km</text><text x="360.0" y="344.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="400" font-style="normal" fill="#42576a">The long ruler bridges the bays and cuts the headlands off.</text><text x="360.0" y="378.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="400" font-style="normal" fill="#42576a">Halve the ruler and Britain's coast measures about 1.41 times longer.</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 12. The same coast, two rulers.</strong> Left: a 200 km ruler bridges the bays and cuts across
+          the headlands, skipping the grey detail. Right: a 50 km ruler follows that detail, and the same coast measures
+          longer. The two totals are the ones Lewis Fry Richardson's measurements give for the west coast of Britain.
+        </figcaption>
+      </figure>
+
+      <div class="claim-box">
+        <span class="label-mini">The puzzle</span>
+        <p>
+          A coast is a curve, and a curve has a length. Shorten the ruler and the measurements should settle down to
+          that number. On a real coast they do not settle — they grow, without any limit in sight.
+        </p>
+      </div>
+
+      <p>
+        <strong>What is really going on: length is a limit, and that limit need not exist.</strong> The length of a
+        curve is defined as the limit of the lengths of polygons inscribed in it as the ruler shrinks. For a smooth
+        curve the limit exists and is the number we learned to call the length. For a coastline it diverges, and the
+        divergence is the phenomenon, not an error in the measuring.
+      </p>
+      <p>
+        Richardson found in the 1950s, while studying the lengths of borders and coastlines, that measured length
+        follows a power law in the ruler size — a straight line on a log–log plot. Mandelbrot's 1967 paper made the
+        point famous and supplied the language: a coastline behaves as though its dimension were between 1 and 2. That
+        number measures how fast the length grows as the ruler shrinks. Britain's west coast comes out near 1.25; a
+        smooth circle has dimension exactly 1; the Koch snowflake is about 1.26. None of this says a real coast is
+        infinite — only that “how long is it?” is a question with a scale inside it, and an answer that has to say which.
+      </p>
+
+      <details class="math-details">
+        <summary>See the math behind it</summary>
+        <div class="math-body">
+          <h3>Richardson's law</h3>
+          <p>Measured length against ruler size follows a power law:</p>
+          <span class="math-block">
+            L(ε) = M · ε<sup>1−D</sup>
+          </span>
+          <p>
+            so a log–log plot of <span class="math">L</span> against <span class="math">ε</span> is a straight line of
+            slope <span class="math">1 − D</span>. For Britain, <span class="math">D ≈ 1.25</span>. The two numbers in
+            the figure are consistent with that exponent:
+          </p>
+          <span class="math-block">
+            L(50) / L(200) = (200/50)<sup>1.25−1</sup> = 4<sup>0.25</sup> = √2 ≈ 1.41,
+            &nbsp; and 2,400 × 1.41 ≈ 3,400 km.
+          </span>
+          <p>
+            Keep going: with a 1 km ruler, <span class="math">L ≈ 2,400 × 200<sup>0.25</sup> ≈ 9,000 km</span>. As
+            <span class="math">ε → 0</span> the length tends to infinity, because
+            <span class="math">1 − D &lt; 0</span>. Any exponent below 1 gives a finite length in the limit; anything
+            above 1 gives infinity.
+          </p>
+          <h3>The Koch snowflake, exactly</h3>
+          <p>
+            Start with an equilateral triangle of side <span class="math">s</span> and replace the middle third of every
+            side by two sides of a smaller equilateral triangle; repeat forever. Step <span class="math">n</span> has
+            <span class="math">3 · 4<sup>n</sup></span> segments of length
+            <span class="math">s/3<sup>n</sup></span>, so the perimeter is
+          </p>
+          <span class="math-block">
+            L<sub>n</sub> = 3s · (4/3)<sup>n</sup> → ∞
+          </span>
+          <p>
+            while the area converges: step <span class="math">n</span> adds
+            <span class="math">3 · 4<sup>n−1</sup></span> triangles of area
+            <span class="math">A₀/9<sup>n</sup></span>, with <span class="math">A₀ = (√3/4)s²</span>. Summing the
+            geometric series,
+          </p>
+          <span class="math-block">
+            A = A₀ (1 + <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+            Σ<sub>n≥1</sub> (4/9)<sup>n</sup>) = (8/5) A₀ =
+            <span class="frac"><span class="num">2√3</span><span class="den">5</span></span> s² ≈ 0.693 s².
+          </span>
+          <p>
+            Finite area, infinite perimeter. Its dimension is
+            <span class="math">D = ln 4 / ln 3 ≈ 1.2619</span>, and with the ruler at
+            <span class="math">ε = s/3<sup>n</sup></span> the perimeter is
+            <span class="math">L = 3s (s/ε)<sup>D−1</sup></span> — Richardson's law again, not fitted but exact.
+          </p>
+          <h3>What “dimension” means here</h3>
+          <p>
+            Cover a set with <span class="math">N(ε)</span> boxes of side <span class="math">ε</span>. For an ordinary
+            curve <span class="math">N ~ 1/ε</span>; for a filled region <span class="math">N ~ 1/ε²</span>. The
+            box-counting dimension is the exponent <span class="math">D</span> in
+            <span class="math">N(ε) ≈ ε<sup>−D</sup></span>. A coastline sits between the two: more than a line, less
+            than a surface.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ---------------------------------------------------------- 11 BERTRAND -->
+    <section id="bertrand">
+      <h2>11 · Bertrand's Paradox — a random chord has three answers</h2>
+      <p class="lead">
+        Draw a circle of radius <span class="math">R</span> with an equilateral triangle inscribed in it. Now draw a
+        chord “at random”. What is the chance that the chord is longer than a side of the triangle? Bertrand's answer,
+        in 1889: it depends — three entirely reasonable readings give one third, one half, and one quarter.
+      </p>
+
+      <div class="plain">
+        <span class="label-mini">In plain words</span>
+        <p>
+          <strong>All three answers are right; they answer three different questions.</strong> A chord can be decided by
+          where its two ends are, or by how far from the centre it lies and in which direction, or by where its midpoint
+          sits. “Draw one at random” does not say which of those you are randomising. Choose one, and the arithmetic is
+          forced.
+        </p>
+        <p>
+          Method one: pick two points on the rim and join them. By symmetry, fix the first at the top. The triangle's
+          other two corners cut the rim into three equal arcs, and the chord beats a side exactly when the second point
+          lands on the far third — one chance in three.
+        </p>
+        <p>
+          Method two: pick a direction, then pick a distance from the centre uniformly between 0 and
+          <span class="math">R</span>. A chord's length depends only on that distance, and it matches the triangle's
+          side exactly at distance <span class="math">R/2</span>. Every distance below <span class="math">R/2</span>
+          wins, so the chance is one half.
+        </p>
+        <p>
+          Method three: pick the midpoint anywhere in the disc, all points equally likely. The winning midpoints are the
+          ones inside a circle of radius <span class="math">R/2</span> — a quarter of the area — so the chance is one
+          quarter.
+        </p>
+        <p>
+          The lesson is not that probability is arbitrary. It is that “at random” is shorthand, and the shorthand has to
+          be spelled out. Ask a room to pick a random person and nothing follows until someone says from where: the
+          room, the city, the country. Each is a different experiment, with a different answer. A probability lives on a
+          stated set of outcomes, weighted in a stated way; change the statement and you have changed the question.
+        </p>
+      </div>
+
+      <figure class="figure">
+                <svg viewBox="0 0 720 420" role="img" aria-label="Three circles, each with an inscribed equilateral triangle, showing the three ways a random chord can be chosen and the probabilities one third, one half and one quarter." xmlns="http://www.w3.org/2000/svg"><defs><marker id="a3o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e85d04"/></marker></defs><circle cx="136" cy="176" r="84" fill="#fbfdff" stroke="#e2ddd1" stroke-width="2"/><path d="M 136.0 92.0 L 208.7 218.0 L 63.3 218.0 Z" fill="none" stroke="#00274c" stroke-width="2.4" stroke-linejoin="round"/><path d="M 208.7 218.0 A 84 84 0 0 1 63.3 218.0" fill="none" stroke="#e85d04" stroke-width="7" stroke-linecap="round"/><line x1="136.0" y1="92.0" x2="136.0" y2="260.0" stroke="#0b8f84" stroke-width="3.4"/><circle cx="136.0" cy="92.0" r="6" fill="#00274c"/><circle cx="136.0" cy="260.0" r="6" fill="#0b8f84"/><circle cx="360" cy="176" r="84" fill="#fbfdff" stroke="#e2ddd1" stroke-width="2"/><path d="M 360.0 92.0 L 432.7 218.0 L 287.3 218.0 Z" fill="none" stroke="#00274c" stroke-width="2.4" stroke-linejoin="round"/><line x1="360" y1="176" x2="444" y2="176" stroke="#748699" stroke-width="2.4"/><line x1="360" y1="176" x2="402.0" y2="176" stroke="#e85d04" stroke-width="7" stroke-linecap="round"/><line x1="402.0" y1="103.3" x2="402.0" y2="248.7" stroke="#00274c" stroke-width="2.4" stroke-dasharray="6 5"/><circle cx="402.0" cy="176" r="5.5" fill="#e85d04"/><circle cx="584" cy="176" r="84" fill="#fbfdff" stroke="#e2ddd1" stroke-width="2"/><path d="M 584.0 92.0 L 656.7 218.0 L 511.3 218.0 Z" fill="none" stroke="#00274c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="584" cy="176" r="42.0" fill="#e85d04" fill-opacity="0.18" stroke="#e85d04" stroke-width="2.4" stroke-dasharray="6 5"/><line x1="530.8" y1="241.0" x2="665.7" y2="156.6" stroke="#00274c" stroke-width="2.6"/><circle cx="598.2" cy="198.8" r="5.5" fill="#e85d04"/><text x="136.0" y="292.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" font-style="normal" fill="#00274c">① two endpoints</text><text x="136.0" y="318.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">both ends on the rim</text><text x="136.0" y="372.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" font-style="normal" fill="#e85d04">1/3</text><text x="360.0" y="292.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" font-style="normal" fill="#00274c">② one radius</text><text x="360.0" y="318.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">distance from centre</text><text x="360.0" y="372.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" font-style="normal" fill="#e85d04">1/2</text><text x="584.0" y="292.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" font-style="normal" fill="#00274c">③ one midpoint</text><text x="584.0" y="318.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">anywhere inside</text><text x="584.0" y="372.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" font-style="normal" fill="#e85d04">1/4</text><text x="24.0" y="44.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="25" font-weight="600" font-style="normal" fill="#00274c">Longer than the side of the triangle? Three answers.</text><text x="360.0" y="402.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="19" font-weight="400" font-style="italic" fill="#748699">same question, three different-looking experiments — three different probabilities</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 13. One question, three experiments.</strong> ① both ends on the rim: the chord wins when the
+          second end lands on the far third of the circle. ② a point on a radius: it wins when the distance from the
+          centre is under <span class="math">R/2</span>. ③ a midpoint in the disc: it wins inside the circle of radius
+          <span class="math">R/2</span>, a quarter of the area.
+        </figcaption>
+      </figure>
+
+      <div class="claim-box">
+        <span class="label-mini">The puzzle</span>
+        <p>
+          One circle, one question, one word — “random” — and three answers, each with a proof that cannot be faulted.
+          Not one of them is a mistake, and no experiment can decide which is right.
+        </p>
+      </div>
+
+      <p>
+        <strong>What is really going on: a probability is a measure on a chosen space, and the choice is part of the
+        question.</strong> Bertrand's three methods put three different measures on three different sample spaces — pairs
+        of rim points, pairs of (angle, distance), and points of the disc — and the same event has a different measure in
+        each. The paradox is real only as long as one believes that “a random chord” names a single object.
+      </p>
+      <p>
+        After Kolmogorov (1933) this became the ordinary view: probability is a measure on a specified set of outcomes
+        and nothing more, and specifying it is the modeller's job, not the theorem's. Jaynes argued in 1973 that a
+        symmetry principle — invariance under rotation, translation and scaling — singles out <span class="math">1/2</span>
+        for a chord drawn with no other information. That is a good rule for choosing a prior. It does not settle
+        Bertrand's question; it answers a better one: which prior is natural when you truly know nothing.
+      </p>
+
+      <details class="math-details">
+        <summary>See the math behind it</summary>
+        <div class="math-body">
+          <h3>One fact about chords</h3>
+          <p>
+            A chord of a circle of radius <span class="math">R</span> is longer than the side of the inscribed equilateral
+            triangle exactly when its distance <span class="math">d</span> from the centre is less than
+            <span class="math">R/2</span> — the side lies at distance
+            <span class="math">R cos 60° = R/2</span>, and length decreases with distance. So every method reduces to
+            the same inequality, and the whole question is how <span class="math">d</span> is distributed.
+          </p>
+          <h3>Three sample spaces, three measures</h3>
+          <ol class="steps">
+            <li>
+              <strong>Two rim points.</strong> Fix the first end. The second is uniform on the circle, and the winning
+              set is an arc of 120°, so <span class="math">P = 120/360 = 1/3</span>.
+            </li>
+            <li>
+              <strong>(angle, distance).</strong> The angle does not matter; <span class="math">d</span> is uniform on
+              <span class="math">(0, R)</span>, so <span class="math">P = P(d &lt; R/2) = 1/2</span>.
+            </li>
+            <li>
+              <strong>Uniform midpoint.</strong> The midpoint is uniform in the disc of area
+              <span class="math">πR²</span>; the winning region is the disc of radius <span class="math">R/2</span>,
+              area <span class="math">πR²/4</span>, so <span class="math">P = 1/4</span>.
+            </li>
+          </ol>
+          <h3>Why all three call themselves uniform</h3>
+          <p>
+            Each is invariant under a different group: method 1 under rotations of the rim; method 2 under rotations of
+            the direction; method 3 under all rigid motions of the disc. “Uniform” means “invariant under the symmetries
+            you have decided are irrelevant”, and the symmetries differ — as do the measures they leave fixed. Nothing
+            is broken except the assumption that one phrase names one experiment.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ---------------------------------------------------------- 12 ZENO -->
+    <section id="zeno">
+      <h2>12 · Zeno's Paradox — Achilles and the tortoise</h2>
+      <p class="lead">
+        Achilles runs ten times as fast as a tortoise and gives it a 100 m start. Zeno of Elea, around 450 BC, argued
+        that he never catches it: by the time Achilles reaches the tortoise's starting point, the tortoise has moved on;
+        by the time he reaches that spot, it has moved again; and so on without end. The argument has been repeated for
+        2,500 years, and it still looks airtight.
+      </p>
+
+      <div class="plain">
+        <span class="label-mini">In plain words</span>
+        <p>
+          <strong>The argument is a correct description of the chase and a false conclusion about time.</strong> The
+          stages it lists really do go on forever. What it quietly assumes is that an infinite number of stages must
+          take an infinite amount of time. They need not, as long as each stage is shorter than the one before.
+        </p>
+        <p>
+          Give Achilles 10 m/s and the tortoise 1 m/s. The first stage, 100 m, takes 10 seconds, and in that time the
+          tortoise covers 10 m. The next stage takes 1 second, and the tortoise covers 1 m. Then 0.1 s, then 0.01 s. The
+          stages never stop. Their durations are
+          <span class="math">10 + 1 + 0.1 + 0.01 + ⋯ = 11.11…</span> seconds — infinitely many stages, all of them
+          inside 11.11 seconds. The catch happens at 111.11… m from the start, at that instant. Nothing is missing and
+          nothing is left over.
+        </p>
+        <p>
+          The same shape appears whenever you cross a room: half of what is left, then half of that, and so on.
+          Infinitely many steps, and you arrive. A dropped ball bounces lower and lower — infinitely many bounces, and
+          it comes to rest in finite time. What is infinite is the number of steps, not the total.
+        </p>
+        <p>
+          Zeno's real target was the idea that a continuum can be divided without end, so that motion would be a
+          completed infinity of acts. The modern answer is that a sum of infinitely many positive numbers can be finite,
+          and that a continuous quantity is not a stack of discrete pieces. That is the theory of limits, which took
+          until the nineteenth century to be put on a firm footing — but which is, once you have it, the whole answer.
+        </p>
+      </div>
+
+      <figure class="figure">
+                <svg viewBox="0 0 720 420" role="img" aria-label="A number line: the stages of the chase shrink towards one point at about 111 metres, where Achilles catches the tortoise." xmlns="http://www.w3.org/2000/svg"><defs><marker id="a3o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e85d04"/></marker></defs><line x1="62" y1="216" x2="600" y2="216" stroke="#00274c" stroke-width="3"/><line x1="64.0" y1="216.0" x2="338.0" y2="216.0" stroke="#e85d04" stroke-width="5" stroke-linecap="round" marker-end="url(#a3o)"/><line x1="342.0" y1="216.0" x2="458.0" y2="216.0" stroke="#e85d04" stroke-width="5" stroke-linecap="round" marker-end="url(#a3o)"/><line x1="462.0" y1="216.0" x2="518.0" y2="216.0" stroke="#e85d04" stroke-width="5" stroke-linecap="round" marker-end="url(#a3o)"/><line x1="520.0" y1="216" x2="552.0" y2="216" stroke="#e85d04" stroke-width="4.2" stroke-linecap="round"/><line x1="552.0" y1="216" x2="570.0" y2="216" stroke="#e85d04" stroke-width="3.7" stroke-linecap="round"/><line x1="570.0" y1="216" x2="579.0" y2="216" stroke="#e85d04" stroke-width="3.1" stroke-linecap="round"/><line x1="579.0" y1="216" x2="586.0" y2="216" stroke="#e85d04" stroke-width="2.5" stroke-linecap="round"/><line x1="586.0" y1="216" x2="591.0" y2="216" stroke="#e85d04" stroke-width="2.0" stroke-linecap="round"/><line x1="591.0" y1="216" x2="595.0" y2="216" stroke="#e85d04" stroke-width="1.6" stroke-linecap="round"/><line x1="595.0" y1="216" x2="600.0" y2="216" stroke="#e85d04" stroke-width="1.6" stroke-linecap="round"/><text x="200.0" y="186.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" font-style="normal" fill="#00274c">100 m</text><text x="400.0" y="186.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" font-style="normal" fill="#00274c">10 m</text><text x="490.0" y="186.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" font-style="normal" fill="#00274c">1 m</text><line x1="62" y1="207" x2="62" y2="225" stroke="#00274c" stroke-width="2.4"/><line x1="340" y1="207" x2="340" y2="225" stroke="#00274c" stroke-width="2.4"/><text x="340.0" y="250.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">the tortoise's head start</text><line x1="600" y1="164" x2="600" y2="200" stroke="#0b8f84" stroke-width="2.6" stroke-dasharray="7 5"/><path d="M 600 207 l 6 13 l 13 1.8 l -9.5 9 l 2.4 13 l -11.9 -6.5 l -11.9 6.5 l 2.4 -13 l -9.5 -9 l 13 -1.8 Z" fill="#0b8f84"/><text x="600.0" y="122.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="600" font-style="normal" fill="#0b8f84">catch</text><text x="600.0" y="148.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">≈ 111.11 m</text><text x="62.0" y="322.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="400" font-style="normal" fill="#00274c">distance: 100 + 10 + 1 + ⋯ = 1000/9 ≈ 111.11 m</text><text x="62.0" y="354.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="400" font-style="normal" fill="#00274c">time: 10 + 1 + 0.1 + ⋯ = 100/9 ≈ 11.11 s</text><text x="62.0" y="392.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="20" font-weight="400" font-style="italic" fill="#42576a">infinitely many stages, two finite totals</text><text x="24.0" y="48.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="25" font-weight="600" font-style="normal" fill="#00274c">Ten times as fast, 100 m behind</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 14. Infinitely many stages, one meeting point.</strong> Each stage is a tenth of the one before
+          — 100 m in 10 s, then 10 m in 1 s, then 1 m in 0.1 s — so the stages pile up at 111.11… m. The two totals,
+          1000/9 m and 100/9 s, are perfectly finite numbers.
+        </figcaption>
+      </figure>
+
+      <div class="claim-box">
+        <span class="label-mini">The puzzle</span>
+        <p>
+          Before he catches the tortoise, Achilles must pass through infinitely many positions. Nothing can do
+          infinitely many things. So he never arrives — and yet he does, in 11.11 seconds, every time.
+        </p>
+      </div>
+
+      <p>
+        <strong>What is really going on: an infinite series can have a finite sum, and a finite stretch of time can
+        hold infinitely many events.</strong> The premise “infinitely many stages must take infinitely long” is the
+        hidden assumption, and it is false whenever the stages shrink geometrically. A geometric series with ratio
+        <span class="math">r</span>, <span class="math">|r| &lt; 1</span>, sums to
+        <span class="math">a/(1 − r)</span>: here <span class="math">100/(1 − 0.1) = 1000/9</span> metres and
+        <span class="math">10/(1 − 0.1) = 100/9</span> seconds.
+      </p>
+      <p>
+        There is a second hidden premise worth naming: that time is made of indivisible moments, so that motion is a
+        list of positions and no single moment can contain the moving. The continuum does not work that way. Between any
+        two instants there are others, and speed at an instant is a limit, not a jump. With that in place the chase is
+        two lines crossing: <span class="math">10t</span> and <span class="math">100 + t</span> meet at
+        <span class="math">t = 100/9</span>. Zeno's stages are the same crossing, written as a sum.
+      </p>
+
+      <details class="math-details">
+        <summary>See the math behind it</summary>
+        <div class="math-body">
+          <h3>The two lines</h3>
+          <p>
+            With Achilles at 10 m/s and the tortoise at 1 m/s from a 100 m start, the positions after
+            <span class="math">t</span> seconds are
+          </p>
+          <span class="math-block">
+            A(t) = 10t,&nbsp;&nbsp;&nbsp; T(t) = 100 + t,&nbsp;&nbsp;&nbsp;
+            10t = 100 + t ⟹ t = 100/9 ≈ 11.11 s,
+          </span>
+          <p>
+            and the meeting point is <span class="math">10t = 1000/9 ≈ 111.11 m</span>.
+          </p>
+          <h3>The same answer as a series</h3>
+          <p>Zeno's stages are the geometric series with first term <span class="math">a</span> and ratio 0.1:</p>
+          <span class="math-block">
+            100 + 10 + 1 + ⋯ = <span class="frac"><span class="num">100</span><span class="den">1 − 0.1</span></span>
+            = <span class="frac"><span class="num">1000</span><span class="den">9</span></span> m<br />
+            10 + 1 + 0.1 + ⋯ = <span class="frac"><span class="num">10</span><span class="den">1 − 0.1</span></span>
+            = <span class="frac"><span class="num">100</span><span class="den">9</span></span> s
+          </span>
+          <h3>Why the limit is reached</h3>
+          <p>
+            The partial sums are <span class="math">S<sub>n</sub> = a(1 − r<sup>n</sup>)/(1 − r)</span>, and
+            <span class="math">r<sup>n</sup> → 0</span> when <span class="math">|r| &lt; 1</span>, so
+            <span class="math">S<sub>n</sub> → a/(1 − r)</span>. After <span class="math">n</span> stages Achilles is
+            short of the tortoise by exactly <span class="math">10<sup>−n</sup></span> × 100 m: at every finite stage
+            he is behind, and the limit is where he catches up. “Behind at every stage, level at the limit” is not a
+            contradiction; it is the definition of a limit, and it is why the real numbers need completeness.
+          </p>
+          <h3>What the argument does prove</h3>
+          <p>
+            The stages form an infinite partition of a finite interval — a finite distance cut into infinitely many
+            pieces. Zeno's argument is a proof that “infinitely many” and “infinitely large” are different things, which
+            is exactly the distinction the theory of limits was built to keep apart.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ---------------------------------------------------------- 13 RUSSELL -->
+    <section id="russell">
+      <h2>13 · Russell's Paradox — the set that cannot be a set</h2>
+      <p class="lead">
+        Most sets do not contain themselves: the set of all teacups is not a teacup. Some sets do: the set of all sets
+        mentioned on this page is itself a set mentioned on this page. Now form
+        <span class="math">R</span>, the set of all sets that do not contain themselves. Ask the one question the
+        definition invites: does <span class="math">R</span> contain itself?
+      </p>
+
+      <div class="plain">
+        <span class="label-mini">In plain words</span>
+        <p>
+          <strong>Either answer destroys itself.</strong> If <span class="math">R</span> contains itself, then it is one
+          of the sets that contain themselves — but <span class="math">R</span> was defined to collect only the ones
+          that do not, so it does not contain itself. If <span class="math">R</span> does not contain itself, then it
+          belongs to the collection of sets that do not — which is <span class="math">R</span> — so it does contain
+          itself. Each answer forces the other.
+        </p>
+        <p>
+          The barber version is friendlier. A village has one barber and a rule: he shaves exactly the men who do not
+          shave themselves. Does he shave himself? If he does, he is a man who shaves himself, and the rule says he
+          shaves only the others, so he does not. If he does not, he is a man who does not shave himself, and the rule
+          makes him shave him. No barber can keep that rule. There is no such village.
+        </p>
+        <p>
+          The difference between the two stories matters. The barber is merely impossible, and in a village you can say
+          so and walk away. The set was supposed to be impossible in that way and still real: Frege's logic had a
+          principle saying that every description of the form “the collection of things with such-and-such a property”
+          names a set, and Russell's <span class="math">R</span> is exactly such a description. So the principle had to
+          go.
+        </p>
+        <p>
+          It went. Set theory was rebuilt so that you may collect only objects that already belong to a set you have:
+          from a given set <span class="math">A</span> and a property, you may form the subset of its members with that
+          property. Inside any given set the trouble-making collection is still there — the argument shows it is simply
+          never a member of the set you started from, and never a set of everything. “The set of all sets” does not
+          exist, and neither does <span class="math">R</span>.
+        </p>
+      </div>
+
+      <figure class="figure">
+                <svg viewBox="0 0 720 420" role="img" aria-label="Left: the set R of all sets that do not contain themselves leads from R in R to R not in R and back again. Right: the village barber who shaves exactly the men who do not shave themselves." xmlns="http://www.w3.org/2000/svg"><defs><marker id="a3r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2185b"/></marker></defs><text x="40.0" y="44.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="23" font-weight="600" font-style="normal" fill="#00274c">The set</text><rect x="40" y="60" width="292" height="86" rx="10" fill="#fbfaf5" stroke="#00274c" stroke-width="2.4"/><text x="186.0" y="90.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#00274c">R = the set of all sets</text><text x="186.0" y="114.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#00274c">that are not members</text><text x="186.0" y="138.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#00274c">of themselves</text><rect x="40" y="176" width="128" height="42" rx="21" fill="#fdece3" stroke="#e85d04" stroke-width="2.2"/><text x="104.0" y="203.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="21" font-weight="600" font-style="normal" fill="#e85d04">R ∈ R</text><text x="40.0" y="254.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#e85d04">then R ∉ R</text><rect x="40" y="274" width="128" height="42" rx="21" fill="#e6f4f1" stroke="#0b8f84" stroke-width="2.2"/><text x="104.0" y="301.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="21" font-weight="600" font-style="normal" fill="#0b8f84">R ∉ R</text><text x="40.0" y="352.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#0b8f84">then R ∈ R</text><text x="40.0" y="392.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="600" font-style="normal" fill="#c2185b">a contradiction either way</text><path d="M 172 294 C 262 294 262 202 180 202" fill="none" stroke="#c2185b" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#a3r)"/><text x="382.0" y="44.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="23" font-weight="600" font-style="normal" fill="#00274c">The barber</text><circle cx="406" cy="96" r="14" fill="#e2ddd1" stroke="#42576a" stroke-width="2.4"/><path d="M 382 138 a 24 24 0 0 1 48 0 Z" fill="#e2ddd1" stroke="#42576a" stroke-width="2.4"/><rect x="442" y="62" width="248" height="78" rx="8" fill="#fbfaf5" stroke="#42576a" stroke-width="2"/><text x="566.0" y="92.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#00274c">I shave the men who</text><text x="566.0" y="120.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#00274c">do not shave themselves</text><text x="382.0" y="182.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#e85d04">If he shaves himself…</text><text x="382.0" y="208.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">…he breaks the rule.</text><text x="382.0" y="246.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#0b8f84">If he does not…</text><text x="382.0" y="272.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">…he must shave himself.</text><text x="382.0" y="318.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="600" font-style="normal" fill="#00274c">No such barber can exist.</text><text x="382.0" y="352.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="600" font-style="normal" fill="#00274c">And no set is R.</text><text x="382.0" y="386.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="19" font-weight="400" font-style="italic" fill="#748699">there is no set of all sets either</text></svg>
+        <figcaption class="figcap">
+          <strong>Figure 15. The set and the barber.</strong> Left: each answer to “does R contain itself?” forces the
+          other, so the description cannot name a set. Right: the same circle of reasoning in a village — if the barber
+          shaves himself he breaks the rule, and if he does not the rule forces his hand.
+        </figcaption>
+      </figure>
+
+      <div class="claim-box">
+        <span class="label-mini">The puzzle</span>
+        <p>
+          A set is decided by its members. <span class="math">R</span>'s members are decided by whether each set is a
+          member of itself. And <span class="math">R</span> is one of the sets whose membership is being decided — so
+          its answer depends on its answer.
+        </p>
+      </div>
+
+      <p>
+        <strong>What is really going on: “every property defines a set” is false, and its failure is what created
+        modern set theory.</strong> Russell found the argument in 1901 and sent it to Frege in June 1902, as the second
+        volume of Frege's <em>Grundgesetze</em> was going to press; Frege added a note at the end saying that arithmetic
+        had been shaken at its foundations. The repair has two parts: restrict how sets may be formed — Zermelo's axiom
+        of separation, 1908 — and give up the idea that there is a set of everything.
+      </p>
+      <p>
+        In ZFC the argument survives as a theorem with the contradiction removed. For any set
+        <span class="math">A</span>, the collection of members of <span class="math">A</span> that are not members of
+        themselves is a set, and that set is not a member of <span class="math">A</span> — so no set contains every
+        set. Cantor's theorem reaches the same place from another direction: no set can be put in one-to-one
+        correspondence with its own subsets, so a set of all sets would be smaller than its own power set. A sentence
+        that looked like the end of logic turned out to be a statement about how large a set may be.
+      </p>
+
+      <details class="math-details">
+        <summary>See the math behind it</summary>
+        <div class="math-body">
+          <h3>The argument in symbols</h3>
+          <span class="math-block">R = { x : x ∉ x }</span>
+          <p>By the definition of <span class="math">R</span>, for every <span class="math">x</span>,</p>
+          <span class="math-block">x ∈ R ⇔ x ∉ x.</span>
+          <p>Put <span class="math">x = R</span>:</p>
+          <span class="math-block">R ∈ R ⇔ R ∉ R,</span>
+          <p>
+            which has the form <span class="math">P ⇔ ¬P</span> and is contradictory in classical logic. So no such
+            <span class="math">R</span> exists.
+          </p>
+          <h3>Unrestricted comprehension, and the repair</h3>
+          <p>
+            Frege's Basic Law V allowed a set for every predicate: for any formula
+            <span class="math">φ</span>, the collection <span class="math">{x : φ(x)}</span> was a set. Zermelo's
+            separation schema keeps only
+          </p>
+          <span class="math-block">{ x ∈ A : φ(x) }</span>
+          <p>
+            for a set <span class="math">A</span> and a formula <span class="math">φ</span>. Applied to Russell's
+            property this gives <span class="math">R<sub>A</sub> = {x ∈ A : x ∉ x} ⊆ A</span>, and the old argument now
+            reads: if <span class="math">R<sub>A</sub> ∈ A</span> then
+            <span class="math">R<sub>A</sub> ∈ R<sub>A</sub> ⇔ R<sub>A</sub> ∉ R<sub>A</sub></span>, impossible; hence
+            <span class="math">R<sub>A</sub> ∉ A</span>. That is a theorem for every set
+            <span class="math">A</span>, and it says there is no universal set: one would have to contain
+            <span class="math">R<sub>A</sub></span>.
+          </p>
+          <h3>Where the barber analogy stops</h3>
+          <p>
+            In the village, the way out is that no barber keeps the rule. In set theory, the way out is that no set
+            answers the description — which is what the separation axiom proves. Up to the contradiction the analogy is
+            exact, and that is why it is the version people remember.
+          </p>
+          <h3>Dating</h3>
+          <p>
+            Russell found the paradox in the spring of 1901; it appears in <em>The Principles of Mathematics</em> (1903),
+            §78. His letter to Frege is dated 16 June 1902, and Frege answered on 22 June. Zermelo's axiomatisation
+            followed in 1908, and the system we now call ZFC — Zermelo–Fraenkel with Choice — is its descendant.
+          </p>
+        </div>
+      </details>
+    </section>
+
     <!-- ---------------------------------------------------------- CLOSING -->
     <section id="closing">
-      <h2>What the Nine Have in Common</h2>
+      <h2>What the Fourteen Have in Common</h2>
       <p class="lead">
         Every one of these puzzles is settled by naming a single hidden assumption: that a factor may be cancelled without
         asking whether it is zero; that a cup of paint is enough to coat a surface; that a shape that looks like a triangle is one; that an infinite sum may be reordered; that a sequence
         of paths converging as pictures converges in length; that “full” means “no room”; that 23 is small next to 365;
-        that two remaining doors are a coin flip; that an average can be compared without asking who was averaged.
+        that two remaining doors are a coin flip; that an average can be compared without asking who was averaged; that a
+        piece of a solid has a volume; that a coast has a length; that “at random” names one procedure; that infinitely
+        many steps take infinitely long; that every description names a set.
       </p>
       <p>
         That is what a paradox is for. It does not break mathematics; it shows you where your picture of mathematics was
@@ -1350,7 +1975,7 @@
     <!-- ---------------------------------------------------------- REFERENCES -->
     <section id="references">
       <h2>Sources</h2>
-      <p class="lead">Sections 1 to 4 follow my 2018 capstone paper and the works it cites; sections 5 to 8 are standard
+      <p class="lead">Sections 1 to 4 follow my 2018 capstone paper and the works it cites; sections 5 to 13 are standard
         results, with the sources I checked while writing.</p>
       <ol class="ref-list">
         <li data-n="[1]">
@@ -1394,6 +2019,38 @@
           Simpson's paradox: Charig, C. R., Webb, D. R., Payne, S. R. and Wickham, J. E. A. “Comparison of treatment of renal calculi by
           open surgery, percutaneous nephrolithotomy, and extracorporeal shock-wave lithotripsy,”
           <em>British Medical Journal</em> 292 (1986), 879–882. The table in section 8 is from this paper.
+        </li>
+        <li data-n="[12]">
+          Banach–Tarski: Banach, S. and Tarski, A. “Sur la décomposition des ensembles de points en parties
+          respectivement congruentes,” <em>Fundamenta Mathematicae</em> 6 (1924), 244–277; Robinson, R. M. “On the
+          decomposition of spheres,” <em>Fundamenta Mathematicae</em> 34 (1947), 246–260 (five pieces suffice, four do
+          not); Solovay, R. M. “A model of set theory in which every set of reals is Lebesgue measurable,”
+          <em>Annals of Mathematics</em> 92 (1970), 1–56. The free group <span class="math">F₂</span> acting on the
+          sphere by rotations of angle <span class="math">arccos(1/3)</span> is the standard proof (Hausdorff, 1914).
+        </li>
+        <li data-n="[13]">
+          Coastline: Richardson, L. F. “The problem of contiguity: an appendix to Statistics of Deadly Quarrels,”
+          <em>General Systems Yearbook</em> 6 (1961), 139–187; Mandelbrot, B. “How long is the coast of Britain?
+          Statistical self-similarity and fractional dimension,” <em>Science</em> 156 (1967), 636–638; Koch, H. von,
+          “Sur une courbe continue sans tangente, obtenue par une construction géométrique élémentaire,”
+          <em>Arkiv för Matematik</em> 1 (1904), 681–702. The exponent <span class="math">D ≈ 1.25</span> for Britain's
+          west coast is Mandelbrot's reading of Richardson's data.
+        </li>
+        <li data-n="[14]">
+          Bertrand, J. <em>Calcul des probabilités.</em> Gauthier-Villars, Paris, 1889, pp. 4–5 (the chord problem);
+          Kolmogorov, A. N. <em>Grundbegriffe der Wahrscheinlichkeitsrechnung</em>, 1933, for probability as a measure;
+          Jaynes, E. T. “The well-posed problem,” <em>Foundations of Physics</em> 3 (1973), 477–492, for the
+          invariance argument that selects 1/2.
+        </li>
+        <li data-n="[15]">
+          Zeno of Elea, in Aristotle, <em>Physics</em> VI:9, 239b (the dichotomy and Achilles arguments). The geometric
+          series and the treatment of motion as a limit are standard in any first course in analysis.
+        </li>
+        <li data-n="[16]">
+          Russell, B. Letter to Frege of 16 June 1902, and Frege's reply of 22 June 1902, translated in van Heijenoort
+          (ed.), <em>From Frege to Gödel.</em> Harvard University Press, 1967, pp. 124–128; Russell, <em>The Principles
+          of Mathematics</em>, 1903, §78; Zermelo, E. “Untersuchungen über die Grundlagen der Mengenlehre I,”
+          <em>Mathematische Annalen</em> 65 (1908), 261–281, for the axiom of separation.
         </li>
       </ol>
       <p class="lead" style="margin-top:1.2rem;font-size:0.88rem;">
