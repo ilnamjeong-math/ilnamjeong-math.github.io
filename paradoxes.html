@@ -412,7 +412,7 @@
 
       <div class="plain">
         <span class="label-mini">The proof</span>
-        <p>Let <span class="math">a = b</span>. Then</p>
+        <p>Let <span class="math">a = b</span>, with <span class="math">b ≠ 0</span> — the last step divides by <span class="math">b</span>, so we ask for that at the outset and leave one flaw only. Then</p>
         <span class="math-block">
           a² = ab<br />
           a² − b² = ab − b²<br />
@@ -436,7 +436,8 @@
       <p>
         <strong>What is really going on: the division by zero.</strong> The step from the third line to the fourth divides
         both sides by <span class="math">a − b</span>. But <span class="math">a = b</span>, so
-        <span class="math">a − b = 0</span> — and division by zero is not allowed. Every other step is valid; the whole
+        <span class="math">a − b = 0</span> — and division by zero is not allowed. Every other step is valid, including the
+        final division by <span class="math">b</span>, which is legal because <span class="math">b ≠ 0</span>; the whole
         “proof” rests on that one illegal cancellation.
       </p>
       <p>
@@ -515,11 +516,11 @@
       </p>
 
       <figure class="figure">
-                <svg viewBox="0 0 720 360" role="img" aria-label="A row of six unit tiles. The paint on the first is one unit thick, then a half, a quarter, an eighth and thinner, so the total never passes two cups." xmlns="http://www.w3.org/2000/svg"><text x="360.0" y="40.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="600" font-style="normal" fill="#00274c">Each tile gets half the paint of the one before</text><text x="360.0" y="82.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" font-style="normal" fill="#00274c">1 + ½ + ¼ + ⅛ + ⋯ = 2 cups</text><rect x="44" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="44" y="136.0" width="84" height="92.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="86.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">1</text><rect x="148" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="148" y="182.0" width="84" height="46.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="190.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">½</text><rect x="252" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="252" y="205.0" width="84" height="23.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="294.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">¼</text><rect x="356" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="356" y="216.0" width="84" height="12.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="398.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">⅛</text><rect x="460" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="460" y="222.0" width="84" height="6.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="502.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">1/16</text><rect x="564" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="564" y="225.0" width="84" height="3.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="606.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">1/32</text><text x="674.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" font-style="normal" fill="#42576a">…</text><line x1="34" y1="294" x2="658" y2="294" stroke="#748699" stroke-width="2" stroke-dasharray="7 6"/><text x="346.0" y="324.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="600" font-style="normal" fill="#0b8f84">adds up to 2 cups</text><text x="360.0" y="348.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="400" font-style="normal" fill="#42576a">Two cups of paint, spread thinner and thinner, cover every tile.</text></svg>
+                <svg viewBox="0 0 720 360" role="img" aria-label="A row of six unit tiles. The paint on the first is one unit thick, then a half, a quarter, an eighth and thinner, so the total never passes two cups." xmlns="http://www.w3.org/2000/svg"><text x="360.0" y="40.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="600" font-style="normal" fill="#00274c">Each tile gets half the paint of the one before</text><text x="360.0" y="82.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" font-style="normal" fill="#00274c">1 + ½ + ¼ + ⅛ + ⋯ = 2 cubic units</text><rect x="44" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="44" y="136.0" width="84" height="92.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="86.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">1</text><rect x="148" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="148" y="182.0" width="84" height="46.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="190.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">½</text><rect x="252" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="252" y="205.0" width="84" height="23.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="294.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">¼</text><rect x="356" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="356" y="216.0" width="84" height="12.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="398.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">⅛</text><rect x="460" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="460" y="222.0" width="84" height="6.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="502.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">1/16</text><rect x="564" y="228" width="84" height="13" rx="2" fill="#eef4fa" stroke="#00274c" stroke-width="2"/><rect x="564" y="225.0" width="84" height="3.0" fill="#e85d04" opacity="0.62" stroke="#e85d04" stroke-width="1.6"/><text x="606.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" font-style="normal" fill="#42576a">1/32</text><text x="674.0" y="270.0" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" font-style="normal" fill="#42576a">…</text><line x1="34" y1="294" x2="658" y2="294" stroke="#748699" stroke-width="2" stroke-dasharray="7 6"/><text x="346.0" y="324.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="600" font-style="normal" fill="#0b8f84">adds up to 2 cubic units</text><text x="360.0" y="348.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="400" font-style="normal" fill="#42576a">Two cubic units of paint cover every tile.</text></svg>
         <figcaption class="figcap">
           <strong>Figure 3. Finite paint, infinite tiles.</strong> An endless row of unit tiles, painted 1, then ½, then
-          ¼, then ⅛ thick. The total is 1 + ½ + ¼ + ⋯ = 2 cups, although the row of tiles never ends. This is the horn's
-          idea with the arithmetic made visible.
+          ¼, then ⅛ thick. The total is 1 + ½ + ¼ + ⋯ = 2 cubic units of paint, although the row of tiles never ends.
+          This is the horn's idea with the arithmetic made visible — the same units of volume, with no cups mixed in.
         </figcaption>
       </figure>
 
@@ -982,16 +983,19 @@
         ends.
       </p>
       <p>
-        A set is infinite exactly when it can be matched with a proper part of itself — the map from each room to the
-        next room is such a matching. For finite sets that is impossible, which is why the hotel feels wrong. The odd
+        A set with a matching onto a proper part of itself — the map from each room to the next room is one — is what
+        Dedekind called infinite. For finite sets that is impossible, which is why the hotel feels wrong. The odd
         rooms and even rooms are each the same size as all the rooms together; the passengers on the bus can be seated
         by sending seat <span class="math">n</span> to room <span class="math">2n − 1</span>. Infinitely many such
         buses can be handled too.
       </p>
       <p>
-        (Technical note: “infinite” here means “not finite.” The stronger Dedekind notion — being in bijection with a
-        proper subset of itself — is equivalent for the sets on this page, but proving the equivalence in full generality
-        requires a form of the axiom of choice.)
+        (Technical note, worth having straight. Every Dedekind-infinite set is infinite, and that direction is a theorem
+        of ZF alone. The converse — every infinite set can be matched with a proper part of itself — is <em>not</em>
+        provable in ZF: it needs a weak form of the axiom of choice, such as the countable axiom of choice, to pull a
+        copy of the counting numbers out of an arbitrary infinite set. The hotel needs none of that, because its sets
+        come with explicit lists: rooms are numbered and passengers are numbered, so each matching above is a formula.
+        On this page “infinite” simply means “not finite.”)
       </p>
 
       <details class="math-details">
@@ -1004,8 +1008,9 @@
           </span>
           <p>
             Both are one-to-one and onto their images, so each shows that a part of the hotel has as many rooms as the
-            whole hotel. A set with this property is called <em>Dedekind-infinite</em>, and for infinite sets it is
-            equivalent to being infinite in the ordinary sense.
+            whole hotel. A set with this property is called <em>Dedekind-infinite</em>, and every Dedekind-infinite set
+            is infinite in the ordinary sense. The converse — every infinite set is Dedekind-infinite — is a weak
+            choice principle: it follows from the countable axiom of choice and is not a theorem of ZF.
           </p>
           <h3>Infinitely many buses</h3>
           <p>
@@ -1413,8 +1418,9 @@
       </p>
       <p>
         Two honest footnotes. First, the pieces cannot be exhibited: no rule can describe them, because a rule that did
-        would let you measure them. They exist only as a consequence of the axiom of choice, and in a world without that
-        axiom this theorem is simply false. Second, the number five is sharp — Robinson showed in 1947 that five pieces
+        would let you measure them. They exist only as a consequence of the axiom of choice, so the theorem cannot be
+        proved from the ZF axioms alone; in Solovay's model of ZF, where every set of points has a volume, no such
+        decomposition exists and the theorem is false. Second, the number five is sharp — Robinson showed in 1947 that five pieces
         suffice and that four never do.
       </p>
 
@@ -1424,11 +1430,11 @@
           <h3>The free group behind it</h3>
           <p>
             Take two rotations of the sphere about different axes, each through the angle
-            <span class="math">θ = arccos(1/3)</span>. No non-trivial word in these two rotations is the identity (this
-            is where the transcendental number 1/3 does its work), so they generate a free group
-            <span class="math">F₂</span> on two generators <span class="math">a, b</span> — the same object as all
-            finite words in two letters with cancellation. Write <span class="math">S(a)</span> for the reduced words
-            beginning with <span class="math">a</span>, and split the group by first letter:
+            <span class="math">θ = arccos(1/3)</span>. No non-trivial word in these two rotations is the identity, so
+            they generate a free group <span class="math">F₂</span> on two generators <span class="math">a, b</span> —
+            the same object as all finite words in two letters with cancellation. Write
+            <span class="math">S(a)</span> for the reduced words beginning with <span class="math">a</span>, and split
+            the group by first letter:
           </p>
           <span class="math-block">
             F₂ = {e} ⊔ S(a) ⊔ S(a<sup>−1</sup>) ⊔ S(b) ⊔ S(b<sup>−1</sup>).
@@ -1448,6 +1454,16 @@
             Four pieces, and two of them — the second one rotated — fill the whole group; the other two do the same.
             That is a paradoxical decomposition of <span class="math">F₂</span>, and it is the engine of everything
             that follows.
+          </p>
+          <p>
+            Where <span class="math">1/3</span> does its work — and it is worth naming, because <span class="math">1/3</span>
+            is an ordinary rational number and not a transcendental one. Taking <span class="math">cos θ = 1/3</span> gives
+            two things. First, <span class="math">θ</span> is not a rational multiple of <span class="math">π</span>: if it
+            were, then <span class="math">2cos θ = 2/3</span> would be an algebraic integer, and the only rational algebraic
+            integers are the ordinary integers. So no power of either rotation is the identity. Second, the trace of a
+            reduced word in these two rotations is always a rational number whose denominator is a power of
+            <span class="math">3</span>, while the identity is the only rotation with trace <span class="math">2</span>; so
+            no reduced word collapses, and the two rotations generate a free group.
           </p>
           <h3>From the group to the ball</h3>
           <p>
@@ -1842,8 +1858,8 @@
     <section id="russell">
       <h2>13 · Russell's Paradox — the set that cannot be a set</h2>
       <p class="lead">
-        Most sets do not contain themselves: the set of all teacups is not a teacup. Some sets do: the set of all sets
-        mentioned on this page is itself a set mentioned on this page. Now form
+        Most sets do not contain themselves: the set of all teacups is not a teacup. In naive set theory some did: the set
+        of all sets mentioned on this page, it seemed, was itself a set mentioned on this page. Now form
         <span class="math">R</span>, the set of all sets that do not contain themselves. Ask the one question the
         definition invites: does <span class="math">R</span> contain itself?
       </p>
@@ -1876,6 +1892,16 @@
           property. Inside any given set the trouble-making collection is still there — the argument shows it is simply
           never a member of the set you started from, and never a set of everything. “The set of all sets” does not
           exist, and neither does <span class="math">R</span>.
+        </p>
+        <p>
+          One more consequence, because it changes what the puzzle is about. Modern ZFC has an extra axiom, Foundation
+          (also called Regularity), and it forbids a set from being a member of itself: applied to the one-element set
+          <span class="math">{x}</span>, it gives a member whose own members miss <span class="math">{x}</span>, and the only
+          member there is <span class="math">x</span>, so <span class="math">x ∉ x</span>. In ZFC, then, <em>no</em> set
+          contains itself, the condition “<span class="math">x ∉ x</span>” holds of every set, and
+          <span class="math">R</span> would have to be the collection of all sets — exactly the object that does not exist.
+          Sets that contain themselves belong to naive set theory and to the years before 1908; in ZFC the phrase has no
+          instances at all.
         </p>
       </div>
 
@@ -1924,7 +1950,9 @@
           <span class="math-block">R ∈ R ⇔ R ∉ R,</span>
           <p>
             which has the form <span class="math">P ⇔ ¬P</span> and is contradictory in classical logic. So no such
-            <span class="math">R</span> exists.
+            <span class="math">R</span> exists. Under Foundation the argument shortens even further: no set is a member of
+            itself, so the property <span class="math">x ∉ x</span> is true of every set, and the description would collect
+            all sets at once — which is precisely what it cannot do.
           </p>
           <h3>Unrestricted comprehension, and the repair</h3>
           <p>

@@ -277,7 +277,9 @@
                 <strong>So the two roots are mirror images of each other.</strong> They sit the same distance
                 <span class="math">d = √(b² − 4ac) / |2a|</span> to the left and to the right of <span class="math">h</span>, which makes
                 <span class="math">−b / 2a</span> the exact midpoint of the two roots. And that is why the vertex sits at
-                <span class="math">x = −b/2a</span>: the highest (or lowest) point of a parabola is always halfway between its two
+                <span class="math">x = −b/2a</span>: the axis of symmetry passes through the highest (or lowest) point of the parabola,
+                halfway between any two points of the curve that share the same height — in particular, when
+                <span class="math">b² − 4ac &gt; 0</span> and the curve crosses the x-axis twice, exactly in the middle of those two
                 crossings. The vertex is the point <span class="math">(h, k)</span>, with <span class="math">k = f(h)</span>.
               </p>
             </div>
@@ -448,7 +450,9 @@
                   <span class="math">a · b = |a||b| cos θ</span>, where <span class="math">θ ∈ [0, π]</span> is the angle between
                   them. If either vector is <span class="math">0</span>, the dot product is <span class="math">0</span> and the angle
                   is undefined. That single line explains both the projection of one vector onto another and the
-                  “perpendicular means dot product zero” test.
+                  “perpendicular means dot product zero” test — for nonzero vectors, <span class="math">a · b = 0</span> exactly
+                  when they meet at a right angle. (The zero vector is excluded there for the same reason: it is dotted with
+                  everything to zero, but it points in no direction at all, so it is not called perpendicular to anything.)
                 </li>
               </ol>
               <div class="deriv-note">
@@ -1111,8 +1115,9 @@
               <div class="deriv-note">
                 <strong>One line to remember it by.</strong> <em>All Students Take Calculus</em> — Quadrant I: <strong>A</strong>ll
                 three positive; Quadrant II: <strong>S</strong>ine only; Quadrant III: <strong>T</strong>angent only; Quadrant IV:
-                <strong>C</strong>osine only. Each quadrant has exactly one positive ratio, and the pattern never breaks: the
-                reference angle gives the size, the quadrant gives the sign.
+                <strong>C</strong>osine only. So the first quadrant has all three ratios positive and each of the other three
+                quadrants exactly one; the pattern never breaks, because the reference angle gives the size and the quadrant
+                gives the sign.
               </div>
             </div>
           </div>
@@ -1521,8 +1526,9 @@
                 </li>
                 <li>
                   <strong>Consequence (parity).</strong> The right side is even, so the sum of the degrees is even. A sum of
-                  integers is even only if it has an even number of odd terms — therefore <em>every graph has an even number of
-                  odd-degree vertices</em>.
+                  integers is even only if it has an even number of odd terms — therefore <em>every finite graph has an even
+                  number of odd-degree vertices</em>. (Finite matters: with infinitely many vertices the sum
+                  <span class="math">Σ deg(v)</span> need not be a finite number, and this parity argument does not apply.)
                 </li>
               </ol>
               <div class="deriv-note">
@@ -1621,7 +1627,8 @@
                 <span class="math">u</span> and <span class="math">v</span> are linearly dependent, they span a line rather than a
                 plane, and the formula is checked directly: <span class="math">θ</span> is <span class="math">0</span> or
                 <span class="math">π</span>.) And because
-                <span class="math">cos 90° = 0</span>, orthogonality is now measurable: <span class="math">u · v = 0</span> exactly
+                <span class="math">cos 90° = 0</span>, orthogonality is now measurable: for nonzero
+                <span class="math">u</span> and <span class="math">v</span>, <span class="math">u · v = 0</span> exactly
                 when the vectors meet at a right angle.
               </div>
             </div>

@@ -224,17 +224,20 @@
         </div>
         <div class="card">
           <div class="meta">Weight centers</div>
-          <p style="margin-bottom:0;">One when n is odd (the middle spine vertex), two when n is even (the two middle spine vertices). We write ε = 1 for one center and ε = 0 for two.</p>
+          <p style="margin-bottom:0;">For n ≥ 2: one when n is odd (the middle spine vertex), two when n is even (the two middle spine vertices). The single-star case is the exception — for n = 1 and k ≥ 3 the weight center is the star center c₁ itself, and F(1,2) is one edge whose two ends tie. We write ε = 1 for one center and ε = 0 for two.</p>
         </div>
       </div>
 
       <p style="margin-top:1rem;">
         The diameter depends on the boundary cases. For <span class="math">n ≥ 2</span> and <span class="math">k ≥ 3</span>, the
         diameter of <span class="math">F(n,k)</span> is <span class="math">n + 3</span>, attained by a spark of the first star
-        together with a spark of the last star, and the center of the tree lies in the middle of the spine. The two boundary cases
-        are simpler. <span class="math">F(1,k)</span> is just the star <span class="math">K<sub>1,k</sub></span>, so its diameter
-        is <span class="math nw">2</span>; and <span class="math">F(n,2)</span> is a caterpillar — the spine with one pendant vertex
-        at each of its vertices — so its diameter is <span class="math">n + 1</span>.
+        together with a spark of the last star, and the weight center lies in the middle of the spine. The boundary cases are
+        simpler. <span class="math">F(1,k)</span> is a single star, <span class="math">K<sub>1,k−1</sub></span>: its diameter is
+        <span class="math nw">2</span> when <span class="math">k ≥ 3</span>, and <span class="math nw">1</span> when
+        <span class="math">k = 2</span>, where the tree is a single edge. And for <span class="math">n ≥ 2</span>,
+        <span class="math">F(n,2)</span> is a caterpillar — the spine with one pendant vertex at each of its vertices — so its
+        diameter is <span class="math">n + 1</span>; at <span class="math">n = 1</span> it is again the single edge
+        <span class="math">F(1,2)</span>, of diameter <span class="math nw">1</span>.
       </p>
 
       <p style="margin-top:1rem;">
@@ -424,9 +427,11 @@
         <span class="math-block">rn(F(3,4)) ≥ (12 − 1)(6 + 1) − 2·23 + 1<br />= 77 − 46 + 1 = 32</span>
       </p>
       <p>
-        Figure 5 attains exactly this value, so here the bound is not merely a floor but the answer. The bound is sharp in
-        general as well: the labeling in that figure attains it, and the construction that attains it for every firecracker tree is
-        given in Bantva, Vaidya and Zhou [1].
+        Figure 5 attains exactly this value, so here the bound is not merely a floor but the answer. The bound is sharp for this
+        family: Bantva, Vaidya and Zhou [1] give, for every firecracker tree with <span class="math nw">n ≥ 3</span> and
+        <span class="math nw">k ≥ 3</span>, a labeling that attains it. That is a claim about this family, not a statement that
+        every tree attains the bound — whether a tree leaves the bound strict is exactly the LBT/non-LBT question of the
+        definitions below.
       </p>
 
       <div class="def-box">
@@ -577,8 +582,8 @@
         <p>
           Each of the <span class="math">mn</span> star centers contributes its center and <span class="math">k − 2</span> new
           sparks, so the order is <span class="math">p = n + mn(k − 2) + mn</span>, that is
-          <span class="math">p = mnk − n(m − 1)</span>. The diameter does not change, <span class="math">d = n + 3</span> for
-          <span class="math nw">n ≥ 2</span>, <span class="math nw">k ≥ 3</span>:
+          <span class="math">p = mnk − n(m − 1)</span>. The diameter does not change, <span class="math">d = n + 3</span> on the
+          same range as the definition above, <span class="math nw">n ≥ 3</span>, <span class="math nw">k ≥ 3</span>:
           the longest route still runs from a spark of a star at v₁ to a spark of a star at vₙ, and the extra stars hang beside
           the spine without lengthening it. Nor do the weight centers move — the tree is still symmetric about the middle of the
           spine — so <span class="math nw">ε = 1</span> for odd n and <span class="math nw">ε = 0</span> for even n, exactly as before.
