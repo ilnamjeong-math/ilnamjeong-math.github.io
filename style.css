@@ -1637,17 +1637,17 @@ main > *, .grid-2 > *, .grid-3 > *, .entry-grid > *, .course-card-grid > *,
 .foot-note a { color: #ffc98f; }
 .foot-note a:hover { color: #ffffff; }
 
-/* Mobile navigation: one compact row that scrolls sideways */
+/* Mobile navigation: eight links in a compact two-row wrap, so every section
+   stays visible on a phone without a sideways swipe nobody discovers. */
 @media (max-width: 720px) {
   .nav-inner { align-items: stretch; gap: 0.4rem; }
   .main-nav {
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
     max-width: 100%;
-    padding-bottom: 2px;
-    scrollbar-width: thin;
+    gap: 0.08rem 0.06rem;
+    font-size: 0.82rem;
   }
-  .main-nav a { flex: 0 0 auto; }
+  .main-nav a { flex: 0 0 auto; padding: 0.2rem 0.48rem; }
 }
 
 /* Figures stay readable on small screens without breaking the page width */
