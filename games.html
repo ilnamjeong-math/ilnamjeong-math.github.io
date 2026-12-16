@@ -1120,9 +1120,9 @@
     }
     .ga-rank { font-size: 0.86rem; font-weight: 700; color: #ffffff; letter-spacing: 0.01em; }
     .ga-xp {
-      position: relative; margin-top: 0.34rem; height: 9px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16); overflow: hidden;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+      position: relative; margin-top: 0.34rem; height: 11px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24); overflow: hidden;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.18);
     }
     .ga-xp > i {
       position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px;
@@ -1418,6 +1418,12 @@
     @media (prefers-reduced-motion: reduce) {
       .ga-clear, .gc-card { animation: none; }
       .gc-card::after { display: none; }
+    }
+
+    /* The sticky header is taller than the site's default scroll padding on
+       phones, so a chapter jump used to hide the top of the board. */
+    @media (max-width: 620px) {
+      html { scroll-padding-top: 9.5rem; }
     }
 
   </style>
