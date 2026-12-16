@@ -590,18 +590,91 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
-    .gg-sl-ctl input[type="range"] {
-      width: 100%;
-      min-height: 2rem;
-      margin: 0.25rem 0 0.1rem;
-      accent-color: var(--orange);
+    /* One slider row: − button, thick track, + button. The 30px thumb and the
+       38px step buttons are sized for a thumb on a phone, and touch-action:
+       pan-y leaves vertical page scrolling alone while a horizontal drag stays
+       with the slider. */
+    .gg-sl-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0.15rem 0 0.1rem;
+    }
+    .gg-sl-row input[type="range"] {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 38px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: pan-y;
       cursor: pointer;
     }
-    .gg-sl-ctl input[type="range"]:focus-visible {
-      outline: 3px solid var(--orange-bright);
-      outline-offset: 2px;
-      border-radius: 6px;
+    .gg-sl-row input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e3e9f0;
+      border: 1px solid #d5dfe9;
     }
+    .gg-sl-row input[type="range"]::-moz-range-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e3e9f0;
+      border: 1px solid #d5dfe9;
+    }
+    .gg-sl-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      margin-top: -12px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 39, 76, 0.3);
+    }
+    .gg-sl-row input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 39, 76, 0.3);
+    }
+    .gg-sl-row input[type="range"]:active::-webkit-slider-thumb {
+      background: var(--orange-dark);
+    }
+    .gg-sl-row input[type="range"]:focus-visible {
+      outline: 3px solid var(--orange-bright);
+      outline-offset: 4px;
+      border-radius: 999px;
+    }
+    .gg-sl-step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      min-height: 38px;
+      padding: 0 0.2rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: var(--sans);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gg-sl-step:hover:not(:disabled) { border-color: var(--orange); color: var(--orange-dark); }
+    .gg-sl-step:active:not(:disabled) { background: var(--soft-gold); }
+    .gg-sl-step:disabled { opacity: 0.35; cursor: default; }
+    .gg-sl-step:focus-visible { outline: 3px solid var(--orange-bright); outline-offset: 2px; }
     .gg-sl-hint {
       font-size: 0.76rem;
       line-height: 1.4;
@@ -1075,7 +1148,8 @@
             <h2 class="gg-title" id="s-title">Graph Sliders</h2>
             <p class="gg-desc" id="s-desc">
               Move the sliders until your graph lies exactly on top of the dashed target graph. Pick a line,
-              a parabola, or a sine curve and watch how slope, vertex, amplitude, and period reshape it.
+              a parabola, a sine curve, an absolute value, a cubic, an exponential, or a square root, and watch
+              how each number in the equation reshapes it. The − and + buttons move a slider by exactly one step.
             </p>
           </div>
           <div class="gg-hud" aria-label="Your score">
@@ -1091,6 +1165,10 @@
               <button type="button" class="gg-seg-btn is-on" data-round="0" aria-pressed="true">Line</button>
               <button type="button" class="gg-seg-btn" data-round="1" aria-pressed="false">Parabola</button>
               <button type="button" class="gg-seg-btn" data-round="2" aria-pressed="false">Sine</button>
+              <button type="button" class="gg-seg-btn" data-round="3" aria-pressed="false">Absolute value</button>
+              <button type="button" class="gg-seg-btn" data-round="4" aria-pressed="false">Cubic</button>
+              <button type="button" class="gg-seg-btn" data-round="5" aria-pressed="false">Exponential</button>
+              <button type="button" class="gg-seg-btn" data-round="6" aria-pressed="false">Square root</button>
             </div>
           </div>
           <div class="gg-group">
@@ -1173,7 +1251,11 @@
         <div class="gg-sl-controls" id="t-controls">
           <div class="gg-sl-ctl">
             <label for="t-slope"><span id="t-slope-label">Slope of your line, m</span><output id="t-slope-out" for="t-slope">0</output></label>
-            <input id="t-slope" type="range" min="-6" max="6" step="0.05" value="0" />
+            <div class="gg-sl-row">
+              <button type="button" class="gg-sl-step" id="t-slope-down" aria-label="Decrease the slope by one step">−</button>
+              <input id="t-slope" type="range" min="-6" max="6" step="0.05" value="0" />
+              <button type="button" class="gg-sl-step" id="t-slope-up" aria-label="Increase the slope by one step">+</button>
+            </div>
             <p class="gg-sl-hint" id="t-slope-hint">Positive slope rises to the right; negative slope falls. Near the point, the tangent should hug the curve without crossing it.</p>
           </div>
         </div>
@@ -2247,10 +2329,12 @@
       en: {
         kicker: 'Game 5 · Sliders on a target',
         title: 'Graph Sliders',
-        desc: 'Move the sliders until your graph lies exactly on top of the dashed target graph. Pick a line, a parabola, or a sine curve and watch how slope, vertex, amplitude, and period reshape it.',
+        desc: 'Move the sliders until your graph lies exactly on top of the dashed target graph. Pick a line, a parabola, a sine curve, an absolute value, a cubic, an exponential, or a square root, and watch how each number in the equation reshapes it. The − and + buttons move a slider by exactly one step.',
         shapeLabel: 'Shape',
         langLabel: 'Language',
-        roundNames: ['Line', 'Parabola', 'Sine'],
+        roundNames: ['Line', 'Parabola', 'Sine', 'Absolute value', 'Cubic', 'Exponential', 'Square root'],
+        stepDown: 'Decrease by one step',
+        stepUp: 'Increase by one step',
         canvasLabel: 'Coordinate plane with a dashed orange target graph and your navy graph',
         legendTarget: 'Target graph',
         legendMine: 'Your graph',
@@ -2270,10 +2354,12 @@
       ko: {
         kicker: '게임 5 · 목표 그래프에 슬라이더 맞추기',
         title: '그래프 슬라이더',
-        desc: '슬라이더를 움직여 내 그래프를 점선 목표 그래프와 정확히 겹치게 만들어 보세요. 직선, 포물선, 사인 곡선 중에서 고르고, 기울기·꼭짓점·진폭·주기가 그래프를 어떻게 바꾸는지 확인해 보세요.',
+        desc: '슬라이더를 움직여 내 그래프를 점선 목표 그래프와 정확히 겹치게 만들어 보세요. 직선, 포물선, 사인 곡선, 절댓값, 삼차함수, 지수함수, 제곱근 중에서 고르고, 식의 각 숫자가 그래프를 어떻게 바꾸는지 확인해 보세요. − 와 + 버튼은 슬라이더를 정확히 한 칸씩 움직입니다.',
         shapeLabel: '도형',
         langLabel: '언어',
-        roundNames: ['직선', '포물선', '사인'],
+        roundNames: ['직선', '포물선', '사인', '절댓값', '삼차함수', '지수함수', '제곱근'],
+        stepDown: '한 단계 줄이기',
+        stepUp: '한 단계 늘리기',
         canvasLabel: '좌표평면 위의 주황색 점선 목표 그래프와 남색 내 그래프',
         legendTarget: '목표 그래프',
         legendMine: '내 그래프',
@@ -2297,6 +2383,7 @@
        never accepted as a target (see slStartRound). */
     var SL_ROUNDS = [
       {
+        shape: 'line',
         name: { en: 'Line', ko: '직선' },
         sliders: [
           { key: 'm', min: -3, max: 3, step: 0.5,
@@ -2321,6 +2408,7 @@
         }
       },
       {
+        shape: 'parabola',
         name: { en: 'Parabola', ko: '포물선' },
         sliders: [
           { key: 'a', min: -2, max: 2, step: 0.5,
@@ -2348,6 +2436,7 @@
         }
       },
       {
+        shape: 'sine',
         name: { en: 'Sine curve', ko: '사인 곡선' },
         sliders: [
           { key: 'a', min: 0.5, max: 3.5, step: 0.5,
@@ -2371,6 +2460,133 @@
           en: function (p) { return 'The highest point is y = ' + slFmt(p.a + p.d) + ' and the lowest is y = ' + slFmt(-p.a + p.d) + '.'; },
           ko: function (p) { return '가장 높은 곳은 y = ' + slFmt(p.a + p.d) + ', 가장 낮은 곳은 y = ' + slFmt(-p.a + p.d) + '입니다.'; }
         }
+      },
+      {
+        shape: 'abs',
+        name: { en: 'Absolute value', ko: '절댓값' },
+        sliders: [
+          { key: 'a', min: -2, max: 2, step: 0.5,
+            label: { en: 'a (steepness & direction)', ko: 'a (팔의 기울기와 방향)' },
+            hint: { en: 'Positive opens up, negative opens down. Larger |a| makes a narrower V.',
+                    ko: '양수면 위로, 음수면 아래로 열립니다. 절댓값이 클수록 V가 좁아집니다.' } },
+          { key: 'h', min: -4, max: 4, step: 0.5,
+            label: { en: 'h (corner x-coordinate)', ko: 'h (꼭짓점의 x좌표)' },
+            hint: { en: 'Slides the corner left and right.',
+                    ko: '꼭짓점이 좌우로 움직입니다.' } },
+          { key: 'k', min: -4, max: 4, step: 0.5,
+            label: { en: 'k (corner y-coordinate)', ko: 'k (꼭짓점의 y좌표)' },
+            hint: { en: 'Slides the corner up and down.',
+                    ko: '꼭짓점이 위아래로 움직입니다.' } }
+        ],
+        target: function () { return { a: slPick([-1.5, -1, -0.5, 0.5, 1, 1.5]), h: slRandInt(-3, 3), k: slRandInt(-3, 2) }; },
+        start: { a: 1, h: 0, k: 0 },
+        f: function (p, x) { return p.a * Math.abs(x - p.h) + p.k; },
+        eq: function (p) {
+          var inner = '|x' + slShiftText(p.h) + '|';
+          return p.a === 0 ? 'y = ' + slFmt(p.k) : 'y = ' + slCoef(p.a) + inner + slSigned(p.k);
+        },
+        hint: {
+          en: function (p) { return 'The corner is at (' + slFmt(p.h) + ', ' + slFmt(p.k) + ') and the V opens ' +
+               (p.a > 0 ? 'upward' : 'downward') + ': each arm rises or falls by ' + slFmt(Math.abs(p.a)) +
+               ' for every step of 1 away from the corner.'; },
+          ko: function (p) { return '꼭짓점은 (' + slFmt(p.h) + ', ' + slFmt(p.k) + ')이고 V는 ' +
+               (p.a > 0 ? '위' : '아래') + '로 열립니다. 꼭짓점에서 1만큼 벗어날 때마다 두 팔이 ' +
+               slFmt(Math.abs(p.a)) + '만큼 오르내립니다.'; }
+        }
+      },
+      {
+        shape: 'cubic',
+        name: { en: 'Cubic', ko: '삼차함수' },
+        sliders: [
+          { key: 'a', min: -1.5, max: 1.5, step: 0.5,
+            label: { en: 'a (steepness & direction)', ko: 'a (가파른 정도와 방향)' },
+            hint: { en: 'Negative a turns the S upside down. Larger |a| makes it steeper near the middle.',
+                    ko: 'a가 음수면 S가 위아래로 뒤집힙니다. 절댓값이 클수록 가운데가 가팔라집니다.' } },
+          { key: 'h', min: -4, max: 4, step: 0.5,
+            label: { en: 'h (inflection point x)', ko: 'h (변곡점의 x좌표)' },
+            hint: { en: 'Slides the flat point left and right.',
+                    ko: '평평한 점이 좌우로 움직입니다.' } },
+          { key: 'k', min: -4, max: 4, step: 0.5,
+            label: { en: 'k (inflection point y)', ko: 'k (변곡점의 y좌표)' },
+            hint: { en: 'Slides the flat point up and down.',
+                    ko: '평평한 점이 위아래로 움직입니다.' } }
+        ],
+        target: function () { return { a: slPick([-1.5, -1, -0.5, 0.5, 1, 1.5]), h: slRandInt(-3, 3), k: slRandInt(-3, 2) }; },
+        start: { a: 1, h: 0, k: 0 },
+        f: function (p, x) { var u = x - p.h; return p.a * u * u * u + p.k; },
+        eq: function (p) {
+          var inner = p.h === 0 ? 'x' : '(x' + slShiftText(p.h) + ')';
+          return p.a === 0 ? 'y = ' + slFmt(p.k) : 'y = ' + slCoef(p.a) + inner + '³' + slSigned(p.k);
+        },
+        hint: {
+          en: function (p) { return 'The curve passes through (' + slFmt(p.h) + ', ' + slFmt(p.k) +
+               ') and flattens there — that point is its inflection point, and the curve ' +
+               (p.a > 0 ? 'rises' : 'falls') + ' from left to right.'; },
+          ko: function (p) { return '곡선은 (' + slFmt(p.h) + ', ' + slFmt(p.k) + ')를 지나며 그 점에서 평평해집니다. ' +
+               '그 점이 변곡점이고, 곡선은 왼쪽에서 오른쪽으로 ' + (p.a > 0 ? '올라갑니다.' : '내려갑니다.'); }
+        }
+      },
+      {
+        shape: 'exp',
+        name: { en: 'Exponential', ko: '지수함수' },
+        sliders: [
+          { key: 'a', min: -2, max: 2, step: 0.5,
+            label: { en: 'a (height & direction)', ko: 'a (높이와 방향)' },
+            hint: { en: 'Every y is multiplied by a. Negative a flips the curve below its asymptote.',
+                    ko: '모든 y 값에 a를 곱합니다. a가 음수면 곡선이 점근선 아래로 뒤집힙니다.' } },
+          { key: 'k', min: -4, max: 4, step: 0.5,
+            label: { en: 'k (horizontal asymptote)', ko: 'k (가로 점근선)' },
+            hint: { en: 'The height the curve settles toward on the far side.',
+                    ko: '곡선이 멀리서 한없이 가까워지는 높이입니다.' } }
+        ],
+        target: function () { return { a: slPick([-2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2]), k: slRandInt(-3, 2) }; },
+        start: { a: 1, k: 0 },
+        f: function (p, x) { return p.a * Math.pow(2, x) + p.k; },
+        eq: function (p) {
+          var lead = p.a === 1 ? '' : (p.a === -1 ? '−' : p.a === 0 ? '' : slFmt(p.a) + '·');
+          return p.a === 0 ? 'y = ' + slFmt(p.k) : 'y = ' + lead + '2ˣ' + slSigned(p.k);
+        },
+        hint: {
+          en: function (p) { return 'The horizontal asymptote is y = ' + slFmt(p.k) +
+               ', and at every step of 1 in x the height is multiplied by 2 (halved, going left). ' +
+               (p.a > 0 ? 'The curve sits above the asymptote.' : 'A negative a puts it below the asymptote.'); },
+          ko: function (p) { return '가로 점근선은 y = ' + slFmt(p.k) + '이고, x가 1 늘 때마다 높이가 2배가 됩니다' +
+               '(왼쪽으로 가면 절반). ' + (p.a > 0 ? '곡선은 점근선 위에 있습니다.' : 'a가 음수라 곡선이 점근선 아래에 있습니다.'); }
+        }
+      },
+      {
+        shape: 'sqrt',
+        name: { en: 'Square root', ko: '제곱근' },
+        sliders: [
+          { key: 'a', min: -2, max: 2, step: 0.5,
+            label: { en: 'a (steepness & direction)', ko: 'a (가파른 정도와 방향)' },
+            hint: { en: 'Larger |a| stretches the curve upward; negative a bends it downward.',
+                    ko: '절댓값이 클수록 곡선이 위로 늘어납니다. a가 음수면 아래로 내려갑니다.' } },
+          { key: 'h', min: -4, max: 4, step: 0.5,
+            label: { en: 'h (left end of the domain)', ko: 'h (정의역의 왼쪽 끝)' },
+            hint: { en: 'The curve starts here: nothing is drawn for x below h.',
+                    ko: '곡선이 여기서 시작합니다. x가 h보다 작은 곳에는 그려지지 않습니다.' } },
+          { key: 'k', min: -4, max: 4, step: 0.5,
+            label: { en: 'k (starting height)', ko: 'k (시작 높이)' },
+            hint: { en: 'Moves the whole curve up or down.',
+                    ko: '곡선 전체가 위아래로 움직입니다.' } }
+        ],
+        target: function () { return { a: slPick([-1.5, -1, -0.5, 0.5, 1, 1.5]), h: slPick([-3, -2, -1, 0]), k: slPick([-1, 0, 1]) }; },
+        start: { a: 1, h: 0, k: 0 },
+        f: function (p, x) { return x < p.h ? NaN : p.a * Math.sqrt(x - p.h) + p.k; },
+        eq: function (p) {
+          var inner = p.h === 0 ? 'x' : '(x' + slShiftText(p.h) + ')';
+          return p.a === 0 ? 'y = ' + slFmt(p.k) : 'y = ' + slCoef(p.a) + '√' + inner + slSigned(p.k);
+        },
+        hint: {
+          en: function (p) { return 'The curve begins at (' + slFmt(p.h) + ', ' + slFmt(p.k) +
+               ') and exists only for x ≥ ' + slFmt(p.h) + '; it ' +
+               (p.a > 0 ? 'climbs steeply at first and then more and more slowly.' :
+                          'falls steeply at first and then more and more slowly.'); },
+          ko: function (p) { return '곡선은 (' + slFmt(p.h) + ', ' + slFmt(p.k) + ')에서 시작해 x ≥ ' + slFmt(p.h) +
+               '에서만 존재합니다. 처음에는 가파르게 ' + (p.a > 0 ? '오르다가' : '내려가다가') +
+               ' 점점 완만해집니다.'; }
+        }
       }
     ];
 
@@ -2379,6 +2595,8 @@
     function slFmt(v) { return (Math.round(v * 10) / 10).toString().replace('-', '−'); }
     function slCoef(v) { return v === 1 ? '' : v === -1 ? '−' : v === 0 ? '0' : slFmt(v); }
     function slSigned(v) { return v === 0 ? '' : v < 0 ? ' − ' + slFmt(-v) : ' + ' + slFmt(v); }
+    /* " − 3" / " + 3" inside a bracket, e.g. |x − 3| or √(x + 2); empty at h = 0. */
+    function slShiftText(h) { return h === 0 ? '' : h < 0 ? ' + ' + slFmt(-h) : ' − ' + slFmt(h); }
 
     var SL_XMIN = -8, SL_XMAX = 8, SL_YMIN = -6, SL_YMAX = 6;
     var SL_W = 800, SL_H = 560;
@@ -2409,36 +2627,35 @@
 
     /* Draw a curve clipped to the visible window, carrying the stroke right up
        to the exact intersection with y = YMIN or y = YMAX instead of stopping
-       at the last sample that happened to fall inside. */
+       at the last sample that happened to fall inside. A non-finite value is a
+       hole in the domain (x < h for a square root), so the pen lifts there. */
     function slDrawCurve(r, p, color, width, dash) {
-      var N = 480, i;
+      var N = 640, i;
       sCtx.strokeStyle = color;
       sCtx.lineWidth = width;
       sCtx.lineJoin = 'round';
+      sCtx.lineCap = 'round';
       sCtx.setLineDash(dash || []);
       sCtx.beginPath();
-      var prevX = SL_XMIN, prevY = r.f(p, SL_XMIN);
-      if (!isFinite(prevY)) prevY = prevY > 0 ? SL_YMAX * 1e3 : SL_YMIN * 1e3;
-      var prevIn = prevY >= SL_YMIN && prevY <= SL_YMAX;
-      if (prevIn) sCtx.moveTo(slPx(prevX), slPy(prevY));
-      for (i = 1; i <= N; i++) {
+      var prevX = null, prevY = 0, prevIn = false;
+      for (i = 0; i <= N; i++) {
         var x = SL_XMIN + (SL_XMAX - SL_XMIN) * i / N;
         var y = r.f(p, x);
-        if (!isFinite(y)) y = y > 0 ? SL_YMAX * 1e3 : SL_YMIN * 1e3;
+        if (!isFinite(y)) { prevX = null; continue; }
         var here = y >= SL_YMIN && y <= SL_YMAX;
-        if (here && prevIn) {
+        if (prevX === null) {
+          if (here) sCtx.moveTo(slPx(x), slPy(y));
+        } else if (here && prevIn) {
           sCtx.lineTo(slPx(x), slPy(y));
         } else if (here && !prevIn) {
           var bnd = prevY < SL_YMIN ? SL_YMIN : SL_YMAX;
           var t = (bnd - prevY) / (y - prevY);
-          var xb = prevX + t * (x - prevX);
-          sCtx.moveTo(slPx(xb), slPy(bnd));
+          sCtx.moveTo(slPx(prevX + t * (x - prevX)), slPy(bnd));
           sCtx.lineTo(slPx(x), slPy(y));
         } else if (!here && prevIn) {
           var bnd2 = y < SL_YMIN ? SL_YMIN : SL_YMAX;
           var t2 = (bnd2 - prevY) / (y - prevY);
-          var xb2 = prevX + t2 * (x - prevX);
-          sCtx.lineTo(slPx(xb2), slPy(bnd2));
+          sCtx.lineTo(slPx(prevX + t2 * (x - prevX)), slPy(bnd2));
         } else if ((prevY < SL_YMIN && y > SL_YMAX) || (prevY > SL_YMAX && y < SL_YMIN)) {
           var a1 = prevY < SL_YMIN ? SL_YMIN : SL_YMAX;
           var a2 = prevY < SL_YMIN ? SL_YMAX : SL_YMIN;
@@ -2483,15 +2700,18 @@
     }
 
     /* Mean vertical distance between the curves, sampled where the target is
-       visible. An exact match gives 0; every wrong slider combination gives
-       more than 0.29 in every round (checked exhaustively in Python), so the
-       0.06 threshold accepts only an exact match. */
+       visible. An exact match gives 0; the closest wrong slider combination in
+       any round leaves an error of 0.062 (square root), so the 0.03 threshold
+       accepts only an exact match. Samples off the target's domain (x < h for a
+       square root) or off screen are skipped; a player curve that has no value
+       where the target does gets an infinite error. */
     function slMeanError() {
       var r = SL_ROUNDS[SL.roundIdx], sum = 0, n = 0, i;
       for (i = 0; i <= 160; i++) {
         var x = SL_XMIN + (SL_XMAX - SL_XMIN) * i / 160;
         var yt = r.f(SL.target, x), yp = r.f(SL.player, x);
-        if (yt < SL_YMIN || yt > SL_YMAX) continue;
+        if (!isFinite(yt) || yt < SL_YMIN || yt > SL_YMAX) continue;
+        if (!isFinite(yp)) return Infinity;
         sum += Math.abs(yt - yp); n++;
       }
       return n ? sum / n : Infinity;
@@ -2549,6 +2769,36 @@
       slRenderMessage();
     }
 
+    /* One step up or down for a range input, snapped to the input's own step
+       grid and clamped to its ends; the two buttons disable at the ends of the
+       range. Returns a function that re-reads the input and refreshes them. */
+    function ggAttachSteps(input, downBtn, upBtn, onValue) {
+      function state() {
+        var v = parseFloat(input.value), mn = parseFloat(input.min),
+            mx = parseFloat(input.max), st = parseFloat(input.step), eps = st / 1000;
+        downBtn.disabled = v <= mn + eps;
+        upBtn.disabled = v >= mx - eps;
+      }
+      function nudge(dir) {
+        var v = parseFloat(input.value), mn = parseFloat(input.min),
+            mx = parseFloat(input.max), st = parseFloat(input.step);
+        var nv = mn + Math.round((v + dir * st - mn) / st) * st;
+        nv = Math.round(nv * 1e6) / 1e6;
+        if (nv < mn) nv = mn;
+        if (nv > mx) nv = mx;
+        if (Math.abs(nv - v) < 1e-9) { state(); return; }
+        input.value = String(nv);
+        onValue();
+        state();
+      }
+      downBtn.addEventListener('click', function () { nudge(-1); });
+      upBtn.addEventListener('click', function () { nudge(1); });
+      input.addEventListener('input', state);
+      input.addEventListener('change', state);
+      state();
+      return state;
+    }
+
     function slBuildControls() {
       var r = SL_ROUNDS[SL.roundIdx], t = SL_STR[SL.lang];
       var box = slById('s-controls');
@@ -2565,6 +2815,20 @@
         out.setAttribute('for', id);
         out.textContent = slFmt(SL.player[s.key]);
         lab.appendChild(out);
+        var row = document.createElement('div');
+        row.className = 'gg-sl-row';
+        var down = document.createElement('button');
+        down.type = 'button';
+        down.className = 'gg-sl-step';
+        down.id = 's-down-' + s.key;
+        down.textContent = '−';
+        down.setAttribute('aria-label', t.stepDown + ' — ' + s.label[SL.lang]);
+        var up = document.createElement('button');
+        up.type = 'button';
+        up.className = 'gg-sl-step';
+        up.id = 's-up-' + s.key;
+        up.textContent = '+';
+        up.setAttribute('aria-label', t.stepUp + ' — ' + s.label[SL.lang]);
         var input = document.createElement('input');
         input.type = 'range';
         input.id = id;
@@ -2573,18 +2837,23 @@
         input.step = String(s.step);
         input.value = String(SL.player[s.key]);
         input.setAttribute('aria-label', s.label[SL.lang]);
-        input.addEventListener('input', function () {
+        var changed = function () {
           SL.player[s.key] = parseFloat(input.value);
           out.textContent = slFmt(SL.player[s.key]);
           slDraw();
-        });
+        };
+        input.addEventListener('input', changed);
         var hint = document.createElement('div');
         hint.className = 'gg-sl-hint';
         hint.textContent = s.hint[SL.lang];
         wrap.appendChild(lab);
-        wrap.appendChild(input);
+        row.appendChild(down);
+        row.appendChild(input);
+        row.appendChild(up);
+        wrap.appendChild(row);
         wrap.appendChild(hint);
         box.appendChild(wrap);
+        ggAttachSteps(input, down, up, changed);
       });
     }
 
@@ -2613,7 +2882,7 @@
       if (SL.solved) return;
       SL.tries += 1;
       var err = slMeanError();
-      if (err < 0.06) {
+      if (err < 0.03) {
         SL.solved = true;
         if (!SL.awarded) {
           SL.awarded = true;
@@ -2700,6 +2969,8 @@
         canvasLabel: 'Coordinate plane with a curve, the marked point on the curve, and your line through that point',
         eq: function (f, x) { return 'f(x) = ' + f + ', at x = ' + x + ' — what is f′(' + x + ')?'; },
         slopeLabel: 'Slope of your line, m',
+        stepDown: 'Decrease the slope by one step',
+        stepUp: 'Increase the slope by one step',
         slopeHint: 'Positive slope rises to the right; negative slope falls. Near the point, the tangent should hug the curve without crossing it.',
         check: 'Check my slope', hint: 'Hint', reset: 'Reset', next: 'Next round →',
         correct: function (slope, pts) { return '<b>Correct!</b> The tangent slope is <b>' + slope + '</b>. (+' + pts + ' points)'; },
@@ -2726,6 +2997,8 @@
         canvasLabel: '곡선과 곡선 위의 점, 그 점을 지나는 내 직선이 그려진 좌표평면',
         eq: function (f, x) { return 'f(x) = ' + f + ', x = ' + x + '에서 f′(' + x + ')는 얼마일까요?'; },
         slopeLabel: '내 직선의 기울기 m',
+        stepDown: '기울기를 한 단계 줄이기',
+        stepUp: '기울기를 한 단계 늘리기',
         slopeHint: '양의 기울기는 오른쪽으로 갈수록 올라가고, 음의 기울기는 내려갑니다. 점 근처에서 접선은 곡선을 가로지르지 않고 살짝 닿아야 합니다.',
         check: '기울기 확인', hint: '힌트', reset: '초기화', next: '다음 라운드 →',
         correct: function (slope, pts) { return '<b>정답입니다!</b> 접선의 기울기는 <b>' + slope + '</b>입니다. (+' + pts + '점)'; },
@@ -3015,6 +3288,9 @@
       tgRenderMessage();
       tgRenderSolution();
       tgDraw();
+      tgById('t-slope-down').setAttribute('aria-label', t.stepDown + ' — ' + t.slopeLabel);
+      tgById('t-slope-up').setAttribute('aria-label', t.stepUp + ' — ' + t.slopeLabel);
+      if (typeof tgSlopeSync === 'function') tgSlopeSync();
     }
 
     function tgStartRound(i) {
@@ -3044,6 +3320,15 @@
       tgById('t-slope-out').textContent = tgFmt(TG.guess);
       tgDraw();
     });
+
+    /* − / + step buttons for the slope, a hundredth of a unit at a time. */
+    var tgSlopeSync = ggAttachSteps(
+      tgById('t-slope'), tgById('t-slope-down'), tgById('t-slope-up'),
+      function () {
+        TG.guess = parseFloat(tgById('t-slope').value);
+        tgById('t-slope-out').textContent = tgFmt(TG.guess);
+        tgDraw();
+      });
 
     tgById('t-check').addEventListener('click', function () {
       if (TG.solved) return;

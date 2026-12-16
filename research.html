@@ -322,6 +322,16 @@
       </div>
 
       <p>
+        Two things follow at once from the way the rule is written. First, no two vertices can share a label: since
+        <span class="math">dist(u,v) ≤ d</span> for every pair, the right-hand side is always at least
+        <span class="math">1</span>, so equal labels are never allowed. Second, the definition says nothing about the size
+        of a label by itself, only about differences, which is why a labeling is always slid down until its smallest label
+        is <span class="math">0</span>. Then the span is simply the largest label: the length of the shortest interval of
+        integers that holds all the labels. Unused channels inside that interval still count, because the span measures the
+        width of the band the assignment occupies, not the number of channels it happens to use.
+      </p>
+
+      <p>
         Read the inequality at its two ends and the rule becomes plain. For two vertices that are as far apart as the graph
         allows, <span class="math">dist(u,v) = diam(G)</span>, the right-hand side is
         <span class="math">diam − diam + 1 = 1</span>, so <em>any</em> two different integers are allowed. For two adjacent
@@ -331,11 +341,22 @@
         <span class="math">diam − 2</span>, and so on.
       </p>
       <p>
+        The closest pairs therefore do the pushing, and the working principle is a counting one. List the
+        <span class="math">p</span> vertices in the order of their labels, smallest first. Between each pair of neighbours
+        in that list the labels must differ by <span class="math">d + 1 − dist(u,v)</span>, and the
+        <span class="math">p − 1</span> gaps together cannot exceed the span. Every gap contributes at least
+        <span class="math">1</span>, and a pair that sits close together in the graph contributes more — as much as
+        <span class="math">d</span> for a neighbouring pair. So a labeling is good exactly when it arranges the list so that
+        pairs which sit close in the graph sit far apart in the list: putting two adjacent vertices at the two ends of the
+        list makes their gap of <span class="math">d</span> serve every other close pair, while putting them side by side in
+        the list spends <span class="math">d</span> on that one pair alone. Liu's lower bound in the next section turns this
+        bookkeeping into a number, using the weight center to say which pairs are forced to pay.
+      </p>
+      <p>
         That is the whole idea of the name. In radio frequency assignment, two transmitters that are near each other interfere
         and must be given frequencies far apart, while transmitters at opposite ends of the network can share neighboring
         frequencies. The graph records which transmitters are close, its diameter measures how far apart the two most distant
-        ones are, and the span counts the channels the assignment consumes. Since only differences of labels matter, a labeling
-        can always be shifted so that its smallest label is 0, and then its span is simply the largest label used.
+        ones are, and the span counts the channels the assignment consumes.
       </p>
 
       <figure class="figure">
@@ -371,6 +392,28 @@
           ones that force the span up.
         </figcaption>
       </figure>
+
+      <p>
+        A small case makes it concrete. Take <span class="math">P₄</span>, the path on four vertices
+        <span class="math">v₁ — v₂ — v₃ — v₄</span>, whose diameter is <span class="math">3</span>. Neighbours need a gap of
+        <span class="math">3</span>, vertices two steps apart a gap of <span class="math">2</span>, and the two ends — three
+        steps apart — only a gap of <span class="math">1</span>. The labels <span class="math">2, 5, 0, 3</span> along the
+        path satisfy all six conditions: the middle pair <span class="math">v₂, v₃</span>, one step apart, sits at the two
+        ends of the range (<span class="math">5</span> and <span class="math">0</span>), and the end vertices
+        <span class="math">v₁</span> and <span class="math">v₄</span>, which are as far apart as the graph allows, sit at
+        consecutive channels (<span class="math">2</span> and <span class="math">3</span>). The span is
+        <span class="math">5</span>.
+      </p>
+      <p>
+        Nothing shorter works. Inside the range <span class="math">0 … 4</span> the only pairs a gap of
+        <span class="math">3</span> apart are <span class="math">(0,3)</span>, <span class="math">(0,4)</span> and
+        <span class="math">(1,4)</span>, and no way of chaining three of them along four vertices keeps both two-step
+        pairs <span class="math">2</span> apart as well — a vertex that takes <span class="math">0</span> forces both its
+        neighbours to <span class="math">3</span> and <span class="math">4</span>, and the fourth vertex is then left with
+        nowhere to go. So <span class="math">rn(P₄) = 5</span>, and the labeling above is optimal. That is the whole
+        subject in miniature: close pairs take the ends of the range, far pairs are allowed to take neighbouring channels,
+        and the span is the price of the arrangement.
+      </p>
 
       <figure class="figure">
         <a href="files/firecracker-f34-radio.png" target="_blank" rel="noopener" title="Open the full-size figure"><img src="files/firecracker-f34-radio.png" alt="A radio labeling of F(3,4): three spine vertices carry 27, 0 and 32 from left to right; the star centers below them carry 5, 9 and 13; the two leaves under each center carry 15 and 20, 17 and 22, and 19 and 24." style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto;" /></a>
@@ -461,7 +504,8 @@
       </div>
 
       <p>
-        Firecracker trees are LBT. Substituting <span class="math">p = nk</span>, <span class="math">d = n + 3</span> (for
+        For <span class="math">n ≥ 3</span> and <span class="math">k ≥ 3</span>, firecracker trees are LBT. Substituting
+        <span class="math">p = nk</span>, <span class="math">d = n + 3</span> (which holds for
         <span class="math nw">n ≥ 2</span>, <span class="math nw">k ≥ 3</span>) and the
         total level of <span class="math">F(n,k)</span> into the bound turns it into the closed formula of the next section,
         term for term — for odd n, with <span class="math nw">ε = 1</span>,
