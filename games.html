@@ -3477,7 +3477,13 @@
         note: { en: 'The Grötzsch graph: there is not a single triangle in it, yet three colors are still not enough. Four will do it — can you find how?',
                 ko: '그뢰츠 그래프입니다. 삼각형이 하나도 없는데도 세 가지 색으로는 부족합니다. 네 가지 색이면 가능합니다 — 방법을 찾아보세요.' },
         colors: 4,
-        vertices: [[50, 11], [87, 38], [73, 82], [27, 82], [13, 38], [62, 34], [69, 57], [50, 70], [31, 57], [38, 34], [50, 50]],
+        /* Inner dots sit radially inside the outer dot of the same index
+           (outer radius 44, inner radius 22, centre 50,54), so the drawing is
+           symmetric both by 72-degree turns and by left-right reflection and
+           no edge passes near a dot it is not joined to. The smallest gap
+           between any edge and a non-incident dot is 10.81 on the 100-unit
+           board (dot radius 5.4); checked in tools/coloring_math_check.py. */
+        vertices: [[50, 10], [92, 40], [76, 90], [24, 90], [8, 40], [50, 32], [71, 47], [63, 72], [37, 72], [29, 47], [50, 54]],
         edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0],
                 [5, 4], [5, 1], [6, 0], [6, 2], [7, 1], [7, 3], [8, 2], [8, 4], [9, 3], [9, 0],
                 [10, 5], [10, 6], [10, 7], [10, 8], [10, 9]]
@@ -3509,7 +3515,8 @@
         hintDeadEnd: function (v) { return 'Hint: with the current colors there is no way to finish. Try clearing dot ' + v + ' and rethinking from there.'; },
         hintDeadEndGeneric: 'Hint: with the current colors there is no way to finish. Clear a few dots and try a different arrangement.',
         aboutTitle: 'Why graph coloring matters',
-        aboutBody: '<p>A graph is just dots (vertices) joined by lines (edges). Coloring it so that connected dots always differ is called a <b>proper coloring</b>, and the smallest number of colors that can do the job is the graph\'s <b>chromatic number</b> — every level above is set exactly at that minimum.</p>' +
+        aboutBody: '<p>A graph is just dots (vertices) joined by lines (edges). A coloring in which connected dots always get different colors is called a <b>proper coloring</b>. The <b>smallest number of colors</b> that a proper coloring can use is the graph\'s <b>chromatic number</b>, written <b>χ(G)</b>.</p>' +
+          '<p>Two colors are enough exactly for bipartite graphs: an even cycle or a grid can be colored by alternating the two colors (χ(G) = 2). A triangle is different — coloring with two colors forces the last dot to match one of its neighbors, so a triangle, an odd cycle, or the even-rimmed wheel all need three colors (χ(G) = 3). Four dots joined to one another (a K₄, hidden inside The Map) force a fourth color, and so does the triangle-free Grötzsch graph in the last level (χ(G) = 4). Levels 1–7 above are each set exactly at the chromatic number of their graph.</p>' +
           '<p>The same idea colors maps so that neighboring regions differ (the famous four color theorem says four colors always suffice for a flat map), schedules exams so that no student has two at once, and assigns radio frequencies so that nearby stations never interfere. In each case, "conflicts" become edges, and a proper coloring is a conflict-free plan.</p>'
       },
       ko: {
@@ -3536,7 +3543,8 @@
         hintDeadEnd: function (v) { return '힌트: 지금 색 배치로는 완성할 수 없습니다. ' + v + '번 점을 지우고 다시 생각해 보세요.'; },
         hintDeadEndGeneric: '힌트: 지금 색 배치로는 완성할 수 없습니다. 몇 개의 점을 지우고 다른 배치를 시도해 보세요.',
         aboutTitle: '그래프 색칠이 중요한 이유',
-        aboutBody: '<p>그래프는 점(정점)과 이를 잇는 선(간선)으로 이루어져 있습니다. 연결된 점끼리 항상 다른 색이 되게 칠하는 것을 <b>정상 색칠</b>이라 하고, 이를 위해 필요한 최소 색의 수를 그 그래프의 <b>채색수</b>라고 합니다. 위의 모든 단계는 정확히 그 최소값으로 설정되어 있습니다.</p>' +
+        aboutBody: '<p>그래프는 점(정점)과 이를 잇는 선(간선)으로 이루어져 있습니다. 연결된 점끼리 항상 다른 색이 되게 칠하는 것을 <b>정상 색칠</b>이라 하고, 정상 색칠에 필요한 <b>최소 색의 수</b>를 그 그래프 G의 <b>채색수</b>(chromatic number)라 하여 <b>χ(G)</b>로 씁니다.</p>' +
+          '<p>두 가지 색으로 충분한 그래프는 이분 그래프입니다 — 짝수 고리나 격자는 두 색을 번갈아 칠하면 됩니다(χ(G) = 2). 삼각형은 다릅니다. 두 가지 색으로 번갈아 칠하면 마지막 점이 이웃과 부딪히고 맙니다. 그래서 삼각형이나 홀수 고리, 그리고 바깥 고리가 짝수인 바퀴 그래프는 세 가지 색이 필요합니다(χ(G) = 3). 서로 모두 연결된 네 점(K₄, 지도 단계에 숨어 있습니다)은 네 번째 색을 강제하고, 마지막 단계의 삼각형 없는 그뢰츠 그래프도 마찬가지입니다(χ(G) = 4). 위 게임의 1~7단계는 각각 그 그래프의 채색수에 맞춰져 있습니다.</p>' +
           '<p>같은 원리로 지도에서 이웃한 지역을 다른 색으로 칠하고(평면 지도는 네 가지 색이면 충분하다는 유명한 사색정리), 한 학생의 시험이 겹치지 않게 시간표를 짜고, 가까운 방송국끼리 간섭하지 않게 주파수를 배정합니다. 어느 경우든 "충돌"을 간선으로 바꾸면, 정상 색칠이 곧 충돌 없는 계획이 됩니다.</p>'
       }
     };
