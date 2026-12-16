@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Math Games — Flash Abacus, Unit Circle Sprint, Make 24, Match the Graph | Ilnam Jeong</title>
-  <meta name="description" content="Four short practice games from Ilnam Jeong's classroom at Cal State Fullerton: flash mental arithmetic, an exact-value unit circle sprint, Make 24 with fractions, and matching a graph to its equation. Scores stay in your browser." />
+  <title>Math Games — Flash Abacus, Unit Circle Sprint, Make 24, Match the Graph, Graph Sliders | Ilnam Jeong</title>
+  <meta name="description" content="Five short practice games from Ilnam Jeong's classroom at Cal State Fullerton: flash mental arithmetic, an exact-value unit circle sprint, Make 24 with fractions, matching a graph to its equation, and sliding a line, parabola, or sine curve onto a target graph. Scores stay in your browser." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -33,7 +33,7 @@
     /* ---------- Game switcher tabs ---------- */
     .gg-tabbar {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 0.5rem;
     }
 
@@ -512,6 +512,100 @@
       margin-top: 0.85rem;
     }
 
+    /* ---------- Game 5 · Graph Sliders ---------- */
+    .gg-sl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      margin-top: 0.9rem;
+    }
+    .gg-sl-canvas-wrap {
+      max-width: 52rem;
+      margin: 0.75rem auto 0;
+      padding: 0.35rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fdfcf8;
+    }
+    .gg-sl-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 800 / 560;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    .gg-sl-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.2rem;
+      margin: 0.55rem auto 0;
+      max-width: 52rem;
+      padding: 0 0.15rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .gg-sl-sw {
+      display: inline-block;
+      width: 1.3rem;
+      height: 0.22rem;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-right: 0.4rem;
+    }
+    .gg-sl-eq {
+      max-width: 52rem;
+      margin: 0.5rem auto 0;
+      padding: 0 0.15rem;
+      min-height: 1.9rem;
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 3vw, 1.25rem);
+      font-weight: 600;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .gg-sl-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+      gap: 0.7rem 1.2rem;
+      margin-top: 0.65rem;
+    }
+    .gg-sl-ctl { min-width: 0; }
+    .gg-sl-ctl label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .gg-sl-ctl output {
+      color: var(--orange-dark);
+      font-size: 1.02rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .gg-sl-ctl input[type="range"] {
+      width: 100%;
+      min-height: 2rem;
+      margin: 0.25rem 0 0.1rem;
+      accent-color: var(--orange);
+      cursor: pointer;
+    }
+    .gg-sl-ctl input[type="range"]:focus-visible {
+      outline: 3px solid var(--orange-bright);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    .gg-sl-hint {
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: var(--faint);
+    }
+
     /* ---------- Footer note on this page ---------- */
     .gg-note {
       margin-top: 0.2rem;
@@ -540,7 +634,10 @@
 
     @media (max-width: 620px) {
       .gg-tabbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gg-tabbar .gg-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
       .gg-tab-s { display: none; }
+      .gg-sl-top { align-items: flex-start; }
+      .gg-sl-controls { gap: 0.55rem 0.9rem; }
       .gg-board { padding: 1rem 0.95rem 1.15rem; }
       .gg-hud { gap: 0.3rem; }
       .gg-stat { min-width: 3.6rem; padding: 0.3rem 0.4rem 0.34rem; }
@@ -582,12 +679,13 @@
   <section class="page-band">
     <div class="inner">
       <a class="back-link" href="index.html">← Back to home</a>
-      <span class="eyebrow">Practice by play · mental arithmetic · unit circle · 24 · graphs</span>
+      <span class="eyebrow">Practice by play · mental arithmetic · unit circle · 24 · graphs · sliders</span>
       <h1>Math Games</h1>
       <p class="page-sub">
-        Four short games I use to turn recall into reflex. They are the same moves I ask for in class —
+        Five short games I use to turn recall into reflex. They are the same moves I ask for in class —
         a running total held in the head, exact values on the unit circle, twenty-four from four numbers,
-        a graph read back into an equation — with nothing to lose and another round always one tap away.
+        a graph read back into an equation, and sliders that slide a curve onto its target — with nothing
+        to lose and another round always one tap away.
       </p>
     </div>
   </section>
@@ -614,6 +712,11 @@
         <span class="gg-tab-k">Game 4</span>
         <span class="gg-tab-t">Match the Graph</span>
         <span class="gg-tab-s">Equation from shape</span>
+      </button>
+      <button type="button" class="gg-tab" id="tab-sliders" role="tab" aria-selected="false" aria-controls="panel-sliders" data-panel="panel-sliders" tabindex="-1">
+        <span class="gg-tab-k">Game 5</span>
+        <span class="gg-tab-t">Graph Sliders</span>
+        <span class="gg-tab-s">Sliders on a target curve</span>
       </button>
     </div>
 
@@ -783,6 +886,61 @@
       </div>
     </section>
 
+    <!-- ===================== GAME 5 ===================== -->
+    <section class="gg-panel" id="panel-sliders" role="tabpanel" aria-labelledby="tab-sliders" tabindex="0" hidden>
+      <div class="gg-board">
+        <div class="gg-board-head">
+          <div>
+            <p class="gg-kicker" id="s-kicker">Game 5 · Sliders on a target</p>
+            <h2 class="gg-title" id="s-title">Graph Sliders</h2>
+            <p class="gg-desc" id="s-desc">
+              Move the sliders until your graph lies exactly on top of the dashed target graph. Pick a line,
+              a parabola, or a sine curve and watch how slope, vertex, amplitude, and period reshape it.
+            </p>
+          </div>
+          <div class="gg-hud" aria-label="Your score">
+            <span class="gg-stat"><strong id="s-score">0</strong><span id="s-score-label">score</span></span>
+            <span class="gg-stat"><strong id="s-solved">0</strong><span id="s-solved-label">solved</span></span>
+          </div>
+        </div>
+
+        <div class="gg-sl-top">
+          <div class="gg-group">
+            <span class="gg-group-label" id="s-shape-label">Shape</span>
+            <div class="gg-seg" id="s-rounds" role="group" aria-labelledby="s-shape-label">
+              <button type="button" class="gg-seg-btn is-on" data-round="0" aria-pressed="true">Line</button>
+              <button type="button" class="gg-seg-btn" data-round="1" aria-pressed="false">Parabola</button>
+              <button type="button" class="gg-seg-btn" data-round="2" aria-pressed="false">Sine</button>
+            </div>
+          </div>
+          <div class="gg-group">
+            <span class="gg-group-label" id="s-lang-label">Language</span>
+            <div class="gg-seg" role="group" aria-labelledby="s-lang-label">
+              <button type="button" class="gg-seg-btn is-on" id="s-lang-en" aria-pressed="true">EN</button>
+              <button type="button" class="gg-seg-btn" id="s-lang-ko" aria-pressed="false">한국어</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gg-sl-canvas-wrap">
+          <canvas class="gg-sl-canvas" id="s-cv" width="800" height="560" role="img" aria-label="Coordinate plane with a dashed target graph and your graph"></canvas>
+        </div>
+        <div class="gg-sl-legend">
+          <span><span class="gg-sl-sw" style="background: var(--orange);"></span><span id="s-legend-target">Target graph</span></span>
+          <span><span class="gg-sl-sw" style="background: var(--navy);"></span><span id="s-legend-mine">Your graph</span></span>
+        </div>
+        <div class="gg-sl-eq" id="s-eq" aria-live="polite"></div>
+        <div class="gg-sl-controls" id="s-controls"></div>
+        <div class="gg-actions">
+          <button type="button" class="gg-btn" id="s-check">Check my graph</button>
+          <button type="button" class="gg-btn ghost" id="s-hint">Hint</button>
+          <button type="button" class="gg-btn ghost" id="s-reset">Reset sliders</button>
+          <button type="button" class="gg-btn ghost" id="s-next" hidden>Next round →</button>
+        </div>
+        <p class="gg-feedback gg-sl-msg" id="s-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
     <p class="gg-note">
       Scores, streaks and your best run are kept in this browser only (localStorage) — nothing is uploaded,
       and there is no account to make. <button type="button" id="gg-reset">Reset my scores</button>
@@ -841,8 +999,8 @@
       return isFinite(v) ? v : fallback;
     }
 
-    var GAME_IDS = ['flash', 'unit', 'm24', 'graph'];
-    var HUD_PREFIX = { flash: 'f', unit: 'u', m24: 'm', graph: 'g' };
+    var GAME_IDS = ['flash', 'unit', 'm24', 'graph', 'sliders'];
+    var HUD_PREFIX = { flash: 'f', unit: 'u', m24: 'm', graph: 'g', sliders: 's' };
     var scores = {};
 
     function loadScores() {
@@ -852,7 +1010,8 @@
           best: readInt('ijg.' + id + '.best', 0),
           right: readInt('ijg.' + id + '.right', 0),
           total: readInt('ijg.' + id + '.total', 0),
-          solved: readInt('ijg.' + id + '.solved', 0)
+          solved: readInt('ijg.' + id + '.solved', 0),
+          score: readInt('ijg.' + id + '.score', 0)
         };
       });
     }
@@ -864,6 +1023,7 @@
       store.set('ijg.' + id + '.right', s.right);
       store.set('ijg.' + id + '.total', s.total);
       store.set('ijg.' + id + '.solved', s.solved);
+      store.set('ijg.' + id + '.score', s.score);
     }
 
     function record(id, correct) {
@@ -882,6 +1042,11 @@
 
     function renderHud(id) {
       var p = HUD_PREFIX[id], s = scores[id], el;
+      if (id === 'sliders') {
+        el = document.getElementById('s-score'); if (el) el.textContent = String(s.score);
+        el = document.getElementById('s-solved'); if (el) el.textContent = String(s.solved);
+        return;
+      }
       el = document.getElementById(p + '-streak'); if (el) el.textContent = String(s.streak);
       el = document.getElementById(p + '-best'); if (el) el.textContent = String(s.best);
       if (id === 'm24') {
@@ -909,6 +1074,7 @@
       });
       panels.forEach(function (p) { p.hidden = p.id !== id; });
       if (id !== 'panel-flash') flashAbort();
+      if (id === 'panel-sliders') slidersOnShow();
     }
 
     tabs.forEach(function (t) {
@@ -1762,19 +1928,458 @@
     graphNew();
 
     /* =========================================================
-       8. Reset
+       8. Game 5 — Graph Sliders
+       ========================================================= */
+    var SL_STR = {
+      en: {
+        kicker: 'Game 5 · Sliders on a target',
+        title: 'Graph Sliders',
+        desc: 'Move the sliders until your graph lies exactly on top of the dashed target graph. Pick a line, a parabola, or a sine curve and watch how slope, vertex, amplitude, and period reshape it.',
+        shapeLabel: 'Shape',
+        langLabel: 'Language',
+        roundNames: ['Line', 'Parabola', 'Sine'],
+        canvasLabel: 'Coordinate plane with a dashed orange target graph and your navy graph',
+        legendTarget: 'Target graph',
+        legendMine: 'Your graph',
+        scoreLabel: 'score',
+        solvedLabel: 'solved',
+        yourEq: function (eq) { return 'Your equation:  ' + eq; },
+        check: 'Check my graph',
+        hintBtn: 'Hint',
+        resetBtn: 'Reset sliders',
+        next: 'Next round →',
+        solved: function (eq, pts) { return '✓ Exactly right! The target was ' + eq + '. (+' + pts + ' points)'; },
+        veryClose: 'Very close! Nudge the sliders just a little.',
+        gettingThere: 'You are on the right track. Match the vertex (or intercept) first, then fine-tune.',
+        far: 'Still some distance to go. Try the Hint button.',
+        hintPrefix: 'Hint: '
+      },
+      ko: {
+        kicker: '게임 5 · 목표 그래프에 슬라이더 맞추기',
+        title: '그래프 슬라이더',
+        desc: '슬라이더를 움직여 내 그래프를 점선 목표 그래프와 정확히 겹치게 만들어 보세요. 직선, 포물선, 사인 곡선 중에서 고르고, 기울기·꼭짓점·진폭·주기가 그래프를 어떻게 바꾸는지 확인해 보세요.',
+        shapeLabel: '도형',
+        langLabel: '언어',
+        roundNames: ['직선', '포물선', '사인'],
+        canvasLabel: '좌표평면 위의 주황색 점선 목표 그래프와 남색 내 그래프',
+        legendTarget: '목표 그래프',
+        legendMine: '내 그래프',
+        scoreLabel: '점수',
+        solvedLabel: '맞힌 수',
+        yourEq: function (eq) { return '내 식:  ' + eq; },
+        check: '맞았는지 확인',
+        hintBtn: '힌트',
+        resetBtn: '슬라이더 초기화',
+        next: '다음 라운드 →',
+        solved: function (eq, pts) { return '✓ 정답입니다! 목표 식은 ' + eq + '였어요. (+' + pts + '점)'; },
+        veryClose: '아주 가까워요! 슬라이더를 조금씩만 움직여 보세요.',
+        gettingThere: '방향은 잡았어요. 꼭짓점(또는 절편)부터 맞춘 뒤 미세 조정해 보세요.',
+        far: '아직 거리가 있어요. 힌트 버튼을 눌러 보세요.',
+        hintPrefix: '힌트: '
+      }
+    };
+
+    /* Every target value is a multiple of the slider step (0.5) and inside the
+       slider range, so an exact match is always reachable. The start state is
+       never accepted as a target (see slStartRound). */
+    var SL_ROUNDS = [
+      {
+        name: { en: 'Line', ko: '직선' },
+        sliders: [
+          { key: 'm', min: -3, max: 3, step: 0.5,
+            label: { en: 'Slope m', ko: '기울기 m' },
+            hint: { en: 'Larger means steeper. Negative slopes downward.',
+                    ko: '클수록 가파르게 올라갑니다. 음수면 내려갑니다.' } },
+          { key: 'b', min: -4, max: 4, step: 0.5,
+            label: { en: 'y-intercept b', ko: 'y절편 b' },
+            hint: { en: 'The height where the graph crosses the y-axis.',
+                    ko: '그래프가 y축과 만나는 높이입니다.' } }
+        ],
+        target: function () { return { m: slPick([-2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2]), b: slRandInt(-3, 3) }; },
+        start: { m: 0, b: 0 },
+        f: function (p, x) { return p.m * x + p.b; },
+        eq: function (p) { return p.m === 0 ? 'y = ' + slFmt(p.b) : 'y = ' + slCoef(p.m) + 'x' + slSigned(p.b); },
+        hint: {
+          en: function (p) { return 'The target line crosses the y-axis at y = ' + slFmt(p.b) +
+               ', and y ' + (p.m >= 0 ? 'rises' : 'falls') + ' by ' + slFmt(Math.abs(p.m)) +
+               ' for each step of 1 in x.'; },
+          ko: function (p) { return '목표 직선은 y축과 y = ' + slFmt(p.b) + '에서 만나고, x가 1 늘 때 y가 ' +
+               slFmt(Math.abs(p.m)) + '만큼 ' + (p.m >= 0 ? '늘어납니다.' : '줄어듭니다.'); }
+        }
+      },
+      {
+        name: { en: 'Parabola', ko: '포물선' },
+        sliders: [
+          { key: 'a', min: -2, max: 2, step: 0.5,
+            label: { en: 'a (width & direction)', ko: 'a (입의 너비와 방향)' },
+            hint: { en: 'Positive opens up, negative opens down. Larger |a| is narrower.',
+                    ko: '양수면 위로, 음수면 아래로 열립니다. 절댓값이 클수록 좁아집니다.' } },
+          { key: 'h', min: -4, max: 4, step: 0.5,
+            label: { en: 'h (vertex x-coordinate)', ko: 'h (꼭짓점의 x좌표)' },
+            hint: { en: 'Slides the parabola left and right.',
+                    ko: '포물선이 좌우로 이동합니다.' } },
+          { key: 'k', min: -4, max: 4, step: 0.5,
+            label: { en: 'k (vertex y-coordinate)', ko: 'k (꼭짓점의 y좌표)' },
+            hint: { en: 'Slides the parabola up and down.',
+                    ko: '포물선이 위아래로 이동합니다.' } }
+        ],
+        target: function () { return { a: slPick([-1.5, -1, -0.5, 0.5, 1, 1.5]), h: slRandInt(-3, 3), k: slRandInt(-3, 2) }; },
+        start: { a: 1, h: 0, k: 0 },
+        f: function (p, x) { return p.a * (x - p.h) * (x - p.h) + p.k; },
+        eq: function (p) { return p.a === 0 ? 'y = ' + slFmt(p.k) : 'y = ' + slCoef(p.a) + (p.h === 0 ? 'x²' : '(x ' + (p.h < 0 ? '+ ' + slFmt(-p.h) : '− ' + slFmt(p.h)) + ')²') + slSigned(p.k); },
+        hint: {
+          en: function (p) { return 'The vertex is at (' + slFmt(p.h) + ', ' + slFmt(p.k) + ') and the parabola opens ' +
+               (p.a > 0 ? 'upward.' : 'downward.'); },
+          ko: function (p) { return '꼭짓점은 (' + slFmt(p.h) + ', ' + slFmt(p.k) + ')이고, 포물선은 ' +
+               (p.a > 0 ? '위' : '아래') + '로 열립니다.'; }
+        }
+      },
+      {
+        name: { en: 'Sine curve', ko: '사인 곡선' },
+        sliders: [
+          { key: 'a', min: 0.5, max: 3.5, step: 0.5,
+            label: { en: 'Amplitude a', ko: '진폭 a' },
+            hint: { en: 'How far the curve swings above and below its center line.',
+                    ko: '곡선이 중심선 위아래로 얼마나 크게 흔들리는지 정합니다.' } },
+          { key: 'b', min: 0.5, max: 2, step: 0.5,
+            label: { en: 'Frequency b', ko: '주기 조절 b' },
+            hint: { en: 'Larger b packs the waves closer together. The period is 2π/b.',
+                    ko: '클수록 파도가 촘촘해집니다. 주기는 2π/b입니다.' } },
+          { key: 'd', min: -2, max: 2, step: 0.5,
+            label: { en: 'Vertical shift d', ko: '위아래 이동 d' },
+            hint: { en: 'Moves the whole curve up or down.',
+                    ko: '곡선 전체가 위아래로 이동합니다.' } }
+        ],
+        target: function () { return { a: slPick([1, 1.5, 2, 2.5, 3]), b: slPick([0.5, 1, 1.5, 2]), d: slRandInt(-2, 2) }; },
+        start: { a: 1, b: 1, d: 0 },
+        f: function (p, x) { return p.a * Math.sin(p.b * x) + p.d; },
+        eq: function (p) { return 'y = ' + slCoef(p.a) + 'sin(' + (p.b === 1 ? 'x' : slFmt(p.b) + 'x') + ')' + slSigned(p.d); },
+        hint: {
+          en: function (p) { return 'The highest point is y = ' + slFmt(p.a + p.d) + ' and the lowest is y = ' + slFmt(-p.a + p.d) + '.'; },
+          ko: function (p) { return '가장 높은 곳은 y = ' + slFmt(p.a + p.d) + ', 가장 낮은 곳은 y = ' + slFmt(-p.a + p.d) + '입니다.'; }
+        }
+      }
+    ];
+
+    function slPick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    function slRandInt(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+    function slFmt(v) { return (Math.round(v * 10) / 10).toString().replace('-', '−'); }
+    function slCoef(v) { return v === 1 ? '' : v === -1 ? '−' : v === 0 ? '0' : slFmt(v); }
+    function slSigned(v) { return v === 0 ? '' : v < 0 ? ' − ' + slFmt(-v) : ' + ' + slFmt(v); }
+
+    var SL_XMIN = -8, SL_XMAX = 8, SL_YMIN = -6, SL_YMAX = 6;
+    var SL_W = 800, SL_H = 560;
+    var sCv = document.getElementById('s-cv');
+    var sCtx = sCv.getContext('2d');
+    var SL = {
+      roundIdx: 0, target: null, player: null, solved: false, awarded: false,
+      tries: 0, lastGain: 0, msgState: null, lang: 'en', sx: 1, sy: 1
+    };
+
+    function slPx(x) { return (x - SL_XMIN) / (SL_XMAX - SL_XMIN) * SL_W; }
+    function slPy(y) { return SL_H - (y - SL_YMIN) / (SL_YMAX - SL_YMIN) * SL_H; }
+    function slById(id) { return document.getElementById(id); }
+
+    /* Match the backing store to the CSS size times devicePixelRatio so the
+       plot stays sharp on Retina and high-density Android screens. Drawing
+       still uses the fixed 800 x 560 logical coordinates. */
+    function slResizeCanvas() {
+      var rect = sCv.getBoundingClientRect();
+      var dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 3));
+      var w = rect.width > 0 ? Math.round(rect.width * dpr) : SL_W * dpr;
+      var h = Math.round(w * SL_H / SL_W);
+      if (w < 1) { w = SL_W; h = SL_H; }
+      if (sCv.width !== w || sCv.height !== h) { sCv.width = w; sCv.height = h; }
+      SL.sx = sCv.width / SL_W;
+      SL.sy = sCv.height / SL_H;
+    }
+
+    /* Draw a curve clipped to the visible window, carrying the stroke right up
+       to the exact intersection with y = YMIN or y = YMAX instead of stopping
+       at the last sample that happened to fall inside. */
+    function slDrawCurve(r, p, color, width, dash) {
+      var N = 480, i;
+      sCtx.strokeStyle = color;
+      sCtx.lineWidth = width;
+      sCtx.lineJoin = 'round';
+      sCtx.setLineDash(dash || []);
+      sCtx.beginPath();
+      var prevX = SL_XMIN, prevY = r.f(p, SL_XMIN);
+      if (!isFinite(prevY)) prevY = prevY > 0 ? SL_YMAX * 1e3 : SL_YMIN * 1e3;
+      var prevIn = prevY >= SL_YMIN && prevY <= SL_YMAX;
+      if (prevIn) sCtx.moveTo(slPx(prevX), slPy(prevY));
+      for (i = 1; i <= N; i++) {
+        var x = SL_XMIN + (SL_XMAX - SL_XMIN) * i / N;
+        var y = r.f(p, x);
+        if (!isFinite(y)) y = y > 0 ? SL_YMAX * 1e3 : SL_YMIN * 1e3;
+        var here = y >= SL_YMIN && y <= SL_YMAX;
+        if (here && prevIn) {
+          sCtx.lineTo(slPx(x), slPy(y));
+        } else if (here && !prevIn) {
+          var bnd = prevY < SL_YMIN ? SL_YMIN : SL_YMAX;
+          var t = (bnd - prevY) / (y - prevY);
+          var xb = prevX + t * (x - prevX);
+          sCtx.moveTo(slPx(xb), slPy(bnd));
+          sCtx.lineTo(slPx(x), slPy(y));
+        } else if (!here && prevIn) {
+          var bnd2 = y < SL_YMIN ? SL_YMIN : SL_YMAX;
+          var t2 = (bnd2 - prevY) / (y - prevY);
+          var xb2 = prevX + t2 * (x - prevX);
+          sCtx.lineTo(slPx(xb2), slPy(bnd2));
+        } else if ((prevY < SL_YMIN && y > SL_YMAX) || (prevY > SL_YMAX && y < SL_YMIN)) {
+          var a1 = prevY < SL_YMIN ? SL_YMIN : SL_YMAX;
+          var a2 = prevY < SL_YMIN ? SL_YMAX : SL_YMIN;
+          var ta = (a1 - prevY) / (y - prevY), tb = (a2 - prevY) / (y - prevY);
+          sCtx.moveTo(slPx(prevX + ta * (x - prevX)), slPy(a1));
+          sCtx.lineTo(slPx(prevX + tb * (x - prevX)), slPy(a2));
+        }
+        prevX = x; prevY = y; prevIn = here;
+      }
+      sCtx.stroke();
+      sCtx.setLineDash([]);
+    }
+
+    function slDraw() {
+      var r = SL_ROUNDS[SL.roundIdx], i, x, y;
+      sCtx.setTransform(1, 0, 0, 1, 0, 0);
+      sCtx.clearRect(0, 0, sCv.width, sCv.height);
+      sCtx.setTransform(SL.sx, 0, 0, SL.sy, 0, 0);
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillRect(0, 0, SL_W, SL_H);
+
+      sCtx.strokeStyle = '#ece7db';
+      sCtx.lineWidth = 1;
+      for (x = Math.ceil(SL_XMIN); x <= SL_XMAX; x++) {
+        sCtx.beginPath(); sCtx.moveTo(slPx(x), 0); sCtx.lineTo(slPx(x), SL_H); sCtx.stroke();
+      }
+      for (y = Math.ceil(SL_YMIN); y <= SL_YMAX; y++) {
+        sCtx.beginPath(); sCtx.moveTo(0, slPy(y)); sCtx.lineTo(SL_W, slPy(y)); sCtx.stroke();
+      }
+      sCtx.strokeStyle = '#9fb0c0';
+      sCtx.lineWidth = 1.6;
+      sCtx.beginPath(); sCtx.moveTo(slPx(0), 0); sCtx.lineTo(slPx(0), SL_H); sCtx.stroke();
+      sCtx.beginPath(); sCtx.moveTo(0, slPy(0)); sCtx.lineTo(SL_W, slPy(0)); sCtx.stroke();
+      sCtx.fillStyle = '#5d6f80';
+      sCtx.font = '13px Inter, -apple-system, "Segoe UI", sans-serif';
+      for (x = Math.ceil(SL_XMIN); x <= SL_XMAX; x++) if (x) sCtx.fillText(String(x), slPx(x) + 3, slPy(0) - 5);
+      for (y = Math.ceil(SL_YMIN); y <= SL_YMAX; y++) if (y) sCtx.fillText(String(y), slPx(0) + 5, slPy(y) - 4);
+
+      slDrawCurve(r, SL.target, '#e85d04', 4, [10, 7]);
+      slDrawCurve(r, SL.player, '#00274c', 3.5);
+      slById('s-eq').textContent = SL_STR[SL.lang].yourEq(r.eq(SL.player));
+    }
+
+    /* Mean vertical distance between the curves, sampled where the target is
+       visible. An exact match gives 0; every wrong slider combination gives
+       more than 0.29 in every round (checked exhaustively in Python), so the
+       0.06 threshold accepts only an exact match. */
+    function slMeanError() {
+      var r = SL_ROUNDS[SL.roundIdx], sum = 0, n = 0, i;
+      for (i = 0; i <= 160; i++) {
+        var x = SL_XMIN + (SL_XMAX - SL_XMIN) * i / 160;
+        var yt = r.f(SL.target, x), yp = r.f(SL.player, x);
+        if (yt < SL_YMIN || yt > SL_YMAX) continue;
+        sum += Math.abs(yt - yp); n++;
+      }
+      return n ? sum / n : Infinity;
+    }
+
+    function slRenderMessage() {
+      var t = SL_STR[SL.lang], r = SL_ROUNDS[SL.roundIdx];
+      var el = slById('s-msg');
+      if (!SL.msgState) {
+        el.textContent = '';
+        el.className = 'gg-feedback gg-sl-msg';
+        return;
+      }
+      if (SL.msgState.kind === 'solved') {
+        el.className = 'gg-feedback gg-sl-msg ok';
+        el.textContent = t.solved(r.eq(SL.target), SL.lastGain);
+      } else if (SL.msgState.kind === 'hint') {
+        el.className = 'gg-feedback gg-sl-msg hint';
+        el.textContent = t.hintPrefix + r.hint[SL.lang](SL.target);
+      } else {
+        el.className = 'gg-feedback gg-sl-msg bad';
+        el.textContent = t[SL.msgState.kind];
+      }
+    }
+
+    function slRenderChrome() {
+      var t = SL_STR[SL.lang];
+      slById('s-kicker').textContent = t.kicker;
+      slById('s-title').textContent = t.title;
+      slById('s-desc').textContent = t.desc;
+      slById('s-shape-label').textContent = t.shapeLabel;
+      slById('s-lang-label').textContent = t.langLabel;
+      slById('s-score-label').textContent = t.scoreLabel;
+      slById('s-solved-label').textContent = t.solvedLabel;
+      slById('s-legend-target').textContent = t.legendTarget;
+      slById('s-legend-mine').textContent = t.legendMine;
+      slById('s-check').textContent = t.check;
+      slById('s-hint').textContent = t.hintBtn;
+      slById('s-reset').textContent = t.resetBtn;
+      slById('s-next').textContent = t.next;
+      sCv.setAttribute('aria-label', t.canvasLabel);
+      Array.prototype.forEach.call(document.querySelectorAll('#s-rounds .gg-seg-btn'), function (b) {
+        var i = parseInt(b.getAttribute('data-round'), 10);
+        var on = i === SL.roundIdx;
+        b.textContent = t.roundNames[i];
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var en = slById('s-lang-en'), ko = slById('s-lang-ko');
+      en.classList.toggle('is-on', SL.lang === 'en');
+      en.setAttribute('aria-pressed', SL.lang === 'en' ? 'true' : 'false');
+      ko.classList.toggle('is-on', SL.lang === 'ko');
+      ko.setAttribute('aria-pressed', SL.lang === 'ko' ? 'true' : 'false');
+      slById('panel-sliders').setAttribute('lang', SL.lang === 'ko' ? 'ko' : 'en');
+      slRenderMessage();
+    }
+
+    function slBuildControls() {
+      var r = SL_ROUNDS[SL.roundIdx], t = SL_STR[SL.lang];
+      var box = slById('s-controls');
+      box.innerHTML = '';
+      r.sliders.forEach(function (s) {
+        var wrap = document.createElement('div');
+        wrap.className = 'gg-sl-ctl';
+        var id = 's-slider-' + s.key;
+        var lab = document.createElement('label');
+        lab.setAttribute('for', id);
+        lab.appendChild(document.createTextNode(s.label[SL.lang]));
+        var out = document.createElement('output');
+        out.id = 's-out-' + s.key;
+        out.setAttribute('for', id);
+        out.textContent = slFmt(SL.player[s.key]);
+        lab.appendChild(out);
+        var input = document.createElement('input');
+        input.type = 'range';
+        input.id = id;
+        input.min = String(s.min);
+        input.max = String(s.max);
+        input.step = String(s.step);
+        input.value = String(SL.player[s.key]);
+        input.setAttribute('aria-label', s.label[SL.lang]);
+        input.addEventListener('input', function () {
+          SL.player[s.key] = parseFloat(input.value);
+          out.textContent = slFmt(SL.player[s.key]);
+          slDraw();
+        });
+        var hint = document.createElement('div');
+        hint.className = 'gg-sl-hint';
+        hint.textContent = s.hint[SL.lang];
+        wrap.appendChild(lab);
+        wrap.appendChild(input);
+        wrap.appendChild(hint);
+        box.appendChild(wrap);
+      });
+    }
+
+    function slStartRound(i) {
+      SL.roundIdx = ((i % SL_ROUNDS.length) + SL_ROUNDS.length) % SL_ROUNDS.length;
+      var r = SL_ROUNDS[SL.roundIdx];
+      do { SL.target = r.target(); }
+      while (r.sliders.every(function (s) { return SL.target[s.key] === r.start[s.key]; })); // never start already solved
+      SL.player = {};
+      r.sliders.forEach(function (s) { SL.player[s.key] = r.start[s.key]; });
+      SL.tries = 0; SL.solved = false; SL.awarded = false; SL.lastGain = 0; SL.msgState = null;
+      slById('s-next').hidden = true;
+      slRenderChrome();
+      slBuildControls();
+      slResizeCanvas();
+      slDraw();
+    }
+
+    /* Called when the tab becomes visible: a hidden canvas has no size yet. */
+    function slidersOnShow() {
+      slResizeCanvas();
+      slDraw();
+    }
+
+    slById('s-check').addEventListener('click', function () {
+      if (SL.solved) return;
+      SL.tries += 1;
+      var err = slMeanError();
+      if (err < 0.06) {
+        SL.solved = true;
+        if (!SL.awarded) {
+          SL.awarded = true;
+          SL.lastGain = Math.max(40, 100 - 15 * (SL.tries - 1));
+          scores.sliders.score += SL.lastGain;
+          scores.sliders.solved += 1;
+          record('sliders', true);
+        }
+        SL.msgState = { kind: 'solved' };
+        slById('s-next').hidden = false;
+        slRenderMessage();
+      } else {
+        record('sliders', false);
+        if (err < 0.45) SL.msgState = { kind: 'veryClose' };
+        else if (err < 1.2) SL.msgState = { kind: 'gettingThere' };
+        else SL.msgState = { kind: 'far' };
+        slRenderMessage();
+      }
+    });
+
+    slById('s-hint').addEventListener('click', function () {
+      if (SL.solved) return;
+      SL.msgState = { kind: 'hint' };
+      slRenderMessage();
+    });
+
+    slById('s-reset').addEventListener('click', function () {
+      var r = SL_ROUNDS[SL.roundIdx];
+      SL.player = {};
+      r.sliders.forEach(function (s) { SL.player[s.key] = r.start[s.key]; });
+      SL.solved = false;
+      SL.tries = 0;
+      SL.msgState = null;
+      slById('s-next').hidden = true;
+      slBuildControls();
+      slRenderMessage();
+      slDraw();
+    });
+
+    slById('s-next').addEventListener('click', function () { slStartRound(SL.roundIdx + 1); });
+
+    Array.prototype.forEach.call(document.querySelectorAll('#s-rounds .gg-seg-btn'), function (b) {
+      b.addEventListener('click', function () {
+        slStartRound(parseInt(b.getAttribute('data-round'), 10));
+      });
+    });
+
+    function slSetLang(next) {
+      if (SL.lang === next) return;
+      SL.lang = next;
+      slRenderChrome();
+      slBuildControls();
+      slDraw();
+    }
+    slById('s-lang-en').addEventListener('click', function () { slSetLang('en'); });
+    slById('s-lang-ko').addEventListener('click', function () { slSetLang('ko'); });
+
+    window.addEventListener('resize', function () {
+      if (!slById('panel-sliders').hidden) {
+        slResizeCanvas();
+        slDraw();
+      }
+    });
+
+    slStartRound(0);
+
+    /* =========================================================
+       9. Reset
        ========================================================= */
     document.getElementById('gg-reset').addEventListener('click', function () {
-      var sure = window.confirm('Clear the scores and streaks saved in this browser for all four games?');
+      var sure = window.confirm('Clear the scores and streaks saved in this browser for all five games?');
       if (!sure) return;
       GAME_IDS.forEach(function (id) {
-        scores[id] = { streak: 0, best: 0, right: 0, total: 0, solved: 0 };
+        scores[id] = { streak: 0, best: 0, right: 0, total: 0, solved: 0, score: 0 };
         saveScore(id);
         renderHud(id);
       });
     });
   })();
   </script>
-
 </body>
 </html>
