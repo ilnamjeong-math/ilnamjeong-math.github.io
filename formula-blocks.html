@@ -99,6 +99,20 @@
   #ovControls button.act{min-height:42px;padding:9px 16px;font-size:15px}
   #playOverlay #msg{flex:0 0 auto;min-height:0;margin:6px 0 0;color:#ffe9a8;text-align:center;font-size:15px;max-height:44px;overflow:auto}
   body.ov-open{overflow:hidden}
+
+  /* Polish layer (2026-12-16): danger glow, combo pop, button juice */
+  .touch{grid-template-columns:repeat(5,1fr)}
+  canvas.gp-danger{border-color:rgba(255,120,90,.95);
+    box-shadow:0 0 0 4px rgba(90,16,8,.9),0 0 34px rgba(255,77,109,.85),0 0 64px rgba(232,106,78,.55),0 22px 44px rgba(3,25,35,.5);
+    animation:gp-danger-pulse .7s ease-in-out infinite alternate}
+  @keyframes gp-danger-pulse{from{filter:brightness(1)}to{filter:brightness(1.13)}}
+  .pill.combo:not([hidden]){animation:gp-combo-pop .5s cubic-bezier(.2,.9,.3,1.4)}
+  @keyframes gp-combo-pop{0%{transform:scale(.7) rotate(-4deg)}60%{transform:scale(1.18) rotate(2deg)}100%{transform:scale(1)}}
+  button.act,.touch button,.lang button{transition:transform .13s ease,filter .13s ease,box-shadow .13s ease}
+  button.act:hover,.touch button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  button.act:active,.touch button:active{transform:translateY(1px) scale(.97)}
+  @media (prefers-reduced-motion:reduce){canvas.gp-danger,.pill.combo:not([hidden]){animation:none}
+    button.act:hover,.touch button:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -123,6 +137,7 @@
       <div class="boardCol"><canvas id="cv" width="420" height="770" role="img" aria-label="Falling formula blocks board"></canvas>
         <div class="touch" aria-label="Touch controls">
           <button type="button" id="btnLeft" aria-label="Move left">←</button>
+          <button type="button" id="btnRotate" aria-label="Rotate">⟳</button>
           <button type="button" id="btnDown" aria-label="Move down">↓</button>
           <button type="button" id="btnRight" aria-label="Move right">→</button>
           <button type="button" id="btnDrop" aria-label="Drop">⤓</button>
@@ -157,7 +172,7 @@ const PACKS=[
   pairs:[["x² − 4","(x − 2)(x + 2)"],["x² − 9","(x − 3)(x + 3)"],["x² + 5x + 6","(x + 2)(x + 3)"],["x² + 2x + 1","(x + 1)²"],["2x + 6","2(x + 3)"],["x² − x","x(x − 1)"],["√16","4"],["2³","8"]]},
  {name:{en:"Trig identities",ko:"삼각함수 항등식"},
   hint:{en:"Hint: sin²x + cos²x = 1 — the unit circle in one line.",ko:"힌트: sin²x + cos²x = 1 — 단위원을 한 줄로 쓴 식입니다."},
-  pairs:[["sin²x + cos²x","1"],["tan x","sin x / cos x"],["1 + tan²x","sec²x"],["2 sin x cos x","sin 2x"],["cos²x − sin²x","cos 2x"],["sin(−x)","−sin x"],["cos(−x)","cos x"]]},
+  pairs:[["sin²x + cos²x","1"],["tan x","sin x / cos x"],["1 + tan²x","sec²x"],["2 sin x cos x","sin 2x"],["cos²x − sin²x","cos 2x"],["sin(−x)","−sin x"],["cos(−x)","cos x"],["sin(π/6)","1/2"]]},
  {name:{en:"Derivatives & logs",ko:"미분과 로그"},
   hint:{en:"Hint: the derivative of xⁿ is n·xⁿ⁻¹. And ln undoes eˣ.",ko:"힌트: xⁿ의 도함수는 n·xⁿ⁻¹입니다. 그리고 ln은 eˣ를 되돌립니다."},
   pairs:[["d/dx x²","2x"],["d/dx x³","3x²"],["d/dx sin x","cos x"],["d/dx cos x","−sin x"],["d/dx eˣ","eˣ"],["log₁₀ 100","2"],["ln e³","3"],["d/dx ln x","1/x"]]}
@@ -165,25 +180,25 @@ const PACKS=[
 /* Domains: tan x = sin x/cos x and 1+tan²x = sec²x where cos x ≠ 0; d/dx ln x = 1/x for x > 0. Others: all real x. */
 const STR={
  en:{docTitle:"Formula Blocks · Interactive Math",navHome:"← Home",navResources:"Free Resources",title:"Formula Blocks",
-  intro:"Blocks fall from the sky, each carrying an expression. Land two <b>equal expressions</b> side by side to blast them away — x² − 4 meets (x − 2)(x + 2), sin²x + cos²x meets 1. Chain combos, grab hint blocks, and don't let the tower reach the top!",
+  intro:"Shaped pieces fall from the sky, every cell carrying an expression. Land two <b>equal expressions</b> side by side to blast them away — x² − 4 meets (x − 2)(x + 2), sin²x + cos²x meets 1. Chain combos, grab hint blocks, and don't let the tower reach the top!",
   howTitle:"How to play",
-  howBody:"Move with ← →, hurry with ↓, slam with Space (or the touch buttons). Equal expressions touching each other explode. Every 8 blasts raises the level: new topic, faster fall. A glowing ? block reveals a formula hint when it lands.",
+  howBody:"Move with ← →, rotate with ↑ or X, hurry with ↓, slam with Space (or the touch buttons). Each shaped piece carries an expression in every cell, and equal expressions touching each other explode. A matching partner never drops right after its twin — it waits a few pieces, so plan where each expression lands. Every 14 blasts raises the level: new topic, faster fall, bigger pieces. A glowing ? block reveals a formula hint when it lands.",
   start:"Start",restart:"Restart",pause:"Pause",resume:"Resume",soundOn:"🔊 Sound on",soundOff:"🔇 Muted",close:"✕ Close",
   score:s=>"Score "+s,level:(n,name)=>"Level "+n+" · "+name,combo:n=>"Combo ×"+n+"!",
   ready:"Press Start when you're ready.",gameOver:s=>"Game over! Final score: "+s+". Press Restart to play again.",
   levelUp:(n,name)=>"Level "+n+" — "+name+"! The blocks fall faster now.",hintLanded:"Hint block landed!",
   footer:"Want the formulas behind the game? Browse the <a href=\"/resources.html\">free study guides</a>.<br>Tutoring inquiries: <a href=\"mailto:redew72@gmail.com?subject=Tutoring%20inquiry\">redew72@gmail.com</a>"},
  ko:{docTitle:"공식 블록 · Interactive Math",navHome:"← 홈",navResources:"무료 자료",title:"공식 블록 파괴",
-  intro:"식이 적힌 블록이 하늘에서 떨어집니다. <b>같은 값을 나타내는 식</b>끼리 닿게 놓으면 폭발해요 — x² − 4와 (x − 2)(x + 2), sin²x + cos²x와 1처럼요. 콤보를 이어 가고, 힌트 블록을 잡고, 탑이 천장에 닿지 않게 하세요!",
+  intro:"칸마다 식이 적힌 모양 조각이 하늘에서 떨어집니다. <b>같은 값을 나타내는 식</b>끼리 닿게 놓으면 폭발해요 — x² − 4와 (x − 2)(x + 2), sin²x + cos²x와 1처럼요. 콤보를 이어 가고, 힌트 블록을 잡고, 탑이 천장에 닿지 않게 하세요!",
   howTitle:"게임 방법",
-  howBody:"← →로 이동, ↓로 빠르게, 스페이스로 한 번에 떨어뜨립니다(터치 버튼도 됩니다). 같은 식끼리 닿으면 폭발합니다. 8번 파괴할 때마다 레벨이 올라 주제가 바뀌고 속도가 빨라집니다. 빛나는 ? 블록은 착지하면 공식 힌트를 보여 줍니다.",
+  howBody:"← →로 이동, ↑나 X로 회전, ↓로 빠르게, 스페이스로 한 번에 떨어뜨립니다(터치 버튼도 됩니다). 모양 조각의 칸마다 식이 적혀 있고, 같은 식끼리 닿으면 폭발합니다. 짝꿍 식은 바로 이어서 나오지 않고 몇 조각 뒤에 오니, 각 식이 어디에 착지할지 계획해 보세요. 14번 파괴할 때마다 레벨이 올라 주제가 바뀌고 속도가 빨라지며 조각이 커집니다. 빛나는 ? 블록은 착지하면 공식 힌트를 보여 줍니다.",
   start:"시작",restart:"다시 시작",pause:"일시정지",resume:"계속하기",soundOn:"🔊 소리 켜짐",soundOff:"🔇 음소거",close:"✕ 닫기",
   score:s=>"점수 "+s,level:(n,name)=>"레벨 "+n+" · "+name,combo:n=>"콤보 ×"+n+"!",
   ready:"준비되면 시작 버튼을 누르세요.",gameOver:s=>"게임 오버! 최종 점수: "+s+". 다시 시작 버튼을 눌러 보세요.",
   levelUp:(n,name)=>"레벨 "+n+" — "+name+"! 블록이 더 빨리 떨어집니다.",hintLanded:"힌트 블록 착지!",
   footer:"게임 속 공식이 궁금하신가요? <a href=\"/resources.html\">무료 학습 자료</a>를 보세요.<br>튜터링 문의: <a href=\"mailto:redew72@gmail.com?subject=Tutoring%20inquiry\">redew72@gmail.com</a>"}
 };
-const COLS=6,ROWS=11,CELL=70;
+const COLS=6,ROWS=12,CELLX=70,CELLY=770/12;
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 const $=id=>document.getElementById(id);
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -193,57 +208,57 @@ let running=false,paused=false,over=false,muted=false;
 let lastTs=0,fallAcc=0;
 function packIdx(){return Math.min(level-1,PACKS.length-1);}
 function pack(){return PACKS[packIdx()];}
-function speed(){return 1.5+(level-1)*0.55;}
+function speed(){return Math.min(3.2,1.05+(level-1)*0.32);}
 function emptyGrid(){return Array.from({length:ROWS},()=>Array(COLS).fill(null));}
+const GP_SHAPES=[
+{name:{en:"Twin Shard",ko:"쌍둥이 조각"},cells:[[0,0],[1,0]]},
+{name:{en:"Comet Trail",ko:"혜성 꼬리"},cells:[[0,0],[1,0],[2,0]]},
+{name:{en:"Elbow",ko:"꺾쇠"},cells:[[0,0],[0,1],[1,1]]},
+{name:{en:"Hook",ko:"갈고리"},cells:[[0,0],[0,1],[0,2],[1,2]]},
+{name:{en:"Fork",ko:"갈림길"},cells:[[0,0],[1,0],[2,0],[1,1]]},
+{name:{en:"Steps",ko:"계단"},cells:[[0,1],[1,1],[1,0],[2,0]]},
+{name:{en:"Window",ko:"창문"},cells:[[0,0],[1,0],[0,1],[1,1]]}];function gpShapeWeights(){return level<=1?[30,24,24,6,6,4,6]:level===2?[20,20,20,12,12,8,8]:[12,16,18,16,16,12,10];}function gpPickShape(){
+const w=gpShapeWeights();let total=0;for(const x of w)total+=x;let r=Math.random()*total;for(let i=0;i<w.length;i++){r-=w[i];if(r<0)return GP_SHAPES[i];}return GP_SHAPES[0];}let gpBag=[],gpPrevPairs=[],gpPieceNo=0,gpLastSpawn={};function gpShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}function gpBoardInfo(){
+const info={};for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+const b=grid[r][c];if(b&&b.pairId>=0&&b.pack===packIdx()){
+if(!info[b.pairId])info[b.pairId]={count:0,side:b.side,top:r};info[b.pairId].count++;if(r<info[b.pairId].top)info[b.pairId].top=r;}}return info;}function gpTargetProb(){return level<=1?0.85:level===2?0.75:level===3?0.65:0.55;}/*GP-SPAWN-START*/
+function gpPickCells(n){
+gpPieceNo++;const p=pack(),info=gpBoardInfo(),chosen=[],banned=new Set(gpPrevPairs);const eligible=Object.keys(info).map(Number)
+.filter(id=>!banned.has(id)&&(gpPieceNo-(gpLastSpawn[id]||-99))>=3)
+.sort((a,b)=>(gpLastSpawn[a]||0)-(gpLastSpawn[b]||0));if(eligible.length&&Math.random()<gpTargetProb()){
+const id=eligible[0];chosen.push({pairId:id,side:1-info[id].side,target:true});banned.add(id);}const aside=[];while(chosen.length<n){
+if(!gpBag.length)gpBag=gpShuffle(p.pairs.map(function(_,i){return i;}));const id=gpBag.pop();if(banned.has(id))continue;const offBoard=p.pairs.some(function(_,i){return !banned.has(i)&&!info[i];});if(info[id]&&offBoard&&aside.length<6&&Math.random()<0.75){aside.push(id);continue;}chosen.push({pairId:id,side:Math.random()<0.5?0:1,target:false});banned.add(id);}for(const id of aside)gpBag.push(id);gpShuffle(chosen);chosen.forEach(function(c){gpLastSpawn[c.pairId]=gpPieceNo;});gpPrevPairs=chosen.map(function(c){return c.pairId;});return chosen;}/*GP-SPAWN-END*/
 function spawn(){
-  const p=pack();
-  if(Math.random()<0.10){piece={col:2,row:0,hint:true,text:"?",pairId:-1};}
-  else{
-    const onBoard=[];
-    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)
-      if(grid[r][c]&&grid[r][c].pairId>=0&&grid[r][c].pack===packIdx())onBoard.push(grid[r][c]);
-    let pairId,side;
-    if(onBoard.length&&Math.random()<0.6){
-      const b=onBoard[Math.floor(Math.random()*onBoard.length)];
-      pairId=b.pairId;side=1-b.side;
-    }else{pairId=Math.floor(Math.random()*p.pairs.length);side=Math.random()<0.5?0:1;}
-    piece={col:2,row:0,hint:false,pairId,side,pack:packIdx(),text:p.pairs[pairId][side]};
-  }
-  if(grid[0][piece.col]||grid[1][piece.col])gameOver();
-}
-function canPlace(col,row){return col>=0&&col<COLS&&row<ROWS&&!grid[row][col];}
-function move(dc){
-  if(!running||paused||over||!piece)return;
-  const r=Math.floor(piece.row);
-  if(canPlace(piece.col+dc,r)&&canPlace(piece.col+dc,Math.min(r+1,ROWS-1)))piece.col+=dc;
-  draw();
-}
-function softDrop(){if(running&&!paused&&!over&&piece)stepDown(true);}
-function hardDrop(){
-  if(!running||paused||over||!piece)return;
-  while(canPlace(piece.col,Math.floor(piece.row)+1))piece.row+=1;
-  lock();
-}
-function stepDown(manual){
-  const next=Math.floor(piece.row)+1;
-  if(canPlace(piece.col,next)){piece.row=next;if(manual)score+=1;}
-  else lock();
-  draw();
-}
-function lock(){
-  const r=Math.floor(piece.row);
+const p=pack();if(Math.random()<0.08){
+piece={col:2,row:0,hint:true,text:"?",pairId:-1,cells:[{dx:0,dy:0,text:"?",pairId:-1,side:0,pack:packIdx()}]};}else{
+const shape=gpPickShape();const picks=gpPickCells(shape.cells.length);const cells=shape.cells.map(function(c,i){
+return {dx:c[0],dy:c[1],pairId:picks[i].pairId,side:picks[i].side,pack:packIdx(),
+text:p.pairs[picks[i].pairId][picks[i].side]};});const w=Math.max.apply(null,cells.map(function(c){return c.dx;}))+1;piece={col:Math.floor((COLS-w)/2),row:0,hint:false,shape:shape,cells:cells};}if(!canPlace(piece.col,piece.row,piece.cells))gameOver();}function canPlace(col,row,cells){
+return cells.every(function(c){
+const x=col+c.dx,y=row+c.dy;return x>=0&&x<COLS&&y>=0&&y<ROWS&&!grid[y][x];});}function move(dc){
+if(!running||paused||over||!piece)return;if(canPlace(piece.col+dc,piece.row,piece.cells))piece.col+=dc;draw();}function rotate(){
+if(!running||paused||over||!piece||piece.hint)return;const rot=piece.cells.map(function(c){
+return {dx:c.dy,dy:-c.dx,pairId:c.pairId,side:c.side,pack:c.pack,text:c.text};});const minX=Math.min.apply(null,rot.map(function(c){return c.dx;}));const minY=Math.min.apply(null,rot.map(function(c){return c.dy;}));rot.forEach(function(c){c.dx-=minX;c.dy-=minY;});for(const kick of [0,-1,1,-2,2]){
+if(canPlace(piece.col+kick,piece.row,rot)){
+piece.col+=kick;piece.cells=rot;tone(660,0.05,"sine",0.03);break;}}draw();}function softDrop(){if(running&&!paused&&!over&&piece)stepDown(true);}function hardDrop(){
+if(!running||paused||over||!piece)return;while(canPlace(piece.col,piece.row+1,piece.cells))piece.row+=1;lock();}function stepDown(manual){
+if(canPlace(piece.col,piece.row+1,piece.cells)){piece.row+=1;if(manual)score+=1;}else lock();draw();}function lock(){
   if(piece.hint){
     $("hintBox").innerHTML="<b>"+STR[lang].hintLanded+"</b><br>"+pack().hint[lang];
-    score+=25;burst(piece.col,r,"#F2B134");tone(880,0.12,"sine",0.05);
+    score+=25;burst(piece.col,piece.row,"#F2B134");tone(880,0.12,"sine",0.05);
     piece=null;afterLock(0);return;
   }
-  grid[r][piece.col]={pairId:piece.pairId,side:piece.side,pack:piece.pack,text:piece.text};landMarks[piece.col+","+r]=performance.now();
+  piece.cells.forEach(function(c){
+    const x=piece.col+c.dx,y=piece.row+c.dy;
+    grid[y][x]={pairId:c.pairId,side:c.side,pack:c.pack,text:c.text};
+    landMarks[x+","+y]=performance.now();
+  });
   piece=null;tone(220,0.06,"triangle",0.04);afterLock(1);
 }
 function afterLock(chain){
   const destroyed=resolveMatches();
   if(destroyed>0){
-    combo=chain;blasts+=destroyed;
+    combo=chain;blasts+=destroyed;if(chain>=2){gpComboN=chain;gpComboAt=performance.now();}
     score+=Math.round(destroyed*50*(1+(chain-1)*0.5));
     if(!reduced){shake=Math.min(4+chain*2,10);popups.push({x:cv.width/2,y:cv.height*0.38,text:"+"+Math.round(destroyed*50*(1+(chain-1)*0.5))+(chain>=2?"  COMBO ×"+chain:""),life:1});}
     tone(520+chain*90,0.14,"square",0.045);
@@ -253,11 +268,11 @@ function afterLock(chain){
     return;
   }
   combo=0;
-  const newLevel=1+Math.floor(blasts/8);
+  const newLevel=1+Math.floor(blasts/14);
   if(newLevel>level){
-    level=newLevel;
+    level=newLevel;gpLevelAt=performance.now();gpBag=[];gpPrevPairs=[];gpLastSpawn={};
     $("msg").textContent=STR[lang].levelUp(level,pack().name[lang]);
-    tone(660,0.15,"sine",0.05);setTimeout(()=>tone(990,0.2,"sine",0.05),120);
+    tone(660,0.15,"sine",0.05);setTimeout(()=>tone(990,0.2,"sine",0.05),120);[523,659,784,1047].forEach(function(f,i){setTimeout(function(){tone(f,0.18,"triangle",0.045);},i*95);});
   }
   updateChrome();
   if(!over)spawn();
@@ -291,18 +306,18 @@ function applyGravity(){
   }
 }
 function gameOver(){
-  over=true;running=false;
+  over=true;running=false;gpOverAt=performance.now();gpDanger=false;cv.classList.remove("gp-danger");
   $("msg").textContent=STR[lang].gameOver(score);
   $("startBtn").textContent=STR[lang].restart;
-  tone(196,0.35,"sawtooth",0.05);draw();
+  tone(196,0.35,"sawtooth",0.05);[330,262,196].forEach(function(f,i){setTimeout(function(){tone(f,0.3,"triangle",0.045);},180+i*170);});draw();
 }
 function burst(col,row,color){
   if(reduced)return;
-  const cx=col*CELL+CELL/2,cy=row*CELL+CELL/2;
+  const cx=col*CELLX+CELLX/2,cy=row*CELLY+CELLY/2;
   flashes.push({x:cx,y:cy,r:8,life:1,color});
-  for(let i=0;i<30;i++){
+  for(let i=0;i<38;i++){
     const a=Math.random()*Math.PI*2,v=0.8+Math.random()*4.6;
-    particles.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.8,life:1,color,size:1.6+Math.random()*3.4,star:Math.random()<0.3});
+    particles.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.8,life:1,color,size:1.6+Math.random()*3.4,star:Math.random()<0.45});
   }
 }
 let audioCtx=null;
@@ -330,11 +345,11 @@ function shade(hex,amt){
   return "rgb("+r+","+g+","+b+")";
 }
 function drawBlock(col,rowF,text,color,glow){
-  let x=col*CELL+3,y=rowF*CELL+3,w=CELL-6,h=CELL-6;
+  let x=col*CELLX+3,y=rowF*CELLY+3,w=CELLX-6,h=CELLY-6;
   const lm=landMarks[col+","+Math.round(rowF)];
   if(lm&&!reduced){
     const t=(performance.now()-lm)/260;
-    if(t<1){const sq=Math.sin(t*Math.PI)*0.14;h*=1-sq;w*=1+sq*0.7;x=col*CELL+(CELL-w)/2;y=rowF*CELL+CELL-3-h;}
+    if(t<1){const sq=Math.sin(t*Math.PI)*0.14;h*=1-sq;w*=1+sq*0.7;x=col*CELLX+(CELLX-w)/2;y=rowF*CELLY+CELLY-3-h;}
     else delete landMarks[col+","+Math.round(rowF)];
   }
   ctx.save();
@@ -384,21 +399,21 @@ function draw(){
   }
   ctx.globalAlpha=1;
   ctx.strokeStyle="rgba(140,220,255,.13)";ctx.lineWidth=1;
-  for(let c=1;c<COLS;c++){ctx.beginPath();ctx.moveTo(c*CELL,0);ctx.lineTo(c*CELL,cv.height);ctx.stroke();}
-  for(let r=1;r<ROWS;r++){ctx.beginPath();ctx.moveTo(0,r*CELL);ctx.lineTo(cv.width,r*CELL);ctx.stroke();}
-  const danger=ctx.createLinearGradient(0,2*CELL-8,0,2*CELL+8);
+  for(let c=1;c<COLS;c++){ctx.beginPath();ctx.moveTo(c*CELLX,0);ctx.lineTo(c*CELLX,cv.height);ctx.stroke();}
+  for(let r=1;r<ROWS;r++){ctx.beginPath();ctx.moveTo(0,r*CELLY);ctx.lineTo(cv.width,r*CELLY);ctx.stroke();}
+  const danger=ctx.createLinearGradient(0,2*CELLY-8,0,2*CELLY+8);
   danger.addColorStop(0,"rgba(232,106,78,0)");danger.addColorStop(0.5,"rgba(255,120,90,.85)");danger.addColorStop(1,"rgba(232,106,78,0)");
-  ctx.fillStyle=danger;ctx.fillRect(0,2*CELL-3,cv.width,6);
+  ctx.fillStyle=danger;ctx.fillRect(0,2*CELLY-3,cv.width,6);
   if(piece&&running&&!over){
-    let gy=Math.floor(piece.row);
-    while(canPlace(piece.col,gy+1))gy++;
-    if(gy>Math.floor(piece.row)){
-      ctx.save();ctx.globalAlpha=0.28;
-      roundRect(piece.col*CELL+5,gy*CELL+5,CELL-10,CELL-10,12);
-      ctx.strokeStyle="#ffffff";ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.stroke();ctx.restore();
-      const trail=ctx.createLinearGradient(0,piece.row*CELL,0,gy*CELL);
-      trail.addColorStop(0,"rgba(255,255,255,.16)");trail.addColorStop(1,"rgba(255,255,255,0)");
-      ctx.fillStyle=trail;ctx.fillRect(piece.col*CELL+8,piece.row*CELL+CELL-6,CELL-16,Math.max(0,(gy-piece.row)*CELL));
+    let gy=piece.row;
+    while(canPlace(piece.col,gy+1,piece.cells))gy++;
+    if(gy>piece.row){
+      ctx.save();ctx.globalAlpha=0.26;
+      piece.cells.forEach(function(c){
+        roundRect((piece.col+c.dx)*CELLX+5,(gy+c.dy)*CELLY+5,CELLX-10,CELLY-10,12);
+        ctx.strokeStyle="#ffffff";ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.stroke();
+      });
+      ctx.restore();
     }
   }
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
@@ -406,8 +421,10 @@ function draw(){
     if(b)drawBlock(c,r,b.text,BLOCK_COLORS[b.pairId%BLOCK_COLORS.length],false);
   }
   if(piece){
-    if(piece.hint)drawBlock(piece.col,piece.row,"?","#D99A16",true);
-    else drawBlock(piece.col,piece.row,piece.text,BLOCK_COLORS[piece.pairId%BLOCK_COLORS.length],true);
+    piece.cells.forEach(function(c){
+      drawBlock(piece.col+c.dx,piece.row+c.dy,c.text,
+        c.pairId<0?"#D99A16":BLOCK_COLORS[c.pairId%BLOCK_COLORS.length],true);
+    });
   }
   flashes=flashes.filter(f=>f.life>0);
   for(const f of flashes){
@@ -442,13 +459,23 @@ function draw(){
     ctx.fillStyle="#ffe9a8";ctx.fillText(p.text,p.x,p.y);ctx.restore();
   }
   ctx.restore();
+  gpDraw();
   if(paused&&running){
     ctx.fillStyle="rgba(7,29,51,.62)";ctx.fillRect(0,0,cv.width,cv.height);
     ctx.fillStyle="#fff";ctx.font="800 34px sans-serif";ctx.textAlign="center";
     ctx.fillText("❚❚",cv.width/2,cv.height/2);
   }
 }
-function loop(ts){
+let gpLevelAt=0,gpOverAt=0,gpComboAt=0,gpComboN=0,gpDanger=false;function gpPill(x,y,text,fill){
+ctx.font="900 19px sans-serif";const w=ctx.measureText(text).width+30;roundRect(x-w/2,y-17,w,34,17);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=4;ctx.fillText(text,x,y+1);ctx.shadowBlur=0;}function gpDraw(){
+const now=performance.now();let topRow=ROWS;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(grid[r][c]&&r<topRow)topRow=r;const danger=running&&!over&&topRow<=3;if(danger!==gpDanger){gpDanger=danger;cv.classList.toggle("gp-danger",danger);}ctx.save();if(piece&&running&&!over&&piece.shape){
+ctx.font="800 14px sans-serif";ctx.textAlign="left";ctx.textBaseline="middle";const label="✦ "+piece.shape.name[lang];const w=ctx.measureText(label).width+22;roundRect(8,8,w,26,13);ctx.fillStyle="rgba(7,29,51,.62)";ctx.fill();ctx.strokeStyle="rgba(140,220,255,.5)";ctx.lineWidth=1;ctx.stroke();ctx.fillStyle="#cfe9f5";ctx.fillText(label,19,22);}if(danger){
+const pulse=reduced?0.22:0.2+0.13*Math.abs(Math.sin(now/240));const vg=ctx.createRadialGradient(cv.width/2,cv.height/2,cv.height*0.28,cv.width/2,cv.height/2,cv.height*0.72);vg.addColorStop(0,"rgba(255,60,80,0)");vg.addColorStop(1,"rgba(255,60,80,"+pulse+")");ctx.fillStyle=vg;ctx.fillRect(0,0,cv.width,cv.height);gpPill(cv.width/2,30,lang==="ko"?"⚠ 위험! 탑이 높아요":"⚠ DANGER — tower is high","rgba(160,30,40,.88)");}if(gpComboN>=2&&now-gpComboAt<1500){
+const t=(now-gpComboAt)/1500;ctx.globalAlpha=t>0.75?Math.max(0,(1-t)/0.25):1;const s=reduced?1:1+0.22*Math.max(0,1-(now-gpComboAt)/220);ctx.translate(cv.width/2,danger?76:44);ctx.scale(s,s);ctx.translate(-cv.width/2,-(danger?76:44));gpPill(cv.width/2,danger?76:44,"🔥 "+(lang==="ko"?"콤보":"COMBO")+" ×"+gpComboN+
+" · "+(lang==="ko"?"점수":"score")+" ×"+(1+(gpComboN-1)*0.5),"rgba(201,79,51,.92)");ctx.globalAlpha=1;}if(gpLevelAt&&now-gpLevelAt<1900){
+const t=(now-gpLevelAt)/1900;const pop=reduced?1:0.7+0.3*Math.min(1,t/0.22)+0.06*Math.sin(Math.min(1,t/0.22)*Math.PI);ctx.globalAlpha=t>0.8?Math.max(0,(1-t)/0.2):1;if(!reduced)for(let i=0;i<3;i++){
+ctx.beginPath();ctx.arc(cv.width/2,cv.height*0.4,40+t*150+i*26,0,Math.PI*2);ctx.strokeStyle="rgba(242,177,52,"+(0.5*(1-t))+")";ctx.lineWidth=4;ctx.stroke();}ctx.translate(cv.width/2,cv.height*0.4);ctx.scale(pop,pop);ctx.translate(-cv.width/2,-cv.height*0.4);const bw=300,bh=104,bx=cv.width/2-bw/2,by=cv.height*0.4-bh/2;const grad=ctx.createLinearGradient(bx,by,bx+bw,by+bh);grad.addColorStop(0,"#0b3550");grad.addColorStop(0.55,"#14665c");grad.addColorStop(1,"#d98a16");ctx.shadowColor="rgba(242,177,52,.8)";ctx.shadowBlur=30;roundRect(bx,by,bw,bh,22);ctx.fillStyle=grad;ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="rgba(255,227,168,.9)";ctx.lineWidth=2;ctx.stroke();ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#ffe3a8";ctx.font="900 15px sans-serif";ctx.fillText(lang==="ko"?"⬆ 레벨 업!":"⬆ LEVEL UP!",cv.width/2,by+26);ctx.fillStyle="#fff";ctx.font="900 34px Georgia,serif";ctx.fillText((lang==="ko"?"레벨 ":"Level ")+level,cv.width/2,by+58);ctx.fillStyle="#e8f6ff";ctx.font="700 16px sans-serif";ctx.fillText(pack().name[lang],cv.width/2,by+86);ctx.globalAlpha=1;}if(over&&gpOverAt){
+const t=Math.min(1,(now-gpOverAt)/450);ctx.fillStyle="rgba(3,20,32,"+(0.58*t)+")";ctx.fillRect(0,0,cv.width,cv.height);const pop=reduced?1:0.86+0.14*t;ctx.translate(cv.width/2,cv.height*0.44);ctx.scale(pop,pop);ctx.translate(-cv.width/2,-cv.height*0.44);const bw=320,bh=238,bx=cv.width/2-bw/2,by=cv.height*0.44-bh/2;const grad=ctx.createLinearGradient(bx,by,bx,by+bh);grad.addColorStop(0,"rgba(11,53,80,.97)");grad.addColorStop(1,"rgba(15,76,76,.97)");ctx.shadowColor="rgba(0,0,0,.6)";ctx.shadowBlur=34;roundRect(bx,by,bw,bh,24);ctx.fillStyle=grad;ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="rgba(140,220,255,.6)";ctx.lineWidth=2;ctx.stroke();ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="44px sans-serif";ctx.fillText("💎",cv.width/2,by+48);ctx.fillStyle="#fff";ctx.font="900 36px Georgia,serif";ctx.fillText(lang==="ko"?"게임 오버":"Game Over",cv.width/2,by+98);ctx.fillStyle="#ffe3a8";ctx.font="900 30px sans-serif";ctx.fillText(score+(lang==="ko"?"점":" pts"),cv.width/2,by+140);ctx.fillStyle="#cfe9f5";ctx.font="700 16px sans-serif";ctx.fillText((lang==="ko"?"레벨 ":"Level ")+level+" · "+blasts+(lang==="ko"?"개 파괴":" blasted"),cv.width/2,by+174);ctx.fillStyle="#ffb59f";ctx.font="800 15px sans-serif";ctx.fillText(lang==="ko"?"다시 시작 버튼을 눌러 보세요 ▶":"Press Restart to play again ▶",cv.width/2,by+206);}ctx.restore();}function loop(ts){
   requestAnimationFrame(loop);
   const dt=Math.min((ts-lastTs)/1000,0.05);lastTs=ts;
   for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=0.12;p.life-=dt*1.8;}
@@ -456,8 +483,7 @@ function loop(ts){
     fallAcc+=dt*speed();
     while(fallAcc>=1){
       fallAcc-=1;
-      const next=Math.floor(piece.row)+1;
-      if(canPlace(piece.col,next))piece.row=next;
+      if(canPlace(piece.col,piece.row+1,piece.cells))piece.row+=1;
       else{lock();break;}
     }
   }
@@ -489,7 +515,7 @@ function renderText(){
 }
 function startGame(){
   grid=emptyGrid();particles=[];
-  score=0;combo=0;blasts=0;level=1;over=false;paused=false;running=true;fallAcc=0;
+  score=0;combo=0;blasts=0;level=1;over=false;paused=false;running=true;fallAcc=0;gpBag=[];gpPrevPairs=[];gpPieceNo=0;gpLastSpawn={};gpLevelAt=0;gpOverAt=0;gpComboN=0;
   $("hintBox").innerHTML=pack().hint[lang];
   $("msg").textContent="";
   spawn();renderText();
@@ -574,11 +600,13 @@ $("btnLeft").addEventListener("click",()=>move(-1));
 $("btnRight").addEventListener("click",()=>move(1));
 $("btnDown").addEventListener("click",softDrop);
 $("btnDrop").addEventListener("click",hardDrop);
+$("btnRotate").addEventListener("click",rotate);
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&ovOpen){closeOverlay();e.preventDefault();return;}
   if(!running)return;
   if(e.key==="ArrowLeft"){move(-1);e.preventDefault();}
   else if(e.key==="ArrowRight"){move(1);e.preventDefault();}
+  else if(e.key==="ArrowUp"||e.key==="x"||e.key==="X"){rotate();e.preventDefault();}
   else if(e.key==="ArrowDown"){softDrop();e.preventDefault();}
   else if(e.key===" "){hardDrop();e.preventDefault();}
   else if(e.key==="p"||e.key==="P"){paused=!paused;renderText();}
