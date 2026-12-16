@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match the Graph · Interactive Math Game</title>
+<meta name="description" content="A free interactive math game: move the sliders to match the target line, parabola, and sine curve, and learn how slope, vertex, amplitude, and period change a graph.">
+<meta property="og:title" content="Match the Graph · Interactive Math Game">
+<meta property="og:description" content="Move the sliders until your graph matches the target. Three rounds: line, parabola, and sine curve.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --teal:#0F4C4C; --coral:#E86A4E; --coral-text:#B5442B;
+    --cream:#F7F3EA; --ink:#17302E; --muted:#4F6662; --card:#FFFDF8;
+    --line:#E5DCC9; --soft:#EAF2F0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink)}
+  main{max-width:880px;margin:0 auto;padding:20px 18px 44px}
+  a{color:var(--teal)}
+  a:focus-visible,button:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:15px}
+  nav a{text-decoration:none}
+  nav a:hover{text-decoration:underline}
+  .lang{display:flex;border:1.5px solid var(--teal);border-radius:999px;overflow:hidden}
+  .lang button{border:0;background:transparent;color:var(--teal);font:inherit;font-weight:700;font-size:14px;padding:7px 16px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--teal);color:#fff}
+  .kicker{color:var(--coral-text);font-weight:700;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+  h1{margin:6px 0 8px;font-size:clamp(28px,5vw,42px);color:var(--teal);line-height:1.15}
+  .sub{color:var(--muted);line-height:1.65;margin:0 0 20px;max-width:44em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 28px rgba(15,76,76,.08)}
+  .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .pill{background:var(--soft);color:var(--teal);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+  canvas{width:100%;height:auto;display:block;background:#fff;border:1px solid #E8E0CF;border-radius:14px}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;margin:12px 2px 4px;font-size:14px;color:var(--muted)}
+  .sw{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:7px}
+  .eq{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--teal);margin-top:10px;min-height:28px}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin-top:14px}
+  .ctl label{font-weight:700;color:var(--teal);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .ctl output{color:var(--coral-text);font-variant-numeric:tabular-nums;font-size:17px}
+  input[type=range]{width:100%;accent-color:var(--coral);margin:10px 0 2px;min-height:28px;cursor:pointer}
+  .hint{color:var(--muted);font-size:13px;line-height:1.5}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .row button{border:0;border-radius:999px;padding:12px 22px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;min-height:48px}
+  .primary{background:var(--teal);color:#fff}
+  .primary:hover{background:#0B3A3A}
+  .ghost{background:var(--soft);color:var(--teal)}
+  .ghost:hover{background:#DCEAE6}
+  #msg{min-height:30px;margin:16px 2px 0;font-size:17px;line-height:1.55}
+  #msg b{color:var(--coral-text)}
+  footer{color:var(--muted);font-size:15px;line-height:1.7;margin-top:26px;text-align:center}
+  footer a{font-weight:700}
+  @media (max-width:560px){
+    main{padding:16px 12px 36px}
+    .card{padding:14px}
+    .row button{flex:1 1 auto}
+  }
+
+  /* --- Game feel: scene, sound, rewards --- */
+  body{background:linear-gradient(180deg,#DCEEEA 0%,var(--cream) 340px)}
+  .scene{border-radius:18px;overflow:hidden;margin:0 0 16px;border:1px solid var(--line);box-shadow:0 8px 28px rgba(15,76,76,.10)}
+  .scene svg{display:block;width:100%;height:auto}
+  .soundBtn{border:1.5px solid var(--teal);background:transparent;color:var(--teal);border-radius:999px;font:inherit;font-weight:700;font-size:14px;padding:7px 14px;cursor:pointer;min-height:40px}
+  .soundBtn[aria-pressed="false"]{opacity:.55}
+  .topRight{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .pill.streak{background:#FBE3D9;color:var(--coral-text)}
+  .stars{color:#E9A13B;letter-spacing:2px;font-size:20px}
+  .finish{margin-top:20px;background:linear-gradient(160deg,#0F4C4C,#14655F);color:#FFF8EA;border-radius:18px;padding:26px 22px;text-align:center;box-shadow:0 12px 32px rgba(15,76,76,.25)}
+  .finish[hidden]{display:none}
+  .finish h2{margin:4px 0 8px;font-size:28px}
+  .finish .bigStars{font-size:40px;color:#FFC94D;letter-spacing:6px;line-height:1.2}
+  .finish p{line-height:1.65;margin:8px auto;max-width:34em}
+  .finish .row{justify-content:center}
+  .finish a{color:#FFD9A8;font-weight:700}
+  .finish .primary{background:var(--coral);color:#fff}
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .finish:not([hidden]){animation:popIn .35s ease}
+  @media (prefers-reduced-motion:reduce){.finish:not([hidden]){animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <nav aria-label="Site">
+      <a href="/" id="navHome">← Home</a>
+      <a href="/resources.html" id="navResources">Free Resources</a>
+    </nav>
+    <div class="topRight"><button type="button" id="soundBtn" class="soundBtn" aria-pressed="true"></button>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" id="langEn" aria-pressed="true">English</button>
+      <button type="button" id="langKo" aria-pressed="false">한국어</button>
+    </div></div>
+  </div>
+
+  <div class="kicker" id="kicker">Interactive Math</div>
+  <h1 id="title">Match the Graph</h1>
+  <p class="sub" id="intro"></p>
+
+  <div class="scene" aria-hidden="true"><svg viewBox="0 0 880 150" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123B4F"/><stop offset="1" stop-color="#0F4C4C"/></linearGradient></defs>
+<rect width="880" height="150" fill="url(#sky)"/>
+<g fill="#FFE9A8"><circle cx="60" cy="30" r="2.4"/><circle cx="150" cy="62" r="1.8"/><circle cx="250" cy="24" r="2.2"/><circle cx="360" cy="48" r="1.6"/><circle cx="520" cy="26" r="2.4"/><circle cx="640" cy="58" r="1.8"/><circle cx="760" cy="30" r="2.2"/><circle cx="830" cy="70" r="1.6"/><circle cx="440" cy="80" r="1.5"/><circle cx="90" cy="95" r="1.5"/></g>
+<circle cx="792" cy="42" r="20" fill="#FFF3C4"/><circle cx="784" cy="36" r="17" fill="#123B4F" opacity=".25"/>
+<polyline points="120,110 250,55 380,95 520,40 660,85" fill="none" stroke="#FFC94D" stroke-width="2" stroke-dasharray="5 5"/>
+<g fill="#FFC94D"><circle cx="120" cy="110" r="4"/><circle cx="250" cy="55" r="4"/><circle cx="380" cy="95" r="4"/><circle cx="520" cy="40" r="4"/><circle cx="660" cy="85" r="4"/></g>
+<path d="M0 150 Q 220 70 440 118 T 880 105 V150 Z" fill="#0B3A3A"/>
+<path d="M60 138 Q 300 30 560 120" fill="none" stroke="#E86A4E" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div>
+<section class="card" id="gameCard" aria-label="Match the Graph game">
+    <div class="top">
+      <span class="pill" id="roundPill"></span>
+      <span class="pill" id="scorePill"></span>
+      <span class="pill streak" id="streakPill"></span>
+    </div>
+    <canvas id="cv" width="800" height="560" role="img"></canvas>
+    <div class="legend">
+      <span><span class="sw" style="background:#E86A4E"></span><span id="legendTarget"></span></span>
+      <span><span class="sw" style="background:#0F4C4C"></span><span id="legendMine"></span></span>
+    </div>
+    <div class="eq" id="eq" aria-live="polite"></div>
+    <div class="controls" id="controls"></div>
+    <div class="row">
+      <button class="primary" id="checkBtn" type="button"></button>
+      <button class="ghost" id="hintBtn" type="button"></button>
+      <button class="ghost" id="nextBtn" type="button" hidden></button>
+    </div>
+    <p id="msg" aria-live="polite"></p>
+  </section>
+
+  <section class="finish" id="finishCard" hidden aria-live="polite">
+    <div class="bigStars" id="finishStars" aria-hidden="true"></div>
+    <h2 id="finishTitle"></h2>
+    <p id="finishText"></p>
+    <p id="finishLinks"></p>
+    <div class="row"><button class="primary" id="againBtn" type="button"></button></div>
+  </section>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+  <footer>
+    <span id="footerText"></span><br>
+    <span id="footerTutor"></span>
+    <a href="mailto:redew72@gmail.com">redew72@gmail.com</a>
+  </footer>
+</main>
+
+<script>
+"use strict";
+let soundOn = true, streak = 0;
+const earnedStars = [];
+
+/* ---------- Text (English default, Korean toggle) ---------- */
+const STR = {
+  en: {
+    htmlLang: "en",
+    soundOn: "🔊 Sound on", soundOff: "🔇 Sound off",
+    streak: n => "Streak ×" + n,
+    finishTitle: "Quest complete!",
+    finishText: (s, stars, max) => "Total score " + s + " · " + stars + " of " + max + " stars. Nice work!",
+    finishLinks: 'Keep going with the free study guides on the <a href="/resources.html">Resources page</a>, or ask about one-on-one tutoring: <a href="mailto:redew72@gmail.com">redew72@gmail.com</a>',
+    playAgain: "Play again ↻",
+
+    title: "Match the Graph",
+    docTitle: "Match the Graph · Interactive Math Game",
+    navHome: "← Home",
+    navResources: "Free Resources",
+    kicker: "Interactive Math",
+    intro: "Move the sliders until <b>your graph (teal)</b> lies exactly on top of the <b>target graph (coral, dashed)</b>. Three rounds — a line, a parabola, and a sine curve — show how slope, vertex, amplitude, and period reshape a graph.",
+    cardLabel: "Match the Graph game",
+    canvasLabel: "Coordinate plane with a dashed coral target graph and your teal graph",
+    legendTarget: "Target graph",
+    legendMine: "Your graph",
+    round: (i, name) => "Round " + i + " of 3 · " + name,
+    score: s => "Score " + s,
+    yourEq: eq => "Your equation:  " + eq,
+    check: "Check my graph",
+    hintBtn: "Hint",
+    next: "Next round →",
+    solved: (eq, pts) => "<b>Exactly right!</b> The target was <b>" + eq + "</b>. (+" + pts + " points)",
+    veryClose: "Very close! Nudge the sliders just a little.",
+    gettingThere: "You are on the right track. Match the vertex (or intercept) first, then fine-tune.",
+    far: "Still some distance to go. Try the Hint button.",
+    hintPrefix: "Hint: ",
+    footerText: "Finding graphs tricky? Work through the free study guides on the <a href=\"/resources.html\">Resources page</a>, from the basics up.",
+    footerTutor: "Questions about one-on-one math tutoring? Email"
+  },
+  ko: {
+    htmlLang: "ko",
+    soundOn: "🔊 소리 켜짐", soundOff: "🔇 소리 꺼짐",
+    streak: n => "연속 정답 ×" + n,
+    finishTitle: "모험 완료!",
+    finishText: (s, stars, max) => "총점 " + s + "점 · 별 " + stars + " / " + max + "개. 잘했어요!",
+    finishLinks: '<a href="/resources.html">무료 자료 페이지</a>의 학습 가이드로 이어서 공부하거나, 일대일 튜터링을 문의해 보세요: <a href="mailto:redew72@gmail.com">redew72@gmail.com</a>',
+    playAgain: "다시 하기 ↻",
+
+    title: "함수 그래프 맞히기",
+    docTitle: "함수 그래프 맞히기 · 인터랙티브 수학 게임",
+    navHome: "← 홈으로",
+    navResources: "무료 자료",
+    kicker: "인터랙티브 수학",
+    intro: "슬라이더를 움직여 <b>내 그래프(청록)</b>를 <b>목표 그래프(산호색 점선)</b>와 정확히 겹치게 만들어 보세요. 직선, 포물선, 사인 곡선 3라운드를 거치며 기울기·꼭짓점·진폭·주기가 그래프를 어떻게 바꾸는지 손으로 익힐 수 있습니다.",
+    cardLabel: "함수 그래프 맞히기 게임",
+    canvasLabel: "좌표평면 위의 산호색 점선 목표 그래프와 청록색 내 그래프",
+    legendTarget: "목표 그래프",
+    legendMine: "내 그래프",
+    round: (i, name) => "라운드 " + i + " / 3 · " + name,
+    score: s => "점수 " + s,
+    yourEq: eq => "내 식:  " + eq,
+    check: "맞았는지 확인",
+    hintBtn: "힌트",
+    next: "다음 라운드 →",
+    solved: (eq, pts) => "<b>정답입니다!</b> 목표 식은 <b>" + eq + "</b>였어요. (+" + pts + "점)",
+    veryClose: "아주 가까워요! 슬라이더를 조금씩만 움직여 보세요.",
+    gettingThere: "방향은 잡았어요. 꼭짓점(또는 절편) 위치부터 맞춘 뒤 미세 조정해 보세요.",
+    far: "아직 거리가 있어요. 힌트 버튼을 눌러 보세요.",
+    hintPrefix: "힌트: ",
+    footerText: "그래프가 어렵게 느껴지나요? <a href=\"/resources.html\">무료 자료 페이지</a>의 과목별 학습 가이드로 기초부터 차근차근 정리해 보세요.",
+    footerTutor: "일대일 수학 튜터링 문의:"
+  }
+};
+
+/* ---------- Game data ----------
+   Every target value is a multiple of the slider step (0.5) and inside the
+   slider range, so an exact match is always reachable. */
+const ROUNDS = [
+  {
+    name: { en: "Line", ko: "직선" },
+    sliders: [
+      { key: "m", min: -3, max: 3, step: 0.5,
+        label: { en: "Slope m", ko: "기울기 m" },
+        hint: { en: "Larger means steeper. Negative slopes downward.",
+                ko: "클수록 가파르게 올라갑니다. 음수면 내려갑니다." } },
+      { key: "b", min: -4, max: 4, step: 0.5,
+        label: { en: "y-intercept b", ko: "y절편 b" },
+        hint: { en: "The height where the graph crosses the y-axis.",
+                ko: "그래프가 y축과 만나는 높이입니다." } }
+    ],
+    target: () => ({ m: pick([-2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2]), b: randInt(-3, 3) }),
+    start: { m: 0, b: 0 },
+    f: (p, x) => p.m * x + p.b,
+    eq: p => p.m === 0 ? "y = " + fmt(p.b) : "y = " + coef(p.m) + "x" + signed(p.b),
+    hint: {
+      en: p => "The target line crosses the y-axis at y = " + fmt(p.b) +
+               ", and y " + (p.m >= 0 ? "rises" : "falls") + " by " + fmt(Math.abs(p.m)) +
+               " for each step of 1 in x.",
+      ko: p => "목표 직선은 y축과 y = " + fmt(p.b) + "에서 만나고, x가 1 늘 때 y가 " +
+               fmt(Math.abs(p.m)) + "만큼 " + (p.m >= 0 ? "늘어납니다." : "줄어듭니다.")
+    }
+  },
+  {
+    name: { en: "Parabola", ko: "포물선" },
+    sliders: [
+      { key: "a", min: -2, max: 2, step: 0.5,
+        label: { en: "a (width & direction)", ko: "a (입의 너비와 방향)" },
+        hint: { en: "Positive opens up, negative opens down. Larger |a| is narrower.",
+                ko: "양수면 위로, 음수면 아래로 열립니다. 절댓값이 클수록 좁아집니다." } },
+      { key: "h", min: -4, max: 4, step: 0.5,
+        label: { en: "h (vertex x-coordinate)", ko: "h (꼭짓점의 x좌표)" },
+        hint: { en: "Slides the parabola left and right.",
+                ko: "포물선이 좌우로 이동합니다." } },
+      { key: "k", min: -4, max: 4, step: 0.5,
+        label: { en: "k (vertex y-coordinate)", ko: "k (꼭짓점의 y좌표)" },
+        hint: { en: "Slides the parabola up and down.",
+                ko: "포물선이 위아래로 이동합니다." } }
+    ],
+    target: () => ({ a: pick([-1.5, -1, -0.5, 0.5, 1, 1.5]), h: randInt(-3, 3), k: randInt(-3, 2) }),
+    start: { a: 1, h: 0, k: 0 },
+    f: (p, x) => p.a * (x - p.h) * (x - p.h) + p.k,
+    eq: p => p.a === 0 ? "y = " + fmt(p.k) : "y = " + coef(p.a) + (p.h === 0 ? "x²" : "(x " + (p.h < 0 ? "+ " + fmt(-p.h) : "− " + fmt(p.h)) + ")²") + signed(p.k),
+    hint: {
+      en: p => "The vertex is at (" + fmt(p.h) + ", " + fmt(p.k) + ") and the parabola opens " +
+               (p.a > 0 ? "upward." : "downward."),
+      ko: p => "꼭짓점은 (" + fmt(p.h) + ", " + fmt(p.k) + ")이고, 포물선은 " +
+               (p.a > 0 ? "위" : "아래") + "로 열립니다."
+    }
+  },
+  {
+    name: { en: "Sine curve", ko: "사인 곡선" },
+    sliders: [
+      { key: "a", min: 0.5, max: 3.5, step: 0.5,
+        label: { en: "Amplitude a", ko: "진폭 a" },
+        hint: { en: "How far the curve swings above and below its center line.",
+                ko: "곡선이 중심선 위아래로 얼마나 크게 흔들리는지 정합니다." } },
+      { key: "b", min: 0.5, max: 2, step: 0.5,
+        label: { en: "Frequency b", ko: "주기 조절 b" },
+        hint: { en: "Larger b packs the waves closer together. The period is 2π/b.",
+                ko: "클수록 파도가 촘촘해집니다. 주기는 2π/b입니다." } },
+      { key: "d", min: -2, max: 2, step: 0.5,
+        label: { en: "Vertical shift d", ko: "위아래 이동 d" },
+        hint: { en: "Moves the whole curve up or down.",
+                ko: "곡선 전체가 위아래로 이동합니다." } }
+    ],
+    target: () => ({ a: pick([1, 1.5, 2, 2.5, 3]), b: pick([0.5, 1, 1.5, 2]), d: randInt(-2, 2) }),
+    start: { a: 1, b: 1, d: 0 },
+    f: (p, x) => p.a * Math.sin(p.b * x) + p.d,
+    eq: p => "y = " + coef(p.a) + "sin(" + (p.b === 1 ? "x" : fmt(p.b) + "x") + ")" + signed(p.d),
+    hint: {
+      en: p => "The highest point is y = " + fmt(p.a + p.d) + " and the lowest is y = " + fmt(-p.a + p.d) + ".",
+      ko: p => "가장 높은 곳은 y = " + fmt(p.a + p.d) + ", 가장 낮은 곳은 y = " + fmt(-p.a + p.d) + "입니다."
+    }
+  }
+];
+
+/* ---------- Helpers ---------- */
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function randInt(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+function fmt(v) { return (Math.round(v * 10) / 10).toString().replace("-", "−"); }
+function coef(v) { return v === 1 ? "" : v === -1 ? "−" : v === 0 ? "0" : fmt(v); }
+function signed(v) { return v === 0 ? "" : v < 0 ? " − " + fmt(-v) : " + " + fmt(v); }
+
+/* ---------- State ---------- */
+let lang = "en";
+let roundIdx = 0, target = null, player = null;
+let score = 0, tries = 0, solved = false, lastGain = 0, hintsUsed = 0;
+let msgState = null; // {kind: "solved"|"veryClose"|"gettingThere"|"far"|"hint"} so language switches can re-render
+
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const XMIN = -8, XMAX = 8, YMIN = -6, YMAX = 6;
+const px = x => (x - XMIN) / (XMAX - XMIN) * cv.width;
+const py = y => cv.height - (y - YMIN) / (YMAX - YMIN) * cv.height;
+
+const $ = id => document.getElementById(id);
+const controlsEl = $("controls"), msgEl = $("msg"), eqEl = $("eq");
+
+/* ---------- Rendering ---------- */
+function renderChrome() {
+  const t = STR[lang];
+  document.documentElement.lang = t.htmlLang;
+  document.title = t.docTitle;
+  $("navHome").textContent = t.navHome;
+  $("navResources").textContent = t.navResources;
+  $("kicker").textContent = t.kicker;
+  $("title").textContent = t.title;
+  $("intro").innerHTML = t.intro;
+  $("gameCard").setAttribute("aria-label", t.cardLabel);
+  cv.setAttribute("aria-label", t.canvasLabel);
+  $("legendTarget").textContent = t.legendTarget;
+  $("legendMine").textContent = t.legendMine;
+  $("checkBtn").textContent = t.check;
+  $("hintBtn").textContent = t.hintBtn;
+  $("nextBtn").textContent = (solved && roundIdx === ROUNDS.length - 1) ? t.playAgain : t.next;
+  renderSound(); renderStreak();
+  $("footerText").innerHTML = t.footerText;
+  $("footerTutor").textContent = t.footerTutor;
+  $("langEn").setAttribute("aria-pressed", String(lang === "en"));
+  $("langKo").setAttribute("aria-pressed", String(lang === "ko"));
+  renderRoundChrome();
+  renderMessage();
+}
+
+function renderRoundChrome() {
+  const t = STR[lang], r = ROUNDS[roundIdx];
+  $("roundPill").textContent = t.round(roundIdx + 1, r.name[lang]);
+  $("scorePill").textContent = t.score(score);
+}
+
+function renderMessage() {
+  const t = STR[lang], r = ROUNDS[roundIdx];
+  if (!msgState) { msgEl.textContent = ""; return; }
+  if (msgState.kind === "solved") msgEl.innerHTML = t.solved(r.eq(target), lastGain) + ' <span class="stars">' + starString(earnedStars[roundIdx] || 1) + "</span>";
+  else if (msgState.kind === "hint") msgEl.textContent = t.hintPrefix + r.hint[lang](target);
+  else msgEl.textContent = t[msgState.kind];
+}
+
+function buildControls() {
+  const r = ROUNDS[roundIdx];
+  controlsEl.innerHTML = "";
+  for (const s of r.sliders) {
+    const wrap = document.createElement("div");
+    wrap.className = "ctl";
+    const id = "slider-" + s.key;
+    const lab = document.createElement("label");
+    lab.htmlFor = id;
+    lab.appendChild(document.createTextNode(s.label[lang]));
+    const out = document.createElement("output");
+    out.htmlFor = id;
+    out.textContent = fmt(player[s.key]);
+    lab.appendChild(out);
+    const input = document.createElement("input");
+    input.type = "range";
+    input.id = id;
+    input.min = s.min; input.max = s.max; input.step = s.step;
+    input.value = player[s.key];
+    input.setAttribute("aria-label", s.label[lang]);
+    input.addEventListener("input", () => {
+      player[s.key] = parseFloat(input.value);
+      out.textContent = fmt(player[s.key]);
+      draw();
+    });
+    const hint = document.createElement("div");
+    hint.className = "hint";
+    hint.textContent = s.hint[lang];
+    wrap.append(lab, input, hint);
+    controlsEl.appendChild(wrap);
+  }
+}
+
+function drawCurve(r, p, color, width, dash) {
+  ctx.beginPath();
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []);
+  let pen = false;
+  for (let i = 0; i <= 400; i++) {
+    const x = XMIN + (XMAX - XMIN) * i / 400;
+    const y = r.f(p, x);
+    if (y < YMIN - 1 || y > YMAX + 1) { pen = false; continue; }
+    if (!pen) { ctx.moveTo(px(x), py(y)); pen = true; }
+    else ctx.lineTo(px(x), py(y));
+  }
+  ctx.stroke(); ctx.setLineDash([]);
+}
+
+function draw() {
+  const r = ROUNDS[roundIdx];
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = "#EEE3CD"; ctx.lineWidth = 1;
+  for (let x = Math.ceil(XMIN); x <= XMAX; x++) {
+    ctx.beginPath(); ctx.moveTo(px(x), 0); ctx.lineTo(px(x), cv.height); ctx.stroke();
+  }
+  for (let y = Math.ceil(YMIN); y <= YMAX; y++) {
+    ctx.beginPath(); ctx.moveTo(0, py(y)); ctx.lineTo(cv.width, py(y)); ctx.stroke();
+  }
+  ctx.strokeStyle = "#9DB8B4"; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(px(0), 0); ctx.lineTo(px(0), cv.height); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, py(0)); ctx.lineTo(cv.width, py(0)); ctx.stroke();
+  ctx.fillStyle = "#4F6662"; ctx.font = "13px sans-serif";
+  for (let x = Math.ceil(XMIN); x <= XMAX; x++) if (x) ctx.fillText(String(x), px(x) + 3, py(0) - 5);
+  for (let y = Math.ceil(YMIN); y <= YMAX; y++) if (y) ctx.fillText(String(y), px(0) + 5, py(y) - 4);
+  drawCurve(r, target, "#E86A4E", 4, [10, 7]);
+  drawCurve(r, player, "#0F4C4C", 3.5);
+  eqEl.textContent = STR[lang].yourEq(r.eq(player));
+}
+
+/* Mean vertical distance between the curves, sampled where the target is
+   visible. An exact match gives 0; the closest wrong slider setting in any
+   round gives well over 0.06, so the threshold accepts only exact matches. */
+function meanError() {
+  const r = ROUNDS[roundIdx];
+  let sum = 0, n = 0;
+  for (let i = 0; i <= 160; i++) {
+    const x = XMIN + (XMAX - XMIN) * i / 160;
+    const yt = r.f(target, x), yp = r.f(player, x);
+    if (yt < YMIN || yt > YMAX) continue;
+    sum += Math.abs(yt - yp); n++;
+  }
+  return n ? sum / n : Infinity;
+}
+
+/* ---------- Flow ---------- */
+function startRound(i) {
+  roundIdx = ((i % ROUNDS.length) + ROUNDS.length) % ROUNDS.length;
+  const r = ROUNDS[roundIdx];
+  do { target = r.target(); }
+  while (r.sliders.every(s => target[s.key] === r.start[s.key])); // never start already solved
+  player = Object.assign({}, r.start);
+  tries = 0; hintsUsed = 0; solved = false; lastGain = 0; msgState = null;
+  $("nextBtn").hidden = true;
+  renderRoundChrome();
+  renderMessage();
+  buildControls();
+  draw();
+}
+
+$("checkBtn").addEventListener("click", () => {
+  if (solved) return;
+  tries++;
+  const err = meanError();
+  if (err < 0.06) {
+    solved = true;
+    lastGain = Math.max(40, 100 - 15 * (tries - 1));
+    score += lastGain;
+    msgState = { kind: "solved" };
+    streak++; earnedStars[roundIdx] = starsFor(tries, hintsUsed);
+    playSound("correct"); burst();
+    $("nextBtn").hidden = false;
+    $("nextBtn").textContent = roundIdx === ROUNDS.length - 1 ? STR[lang].playAgain : STR[lang].next;
+    renderRoundChrome(); renderStreak();
+    if (roundIdx === ROUNDS.length - 1) showFinish(ROUNDS.length);
+  } else { streak = 0; renderStreak(); playSound("wrong"); if (err < 0.45) msgState = { kind: "veryClose" };
+  else if (err < 1.2) msgState = { kind: "gettingThere" };
+  else msgState = { kind: "far" }; }
+  renderMessage();
+});
+
+$("hintBtn").addEventListener("click", () => {
+  if (solved) return;
+  hintsUsed++;
+  msgState = { kind: "hint" };
+  renderMessage();
+});
+
+function resetGame() { score = 0; streak = 0; earnedStars.length = 0; hideFinish(); renderStreak(); startRound(0); }
+$("nextBtn").addEventListener("click", () => {
+  if (solved && roundIdx === ROUNDS.length - 1) resetGame();
+  else startRound(roundIdx + 1);
+});
+$("againBtn").addEventListener("click", resetGame);
+
+function setLang(next) {
+  if (lang === next) return;
+  lang = next;
+  renderChrome();
+  buildControls(); // slider labels/hints in the new language; values preserved
+  draw();
+}
+$("langEn").addEventListener("click", () => setLang("en"));
+$("langKo").addEventListener("click", () => setLang("ko"));
+
+renderChrome();
+startRound(0);
+
+/* ---------- Game feel: sound, streak, stars, particles ---------- */
+let audioCtx = null;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tone(freq, dur, delay, type, vol) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const t0 = audioCtx.currentTime + (delay || 0);
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type || "sine"; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol || 0.12, t0);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t0); osc.stop(t0 + dur);
+  } catch (e) { /* sound is optional */ }
+}
+function playSound(kind) {
+  if (kind === "click") tone(620, 0.07, 0, "triangle", 0.06);
+  else if (kind === "correct") { tone(659, .14, 0); tone(880, .14, .1); tone(1319, .22, .2); }
+  else if (kind === "wrong") tone(185, 0.22, 0, "sawtooth", 0.05);
+  else if (kind === "finish") { [523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,i*.13,"triangle",0.13)); }
+}
+function starsFor(triesCount, hintsCount) {
+  if (triesCount <= 1 && hintsCount === 0) return 3;
+  if (triesCount <= 3 && hintsCount <= 1) return 2;
+  return 1;
+}
+function starString(n) { return "★".repeat(n) + "☆".repeat(3 - n); }
+function renderStreak() {
+  const el = $("streakPill");
+  if (el) el.textContent = STR[lang].streak(streak);
+}
+function burst() {
+  if (reducedMotion) return;
+  const fx = $("fx"); if (!fx) return;
+  fx.width = innerWidth; fx.height = innerHeight;
+  const c = fx.getContext("2d");
+  const colors = ["#E86A4E","#E9B44C","#0F4C4C","#7C5CBF","#FFC94D"];
+  const parts = Array.from({length: 90}, () => ({
+    x: innerWidth/2 + (Math.random()-0.5)*innerWidth*0.5,
+    y: innerHeight*0.45, vx: (Math.random()-0.5)*9, vy: -Math.random()*8-3,
+    r: 2+Math.random()*4, col: colors[Math.floor(Math.random()*colors.length)], life: 1
+  }));
+  let frames = 0;
+  (function step() {
+    c.clearRect(0,0,fx.width,fx.height);
+    for (const p of parts) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.life -= 0.012;
+      c.globalAlpha = Math.max(0, p.life); c.fillStyle = p.col;
+      c.beginPath(); c.arc(p.x, p.y, p.r, 0, 2*Math.PI); c.fill();
+    }
+    if (++frames < 85) requestAnimationFrame(step);
+    else c.clearRect(0,0,fx.width,fx.height);
+  })();
+}
+function showFinish(totalRounds) {
+  const t = STR[lang];
+  const totalStars = earnedStars.reduce((a,b)=>a+b,0);
+  $("finishStars").textContent = "★".repeat(totalStars) + "☆".repeat(Math.max(0, totalRounds*3-totalStars));
+  $("finishTitle").textContent = t.finishTitle;
+  $("finishText").textContent = t.finishText(score, totalStars, totalRounds*3);
+  $("finishLinks").innerHTML = t.finishLinks;
+  $("againBtn").textContent = t.playAgain;
+  $("finishCard").hidden = false;
+  playSound("finish"); burst();
+}
+function hideFinish() { const f = $("finishCard"); if (f) f.hidden = true; }
+
+function renderSound() {
+  const b = $("soundBtn");
+  b.textContent = soundOn ? STR[lang].soundOn : STR[lang].soundOff;
+  b.setAttribute("aria-pressed", String(soundOn));
+}
+$("soundBtn").addEventListener("click", () => { soundOn = !soundOn; renderSound(); if (soundOn) playSound("click"); });
+renderSound(); renderStreak();
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b && b.id !== "soundBtn" && b.id !== "checkBtn") playSound("click");
+});
+
+</script>
+</body>
+</html>

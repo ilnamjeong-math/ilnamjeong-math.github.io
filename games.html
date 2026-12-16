@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Math Games — Flash Abacus, Unit Circle Sprint, Make 24, Match the Graph, Graph Sliders, Match the Tangent, Graph Coloring | Ilnam Jeong</title>
-  <meta name="description" content="Seven short practice games from Ilnam Jeong's classroom at Cal State Fullerton: flash mental arithmetic, an exact-value unit circle sprint, Make 24 with fractions, matching a graph to its equation, sliding a line, parabola, or sine curve onto a target graph, tilting a line until it is the tangent, and coloring a graph with the fewest colors. Scores stay in your browser." />
+  <title>Math Games — Flash Abacus, Unit Circle Sprint, Make 24, Match the Graph, Graph Sliders, Match the Tangent, Graph Coloring, Formula Blocks | Ilnam Jeong</title>
+  <meta name="description" content="Eight short practice games from Ilnam Jeong's classroom at Cal State Fullerton: flash mental arithmetic, an exact-value unit circle sprint, Make 24 with fractions, matching a graph to its equation, sliding a line, parabola, or sine curve onto a target graph, tilting a line until it is the tangent, coloring a graph with the fewest colors, and blasting falling formula blocks by matching equal expressions. Scores stay in your browser." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -33,7 +33,7 @@
     /* ---------- Game switcher tabs ---------- */
     .gg-tabbar {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 0.5rem;
     }
 
@@ -899,6 +899,30 @@
     @media print {
       .gg-tabbar, .gg-controls, .gg-actions, .gg-keys { display: none; }
     }
+
+    /* ---------- Sound / reward layer (all games) ---------- */
+    .gg-toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 0.6rem; margin-bottom: -0.4rem; }
+    .gg-sound-btn { border: 1px solid var(--border-strong, #c9d4e2); background: #fff; color: var(--navy, #173a5e);
+      border-radius: 999px; padding: 0.42rem 0.95rem; font-weight: 700; font-size: 0.86rem; cursor: pointer; min-height: 40px; }
+    .gg-sound-btn[aria-pressed="true"] { background: #eef3f8; color: #6b7c8f; }
+    .gg-stars { font-weight: 800; color: #b7791f; font-size: 0.95rem; }
+    .gg-burst { position: fixed; pointer-events: none; z-index: 60; font-size: 1.15rem; will-change: transform, opacity; }
+    @keyframes gg-burst-fly { to { transform: translate(var(--dx), var(--dy)) scale(1.5) rotate(40deg); opacity: 0; } }
+    .gg-burst.go { animation: gg-burst-fly 0.85s ease-out forwards; }
+    @media (prefers-reduced-motion: reduce) { .gg-burst { display: none; } }
+
+    /* ---------- Game 8: Formula Blocks ---------- */
+    .gg-fb-stage { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 1.1rem; align-items: start; }
+    @media (max-width: 680px) { .gg-fb-stage { grid-template-columns: 1fr; } }
+    .gg-fb-canvas { width: 100%; height: auto; display: block; border-radius: 14px;
+      background: linear-gradient(180deg, #0d3f3f, #125555); touch-action: none; }
+    .gg-fb-side h3 { margin: 0 0 0.5rem; }
+    .gg-fb-hint { background: #fff4e8; border: 1px solid #f2d3ae; border-radius: 12px;
+      padding: 0.75rem 0.9rem; line-height: 1.55; min-height: 52px; }
+    .gg-fb-touch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-top: 0.9rem; }
+    .gg-fb-touch button { border: 0; border-radius: 14px; padding: 1rem 0; font-size: 1.35rem; font-weight: 800;
+      background: #eaf2f0; color: #0f4c4c; cursor: pointer; min-height: 56px; }
+    .gg-fb-touch button:active { background: #d7e8e4; }
   </style>
 </head>
 <body>
@@ -921,19 +945,25 @@
   <section class="page-band">
     <div class="inner">
       <a class="back-link" href="index.html">← Back to home</a>
-      <span class="eyebrow">Practice by play · mental arithmetic · unit circle · 24 · graphs · sliders · tangents · coloring</span>
+      <span class="eyebrow">Practice by play · mental arithmetic · unit circle · 24 · graphs · sliders · tangents · coloring · formula blocks</span>
       <h1>Math Games</h1>
       <p class="page-sub">
-        Seven short games I use to turn recall into reflex. They are the same moves I ask for in class —
+        Eight short games I use to turn recall into reflex. They are the same moves I ask for in class —
         a running total held in the head, exact values on the unit circle, twenty-four from four numbers,
         a graph read back into an equation, sliders that slide a curve onto its target, a line tilted until
-        it just grazes a curve, and a graph colored with the fewest colors it truly needs — with nothing
+        it just grazes a curve, a graph colored with the fewest colors it truly needs, and falling blocks
+        blasted away by matching equal expressions — with nothing
         to lose and another round always one tap away.
       </p>
     </div>
   </section>
 
   <main class="games-main">
+
+    <div class="gg-toolbar">
+      <span class="gg-stars" id="gg-stars" aria-live="polite" title="Stars earned this visit"></span>
+      <button type="button" class="gg-sound-btn" id="gg-sound" aria-pressed="false">🔊 Sound on</button>
+    </div>
 
     <div class="gg-tabbar" role="tablist" aria-label="Choose a game">
       <button type="button" class="gg-tab" id="tab-flash" role="tab" aria-selected="true" aria-controls="panel-flash" data-panel="panel-flash">
@@ -970,6 +1000,11 @@
         <span class="gg-tab-k">Game 7</span>
         <span class="gg-tab-t">Graph Coloring</span>
         <span class="gg-tab-s">Color without conflicts</span>
+      </button>
+      <button type="button" class="gg-tab" id="tab-blocks" role="tab" aria-selected="false" aria-controls="panel-blocks" data-panel="panel-blocks" tabindex="-1">
+        <span class="gg-tab-k">Game 8</span>
+        <span class="gg-tab-t">Formula Blocks</span>
+        <span class="gg-tab-s">Match equal expressions</span>
       </button>
     </div>
 
@@ -1326,6 +1361,53 @@
         <div class="gg-cg-about">
           <h3 id="c-about-title">Why graph coloring matters</h3>
           <div id="c-about-body"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================== GAME 8 ===================== -->
+    <section class="gg-panel" id="panel-blocks" role="tabpanel" aria-labelledby="tab-blocks" tabindex="0" hidden>
+      <div class="gg-board">
+        <div class="gg-board-head">
+          <div>
+            <p class="gg-kicker">Game 8 · Arcade</p>
+            <h2 class="gg-title" id="fb-title">Formula Blocks</h2>
+            <p class="gg-desc" id="fb-intro"></p>
+          </div>
+          <div class="gg-hud" aria-label="Your score">
+            <span class="gg-stat"><strong id="fb-score">0</strong><span>score</span></span>
+            <span class="gg-stat"><strong id="fb-level">1</strong><span>level</span></span>
+            <span class="gg-stat" id="fb-combo-wrap" hidden><strong id="fb-combo">×2</strong><span>combo</span></span>
+          </div>
+        </div>
+        <div class="gg-sl-top">
+          <div class="gg-group">
+            <span class="gg-group-label">Language</span>
+            <div class="gg-seg" role="group" aria-label="Language">
+              <button type="button" class="gg-seg-btn is-on" id="fb-lang-en" aria-pressed="true">EN</button>
+              <button type="button" class="gg-seg-btn" id="fb-lang-ko" aria-pressed="false">한국어</button>
+            </div>
+          </div>
+        </div>
+        <div class="gg-fb-stage">
+          <canvas class="gg-fb-canvas" id="fb-cv" width="420" height="660" role="img" aria-label="Falling formula blocks board"></canvas>
+          <div class="gg-fb-side">
+            <h3 id="fb-how-title"></h3>
+            <p id="fb-how-body"></p>
+            <div class="gg-fb-hint" id="fb-hint-box" aria-live="polite"></div>
+            <div class="gg-actions">
+              <button type="button" class="gg-btn" id="fb-start"></button>
+              <button type="button" class="gg-btn ghost" id="fb-pause"></button>
+            </div>
+            <div class="gg-fb-touch" aria-label="Touch controls">
+              <button type="button" id="fb-left" aria-label="Move left">←</button>
+              <button type="button" id="fb-down" aria-label="Move down">↓</button>
+              <button type="button" id="fb-right" aria-label="Move right">→</button>
+              <button type="button" id="fb-drop" aria-label="Drop">⤓</button>
+            </div>
+            <p class="gg-feedback" id="fb-msg" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -3932,7 +4014,7 @@
        ========================================================= */
 
     document.getElementById('gg-reset').addEventListener('click', function () {
-      var sure = window.confirm('Clear the scores and streaks saved in this browser for all seven games?');
+      var sure = window.confirm('Clear the scores and streaks saved in this browser for all eight games?');
       if (!sure) return;
       GAME_IDS.forEach(function (id) {
         scores[id] = { streak: 0, best: 0, right: 0, total: 0, solved: 0, score: 0 };
@@ -3942,6 +4024,376 @@
       tgResetProgress();
       cgResetProgress();
     });
+  })();
+  </script>
+
+  <script>
+  /* ==========================================================
+     Sound & reward layer for all games (added 2026-12-16).
+     Watches the shared .gg-feedback line: ok -> chime + star
+     burst, bad -> low buzz, hint -> soft blip. No game logic
+     is touched. Mute toggle persists in localStorage.
+     ========================================================== */
+  (function () {
+    'use strict';
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var muted = false;
+    try { muted = window.localStorage.getItem('ijg.sound.muted') === '1'; } catch (e) {}
+    window.__ggMuted = muted;
+    var btn = document.getElementById('gg-sound');
+    var starsEl = document.getElementById('gg-stars');
+    var stars = 0;
+    function renderBtn() {
+      btn.textContent = muted ? '🔇 Sound off' : '🔊 Sound on';
+      btn.setAttribute('aria-pressed', String(muted));
+    }
+    renderBtn();
+    btn.addEventListener('click', function () {
+      muted = !muted; window.__ggMuted = muted; renderBtn();
+      try { window.localStorage.setItem('ijg.sound.muted', muted ? '1' : '0'); } catch (e) {}
+      if (!muted) tone(660, 0.09, 'sine', 0.05);
+    });
+    var ctx = null;
+    function tone(freq, dur, type, vol, delay) {
+      if (muted) return;
+      try {
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+        var t0 = ctx.currentTime + (delay || 0);
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, t0);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g).connect(ctx.destination);
+        o.start(t0); o.stop(t0 + dur);
+      } catch (e) {}
+    }
+    window.__ggTone = tone;
+    function burst(el) {
+      if (reduced || !el) return;
+      var r = el.getBoundingClientRect();
+      for (var i = 0; i < 10; i++) {
+        var s = document.createElement('span');
+        s.className = 'gg-burst'; s.textContent = i % 3 ? '★' : '✦';
+        s.style.left = (r.left + r.width / 2) + 'px';
+        s.style.top = (r.top + r.height / 2) + 'px';
+        s.style.color = ['#b7791f', '#e86a4e', '#2a9d8f'][i % 3];
+        s.style.setProperty('--dx', (Math.random() * 180 - 90) + 'px');
+        s.style.setProperty('--dy', (-40 - Math.random() * 90) + 'px');
+        document.body.appendChild(s);
+        requestAnimationFrame(function (el2) { return function () { el2.classList.add('go'); }; }(s));
+        setTimeout(function (el2) { return function () { el2.remove(); }; }(s), 950);
+      }
+    }
+    var lastTone = {};
+    function react(el) {
+      var cls = el.className || '';
+      var kind = /\bok\b/.test(cls) ? 'ok' : /\bbad\b/.test(cls) ? 'bad' : /\bhint\b/.test(cls) ? 'hint' : '';
+      if (!kind || !el.textContent.trim()) return;
+      var now = Date.now();
+      if (lastTone[el.id] && now - lastTone[el.id] < 350) return;
+      lastTone[el.id] = now;
+      if (kind === 'ok') {
+        tone(659, 0.12, 'sine', 0.055); tone(880, 0.16, 'sine', 0.055, 0.09); tone(1175, 0.2, 'sine', 0.045, 0.18);
+        stars += 1;
+        starsEl.textContent = '★ ' + stars;
+        burst(el);
+      } else if (kind === 'bad') {
+        tone(196, 0.18, 'triangle', 0.05);
+      } else {
+        tone(523, 0.1, 'sine', 0.04);
+      }
+    }
+    var obs = new MutationObserver(function (muts) {
+      muts.forEach(function (m) { react(m.target.nodeType === 3 ? m.target.parentElement : m.target); });
+    });
+    document.querySelectorAll('.gg-feedback').forEach(function (el) {
+      obs.observe(el, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true });
+    });
+    /* gentle click on game buttons */
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.gg-btn, .gg-tab, .gg-seg-btn, .gg-key')) tone(440, 0.05, 'sine', 0.025);
+    });
+  })();
+  </script>
+
+  <script>
+  /* Game 8: Formula Blocks (integrated 2026-12-16) */
+  (function () {
+
+
+const PACKS=[
+ {name:{en:"Factoring",ko:"인수분해"},
+  hint:{en:"Hint: a² − b² = (a − b)(a + b). Look for a difference of squares!",ko:"힌트: a² − b² = (a − b)(a + b). 제곱의 차를 찾아보세요!"},
+  pairs:[["x² − 4","(x − 2)(x + 2)"],["x² − 9","(x − 3)(x + 3)"],["x² + 5x + 6","(x + 2)(x + 3)"],["x² + 2x + 1","(x + 1)²"],["2x + 6","2(x + 3)"],["x² − x","x(x − 1)"],["√16","4"],["2³","8"]]},
+ {name:{en:"Trig identities",ko:"삼각함수 항등식"},
+  hint:{en:"Hint: sin²x + cos²x = 1 — the unit circle in one line.",ko:"힌트: sin²x + cos²x = 1 — 단위원을 한 줄로 쓴 식입니다."},
+  pairs:[["sin²x + cos²x","1"],["tan x","sin x / cos x"],["1 + tan²x","sec²x"],["2 sin x cos x","sin 2x"],["cos²x − sin²x","cos 2x"],["sin(−x)","−sin x"],["cos(−x)","cos x"]]},
+ {name:{en:"Derivatives & logs",ko:"미분과 로그"},
+  hint:{en:"Hint: the derivative of xⁿ is n·xⁿ⁻¹. And ln undoes eˣ.",ko:"힌트: xⁿ의 도함수는 n·xⁿ⁻¹입니다. 그리고 ln은 eˣ를 되돌립니다."},
+  pairs:[["d/dx x²","2x"],["d/dx x³","3x²"],["d/dx sin x","cos x"],["d/dx cos x","−sin x"],["d/dx eˣ","eˣ"],["log₁₀ 100","2"],["ln e³","3"],["d/dx ln x","1/x"]]}
+];
+/* Domains: tan x = sin x/cos x and 1+tan²x = sec²x where cos x ≠ 0; d/dx ln x = 1/x for x > 0. Others: all real x. */
+const STR={
+ en:{docTitle:"Formula Blocks · Interactive Math",navHome:"← Home",navResources:"Free Resources",title:"Formula Blocks",
+  intro:"Blocks fall from the sky, each carrying an expression. Land two <b>equal expressions</b> side by side to blast them away — x² − 4 meets (x − 2)(x + 2), sin²x + cos²x meets 1. Chain combos, grab hint blocks, and don't let the tower reach the top!",
+  howTitle:"How to play",
+  howBody:"Move with ← →, hurry with ↓, slam with Space (or the touch buttons). Equal expressions touching each other explode. Every 8 blasts raises the level: new topic, faster fall. A glowing ? block reveals a formula hint when it lands.",
+  start:"Start",restart:"Restart",pause:"Pause",resume:"Resume",soundOn:"🔊 Sound on",soundOff:"🔇 Muted",
+  score:s=>"Score "+s,level:(n,name)=>"Level "+n+" · "+name,combo:n=>"Combo ×"+n+"!",
+  ready:"Press Start when you're ready.",gameOver:s=>"Game over! Final score: "+s+". Press Restart to play again.",
+  levelUp:(n,name)=>"Level "+n+" — "+name+"! The blocks fall faster now.",hintLanded:"Hint block landed!",
+  footer:"Want the formulas behind the game? Browse the <a href=\"/resources.html\">free study guides</a>.<br>Tutoring inquiries: <a href=\"mailto:redew72@gmail.com?subject=Tutoring%20inquiry\">redew72@gmail.com</a>"},
+ ko:{docTitle:"공식 블록 · Interactive Math",navHome:"← 홈",navResources:"무료 자료",title:"공식 블록 파괴",
+  intro:"식이 적힌 블록이 하늘에서 떨어집니다. <b>같은 값을 나타내는 식</b>끼리 닿게 놓으면 폭발해요 — x² − 4와 (x − 2)(x + 2), sin²x + cos²x와 1처럼요. 콤보를 이어 가고, 힌트 블록을 잡고, 탑이 천장에 닿지 않게 하세요!",
+  howTitle:"게임 방법",
+  howBody:"← →로 이동, ↓로 빠르게, 스페이스로 한 번에 떨어뜨립니다(터치 버튼도 됩니다). 같은 식끼리 닿으면 폭발합니다. 8번 파괴할 때마다 레벨이 올라 주제가 바뀌고 속도가 빨라집니다. 빛나는 ? 블록은 착지하면 공식 힌트를 보여 줍니다.",
+  start:"시작",restart:"다시 시작",pause:"일시정지",resume:"계속하기",soundOn:"🔊 소리 켜짐",soundOff:"🔇 음소거",
+  score:s=>"점수 "+s,level:(n,name)=>"레벨 "+n+" · "+name,combo:n=>"콤보 ×"+n+"!",
+  ready:"준비되면 시작 버튼을 누르세요.",gameOver:s=>"게임 오버! 최종 점수: "+s+". 다시 시작 버튼을 눌러 보세요.",
+  levelUp:(n,name)=>"레벨 "+n+" — "+name+"! 블록이 더 빨리 떨어집니다.",hintLanded:"힌트 블록 착지!",
+  footer:"게임 속 공식이 궁금하신가요? <a href=\"/resources.html\">무료 학습 자료</a>를 보세요.<br>튜터링 문의: <a href=\"mailto:redew72@gmail.com?subject=Tutoring%20inquiry\">redew72@gmail.com</a>"}
+};
+const COLS=6,ROWS=11,CELL=70;
+const cv=document.getElementById("fb-cv"),ctx=cv.getContext("2d");
+const $=id=>document.getElementById(id);
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang="en",grid=[],piece=null,particles=[];
+let score=0,combo=0,blasts=0,level=1;
+let running=false,paused=false,over=false,muted=false;
+let lastTs=0,fallAcc=0;
+function packIdx(){return Math.min(level-1,PACKS.length-1);}
+function pack(){return PACKS[packIdx()];}
+function speed(){return 1.5+(level-1)*0.55;}
+function emptyGrid(){return Array.from({length:ROWS},()=>Array(COLS).fill(null));}
+function spawn(){
+  const p=pack();
+  if(Math.random()<0.10){piece={col:2,row:0,hint:true,text:"?",pairId:-1};}
+  else{
+    const onBoard=[];
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)
+      if(grid[r][c]&&grid[r][c].pairId>=0&&grid[r][c].pack===packIdx())onBoard.push(grid[r][c]);
+    let pairId,side;
+    if(onBoard.length&&Math.random()<0.6){
+      const b=onBoard[Math.floor(Math.random()*onBoard.length)];
+      pairId=b.pairId;side=1-b.side;
+    }else{pairId=Math.floor(Math.random()*p.pairs.length);side=Math.random()<0.5?0:1;}
+    piece={col:2,row:0,hint:false,pairId,side,pack:packIdx(),text:p.pairs[pairId][side]};
+  }
+  if(grid[0][piece.col]||grid[1][piece.col])gameOver();
+}
+function canPlace(col,row){return col>=0&&col<COLS&&row<ROWS&&!grid[row][col];}
+function move(dc){
+  if(!running||paused||over||!piece)return;
+  const r=Math.floor(piece.row);
+  if(canPlace(piece.col+dc,r)&&canPlace(piece.col+dc,Math.min(r+1,ROWS-1)))piece.col+=dc;
+  draw();
+}
+function softDrop(){if(running&&!paused&&!over&&piece)stepDown(true);}
+function hardDrop(){
+  if(!running||paused||over||!piece)return;
+  while(canPlace(piece.col,Math.floor(piece.row)+1))piece.row+=1;
+  lock();
+}
+function stepDown(manual){
+  const next=Math.floor(piece.row)+1;
+  if(canPlace(piece.col,next)){piece.row=next;if(manual)score+=1;}
+  else lock();
+  draw();
+}
+function lock(){
+  const r=Math.floor(piece.row);
+  if(piece.hint){
+    $("fb-hint-box").innerHTML="<b>"+STR[lang].hintLanded+"</b><br>"+pack().hint[lang];
+    score+=25;burst(piece.col,r,"#F2B134");tone(880,0.12,"sine",0.05);
+    piece=null;afterLock(0);return;
+  }
+  grid[r][piece.col]={pairId:piece.pairId,side:piece.side,pack:piece.pack,text:piece.text};
+  piece=null;tone(220,0.06,"triangle",0.04);afterLock(1);
+}
+function afterLock(chain){
+  const destroyed=resolveMatches();
+  if(destroyed>0){
+    combo=chain;blasts+=destroyed;
+    score+=Math.round(destroyed*50*(1+(chain-1)*0.5));
+    tone(520+chain*90,0.14,"square",0.045);
+    setTimeout(()=>tone(780+chain*90,0.16,"square",0.04),70);
+    applyGravity();updateChrome();draw();
+    setTimeout(()=>afterLock(chain+1),reduced?30:190);
+    return;
+  }
+  combo=0;
+  const newLevel=1+Math.floor(blasts/8);
+  if(newLevel>level){
+    level=newLevel;
+    $("fb-msg").textContent=STR[lang].levelUp(level,pack().name[lang]);$("fb-msg").className="gg-feedback ok";
+    tone(660,0.15,"sine",0.05);setTimeout(()=>tone(990,0.2,"sine",0.05),120);
+  }
+  updateChrome();
+  if(!over)spawn();
+  draw();
+}
+function resolveMatches(){
+  const seen=Array.from({length:ROWS},()=>Array(COLS).fill(false));
+  let destroyed=0;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    const b=grid[r][c];
+    if(!b||seen[r][c])continue;
+    const group=[],stack=[[r,c]];seen[r][c]=true;
+    while(stack.length){
+      const [y,x]=stack.pop();group.push([y,x]);
+      for(const [dy,dx] of [[1,0],[-1,0],[0,1],[0,-1]]){
+        const ny=y+dy,nx=x+dx;
+        if(ny<0||ny>=ROWS||nx<0||nx>=COLS||seen[ny][nx])continue;
+        const nb=grid[ny][nx];
+        if(nb&&nb.pairId===b.pairId&&nb.pack===b.pack){seen[ny][nx]=true;stack.push([ny,nx]);}
+      }
+    }
+    if(group.length>=2)for(const [y,x] of group){burst(x,y,"#E86A4E");grid[y][x]=null;destroyed++;}
+  }
+  return destroyed;
+}
+function applyGravity(){
+  for(let c=0;c<COLS;c++){
+    const stack=[];
+    for(let r=ROWS-1;r>=0;r--)if(grid[r][c])stack.push(grid[r][c]);
+    for(let r=ROWS-1;r>=0;r--)grid[r][c]=stack[ROWS-1-r]||null;
+  }
+}
+function gameOver(){
+  over=true;running=false;
+  $("fb-msg").textContent=STR[lang].gameOver(score);$("fb-msg").className="gg-feedback hint";
+  $("fb-start").textContent=STR[lang].restart;
+  tone(196,0.35,"sawtooth",0.05);draw();
+}
+function burst(col,row,color){
+  if(reduced)return;
+  const cx=col*CELL+CELL/2,cy=row*CELL+CELL/2;
+  for(let i=0;i<16;i++){
+    const a=Math.random()*Math.PI*2,v=1+Math.random()*3.2;
+    particles.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.4,life:1,color});
+  }
+}
+let audioCtx=null;
+function tone(freq,dur,type,vol){
+  if(window.__ggMuted)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start();o.stop(audioCtx.currentTime+dur);
+  }catch(e){}
+}
+const BLOCK_COLORS=["#E86A4E","#2A9D8F","#D99A16","#5B8DB8","#C08497","#7A9A4E","#C9A227","#8E7CC3"];
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function drawBlock(col,rowF,text,color,glow){
+  const x=col*CELL+3,y=rowF*CELL+3,w=CELL-6,h=CELL-6;
+  ctx.shadowColor=color;ctx.shadowBlur=glow?16:0;
+  roundRect(x,y,w,h,12);ctx.fillStyle=color;ctx.fill();ctx.shadowBlur=0;
+  roundRect(x,y,w,h*0.42,12);ctx.fillStyle="rgba(255,255,255,.20)";ctx.fill();
+  ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
+  let size=17;ctx.font="800 "+size+"px Georgia,serif";
+  while(ctx.measureText(text).width>w-8&&size>10){size--;ctx.font="800 "+size+"px Georgia,serif";}
+  if(ctx.measureText(text).width>w-8&&text.includes(" ")){
+    const parts=text.split(" "),mid=Math.ceil(parts.length/2);
+    ctx.font="800 13px Georgia,serif";
+    ctx.fillText(parts.slice(0,mid).join(" "),x+w/2,y+h/2-9);
+    ctx.fillText(parts.slice(mid).join(" "),x+w/2,y+h/2+10);
+  }else ctx.fillText(text,x+w/2,y+h/2+1);
+}
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.fillStyle="rgba(255,255,255,.35)";
+  for(let i=0;i<40;i++)ctx.fillRect((i*97)%cv.width,(i*61)%cv.height,2,2);
+  ctx.strokeStyle="rgba(255,255,255,.10)";ctx.lineWidth=1;
+  for(let c=1;c<COLS;c++){ctx.beginPath();ctx.moveTo(c*CELL,0);ctx.lineTo(c*CELL,cv.height);ctx.stroke();}
+  for(let r=1;r<ROWS;r++){ctx.beginPath();ctx.moveTo(0,r*CELL);ctx.lineTo(cv.width,r*CELL);ctx.stroke();}
+  ctx.strokeStyle="rgba(232,106,78,.65)";ctx.setLineDash([6,6]);
+  ctx.beginPath();ctx.moveTo(0,2*CELL);ctx.lineTo(cv.width,2*CELL);ctx.stroke();ctx.setLineDash([]);
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    const b=grid[r][c];
+    if(b)drawBlock(c,r,b.text,BLOCK_COLORS[b.pairId%BLOCK_COLORS.length],false);
+  }
+  if(piece){
+    if(piece.hint)drawBlock(piece.col,piece.row,"?","#D99A16",true);
+    else drawBlock(piece.col,piece.row,piece.text,BLOCK_COLORS[piece.pairId%BLOCK_COLORS.length],true);
+  }
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x,p.y,3.4,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  if(paused&&running){
+    ctx.fillStyle="rgba(12,58,58,.55)";ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle="#fff";ctx.font="800 30px sans-serif";ctx.textAlign="center";
+    ctx.fillText("❚❚",cv.width/2,cv.height/2);
+  }
+}
+function loop(ts){
+  requestAnimationFrame(loop);
+  const dt=Math.min((ts-lastTs)/1000,0.05);lastTs=ts;
+  for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=0.12;p.life-=dt*1.8;}
+  if(running&&!paused&&!over&&piece&&!document.getElementById("panel-blocks").hidden){
+    fallAcc+=dt*speed();
+    while(fallAcc>=1){
+      fallAcc-=1;
+      const next=Math.floor(piece.row)+1;
+      if(canPlace(piece.col,next))piece.row=next;
+      else{lock();break;}
+    }
+  }
+  draw();
+}
+function updateChrome(){
+  $("fb-score").textContent=score;
+  $("fb-level").textContent=level;
+  var wrap=$("fb-combo-wrap");
+  if(combo>=2){wrap.hidden=false;$("fb-combo").textContent="×"+combo;}else wrap.hidden=true;
+}
+function renderText(){
+  const t=STR[lang];
+  $("fb-title").textContent=t.title;$("fb-intro").innerHTML=t.intro;
+  $("fb-how-title").textContent=t.howTitle;$("fb-how-body").textContent=t.howBody;
+  $("fb-start").textContent=(over||score>0)?t.restart:t.start;
+  $("fb-pause").textContent=paused?t.resume:t.pause;
+  $("fb-lang-en").setAttribute("aria-pressed",String(lang==="en"));$("fb-lang-en").classList.toggle("is-on",lang==="en");
+  $("fb-lang-ko").setAttribute("aria-pressed",String(lang==="ko"));$("fb-lang-ko").classList.toggle("is-on",lang==="ko");
+  if(!running&&!over)$("fb-msg").textContent=t.ready;
+  updateChrome();draw();
+}
+function startGame(){
+  grid=emptyGrid();particles=[];
+  score=0;combo=0;blasts=0;level=1;over=false;paused=false;running=true;fallAcc=0;
+  $("fb-hint-box").innerHTML=pack().hint[lang];
+  $("fb-msg").textContent="";
+  spawn();renderText();
+}
+$("fb-start").addEventListener("click",startGame);
+$("fb-pause").addEventListener("click",()=>{if(running){paused=!paused;renderText();}});
+$("fb-lang-en").addEventListener("click",()=>{lang="en";renderText();});
+$("fb-lang-ko").addEventListener("click",()=>{lang="ko";renderText();});
+$("fb-left").addEventListener("click",()=>move(-1));
+$("fb-right").addEventListener("click",()=>move(1));
+$("fb-down").addEventListener("click",softDrop);
+$("fb-drop").addEventListener("click",hardDrop);
+document.addEventListener("keydown",e=>{
+  if(!running||document.getElementById("panel-blocks").hidden)return;
+  if(e.key==="ArrowLeft"){move(-1);e.preventDefault();}
+  else if(e.key==="ArrowRight"){move(1);e.preventDefault();}
+  else if(e.key==="ArrowDown"){softDrop();e.preventDefault();}
+  else if(e.key===" "){hardDrop();e.preventDefault();}
+  else if(e.key==="p"||e.key==="P"){paused=!paused;renderText();}
+});
+grid=emptyGrid();
+renderText();
+requestAnimationFrame(loop);
   })();
   </script>
 </body>

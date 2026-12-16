@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derivative Slope Game · Interactive Math</title>
+<meta name="description" content="A free interactive calculus game: adjust the slope of a line through a point on a curve until it becomes the tangent line, then see the derivative calculation.">
+<meta property="og:title" content="Derivative Slope Game · Interactive Math">
+<meta property="og:description" content="Can you find the tangent line? Five rounds with polynomial, sine, exponential, and square-root functions.">
+<meta property="og:type" content="website">
+<style>
+  :root{--teal:#0F4C4C;--coral:#E86A4E;--coral-text:#B5442B;--cream:#F7F3EA;--ink:#17302E;--muted:#4F6662;--card:#FFFDF8;--line:#E5DCC9;--soft:#EAF2F0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink)}
+  main{max-width:880px;margin:0 auto;padding:20px 18px 44px}
+  a{color:var(--teal)}
+  a:focus-visible,button:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:15px}
+  nav a{text-decoration:none} nav a:hover{text-decoration:underline}
+  .lang{display:flex;border:1.5px solid var(--teal);border-radius:999px;overflow:hidden}
+  .lang button{border:0;background:transparent;color:var(--teal);font:inherit;font-weight:700;font-size:14px;padding:7px 16px;cursor:pointer;min-height:40px}
+  .lang button[aria-pressed="true"]{background:var(--teal);color:#fff}
+  .kicker{color:var(--coral-text);font-weight:700;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+  h1{margin:6px 0 8px;font-size:clamp(28px,5vw,42px);color:var(--teal);line-height:1.15}
+  .sub{color:var(--muted);line-height:1.65;margin:0 0 20px;max-width:46em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 28px rgba(15,76,76,.08)}
+  .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .pill{background:var(--soft);color:var(--teal);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+  canvas{width:100%;height:auto;display:block;background:#fff;border:1px solid #E8E0CF;border-radius:14px}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;margin:12px 2px 4px;font-size:14px;color:var(--muted)}
+  .sw{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:7px}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--coral);vertical-align:-1px;margin-right:7px}
+  .eq{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--teal);margin-top:10px;min-height:30px;line-height:1.45}
+  .controls{margin-top:16px}
+  .ctl label{font-weight:700;color:var(--teal);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .ctl output{color:var(--coral-text);font-variant-numeric:tabular-nums;font-size:19px}
+  input[type=range]{width:100%;accent-color:var(--coral);margin:10px 0 2px;min-height:32px;cursor:pointer}
+  .scale{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+  .hint{color:var(--muted);font-size:14px;line-height:1.55;margin-top:8px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .row button{border:0;border-radius:999px;padding:12px 22px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;min-height:48px}
+  .primary{background:var(--teal);color:#fff}.primary:hover{background:#0B3A3A}
+  .ghost{background:var(--soft);color:var(--teal)}.ghost:hover{background:#DCEAE6}
+  #msg{min-height:34px;margin:16px 2px 0;font-size:17px;line-height:1.6}
+  #msg b{color:var(--coral-text)}
+  .solution{display:none;background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:12px;line-height:1.65}
+  .solution.show{display:block}
+  .solution .math{font-family:Georgia,"Times New Roman",serif;font-size:19px;color:var(--teal)}
+  footer{color:var(--muted);font-size:15px;line-height:1.7;margin-top:26px;text-align:center}
+  footer a{font-weight:700}
+  @media (max-width:560px){main{padding:16px 12px 36px}.card{padding:14px}.row button{flex:1 1 auto}.eq{font-size:18px}}
+
+  /* --- Game feel: scene, sound, rewards --- */
+  body{background:linear-gradient(180deg,#DCEEEA 0%,var(--cream) 340px)}
+  .scene{border-radius:18px;overflow:hidden;margin:0 0 16px;border:1px solid var(--line);box-shadow:0 8px 28px rgba(15,76,76,.10)}
+  .scene svg{display:block;width:100%;height:auto}
+  .soundBtn{border:1.5px solid var(--teal);background:transparent;color:var(--teal);border-radius:999px;font:inherit;font-weight:700;font-size:14px;padding:7px 14px;cursor:pointer;min-height:40px}
+  .soundBtn[aria-pressed="false"]{opacity:.55}
+  .topRight{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .pill.streak{background:#FBE3D9;color:var(--coral-text)}
+  .stars{color:#E9A13B;letter-spacing:2px;font-size:20px}
+  .finish{margin-top:20px;background:linear-gradient(160deg,#0F4C4C,#14655F);color:#FFF8EA;border-radius:18px;padding:26px 22px;text-align:center;box-shadow:0 12px 32px rgba(15,76,76,.25)}
+  .finish[hidden]{display:none}
+  .finish h2{margin:4px 0 8px;font-size:28px}
+  .finish .bigStars{font-size:40px;color:#FFC94D;letter-spacing:6px;line-height:1.2}
+  .finish p{line-height:1.65;margin:8px auto;max-width:34em}
+  .finish .row{justify-content:center}
+  .finish a{color:#FFD9A8;font-weight:700}
+  .finish .primary{background:var(--coral);color:#fff}
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .finish:not([hidden]){animation:popIn .35s ease}
+  @media (prefers-reduced-motion:reduce){.finish:not([hidden]){animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <nav aria-label="Site">
+      <a href="/" id="navHome">← Home</a>
+      <a href="/resources.html" id="navResources">Free Resources</a>
+    </nav>
+    <div class="topRight"><button type="button" id="soundBtn" class="soundBtn" aria-pressed="true"></button>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" id="langEn" aria-pressed="true">English</button>
+      <button type="button" id="langKo" aria-pressed="false">한국어</button>
+    </div></div>
+  </div>
+
+  <div class="kicker" id="kicker">Interactive Math · Calculus</div>
+  <h1 id="title">Derivative Slope Game</h1>
+  <p class="sub" id="intro"></p>
+
+  <div class="scene" aria-hidden="true"><svg viewBox="0 0 880 150" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3DE"/><stop offset="1" stop-color="#F7F3EA"/></linearGradient></defs>
+<rect width="880" height="150" fill="url(#sky2)"/>
+<circle cx="790" cy="36" r="22" fill="#FFC94D"/>
+<g fill="#FFFFFF" opacity=".85"><ellipse cx="150" cy="36" rx="52" ry="14"/><ellipse cx="430" cy="26" rx="64" ry="15"/><ellipse cx="640" cy="48" rx="44" ry="12"/></g>
+<path d="M0 150 Q 180 55 360 105 T 720 80 T 880 110 V150 Z" fill="#2E7D6B"/>
+<path d="M0 150 Q 260 85 520 122 T 880 118 V150 Z" fill="#0F4C4C"/>
+<path d="M-10 118 C 150 30, 260 150, 420 62 S 700 140, 890 70" fill="none" stroke="#E86A4E" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#17302E" stroke-width="3"><line x1="150" y1="82" x2="150" y2="132"/><line x1="420" y1="62" x2="420" y2="128"/><line x1="700" y1="108" x2="700" y2="140"/></g>
+<g><rect x="398" y="42" width="46" height="18" rx="7" fill="#E9B44C" stroke="#17302E" stroke-width="2.5"/><circle cx="410" cy="64" r="6" fill="#17302E"/><circle cx="434" cy="64" r="6" fill="#17302E"/></g>
+</svg></div>
+<section class="card" id="gameCard" aria-label="Derivative Slope Game">
+    <div class="top">
+      <span class="pill" id="roundPill"></span>
+      <span class="pill" id="scorePill"></span>
+      <span class="pill streak" id="streakPill"></span>
+    </div>
+    <canvas id="cv" width="800" height="560" role="img"></canvas>
+    <div class="legend">
+      <span><span class="sw" style="background:#0F4C4C"></span><span id="legendCurve"></span></span>
+      <span><span class="sw" style="background:#E86A4E"></span><span id="legendLine"></span></span>
+      <span><span class="dot"></span><span id="legendPoint"></span></span>
+    </div>
+    <div class="eq" id="eq" aria-live="polite"></div>
+
+    <div class="controls">
+      <div class="ctl">
+        <label for="slope"><span id="slopeLabel"></span><output id="slopeOut" for="slope"></output></label>
+        <input id="slope" type="range" min="-6" max="6" step="0.05" value="0">
+        <div class="scale" aria-hidden="true"><span>−6</span><span>0</span><span>6</span></div>
+        <div class="hint" id="slopeHint"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="primary" id="checkBtn" type="button"></button>
+      <button class="ghost" id="hintBtn" type="button"></button>
+      <button class="ghost" id="nextBtn" type="button" hidden></button>
+    </div>
+    <p id="msg" aria-live="polite"></p>
+    <div class="solution" id="solution" aria-live="polite"></div>
+  </section>
+
+  <section class="finish" id="finishCard" hidden aria-live="polite">
+    <div class="bigStars" id="finishStars" aria-hidden="true"></div>
+    <h2 id="finishTitle"></h2>
+    <p id="finishText"></p>
+    <p id="finishLinks"></p>
+    <div class="row"><button class="primary" id="againBtn" type="button"></button></div>
+  </section>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+  <footer>
+    <span id="footerText"></span><br>
+    <span id="footerTutor"></span>
+    <a href="mailto:redew72@gmail.com">redew72@gmail.com</a>
+  </footer>
+</main>
+
+<script>
+"use strict";
+let soundOn = true, streak = 0;
+const earnedStars = [];
+
+/* Tolerance: a guess within 0.15 of the exact derivative f'(x0) is accepted.
+   Every possible exact slope below is a multiple of the 0.05 slider step,
+   so an exact match is always reachable. */
+const TOLERANCE = 0.15;
+
+const STR = {
+  en: {
+    htmlLang:"en",
+    soundOn: "🔊 Sound on", soundOff: "🔇 Sound off",
+    streak: n => "Streak ×" + n,
+    finishTitle: "Quest complete!",
+    finishText: (s, stars, max) => "Total score " + s + " · " + stars + " of " + max + " stars. Nice work!",
+    finishLinks: 'Keep going with the free study guides on the <a href="/resources.html">Resources page</a>, or ask about one-on-one tutoring: <a href="mailto:redew72@gmail.com">redew72@gmail.com</a>',
+    playAgain: "Play again ↻",
+ docTitle:"Derivative Slope Game · Interactive Math",
+    navHome:"← Home", navResources:"Free Resources", kicker:"Interactive Math · Calculus",
+    title:"Derivative Slope Game",
+    intro:"A curve and a point on it are shown. Move the slider to tilt the <b>coral line</b> through the point until it just touches the curve — that special line is the <b>tangent line</b>, and its slope is the derivative <b>f′(x)</b>. Five rounds: quadratic, cubic, sine, exponential, and square root. A guess within 0.15 of the exact slope counts as correct.",
+    cardLabel:"Derivative Slope Game",
+    canvasLabel:"Coordinate plane showing a teal curve, a marked point on the curve, and your coral line through that point",
+    legendCurve:"Curve y = f(x)", legendLine:"Your line", legendPoint:"Point of tangency",
+    round:(i,n,name)=>`Round ${i} of ${n} · ${name}`,
+    score:s=>`Score ${s}`,
+    slopeLabel:"Slope of your line, m",
+    slopeHint:"Positive slope rises to the right; negative slope falls. Near the point, the tangent line should hug the curve without crossing it.",
+    check:"Check my slope", hint:"Hint", next:"Next round →", playAgain:"Play again ↻",
+    equation:(f,x)=>`f(x) = ${f}, &nbsp; at x = ${x}. &nbsp; What is f′(${x})?`,
+    correct:(slope,pts)=>`<b>Correct!</b> The tangent slope is <b>${slope}</b>. (+${pts} points)`,
+    veryClose:"Very close — nudge the slider a little.",
+    close:"Getting warmer. Compare your line with the curve right next to the point.",
+    far:"Not yet. Use the hint, or first decide whether the curve is rising or falling at the point.",
+    wrongDirection:"Check the direction: is the curve rising or falling as x increases through the point?",
+    hintText:(sign,secant)=>`At the point the curve is ${sign}. A nearby secant line has slope ≈ ${secant}; as its interval shrinks toward the point, secant slopes approach the tangent slope.`,
+    rising:"rising, so the slope is positive",
+    falling:"falling, so the slope is negative",
+    flat:"flat at the top or bottom, so the slope is 0",
+    solutionTitle:"Why?",
+    footerText:'Want more practice? Download the free study guides on the <a href="/resources.html">Resources page</a>.',
+    footerTutor:"Questions or tutoring inquiries:"
+  },
+  ko: {
+    htmlLang:"ko",
+    soundOn: "🔊 소리 켜짐", soundOff: "🔇 소리 꺼짐",
+    streak: n => "연속 정답 ×" + n,
+    finishTitle: "모험 완료!",
+    finishText: (s, stars, max) => "총점 " + s + "점 · 별 " + stars + " / " + max + "개. 잘했어요!",
+    finishLinks: '<a href="/resources.html">무료 자료 페이지</a>의 학습 가이드로 이어서 공부하거나, 일대일 튜터링을 문의해 보세요: <a href="mailto:redew72@gmail.com">redew72@gmail.com</a>',
+    playAgain: "다시 하기 ↻",
+ docTitle:"미분 기울기 게임 · Interactive Math",
+    navHome:"← 홈", navResources:"무료 자료", kicker:"Interactive Math · 미분",
+    title:"미분 기울기 게임",
+    intro:"곡선과 그 위의 한 점이 주어집니다. 슬라이더로 점을 지나는 <b>산호색 직선</b>을 기울여 곡선에 살짝 닿게 만들어 보세요. 그 직선이 <b>접선</b>이고, 그 기울기가 도함수 <b>f′(x)</b>입니다. 이차함수, 삼차함수, 사인함수, 지수함수, 제곱근함수 5라운드이며, 정확한 기울기와 0.15 이내면 정답으로 인정합니다.",
+    cardLabel:"미분 기울기 게임",
+    canvasLabel:"청록색 곡선과 곡선 위의 점, 그 점을 지나는 산호색 직선이 그려진 좌표평면",
+    legendCurve:"곡선 y = f(x)", legendLine:"내 직선", legendPoint:"접점",
+    round:(i,n,name)=>`라운드 ${i} / ${n} · ${name}`,
+    score:s=>`점수 ${s}`,
+    slopeLabel:"내 직선의 기울기 m",
+    slopeHint:"양의 기울기는 오른쪽으로 갈수록 올라가고, 음의 기울기는 내려갑니다. 점 근처에서 접선은 곡선을 가로지르지 않고 살짝 닿아야 합니다.",
+    check:"기울기 확인", hint:"힌트", next:"다음 라운드 →", playAgain:"다시 하기 ↻",
+    equation:(f,x)=>`f(x) = ${f}, &nbsp; x = ${x}에서 &nbsp; f′(${x})는 얼마일까요?`,
+    correct:(slope,pts)=>`<b>정답입니다!</b> 접선의 기울기는 <b>${slope}</b>입니다. (+${pts}점)`,
+    veryClose:"아주 가까워요. 슬라이더를 조금만 움직여 보세요.",
+    close:"가까워지고 있어요. 점 바로 옆에서 직선과 곡선을 비교해 보세요.",
+    far:"아직 멀어요. 힌트를 보거나, 점에서 곡선이 올라가는지 내려가는지부터 정해 보세요.",
+    wrongDirection:"방향을 확인해 보세요. 점을 지나며 x가 커질 때 곡선은 올라가나요, 내려가나요?",
+    hintText:(sign,secant)=>`이 점에서 곡선은 ${sign}. 가까운 할선의 기울기는 약 ${secant}이며, 구간을 점 쪽으로 줄일수록 할선의 기울기는 접선의 기울기에 가까워집니다.`,
+    rising:"올라가고 있어 기울기는 양수입니다",
+    falling:"내려가고 있어 기울기는 음수입니다",
+    flat:"꼭대기나 바닥에서 평평해 기울기는 0입니다",
+    solutionTitle:"왜 그럴까요?",
+    footerText:'더 연습하고 싶다면 <a href="/resources.html">무료 자료 페이지</a>에서 과목별 자료를 내려받아 보세요.',
+    footerTutor:"질문이나 튜터링 문의:"
+  }
+};
+
+/* Each choice gives an exact slope that is a multiple of 0.05.
+   xLabel / solution are display strings; x is the exact numeric point. */
+const ROUNDS = [
+  {
+    name:{en:"Quadratic",ko:"이차함수"}, fLabel:"x²",
+    f:x=>x*x, fp:x=>2*x, domain:[-4,4],
+    choices:[
+      {x:-2,xLabel:"−2",solution:"f′(x) = 2x, so f′(−2) = 2(−2) = −4."},
+      {x:-1.5,xLabel:"−1.5",solution:"f′(x) = 2x, so f′(−1.5) = 2(−1.5) = −3."},
+      {x:-1,xLabel:"−1",solution:"f′(x) = 2x, so f′(−1) = 2(−1) = −2."},
+      {x:1,xLabel:"1",solution:"f′(x) = 2x, so f′(1) = 2(1) = 2."},
+      {x:1.5,xLabel:"1.5",solution:"f′(x) = 2x, so f′(1.5) = 2(1.5) = 3."},
+      {x:2,xLabel:"2",solution:"f′(x) = 2x, so f′(2) = 2(2) = 4."}
+    ]
+  },
+  {
+    name:{en:"Cubic",ko:"삼차함수"}, fLabel:"x³ − 3x",
+    f:x=>x*x*x-3*x, fp:x=>3*x*x-3, domain:[-3,3],
+    choices:[
+      {x:-1.5,xLabel:"−1.5",solution:"f′(x) = 3x² − 3, so f′(−1.5) = 3(2.25) − 3 = 3.75."},
+      {x:-1,xLabel:"−1",solution:"f′(x) = 3x² − 3, so f′(−1) = 3(1) − 3 = 0."},
+      {x:-0.5,xLabel:"−0.5",solution:"f′(x) = 3x² − 3, so f′(−0.5) = 3(0.25) − 3 = −2.25."},
+      {x:0,xLabel:"0",solution:"f′(x) = 3x² − 3, so f′(0) = −3."},
+      {x:0.5,xLabel:"0.5",solution:"f′(x) = 3x² − 3, so f′(0.5) = 3(0.25) − 3 = −2.25."},
+      {x:1,xLabel:"1",solution:"f′(x) = 3x² − 3, so f′(1) = 3(1) − 3 = 0."},
+      {x:1.5,xLabel:"1.5",solution:"f′(x) = 3x² − 3, so f′(1.5) = 3(2.25) − 3 = 3.75."}
+    ]
+  },
+  {
+    name:{en:"Sine",ko:"사인함수"}, fLabel:"2 sin x",
+    f:x=>2*Math.sin(x), fp:x=>2*Math.cos(x), domain:[-4,4],
+    choices:[
+      {x:0,xLabel:"0",solution:"f′(x) = 2 cos x, so f′(0) = 2(1) = 2."},
+      {x:Math.PI/3,xLabel:"π/3",solution:"f′(x) = 2 cos x, so f′(π/3) = 2(1/2) = 1."},
+      {x:Math.PI/2,xLabel:"π/2",solution:"f′(x) = 2 cos x, so f′(π/2) = 2(0) = 0."},
+      {x:2*Math.PI/3,xLabel:"2π/3",solution:"f′(x) = 2 cos x, so f′(2π/3) = 2(−1/2) = −1."},
+      {x:Math.PI,xLabel:"π",solution:"f′(x) = 2 cos x, so f′(π) = 2(−1) = −2."},
+      {x:-Math.PI/3,xLabel:"−π/3",solution:"f′(x) = 2 cos x, so f′(−π/3) = 2(1/2) = 1."}
+    ]
+  },
+  {
+    name:{en:"Exponential",ko:"지수함수"}, fLabel:"eˣ",
+    f:x=>Math.exp(x), fp:x=>Math.exp(x), domain:[-4,2.2],
+    choices:[
+      {x:-Math.log(2),xLabel:"−ln 2",solution:"f′(x) = eˣ, so f′(−ln 2) = e^(−ln 2) = 1/2 = 0.5."},
+      {x:0,xLabel:"0",solution:"f′(x) = eˣ, so f′(0) = e⁰ = 1."},
+      {x:Math.log(2),xLabel:"ln 2",solution:"f′(x) = eˣ, so f′(ln 2) = e^(ln 2) = 2."},
+      {x:Math.log(3),xLabel:"ln 3",solution:"f′(x) = eˣ, so f′(ln 3) = e^(ln 3) = 3."},
+      {x:Math.log(4),xLabel:"ln 4",solution:"f′(x) = eˣ, so f′(ln 4) = e^(ln 4) = 4."}
+    ]
+  },
+  {
+    name:{en:"Square root",ko:"제곱근함수"}, fLabel:"√x",
+    f:x=>Math.sqrt(x), fp:x=>1/(2*Math.sqrt(x)), domain:[0,4],
+    choices:[
+      {x:0.25,xLabel:"1/4",solution:"f′(x) = 1/(2√x), so f′(1/4) = 1/(2·1/2) = 1."},
+      {x:1,xLabel:"1",solution:"f′(x) = 1/(2√x), so f′(1) = 1/2 = 0.5."},
+      {x:4,xLabel:"4",solution:"f′(x) = 1/(2√x), so f′(4) = 1/(2·2) = 1/4 = 0.25."}
+    ]
+  }
+];
+
+let lang = "en";
+let roundIdx = 0, choice = null, guess = 0, score = 0, tries = 0, hints = 0, solved = false;
+let message = null; // {kind:"correct",slope,pts} | {kind:"text",key} | {kind:"hint",signKey,secant}
+
+const $ = id => document.getElementById(id);
+const cv = $("cv"), ctx = cv.getContext("2d");
+const XMIN=-4, XMAX=4, YMIN=-5, YMAX=5;
+const px = x => (x-XMIN)/(XMAX-XMIN)*cv.width;
+const py = y => cv.height - (y-YMIN)/(YMAX-YMIN)*cv.height;
+const fmt = v => {
+  const r = Math.round(v*100)/100;
+  return (Object.is(r,-0)?0:r).toString().replace("-", "−");
+};
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+function exactSlope(){ return ROUNDS[roundIdx].fp(choice.x); }
+
+function startRound(i){
+  roundIdx = i % ROUNDS.length;
+  if (i > 0 && roundIdx === 0) { score = 0; streak = 0; earnedStars.length = 0; hideFinish(); }
+  choice = pick(ROUNDS[roundIdx].choices);
+  tries = 0; hints = 0; solved = false; message = null;
+  guess = Math.abs(exactSlope()) <= TOLERANCE ? 1.5 : 0; // never start solved
+  $("slope").value = guess;
+  $("nextBtn").hidden = true;
+  render();
+}
+
+function renderMessage(){
+  const t = STR[lang];
+  if (!message){ $("msg").innerHTML = ""; return; }
+  if (message.kind === "correct") $("msg").innerHTML = t.correct(message.slope, message.pts) + ' <span class="stars">' + starString(earnedStars[roundIdx] || 1) + "</span>";
+  else if (message.kind === "hint") $("msg").textContent = t.hintText(t[message.signKey], message.secant);
+  else $("msg").textContent = t[message.key];
+}
+
+function render(){
+  const t = STR[lang], r = ROUNDS[roundIdx];
+  document.documentElement.lang = t.htmlLang;
+  document.title = t.docTitle;
+  $("navHome").textContent = t.navHome;
+  $("navResources").textContent = t.navResources;
+  $("kicker").textContent = t.kicker;
+  $("title").textContent = t.title;
+  $("intro").innerHTML = t.intro;
+  $("gameCard").setAttribute("aria-label", t.cardLabel);
+  cv.setAttribute("aria-label", t.canvasLabel);
+  $("legendCurve").textContent = t.legendCurve;
+  $("legendLine").textContent = t.legendLine;
+  $("legendPoint").textContent = t.legendPoint;
+  $("roundPill").textContent = t.round(roundIdx+1, ROUNDS.length, r.name[lang]);
+  $("scorePill").textContent = t.score(score);
+  $("slopeLabel").textContent = t.slopeLabel;
+  $("slope").setAttribute("aria-label", t.slopeLabel);
+  $("slopeHint").textContent = t.slopeHint;
+  $("slopeOut").textContent = fmt(guess);
+  $("checkBtn").textContent = t.check;
+  $("hintBtn").textContent = t.hint;
+  $("nextBtn").textContent = roundIdx === ROUNDS.length-1 ? t.playAgain : t.next;
+  $("eq").innerHTML = t.equation(r.fLabel, choice.xLabel);
+  $("footerText").innerHTML = t.footerText;
+  $("footerTutor").textContent = t.footerTutor;
+  renderSound(); renderStreak();
+  $("langEn").setAttribute("aria-pressed", String(lang==="en"));
+  $("langKo").setAttribute("aria-pressed", String(lang==="ko"));
+  renderMessage();
+  const sol = $("solution");
+  if (solved){
+    sol.className = "solution show";
+    sol.innerHTML = `<b>${t.solutionTitle}</b><br><span class="math">${choice.solution}</span>`;
+  } else {
+    sol.className = "solution";
+    sol.innerHTML = "";
+  }
+  draw();
+}
+
+function draw(){
+  const r = ROUNDS[roundIdx];
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle = "#EEE3CD"; ctx.lineWidth = 1;
+  for (let x=Math.ceil(XMIN); x<=XMAX; x++){ ctx.beginPath(); ctx.moveTo(px(x),0); ctx.lineTo(px(x),cv.height); ctx.stroke(); }
+  for (let y=Math.ceil(YMIN); y<=YMAX; y++){ ctx.beginPath(); ctx.moveTo(0,py(y)); ctx.lineTo(cv.width,py(y)); ctx.stroke(); }
+  ctx.strokeStyle = "#9DB8B4"; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(px(0),0); ctx.lineTo(px(0),cv.height); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,py(0)); ctx.lineTo(cv.width,py(0)); ctx.stroke();
+  ctx.fillStyle = "#4F6662"; ctx.font = "13px sans-serif";
+  for (let x=Math.ceil(XMIN); x<=XMAX; x++) if (x) ctx.fillText(String(x).replace("-","−"), px(x)+3, py(0)-5);
+  for (let y=Math.ceil(YMIN); y<=YMAX; y++) if (y) ctx.fillText(String(y).replace("-","−"), px(0)+5, py(y)-4);
+
+  ctx.beginPath(); ctx.strokeStyle = "#0F4C4C"; ctx.lineWidth = 3.5; ctx.setLineDash([]);
+  let pen = false;
+  for (let i=0;i<=500;i++){
+    const x = r.domain[0] + (r.domain[1]-r.domain[0])*i/500;
+    const y = r.f(x);
+    if (!isFinite(y) || y<YMIN-1 || y>YMAX+1){ pen=false; continue; }
+    if (!pen){ ctx.moveTo(px(x),py(y)); pen=true; } else ctx.lineTo(px(x),py(y));
+  }
+  ctx.stroke();
+
+  const x0 = choice.x, y0 = r.f(x0);
+  const line = (m,color,width,dash)=>{
+    ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=width; ctx.setLineDash(dash||[]);
+    ctx.moveTo(px(XMIN), py(y0 + m*(XMIN-x0)));
+    ctx.lineTo(px(XMAX), py(y0 + m*(XMAX-x0)));
+    ctx.stroke(); ctx.setLineDash([]);
+  };
+  if (solved) line(exactSlope(), "#0F4C4C", 2, [8,6]); // exact tangent, dashed
+  line(guess, "#E86A4E", 3.5);
+
+  ctx.beginPath(); ctx.fillStyle="#E86A4E"; ctx.strokeStyle="#fff"; ctx.lineWidth=2.5;
+  ctx.arc(px(x0), py(y0), 8, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
+}
+
+$("slope").addEventListener("input", e=>{
+  guess = parseFloat(e.target.value);
+  $("slopeOut").textContent = fmt(guess);
+  draw();
+});
+
+$("checkBtn").addEventListener("click", ()=>{
+  if (solved) return;
+  tries++;
+  const exact = exactSlope();
+  const err = Math.abs(guess - exact);
+  if (err <= TOLERANCE){
+    solved = true;
+    const pts = Math.max(40, 100 - 15*(tries-1) - 10*hints);
+    score += pts;
+    message = {kind:"correct", slope:fmt(exact), pts};
+    streak++; earnedStars[roundIdx] = starsFor(tries, hints);
+    playSound("correct"); burst();
+    $("nextBtn").hidden = false;
+    if (roundIdx === ROUNDS.length - 1) setTimeout(() => showFinish(ROUNDS.length), 350);
+  } else { streak = 0; playSound("wrong"); if (exact !== 0 && Math.sign(guess) !== Math.sign(exact) && Math.abs(guess) > TOLERANCE){
+    message = {kind:"text", key:"wrongDirection"};
+  } else if (err <= 0.45){
+    message = {kind:"text", key:"veryClose"};
+  } else if (err <= 1.2){
+    message = {kind:"text", key:"close"};
+  } else {
+    message = {kind:"text", key:"far"};
+  } }
+  render();
+});
+
+$("hintBtn").addEventListener("click", ()=>{
+  if (solved) return;
+  hints++;
+  const r = ROUNDS[roundIdx];
+  const exact = exactSlope(), x0 = choice.x;
+  const a = Math.max(r.domain[0], x0-0.5), b = Math.min(r.domain[1], x0+0.5);
+  const secant = (r.f(b)-r.f(a))/(b-a);
+  const signKey = exact > TOLERANCE ? "rising" : exact < -TOLERANCE ? "falling" : "flat";
+  message = {kind:"hint", signKey, secant:fmt(secant)};
+  render();
+});
+
+function resetGame(){ score = 0; streak = 0; earnedStars.length = 0; hideFinish(); startRound(0); }
+$("nextBtn").addEventListener("click", ()=> {
+  if (solved && roundIdx === ROUNDS.length - 1) resetGame();
+  else startRound(roundIdx+1);
+});
+$("againBtn").addEventListener("click", resetGame);
+$("langEn").addEventListener("click", ()=>{ lang="en"; render(); });
+$("langKo").addEventListener("click", ()=>{ lang="ko"; render(); });
+
+startRound(0);
+
+/* ---------- Game feel: sound, streak, stars, particles ---------- */
+let audioCtx = null;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tone(freq, dur, delay, type, vol) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const t0 = audioCtx.currentTime + (delay || 0);
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type || "sine"; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol || 0.12, t0);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t0); osc.stop(t0 + dur);
+  } catch (e) { /* sound is optional */ }
+}
+function playSound(kind) {
+  if (kind === "click") tone(620, 0.07, 0, "triangle", 0.06);
+  else if (kind === "correct") { tone(659, .14, 0); tone(880, .14, .1); tone(1319, .22, .2); }
+  else if (kind === "wrong") tone(185, 0.22, 0, "sawtooth", 0.05);
+  else if (kind === "finish") { [523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,i*.13,"triangle",0.13)); }
+}
+function starsFor(triesCount, hintsCount) {
+  if (triesCount <= 1 && hintsCount === 0) return 3;
+  if (triesCount <= 3 && hintsCount <= 1) return 2;
+  return 1;
+}
+function starString(n) { return "★".repeat(n) + "☆".repeat(3 - n); }
+function renderStreak() {
+  const el = $("streakPill");
+  if (el) el.textContent = STR[lang].streak(streak);
+}
+function burst() {
+  if (reducedMotion) return;
+  const fx = $("fx"); if (!fx) return;
+  fx.width = innerWidth; fx.height = innerHeight;
+  const c = fx.getContext("2d");
+  const colors = ["#E86A4E","#E9B44C","#0F4C4C","#7C5CBF","#FFC94D"];
+  const parts = Array.from({length: 90}, () => ({
+    x: innerWidth/2 + (Math.random()-0.5)*innerWidth*0.5,
+    y: innerHeight*0.45, vx: (Math.random()-0.5)*9, vy: -Math.random()*8-3,
+    r: 2+Math.random()*4, col: colors[Math.floor(Math.random()*colors.length)], life: 1
+  }));
+  let frames = 0;
+  (function step() {
+    c.clearRect(0,0,fx.width,fx.height);
+    for (const p of parts) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.life -= 0.012;
+      c.globalAlpha = Math.max(0, p.life); c.fillStyle = p.col;
+      c.beginPath(); c.arc(p.x, p.y, p.r, 0, 2*Math.PI); c.fill();
+    }
+    if (++frames < 85) requestAnimationFrame(step);
+    else c.clearRect(0,0,fx.width,fx.height);
+  })();
+}
+function showFinish(totalRounds) {
+  const t = STR[lang];
+  const totalStars = earnedStars.reduce((a,b)=>a+b,0);
+  $("finishStars").textContent = "★".repeat(totalStars) + "☆".repeat(Math.max(0, totalRounds*3-totalStars));
+  $("finishTitle").textContent = t.finishTitle;
+  $("finishText").textContent = t.finishText(score, totalStars, totalRounds*3);
+  $("finishLinks").innerHTML = t.finishLinks;
+  $("againBtn").textContent = t.playAgain;
+  $("finishCard").hidden = false;
+  playSound("finish"); burst();
+}
+function hideFinish() { const f = $("finishCard"); if (f) f.hidden = true; }
+
+function renderSound() {
+  const b = $("soundBtn");
+  b.textContent = soundOn ? STR[lang].soundOn : STR[lang].soundOff;
+  b.setAttribute("aria-pressed", String(soundOn));
+}
+$("soundBtn").addEventListener("click", () => { soundOn = !soundOn; renderSound(); if (soundOn) playSound("click"); });
+renderSound(); renderStreak();
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b && b.id !== "soundBtn" && b.id !== "checkBtn") playSound("click");
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula Blocks · Interactive Math</title>
+<meta name="description" content="A free arcade math game: drop falling blocks and match expressions that are equal — factoring, trig identities, and derivatives — to blast them away.">
+<meta property="og:title" content="Formula Blocks · Interactive Math">
+<meta property="og:description" content="Match equal expressions to blast the blocks. Factoring, identities, derivatives.">
+<meta property="og:type" content="website">
+<style>
+  :root{--teal:#0F4C4C;--coral:#E86A4E;--coral-dark:#B5442B;--cream:#F7F3EA;--ink:#17302e;--muted:#5d7370;--card:#fffdf8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);
+    background:radial-gradient(900px 500px at 15% -5%,#1b6a66 0%,transparent 60%),
+               radial-gradient(800px 480px at 95% 0%,#e86a4e55 0%,transparent 55%),
+               linear-gradient(180deg,#0c3a3a 0%,#0F4C4C 340px,var(--cream) 341px)}
+  main{max-width:880px;margin:0 auto;padding:20px 16px 40px}
+  nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  nav a{color:#fff;text-decoration:none;font-weight:700}
+  .lang button{border:1px solid #ffffff88;background:transparent;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;min-height:36px}
+  .lang button[aria-pressed="true"]{background:#fff;color:var(--teal)}
+  .kicker{color:#ffb59f;font-weight:800;letter-spacing:.1em;font-size:13px;text-transform:uppercase;margin-top:22px}
+  h1{margin:6px 0 8px;font-size:clamp(30px,5.5vw,44px);color:#fff}
+  .sub{color:#e8f2f0;line-height:1.6;margin:0 0 20px;max-width:640px}
+  .card{background:var(--card);border:1px solid #e5dcc9;border-radius:18px;padding:18px;box-shadow:0 12px 34px rgba(15,76,76,.18)}
+  .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .pill{background:#eaf2f0;color:var(--teal);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+  .pill.combo{background:#ffe3d9;color:var(--coral-dark)}
+  .stage{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:18px;align-items:start}
+  @media (max-width:680px){.stage{grid-template-columns:1fr}}
+  canvas{width:100%;height:auto;display:block;border-radius:14px;background:linear-gradient(180deg,#0d3f3f,#125555);touch-action:none}
+  .side h2{margin:0 0 8px;color:var(--teal);font-size:19px}
+  .side p{line-height:1.6;color:var(--muted);margin:0 0 12px}
+  #hintBox{background:#fff4e8;border:1px solid #f2d3ae;border-radius:12px;padding:12px 14px;line-height:1.55;min-height:52px}
+  #hintBox b{color:var(--coral-dark)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button.act{border:0;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:800;cursor:pointer;min-height:48px}
+  .primary{background:var(--teal);color:#fff}
+  .ghost{background:#eaf2f0;color:var(--teal)}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+  .touch{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .touch button{border:0;border-radius:14px;padding:16px 0;font-size:22px;font-weight:800;background:#eaf2f0;color:var(--teal);cursor:pointer;min-height:56px}
+  .touch button:active{background:#d7e8e4}
+  #msg{min-height:30px;margin:14px 2px 0;font-size:17px;line-height:1.5;font-weight:700;color:var(--teal)}
+  footer{color:var(--muted);font-size:14px;line-height:1.7;margin-top:22px;text-align:center}
+  footer a{color:var(--teal);font-weight:800}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <span><a href="/" id="navHome">← Home</a> &nbsp;·&nbsp; <a href="/resources.html" id="navResources">Free Resources</a></span>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" id="langEn" aria-pressed="true">English</button>
+      <button type="button" id="langKo" aria-pressed="false">한국어</button>
+    </span>
+  </nav>
+  <div class="kicker">Interactive Math · Arcade</div>
+  <h1 id="title">Formula Blocks</h1>
+  <p class="sub" id="intro"></p>
+  <section class="card" id="gameCard" aria-label="Formula Blocks game">
+    <div class="top">
+      <span class="pill" id="scorePill">Score 0</span>
+      <span class="pill combo" id="comboPill" hidden></span>
+      <span class="pill" id="levelPill">Level 1</span>
+    </div>
+    <div class="stage">
+      <canvas id="cv" width="420" height="660" role="img" aria-label="Falling formula blocks board"></canvas>
+      <div class="side">
+        <h2 id="howTitle"></h2>
+        <p id="howBody"></p>
+        <div id="hintBox" aria-live="polite"></div>
+        <div class="row">
+          <button class="act primary" id="startBtn" type="button"></button>
+          <button class="act ghost" id="pauseBtn" type="button"></button>
+          <button class="act ghost" id="muteBtn" type="button" aria-pressed="false"></button>
+        </div>
+        <div class="touch" aria-label="Touch controls">
+          <button type="button" id="btnLeft" aria-label="Move left">←</button>
+          <button type="button" id="btnDown" aria-label="Move down">↓</button>
+          <button type="button" id="btnRight" aria-label="Move right">→</button>
+          <button type="button" id="btnDrop" aria-label="Drop">⤓</button>
+        </div>
+      </div>
+    </div>
+    <p id="msg" aria-live="polite"></p>
+  </section>
+  <footer id="footer"></footer>
+</main>
+<script>
+"use strict";
+const PACKS=[
+ {name:{en:"Factoring",ko:"인수분해"},
+  hint:{en:"Hint: a² − b² = (a − b)(a + b). Look for a difference of squares!",ko:"힌트: a² − b² = (a − b)(a + b). 제곱의 차를 찾아보세요!"},
+  pairs:[["x² − 4","(x − 2)(x + 2)"],["x² − 9","(x − 3)(x + 3)"],["x² + 5x + 6","(x + 2)(x + 3)"],["x² + 2x + 1","(x + 1)²"],["2x + 6","2(x + 3)"],["x² − x","x(x − 1)"],["√16","4"],["2³","8"]]},
+ {name:{en:"Trig identities",ko:"삼각함수 항등식"},
+  hint:{en:"Hint: sin²x + cos²x = 1 — the unit circle in one line.",ko:"힌트: sin²x + cos²x = 1 — 단위원을 한 줄로 쓴 식입니다."},
+  pairs:[["sin²x + cos²x","1"],["tan x","sin x / cos x"],["1 + tan²x","sec²x"],["2 sin x cos x","sin 2x"],["cos²x − sin²x","cos 2x"],["sin(−x)","−sin x"],["cos(−x)","cos x"]]},
+ {name:{en:"Derivatives & logs",ko:"미분과 로그"},
+  hint:{en:"Hint: the derivative of xⁿ is n·xⁿ⁻¹. And ln undoes eˣ.",ko:"힌트: xⁿ의 도함수는 n·xⁿ⁻¹입니다. 그리고 ln은 eˣ를 되돌립니다."},
+  pairs:[["d/dx x²","2x"],["d/dx x³","3x²"],["d/dx sin x","cos x"],["d/dx cos x","−sin x"],["d/dx eˣ","eˣ"],["log₁₀ 100","2"],["ln e³","3"],["d/dx ln x","1/x"]]}
+];
+/* Domains: tan x = sin x/cos x and 1+tan²x = sec²x where cos x ≠ 0; d/dx ln x = 1/x for x > 0. Others: all real x. */
+const STR={
+ en:{docTitle:"Formula Blocks · Interactive Math",navHome:"← Home",navResources:"Free Resources",title:"Formula Blocks",
+  intro:"Blocks fall from the sky, each carrying an expression. Land two <b>equal expressions</b> side by side to blast them away — x² − 4 meets (x − 2)(x + 2), sin²x + cos²x meets 1. Chain combos, grab hint blocks, and don't let the tower reach the top!",
+  howTitle:"How to play",
+  howBody:"Move with ← →, hurry with ↓, slam with Space (or the touch buttons). Equal expressions touching each other explode. Every 8 blasts raises the level: new topic, faster fall. A glowing ? block reveals a formula hint when it lands.",
+  start:"Start",restart:"Restart",pause:"Pause",resume:"Resume",soundOn:"🔊 Sound on",soundOff:"🔇 Muted",
+  score:s=>"Score "+s,level:(n,name)=>"Level "+n+" · "+name,combo:n=>"Combo ×"+n+"!",
+  ready:"Press Start when you're ready.",gameOver:s=>"Game over! Final score: "+s+". Press Restart to play again.",
+  levelUp:(n,name)=>"Level "+n+" — "+name+"! The blocks fall faster now.",hintLanded:"Hint block landed!",
+  footer:"Want the formulas behind the game? Browse the <a href=\"/resources.html\">free study guides</a>.<br>Tutoring inquiries: <a href=\"mailto:redew72@gmail.com?subject=Tutoring%20inquiry\">redew72@gmail.com</a>"},
+ ko:{docTitle:"공식 블록 · Interactive Math",navHome:"← 홈",navResources:"무료 자료",title:"공식 블록 파괴",
+  intro:"식이 적힌 블록이 하늘에서 떨어집니다. <b>같은 값을 나타내는 식</b>끼리 닿게 놓으면 폭발해요 — x² − 4와 (x − 2)(x + 2), sin²x + cos²x와 1처럼요. 콤보를 이어 가고, 힌트 블록을 잡고, 탑이 천장에 닿지 않게 하세요!",
+  howTitle:"게임 방법",
+  howBody:"← →로 이동, ↓로 빠르게, 스페이스로 한 번에 떨어뜨립니다(터치 버튼도 됩니다). 같은 식끼리 닿으면 폭발합니다. 8번 파괴할 때마다 레벨이 올라 주제가 바뀌고 속도가 빨라집니다. 빛나는 ? 블록은 착지하면 공식 힌트를 보여 줍니다.",
+  start:"시작",restart:"다시 시작",pause:"일시정지",resume:"계속하기",soundOn:"🔊 소리 켜짐",soundOff:"🔇 음소거",
+  score:s=>"점수 "+s,level:(n,name)=>"레벨 "+n+" · "+name,combo:n=>"콤보 ×"+n+"!",
+  ready:"준비되면 시작 버튼을 누르세요.",gameOver:s=>"게임 오버! 최종 점수: "+s+". 다시 시작 버튼을 눌러 보세요.",
+  levelUp:(n,name)=>"레벨 "+n+" — "+name+"! 블록이 더 빨리 떨어집니다.",hintLanded:"힌트 블록 착지!",
+  footer:"게임 속 공식이 궁금하신가요? <a href=\"/resources.html\">무료 학습 자료</a>를 보세요.<br>튜터링 문의: <a href=\"mailto:redew72@gmail.com?subject=Tutoring%20inquiry\">redew72@gmail.com</a>"}
+};
+const COLS=6,ROWS=11,CELL=70;
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+const $=id=>document.getElementById(id);
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang="en",grid=[],piece=null,particles=[];
+let score=0,combo=0,blasts=0,level=1;
+let running=false,paused=false,over=false,muted=false;
+let lastTs=0,fallAcc=0;
+function packIdx(){return Math.min(level-1,PACKS.length-1);}
+function pack(){return PACKS[packIdx()];}
+function speed(){return 1.5+(level-1)*0.55;}
+function emptyGrid(){return Array.from({length:ROWS},()=>Array(COLS).fill(null));}
+function spawn(){
+  const p=pack();
+  if(Math.random()<0.10){piece={col:2,row:0,hint:true,text:"?",pairId:-1};}
+  else{
+    const onBoard=[];
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)
+      if(grid[r][c]&&grid[r][c].pairId>=0&&grid[r][c].pack===packIdx())onBoard.push(grid[r][c]);
+    let pairId,side;
+    if(onBoard.length&&Math.random()<0.6){
+      const b=onBoard[Math.floor(Math.random()*onBoard.length)];
+      pairId=b.pairId;side=1-b.side;
+    }else{pairId=Math.floor(Math.random()*p.pairs.length);side=Math.random()<0.5?0:1;}
+    piece={col:2,row:0,hint:false,pairId,side,pack:packIdx(),text:p.pairs[pairId][side]};
+  }
+  if(grid[0][piece.col]||grid[1][piece.col])gameOver();
+}
+function canPlace(col,row){return col>=0&&col<COLS&&row<ROWS&&!grid[row][col];}
+function move(dc){
+  if(!running||paused||over||!piece)return;
+  const r=Math.floor(piece.row);
+  if(canPlace(piece.col+dc,r)&&canPlace(piece.col+dc,Math.min(r+1,ROWS-1)))piece.col+=dc;
+  draw();
+}
+function softDrop(){if(running&&!paused&&!over&&piece)stepDown(true);}
+function hardDrop(){
+  if(!running||paused||over||!piece)return;
+  while(canPlace(piece.col,Math.floor(piece.row)+1))piece.row+=1;
+  lock();
+}
+function stepDown(manual){
+  const next=Math.floor(piece.row)+1;
+  if(canPlace(piece.col,next)){piece.row=next;if(manual)score+=1;}
+  else lock();
+  draw();
+}
+function lock(){
+  const r=Math.floor(piece.row);
+  if(piece.hint){
+    $("hintBox").innerHTML="<b>"+STR[lang].hintLanded+"</b><br>"+pack().hint[lang];
+    score+=25;burst(piece.col,r,"#F2B134");tone(880,0.12,"sine",0.05);
+    piece=null;afterLock(0);return;
+  }
+  grid[r][piece.col]={pairId:piece.pairId,side:piece.side,pack:piece.pack,text:piece.text};
+  piece=null;tone(220,0.06,"triangle",0.04);afterLock(1);
+}
+function afterLock(chain){
+  const destroyed=resolveMatches();
+  if(destroyed>0){
+    combo=chain;blasts+=destroyed;
+    score+=Math.round(destroyed*50*(1+(chain-1)*0.5));
+    tone(520+chain*90,0.14,"square",0.045);
+    setTimeout(()=>tone(780+chain*90,0.16,"square",0.04),70);
+    applyGravity();updateChrome();draw();
+    setTimeout(()=>afterLock(chain+1),reduced?30:190);
+    return;
+  }
+  combo=0;
+  const newLevel=1+Math.floor(blasts/8);
+  if(newLevel>level){
+    level=newLevel;
+    $("msg").textContent=STR[lang].levelUp(level,pack().name[lang]);
+    tone(660,0.15,"sine",0.05);setTimeout(()=>tone(990,0.2,"sine",0.05),120);
+  }
+  updateChrome();
+  if(!over)spawn();
+  draw();
+}
+function resolveMatches(){
+  const seen=Array.from({length:ROWS},()=>Array(COLS).fill(false));
+  let destroyed=0;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    const b=grid[r][c];
+    if(!b||seen[r][c])continue;
+    const group=[],stack=[[r,c]];seen[r][c]=true;
+    while(stack.length){
+      const [y,x]=stack.pop();group.push([y,x]);
+      for(const [dy,dx] of [[1,0],[-1,0],[0,1],[0,-1]]){
+        const ny=y+dy,nx=x+dx;
+        if(ny<0||ny>=ROWS||nx<0||nx>=COLS||seen[ny][nx])continue;
+        const nb=grid[ny][nx];
+        if(nb&&nb.pairId===b.pairId&&nb.pack===b.pack){seen[ny][nx]=true;stack.push([ny,nx]);}
+      }
+    }
+    if(group.length>=2)for(const [y,x] of group){burst(x,y,"#E86A4E");grid[y][x]=null;destroyed++;}
+  }
+  return destroyed;
+}
+function applyGravity(){
+  for(let c=0;c<COLS;c++){
+    const stack=[];
+    for(let r=ROWS-1;r>=0;r--)if(grid[r][c])stack.push(grid[r][c]);
+    for(let r=ROWS-1;r>=0;r--)grid[r][c]=stack[ROWS-1-r]||null;
+  }
+}
+function gameOver(){
+  over=true;running=false;
+  $("msg").textContent=STR[lang].gameOver(score);
+  $("startBtn").textContent=STR[lang].restart;
+  tone(196,0.35,"sawtooth",0.05);draw();
+}
+function burst(col,row,color){
+  if(reduced)return;
+  const cx=col*CELL+CELL/2,cy=row*CELL+CELL/2;
+  for(let i=0;i<16;i++){
+    const a=Math.random()*Math.PI*2,v=1+Math.random()*3.2;
+    particles.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.4,life:1,color});
+  }
+}
+let audioCtx=null;
+function tone(freq,dur,type,vol){
+  if(muted)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start();o.stop(audioCtx.currentTime+dur);
+  }catch(e){}
+}
+const BLOCK_COLORS=["#E86A4E","#2A9D8F","#D99A16","#5B8DB8","#C08497","#7A9A4E","#C9A227","#8E7CC3"];
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function drawBlock(col,rowF,text,color,glow){
+  const x=col*CELL+3,y=rowF*CELL+3,w=CELL-6,h=CELL-6;
+  ctx.shadowColor=color;ctx.shadowBlur=glow?16:0;
+  roundRect(x,y,w,h,12);ctx.fillStyle=color;ctx.fill();ctx.shadowBlur=0;
+  roundRect(x,y,w,h*0.42,12);ctx.fillStyle="rgba(255,255,255,.20)";ctx.fill();
+  ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
+  let size=17;ctx.font="800 "+size+"px Georgia,serif";
+  while(ctx.measureText(text).width>w-8&&size>10){size--;ctx.font="800 "+size+"px Georgia,serif";}
+  if(ctx.measureText(text).width>w-8&&text.includes(" ")){
+    const parts=text.split(" "),mid=Math.ceil(parts.length/2);
+    ctx.font="800 13px Georgia,serif";
+    ctx.fillText(parts.slice(0,mid).join(" "),x+w/2,y+h/2-9);
+    ctx.fillText(parts.slice(mid).join(" "),x+w/2,y+h/2+10);
+  }else ctx.fillText(text,x+w/2,y+h/2+1);
+}
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.fillStyle="rgba(255,255,255,.35)";
+  for(let i=0;i<40;i++)ctx.fillRect((i*97)%cv.width,(i*61)%cv.height,2,2);
+  ctx.strokeStyle="rgba(255,255,255,.10)";ctx.lineWidth=1;
+  for(let c=1;c<COLS;c++){ctx.beginPath();ctx.moveTo(c*CELL,0);ctx.lineTo(c*CELL,cv.height);ctx.stroke();}
+  for(let r=1;r<ROWS;r++){ctx.beginPath();ctx.moveTo(0,r*CELL);ctx.lineTo(cv.width,r*CELL);ctx.stroke();}
+  ctx.strokeStyle="rgba(232,106,78,.65)";ctx.setLineDash([6,6]);
+  ctx.beginPath();ctx.moveTo(0,2*CELL);ctx.lineTo(cv.width,2*CELL);ctx.stroke();ctx.setLineDash([]);
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    const b=grid[r][c];
+    if(b)drawBlock(c,r,b.text,BLOCK_COLORS[b.pairId%BLOCK_COLORS.length],false);
+  }
+  if(piece){
+    if(piece.hint)drawBlock(piece.col,piece.row,"?","#D99A16",true);
+    else drawBlock(piece.col,piece.row,piece.text,BLOCK_COLORS[piece.pairId%BLOCK_COLORS.length],true);
+  }
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x,p.y,3.4,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  if(paused&&running){
+    ctx.fillStyle="rgba(12,58,58,.55)";ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle="#fff";ctx.font="800 30px sans-serif";ctx.textAlign="center";
+    ctx.fillText("❚❚",cv.width/2,cv.height/2);
+  }
+}
+function loop(ts){
+  requestAnimationFrame(loop);
+  const dt=Math.min((ts-lastTs)/1000,0.05);lastTs=ts;
+  for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=0.12;p.life-=dt*1.8;}
+  if(running&&!paused&&!over&&piece){
+    fallAcc+=dt*speed();
+    while(fallAcc>=1){
+      fallAcc-=1;
+      const next=Math.floor(piece.row)+1;
+      if(canPlace(piece.col,next))piece.row=next;
+      else{lock();break;}
+    }
+  }
+  draw();
+}
+function updateChrome(){
+  const t=STR[lang];
+  $("scorePill").textContent=t.score(score);
+  $("levelPill").textContent=t.level(level,pack().name[lang]);
+  const cp=$("comboPill");
+  if(combo>=2){cp.hidden=false;cp.textContent=t.combo(combo);}else cp.hidden=true;
+}
+function renderText(){
+  const t=STR[lang];
+  document.documentElement.lang=lang;document.title=t.docTitle;
+  $("navHome").textContent=t.navHome;$("navResources").textContent=t.navResources;
+  $("title").textContent=t.title;$("intro").innerHTML=t.intro;
+  $("howTitle").textContent=t.howTitle;$("howBody").textContent=t.howBody;
+  $("startBtn").textContent=(over||score>0)?t.restart:t.start;
+  $("pauseBtn").textContent=paused?t.resume:t.pause;
+  $("muteBtn").textContent=muted?t.soundOff:t.soundOn;
+  $("muteBtn").setAttribute("aria-pressed",String(muted));
+  $("footer").innerHTML=t.footer;
+  $("langEn").setAttribute("aria-pressed",String(lang==="en"));
+  $("langKo").setAttribute("aria-pressed",String(lang==="ko"));
+  if(!running&&!over)$("msg").textContent=t.ready;
+  updateChrome();draw();
+}
+function startGame(){
+  grid=emptyGrid();particles=[];
+  score=0;combo=0;blasts=0;level=1;over=false;paused=false;running=true;fallAcc=0;
+  $("hintBox").innerHTML=pack().hint[lang];
+  $("msg").textContent="";
+  spawn();renderText();
+}
+$("startBtn").addEventListener("click",startGame);
+$("pauseBtn").addEventListener("click",()=>{if(running){paused=!paused;renderText();}});
+$("muteBtn").addEventListener("click",()=>{muted=!muted;renderText();});
+$("langEn").addEventListener("click",()=>{lang="en";renderText();});
+$("langKo").addEventListener("click",()=>{lang="ko";renderText();});
+$("btnLeft").addEventListener("click",()=>move(-1));
+$("btnRight").addEventListener("click",()=>move(1));
+$("btnDown").addEventListener("click",softDrop);
+$("btnDrop").addEventListener("click",hardDrop);
+document.addEventListener("keydown",e=>{
+  if(!running)return;
+  if(e.key==="ArrowLeft"){move(-1);e.preventDefault();}
+  else if(e.key==="ArrowRight"){move(1);e.preventDefault();}
+  else if(e.key==="ArrowDown"){softDrop();e.preventDefault();}
+  else if(e.key===" "){hardDrop();e.preventDefault();}
+  else if(e.key==="p"||e.key==="P"){paused=!paused;renderText();}
+});
+grid=emptyGrid();
+renderText();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
