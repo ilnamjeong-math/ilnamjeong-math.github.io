@@ -72,6 +72,33 @@
   #msg{min-height:30px;margin:14px 2px 0;font-size:17px;line-height:1.5;font-weight:700;color:var(--teal)}
   footer{color:var(--muted);font-size:14px;line-height:1.7;margin-top:22px;text-align:center}
   footer a{color:var(--teal);font-weight:800}
+
+  /* Full-screen play overlay: board + controls always fit the viewport */
+  #playOverlay{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;align-items:center;
+    padding:8px 8px 10px;overflow:hidden;color:#fff;outline:none;
+    background:radial-gradient(700px 420px at 15% -5%,rgba(64,196,255,.35),transparent 60%),
+               radial-gradient(640px 420px at 95% 105%,rgba(232,106,78,.32),transparent 60%),
+               linear-gradient(180deg,#07273a,#0c3a3a)}
+  #playOverlay.open{display:flex}
+  #playOverlay .ov-head{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;flex:0 0 auto}
+  #ovTitle{font-weight:900;font-size:17px;white-space:nowrap}
+  #ovStats{flex:1;min-width:0}
+  #ovStats .top{margin:0;justify-content:center;flex-wrap:nowrap}
+  #ovStats .pill{padding:5px 10px;font-size:13px;white-space:nowrap}
+  @media (max-width:520px){#ovTitle{display:none}}
+  #ovClose{flex:0 0 auto;border:1px solid #ffffff88;background:transparent;color:#fff;border-radius:999px;
+    padding:8px 14px;font-weight:800;cursor:pointer;min-height:40px}
+  #ovBoard{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
+  #playOverlay .boardCol{max-height:100%}
+  #playOverlay canvas{width:auto;height:auto}
+  #playOverlay .touch{margin-top:8px}
+  #ovHint{flex:0 0 auto;width:100%;max-width:560px;margin-top:8px}
+  #ovHint #hintBox{max-height:58px;overflow:auto;padding:7px 12px;font-size:13.5px;line-height:1.4;color:var(--ink)}
+  #ovControls{flex:0 0 auto}
+  #ovControls .row{margin-top:8px;justify-content:center}
+  #ovControls button.act{min-height:42px;padding:9px 16px;font-size:15px}
+  #playOverlay #msg{flex:0 0 auto;min-height:0;margin:6px 0 0;color:#ffe9a8;text-align:center;font-size:15px;max-height:44px;overflow:auto}
+  body.ov-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -93,7 +120,7 @@
       <span class="pill" id="levelPill">Level 1</span>
     </div>
     <div class="stage">
-      <div class="boardCol"><canvas id="cv" width="420" height="660" role="img" aria-label="Falling formula blocks board"></canvas>
+      <div class="boardCol"><canvas id="cv" width="420" height="770" role="img" aria-label="Falling formula blocks board"></canvas>
         <div class="touch" aria-label="Touch controls">
           <button type="button" id="btnLeft" aria-label="Move left">←</button>
           <button type="button" id="btnDown" aria-label="Move down">↓</button>
@@ -115,6 +142,13 @@
   </section>
   <footer id="footer"></footer>
 </main>
+<div id="playOverlay" role="dialog" aria-modal="true" aria-label="Formula Blocks play screen" tabindex="-1">
+  <div class="ov-head"><span id="ovTitle">Formula Blocks</span><div id="ovStats"></div>
+    <button type="button" id="ovClose">✕ Close</button></div>
+  <div id="ovBoard"></div>
+  <div id="ovHint"></div>
+  <div id="ovControls"></div>
+</div>
 <script>
 "use strict";
 const PACKS=[
@@ -134,7 +168,7 @@ const STR={
   intro:"Blocks fall from the sky, each carrying an expression. Land two <b>equal expressions</b> side by side to blast them away — x² − 4 meets (x − 2)(x + 2), sin²x + cos²x meets 1. Chain combos, grab hint blocks, and don't let the tower reach the top!",
   howTitle:"How to play",
   howBody:"Move with ← →, hurry with ↓, slam with Space (or the touch buttons). Equal expressions touching each other explode. Every 8 blasts raises the level: new topic, faster fall. A glowing ? block reveals a formula hint when it lands.",
-  start:"Start",restart:"Restart",pause:"Pause",resume:"Resume",soundOn:"🔊 Sound on",soundOff:"🔇 Muted",
+  start:"Start",restart:"Restart",pause:"Pause",resume:"Resume",soundOn:"🔊 Sound on",soundOff:"🔇 Muted",close:"✕ Close",
   score:s=>"Score "+s,level:(n,name)=>"Level "+n+" · "+name,combo:n=>"Combo ×"+n+"!",
   ready:"Press Start when you're ready.",gameOver:s=>"Game over! Final score: "+s+". Press Restart to play again.",
   levelUp:(n,name)=>"Level "+n+" — "+name+"! The blocks fall faster now.",hintLanded:"Hint block landed!",
@@ -143,7 +177,7 @@ const STR={
   intro:"식이 적힌 블록이 하늘에서 떨어집니다. <b>같은 값을 나타내는 식</b>끼리 닿게 놓으면 폭발해요 — x² − 4와 (x − 2)(x + 2), sin²x + cos²x와 1처럼요. 콤보를 이어 가고, 힌트 블록을 잡고, 탑이 천장에 닿지 않게 하세요!",
   howTitle:"게임 방법",
   howBody:"← →로 이동, ↓로 빠르게, 스페이스로 한 번에 떨어뜨립니다(터치 버튼도 됩니다). 같은 식끼리 닿으면 폭발합니다. 8번 파괴할 때마다 레벨이 올라 주제가 바뀌고 속도가 빨라집니다. 빛나는 ? 블록은 착지하면 공식 힌트를 보여 줍니다.",
-  start:"시작",restart:"다시 시작",pause:"일시정지",resume:"계속하기",soundOn:"🔊 소리 켜짐",soundOff:"🔇 음소거",
+  start:"시작",restart:"다시 시작",pause:"일시정지",resume:"계속하기",soundOn:"🔊 소리 켜짐",soundOff:"🔇 음소거",close:"✕ 닫기",
   score:s=>"점수 "+s,level:(n,name)=>"레벨 "+n+" · "+name,combo:n=>"콤보 ×"+n+"!",
   ready:"준비되면 시작 버튼을 누르세요.",gameOver:s=>"게임 오버! 최종 점수: "+s+". 다시 시작 버튼을 눌러 보세요.",
   levelUp:(n,name)=>"레벨 "+n+" — "+name+"! 블록이 더 빨리 떨어집니다.",hintLanded:"힌트 블록 착지!",
@@ -447,6 +481,7 @@ function renderText(){
   $("muteBtn").textContent=muted?t.soundOff:t.soundOn;
   $("muteBtn").setAttribute("aria-pressed",String(muted));
   $("footer").innerHTML=t.footer;
+  $("ovTitle").textContent=t.title;$("ovClose").textContent=t.close;
   $("langEn").setAttribute("aria-pressed",String(lang==="en"));
   $("langKo").setAttribute("aria-pressed",String(lang==="ko"));
   if(!running&&!over)$("msg").textContent=t.ready;
@@ -459,7 +494,78 @@ function startGame(){
   $("msg").textContent="";
   spawn();renderText();
 }
-$("startBtn").addEventListener("click",function(){startGame();var b=document.querySelector(".boardCol");if(b)setTimeout(function(){b.scrollIntoView({behavior:"smooth",block:"start"});},60);});
+
+/* ---- Full-screen play overlay ---- */
+const overlay=$("playOverlay");
+let ovOpen=false,ovScrollY=0;const ovMoved=[];
+function ovMove(el,parent){
+  if(!el||el.parentNode===parent)return;
+  ovMoved.push({el:el,parent:el.parentNode,next:el.nextSibling});
+  parent.appendChild(el);
+}
+function ovRestore(){
+  for(let i=ovMoved.length-1;i>=0;i--){
+    const m=ovMoved[i];
+    if(m.next&&m.next.parentNode===m.parent)m.parent.insertBefore(m.el,m.next);
+    else m.parent.appendChild(m.el);
+  }
+  ovMoved.length=0;
+}
+function fitBoard(){
+  if(!ovOpen)return;
+  const vv=window.visualViewport;
+  const vh=Math.min(window.innerHeight, vv?vv.height:window.innerHeight);
+  const vw=Math.min(window.innerWidth, vv?vv.width:window.innerWidth);
+  overlay.style.height=vh+"px";
+  const head=overlay.querySelector(".ov-head").offsetHeight;
+  const hint=$("ovHint").offsetHeight;
+  const controls=$("ovControls").offsetHeight;
+  const msg=$("msg").offsetHeight;
+  const touch=document.querySelector("#playOverlay .touch");
+  const touchH=touch?touch.offsetHeight+8:60;
+  const availH=vh-head-hint-controls-msg-touchH-44;
+  const availW=Math.min(440,vw-16);
+  let w=Math.min(availW,Math.max(180,availH)*COLS/ROWS);
+  w=Math.max(150,Math.floor(w));
+  const h=Math.floor(w*ROWS/COLS);
+  cv.style.width=w+"px";cv.style.height=h+"px";
+  if(touch)touch.style.width=w+"px";
+}
+function openOverlay(){
+  if(ovOpen){fitBoard();return;}
+  ovOpen=true;
+  ovMove(document.querySelector(".top"),$("ovStats"));
+  ovMove(document.querySelector(".boardCol"),$("ovBoard"));
+  ovMove($("hintBox"),$("ovHint"));
+  ovMove(document.querySelector(".row"),$("ovControls"));
+  ovMove($("msg"),overlay);
+  ovScrollY=window.scrollY||0;
+  overlay.classList.add("open");
+  document.body.classList.add("ov-open");
+  window.scrollTo(0,0);
+  fitBoard();
+  requestAnimationFrame(fitBoard);
+  overlay.focus({preventScroll:true});
+}
+function closeOverlay(){
+  if(!ovOpen)return;
+  ovOpen=false;
+  if(running&&!over){paused=true;}
+  overlay.classList.remove("open");
+  overlay.style.height="";
+  document.body.classList.remove("ov-open");
+  cv.style.width="";cv.style.height="";
+  const touch=document.querySelector(".touch");if(touch)touch.style.width="";
+  ovRestore();
+  renderText();
+  window.scrollTo(0,ovScrollY);
+  $("startBtn").focus({preventScroll:true});
+}
+$("ovClose").addEventListener("click",closeOverlay);
+window.addEventListener("resize",fitBoard);
+window.addEventListener("orientationchange",()=>setTimeout(fitBoard,80));
+if(window.visualViewport)window.visualViewport.addEventListener("resize",fitBoard);
+$("startBtn").addEventListener("click",function(){startGame();openOverlay();});
 $("pauseBtn").addEventListener("click",()=>{if(running){paused=!paused;renderText();}});
 $("muteBtn").addEventListener("click",()=>{muted=!muted;renderText();});
 $("langEn").addEventListener("click",()=>{lang="en";renderText();});
@@ -469,6 +575,7 @@ $("btnRight").addEventListener("click",()=>move(1));
 $("btnDown").addEventListener("click",softDrop);
 $("btnDrop").addEventListener("click",hardDrop);
 document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&ovOpen){closeOverlay();e.preventDefault();return;}
   if(!running)return;
   if(e.key==="ArrowLeft"){move(-1);e.preventDefault();}
   else if(e.key==="ArrowRight"){move(1);e.preventDefault();}
