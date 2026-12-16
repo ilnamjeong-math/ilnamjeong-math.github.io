@@ -923,7 +923,7 @@
     .gg-fb-stage { display: grid; grid-template-columns: minmax(0, 440px) 1fr; gap: 1.1rem; align-items: start; }
     @media (max-width: 680px) { .gg-fb-stage { grid-template-columns: 1fr; } }
     .gg-fb-boardcol { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-    .gg-fb-canvas { width: min(420px, 100%, calc((100dvh - 238px) * 6 / 11)); height: auto; aspect-ratio: 6 / 11;
+    .gg-fb-canvas { width: min(420px, 100%, calc((100dvh - 92px) * 6 / 11)); height: auto; aspect-ratio: 6 / 11;
       display: block; border-radius: 16px; touch-action: none;
       background: linear-gradient(180deg, #071d33, #0f4c4c);
       border: 2px solid rgba(120,225,255,.55);
@@ -932,11 +932,99 @@
     .gg-fb-side h3 { margin: 0 0 0.5rem; }
     .gg-fb-hint { background: linear-gradient(165deg,#fff8ec,#fff0dd); border: 1px solid #f2d3ae; border-radius: 12px; box-shadow: 0 8px 20px rgba(217,154,22,.16);
       padding: 0.75rem 0.9rem; line-height: 1.55; min-height: 52px; }
-    .gg-fb-touch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-top: 0.75rem; width: min(420px, 100%); }
+    .gg-fb-touch { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-top: 0.75rem; width: min(420px, 100%, calc((100dvh - 92px) * 6 / 11)); }
     .gg-fb-touch button { border: 1px solid #cfe4df; border-radius: 14px; padding: 0.8rem 0; font-size: 1.35rem; font-weight: 800;
       background: linear-gradient(180deg, #ffffff, #dcefe9); color: #0f4c4c; cursor: pointer; min-height: 52px;
       box-shadow: 0 6px 16px rgba(15,76,76,.18); }
     .gg-fb-touch button:active { background: #d7e8e4; }
+
+    /* ---------- Story mode: The Lost Map of Graphia (2026-12-16) ---------- */
+    .story-wrap { position: relative; overflow: hidden; border-radius: 20px; padding: 1.15rem 1.15rem 1.25rem;
+      color: #eef6ff; border: 1px solid rgba(140,210,255,.35);
+      background:
+        radial-gradient(620px 300px at 8% -10%, rgba(64,196,255,.35), transparent 62%),
+        radial-gradient(560px 300px at 96% 0%, rgba(232,106,78,.32), transparent 60%),
+        radial-gradient(700px 420px at 50% 118%, rgba(42,157,143,.35), transparent 62%),
+        linear-gradient(165deg, #071d33 0%, #0b3550 46%, #0f4c4c 100%);
+      box-shadow: 0 24px 50px -20px rgba(3,25,35,.65), 0 0 40px rgba(64,196,255,.18); }
+    .story-wrap::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .85;
+      background-image:
+        radial-gradient(1.6px 1.6px at 10% 16%, #fff 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 28% 8%, #ffe3a3 50%, transparent 51%),
+        radial-gradient(1.8px 1.8px at 46% 20%, #fff 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 64% 10%, #bfe9ff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 82% 24%, #fff 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 92% 44%, #ffe3a3 50%, transparent 51%),
+        radial-gradient(1.4px 1.4px at 18% 62%, #bfe9ff 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 74% 78%, #fff 50%, transparent 51%);
+      animation: story-twinkle 3.4s ease-in-out infinite alternate; }
+    @keyframes story-twinkle { from { opacity: .4; } to { opacity: .95; } }
+    @media (prefers-reduced-motion: reduce) { .story-wrap::before { animation: none; } }
+    .story-head { position: relative; display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: flex-start; justify-content: space-between; }
+    .story-kicker { margin: 0; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #ffb59f; }
+    .story-title { margin: .15rem 0 .3rem; font-family: var(--serif, Georgia, serif); font-size: clamp(1.35rem, 4vw, 1.9rem); color: #fff; }
+    .story-sub { margin: 0; max-width: 56ch; line-height: 1.55; color: #d7e9f5; font-size: .94rem; }
+    .story-lang { display: flex; gap: .35rem; }
+    .story-lang button { border: 1px solid rgba(255,255,255,.55); background: transparent; color: #fff; border-radius: 999px;
+      padding: .4rem .85rem; font-weight: 700; cursor: pointer; min-height: 38px; }
+    .story-lang button[aria-pressed="true"] { background: #fff; color: #0f4c4c; }
+    .story-progress { position: relative; margin-top: .85rem; height: 12px; border-radius: 999px; background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.25); overflow: hidden; }
+    .story-progress > div { height: 100%; width: 0; border-radius: 999px; transition: width .6s ease;
+      background: linear-gradient(90deg, #f2b134, #e86a4e, #2a9d8f); box-shadow: 0 0 14px rgba(242,177,52,.7); }
+    .story-map { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .8rem; margin-top: 1rem; }
+    .story-map::before { content: ""; position: absolute; left: 4%; right: 4%; top: 50%; border-top: 3px dashed rgba(255,227,163,.45); }
+    @media (max-width: 680px) { .story-map { grid-template-columns: repeat(2, minmax(0,1fr)); } .story-map::before { display: none; } }
+    .story-node { position: relative; text-align: left; cursor: pointer; border-radius: 16px; padding: .8rem .85rem; color: #eef6ff;
+      border: 1.5px solid rgba(255,255,255,.35); background: linear-gradient(165deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+      backdrop-filter: blur(2px); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .story-node:hover { transform: translateY(-3px); }
+    .story-node.is-current { border-color: #f2b134; box-shadow: 0 0 0 2px rgba(242,177,52,.35), 0 12px 28px rgba(0,0,0,.35), 0 0 24px rgba(242,177,52,.35); }
+    .story-node.is-done { border-color: rgba(42,157,143,.9); background: linear-gradient(165deg, rgba(42,157,143,.45), rgba(255,255,255,.06)); }
+    .story-node.is-locked { opacity: .55; filter: grayscale(.5); }
+    .story-node .sn-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .story-node .sn-icon { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%;
+      font-size: 1.25rem; font-weight: 800; color: #071d33;
+      background: radial-gradient(circle at 32% 28%, #fff8ec, #f2b134 62%, #d98a16); box-shadow: 0 6px 16px rgba(0,0,0,.35), inset 0 -3px 6px rgba(120,60,0,.35); }
+    .story-node.is-done .sn-icon { background: radial-gradient(circle at 32% 28%, #eafff8, #2a9d8f 62%, #14665c); color: #fff; }
+    .story-node .sn-badge { font-size: 1.05rem; }
+    .story-node .sn-ch { display: block; margin-top: .55rem; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #ffb59f; }
+    .story-node .sn-name { display: block; margin-top: .1rem; font-weight: 800; line-height: 1.3; color: #fff; }
+    .story-node .sn-place { display: block; margin-top: .15rem; font-size: .8rem; color: #cfe0ee; line-height: 1.35; }
+    .story-dialog { position: relative; display: flex; gap: .85rem; margin-top: 1rem; padding: .9rem 1rem; border-radius: 16px;
+      background: linear-gradient(165deg, rgba(255,253,248,.97), rgba(247,243,234,.94)); color: #17302e;
+      box-shadow: 0 16px 36px rgba(3,25,35,.4); }
+    .story-avatar { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; font-weight: 800; color: #fff;
+      background: radial-gradient(circle at 32% 26%, #7fd4ff, #1466a3 58%, #0b3550); box-shadow: 0 8px 18px rgba(11,53,80,.45), inset 0 -4px 8px rgba(0,0,0,.3); }
+    .story-dialog-body { min-width: 0; flex: 1; }
+    .story-dialog-name { margin: 0; font-weight: 800; color: #0f4c4c; }
+    .story-dialog-text { margin: .2rem 0 0; line-height: 1.6; }
+    .story-dialog-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .7rem; }
+    .story-btn { border: 0; border-radius: 999px; padding: .65rem 1.15rem; font-weight: 800; cursor: pointer; min-height: 44px;
+      color: #fff; background: linear-gradient(180deg, #f07a5c, #e86a4e 55%, #c94f33); box-shadow: 0 10px 22px rgba(201,79,51,.4); }
+    .story-btn:hover { filter: brightness(1.06); }
+    .story-btn.ghost { background: #fff; color: #0f4c4c; border: 1.5px solid #cfe4df; box-shadow: none; }
+    .story-free { position: relative; margin: .8rem 0 0; font-size: .86rem; color: #cfe0ee; }
+    /* mission banner inside each game panel */
+    .story-banner { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center;
+      justify-content: space-between; border-radius: 14px; padding: .7rem .95rem; margin-bottom: 1rem; color: #fff;
+      border: 1px solid rgba(255,255,255,.4); box-shadow: 0 12px 26px -12px rgba(3,25,35,.55); }
+    .story-banner::after { content: attr(data-symbol); position: absolute; right: .4rem; top: 50%; transform: translateY(-50%);
+      font-size: 3.4rem; font-weight: 800; opacity: .22; pointer-events: none; }
+    .story-banner .sb-main { position: relative; z-index: 1; }
+    .story-banner .sb-ch { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+    .story-banner .sb-mission { display: block; font-weight: 800; line-height: 1.4; }
+    .story-banner .sb-dots { position: relative; z-index: 1; font-size: 1.25rem; letter-spacing: .18em; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+    .story-banner[data-scene="1"] { background: linear-gradient(120deg, #7a4a12, #d98a16 55%, #f2b134); }
+    .story-banner[data-scene="2"] { background: linear-gradient(120deg, #0b3550, #1466a3 55%, #40c4ff); }
+    .story-banner[data-scene="3"] { background: linear-gradient(120deg, #4a2a6b, #7b4bb5 55%, #b388ff); }
+    .story-banner[data-scene="4"] { background: linear-gradient(120deg, #071d33, #173a5e 55%, #2a6db0); }
+    .story-banner[data-scene="5"] { background: linear-gradient(120deg, #0c3a3a, #14665c 55%, #2a9d8f); }
+    .story-banner[data-scene="6"] { background: linear-gradient(120deg, #6b2415, #c94f33 55%, #f07a5c); }
+    .story-banner[data-scene="7"] { background: linear-gradient(120deg, #274d1d, #4c8a2f 55%, #8bc34a); }
+    .story-banner[data-scene="8"] { background: linear-gradient(120deg, #071d33, #0f4c4c 55%, #e86a4e); }
+    .gg-fb-boardcol { scroll-margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -973,6 +1061,34 @@
   </section>
 
   <main class="games-main">
+
+    <section class="story-wrap" id="story-wrap" aria-label="Story mode: The Lost Map of Graphia">
+      <div class="story-head">
+        <div>
+          <p class="story-kicker" id="story-kicker">Story mode</p>
+          <h2 class="story-title" id="story-title">The Lost Map of Graphia</h2>
+          <p class="story-sub" id="story-sub"></p>
+        </div>
+        <div class="story-lang" role="group" aria-label="Story language">
+          <button type="button" id="story-lang-en" aria-pressed="true">EN</button>
+          <button type="button" id="story-lang-ko" aria-pressed="false">한국어</button>
+        </div>
+      </div>
+      <div class="story-progress" aria-hidden="true"><div id="story-progress-fill"></div></div>
+      <div class="story-map" id="story-map"></div>
+      <div class="story-dialog">
+        <div class="story-avatar" aria-hidden="true">π</div>
+        <div class="story-dialog-body">
+          <p class="story-dialog-name" id="story-dialog-name">Pi, the map keeper</p>
+          <p class="story-dialog-text" id="story-dialog-text" aria-live="polite"></p>
+          <div class="story-dialog-actions">
+            <button type="button" class="story-btn" id="story-start"></button>
+            <button type="button" class="story-btn ghost" id="story-skip"></button>
+          </div>
+        </div>
+      </div>
+      <p class="story-free" id="story-free"></p>
+    </section>
 
     <div class="gg-toolbar">
       <span class="gg-stars" id="gg-stars" aria-live="polite" title="Stars earned this visit"></span>
@@ -4491,6 +4607,235 @@ document.addEventListener("keydown",e=>{
 grid=emptyGrid();
 renderText();
 requestAnimationFrame(loop);
+  })();
+  </script>
+  <script>
+  /* ==========================================================
+     Story mode: The Lost Map of Graphia (added 2026-12-16).
+     A story layer over the existing eight games: chapter map,
+     short dialogue, mission banners, unlocks and badges.
+     Game logic and math judging are untouched; chapter
+     progress is read from the shared .gg-feedback line (and
+     the Formula Blocks score). Free play stays available.
+     ========================================================== */
+  (function () {
+    'use strict';
+    var CH = [
+      { panel: 'panel-flash', tab: 'tab-flash', fb: 'f-feedback', goal: 3, icon: '🧮', symbol: '＋',
+        name: { en: 'Flash Abacus', ko: '플래시 주판' }, place: { en: 'Abacus Village', ko: '주판 마을' },
+        line: { en: 'The village lanterns went out! Catch the flashing numbers and add them up to light the road again.',
+                ko: '마을 등불이 꺼졌어요! 번쩍이는 숫자를 잡아 더하면 길이 다시 밝아져요.' },
+        mission: { en: 'Mission: answer 3 flashes correctly to relight the village.',
+                   ko: '미션: 플래시 문제 3개를 맞혀 마을을 다시 밝혀요.' } },
+      { panel: 'panel-unit', tab: 'tab-unit', fb: 'u-feedback', goal: 3, icon: '🧭', symbol: 'θ',
+        name: { en: 'Unit Circle Sprint', ko: '단위원 스프린트' }, place: { en: 'Compass Tower', ko: '나침반 탑' },
+        line: { en: 'The tower compass is spinning. Name the exact values on the circle to point us north again.',
+                ko: '탑의 나침반이 빙빙 돌아요. 원 위의 정확한 값을 말하면 북쪽을 다시 찾을 수 있어요.' },
+        mission: { en: 'Mission: get 3 exact values right to fix the compass.',
+                   ko: '미션: 정확한 값 3개를 맞혀 나침반을 고쳐요.' } },
+      { panel: 'panel-m24', tab: 'tab-m24', fb: 'm-feedback', goal: 2, icon: '🚪', symbol: '24',
+        name: { en: 'Make 24', ko: '24 만들기' }, place: { en: 'Gate of Twenty-Four', ko: '24의 문' },
+        line: { en: 'This gate opens only for the number 24. Use all four stones, each exactly once!',
+                ko: '이 문은 24라는 숫자에게만 열려요. 네 개의 돌을 각각 한 번씩 모두 써 보세요!' },
+        mission: { en: 'Mission: open the gate twice by making 24.',
+                   ko: '미션: 24를 두 번 만들어 문을 열어요.' } },
+      { panel: 'panel-graph', tab: 'tab-graph', fb: 'g-feedback', goal: 3, icon: '🔭', symbol: 'ƒ',
+        name: { en: 'Match the Graph', ko: '그래프 맞히기' }, place: { en: 'Constellation Hill', ko: '별자리 언덕' },
+        line: { en: 'A constellation fell off the map. Read each curve and name its equation to put the stars back.',
+                ko: '별자리 하나가 지도에서 떨어졌어요. 곡선을 읽고 식을 맞히면 별이 제자리로 돌아가요.' },
+        mission: { en: 'Mission: name 3 curves correctly to restore the constellation.',
+                   ko: '미션: 곡선 3개의 식을 맞혀 별자리를 복원해요.' } },
+      { panel: 'panel-sliders', tab: 'tab-sliders', fb: 's-msg', goal: 2, icon: '🌊', symbol: '∼',
+        name: { en: 'Graph Sliders', ko: '그래프 슬라이더' }, place: { en: 'Curve River', ko: '곡선 강' },
+        line: { en: 'The river changed its path. Slide the curve until it flows exactly over the old riverbed.',
+                ko: '강의 물길이 바뀌었어요. 곡선을 움직여 옛 강바닥 위에 정확히 겹쳐 보세요.' },
+        mission: { en: 'Mission: match the target curve 2 times to guide the river home.',
+                   ko: '미션: 목표 곡선에 2번 겹쳐 강을 집으로 안내해요.' } },
+      { panel: 'panel-tangent', tab: 'tab-tangent', fb: 't-msg', goal: 2, icon: '🎢', symbol: 'ƒ′',
+        name: { en: 'Match the Tangent', ko: '접선 맞히기' }, place: { en: 'Rollercoaster Ridge', ko: '롤러코스터 언덕' },
+        line: { en: 'The coaster track is broken at the hill. Tilt the rail until it just grazes the curve — that is the tangent!',
+                ko: '언덕에서 롤러코스터 선로가 끊겼어요. 곡선에 살짝 닿을 때까지 레일을 기울여 보세요. 그게 접선이에요!' },
+        mission: { en: 'Mission: set the tangent rail 2 times so the coaster can roll.',
+                   ko: '미션: 접선 레일을 2번 맞춰 수레가 지나가게 해요.' } },
+      { panel: 'panel-coloring', tab: 'tab-coloring', fb: 'c-msg', goal: 1, icon: '🗺️', symbol: 'χ',
+        name: { en: 'Graph Coloring', ko: '그래프 색칠' }, place: { en: 'Map Kingdom', ko: '지도 왕국' },
+        line: { en: 'Neighbouring lands must never share a colour, or the map turns to mud. Use as few colours as you can!',
+                ko: '이웃한 땅끼리 같은 색이면 지도가 엉망이 돼요. 가능한 적은 색으로 칠해 보세요!' },
+        mission: { en: 'Mission: finish one map with the fewest colours it truly needs.',
+                   ko: '미션: 지도 하나를 꼭 필요한 만큼의 색으로 완성해요.' } },
+      { panel: 'panel-blocks', tab: 'tab-blocks', fb: null, goal: 300, icon: '💎', symbol: '✦',
+        name: { en: 'Formula Blocks', ko: '공식 블록' }, place: { en: 'Crystal Cave (final)', ko: '수정 동굴 (마지막 장)' },
+        line: { en: 'The last map piece is buried in the crystal cave. Blast equal expressions together to dig it out!',
+                ko: '마지막 지도 조각이 수정 동굴에 묻혀 있어요. 같은 값을 나타내는 식끼리 부딪혀 폭발시켜 파내 보세요!' },
+        mission: { en: 'Mission: score 300 points in the cave to recover the last map piece.',
+                   ko: '미션: 동굴에서 300점을 얻어 마지막 지도 조각을 찾아요.' } }
+    ];
+    var UI = {
+      en: { kicker: 'Story mode', title: 'The Lost Map of Graphia',
+        sub: 'The kingdom map was torn into eight pieces. Travel chapter by chapter, finish each mission, and earn a badge to unlock the next road.',
+        guide: 'Pi, the map keeper', chapter: 'Chapter', locked: 'Locked — finish the chapter before this one first.',
+        start: 'Start this chapter ▶', skip: 'Skip story — free play below',
+        free: 'Free play is always open: every game below can be played any time, story or not.',
+        done: 'Badge earned! The next road is open.', allDone: 'The map of Graphia is whole again. You are a true map keeper!',
+        progress: function (d, t) { return d + ' of ' + t + ' map pieces restored'; } },
+      ko: { kicker: '스토리 모드', title: '그래피아 왕국의 잃어버린 지도',
+        sub: '왕국의 지도가 여덟 조각으로 찢어졌어요. 장을 하나씩 여행하며 미션을 끝내고 배지를 모아 다음 길을 여세요.',
+        guide: '지도지기 파이', chapter: '제', chapterSuffix: '장', locked: '잠겨 있어요. 앞 장을 먼저 끝내 주세요.',
+        start: '이 장 시작하기 ▶', skip: '스토리 건너뛰기 — 아래에서 자유 플레이',
+        free: '자유 플레이는 항상 열려 있어요. 아래 게임은 스토리와 상관없이 언제든 할 수 있습니다.',
+        done: '배지를 얻었어요! 다음 길이 열렸습니다.', allDone: '그래피아의 지도가 다시 완성됐어요. 진정한 지도지기가 되셨네요!',
+        progress: function (d, t) { return '지도 조각 ' + t + '개 중 ' + d + '개 복원'; } }
+    };
+    var KEY = 'gg-story-v1';
+    var state = { lang: 'en', done: [], counts: {}, selected: 0 };
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        if (saved.lang === 'ko' || saved.lang === 'en') state.lang = saved.lang;
+        if (Array.isArray(saved.done)) state.done = saved.done.filter(function (n) { return n >= 0 && n < CH.length; });
+        if (saved.counts && typeof saved.counts === 'object') state.counts = saved.counts;
+      }
+    } catch (e) {}
+    function save() { try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+    function unlocked(i) { return i === 0 || state.done.indexOf(i - 1) >= 0 || state.done.indexOf(i) >= 0; }
+    function firstOpen() { for (var i = 0; i < CH.length; i++) if (state.done.indexOf(i) < 0) return i; return CH.length - 1; }
+    state.selected = firstOpen();
+
+    var mapEl = document.getElementById('story-map');
+    var dialogText = document.getElementById('story-dialog-text');
+    var startBtn = document.getElementById('story-start');
+    var banners = {};
+
+    CH.forEach(function (ch, i) {
+      var panel = document.getElementById(ch.panel);
+      if (!panel) return;
+      var board = panel.querySelector('.gg-board') || panel;
+      var b = document.createElement('div');
+      b.className = 'story-banner';
+      b.setAttribute('data-scene', String(i + 1));
+      b.setAttribute('data-symbol', ch.symbol);
+      b.innerHTML = '<span class="sb-main"><span class="sb-ch"></span><span class="sb-mission"></span></span><span class="sb-dots" aria-hidden="true"></span>';
+      board.insertBefore(b, board.firstChild);
+      banners[i] = b;
+    });
+
+    function dots(i) {
+      var ch = CH[i], total = ch.fb ? ch.goal : 3;
+      var got = state.done.indexOf(i) >= 0 ? total
+        : ch.fb ? Math.min(state.counts[i] || 0, total)
+        : Math.min(3, Math.floor(((state.counts[i] || 0) / ch.goal) * 3));
+      var s = '';
+      for (var k = 0; k < total; k++) s += k < got ? '★' : '☆';
+      return s;
+    }
+    function chapterLabel(i) {
+      var u = UI[state.lang];
+      return state.lang === 'ko' ? u.chapter + ' ' + (i + 1) + u.chapterSuffix : u.chapter + ' ' + (i + 1);
+    }
+    function render() {
+      var u = UI[state.lang];
+      document.getElementById('story-kicker').textContent = u.kicker;
+      document.getElementById('story-title').textContent = u.title;
+      document.getElementById('story-sub').textContent = u.sub;
+      document.getElementById('story-dialog-name').textContent = u.guide;
+      document.getElementById('story-free').textContent = u.free;
+      document.getElementById('story-lang-en').setAttribute('aria-pressed', String(state.lang === 'en'));
+      document.getElementById('story-lang-ko').setAttribute('aria-pressed', String(state.lang === 'ko'));
+      document.getElementById('story-progress-fill').style.width = (state.done.length / CH.length * 100) + '%';
+      mapEl.innerHTML = '';
+      CH.forEach(function (ch, i) {
+        var done = state.done.indexOf(i) >= 0, open = unlocked(i);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'story-node' + (done ? ' is-done' : '') + (!open ? ' is-locked' : '') + (i === state.selected ? ' is-current' : '');
+        btn.setAttribute('aria-label', chapterLabel(i) + ': ' + ch.name[state.lang] + (done ? ' ✓' : open ? '' : ' 🔒'));
+        btn.innerHTML = '<span class="sn-top"><span class="sn-icon">' + ch.icon + '</span>' +
+          '<span class="sn-badge">' + (done ? '🏅' : open ? '☆' : '🔒') + '</span></span>' +
+          '<span class="sn-ch">' + chapterLabel(i) + '</span>' +
+          '<span class="sn-name"></span><span class="sn-place"></span>';
+        btn.querySelector('.sn-name').textContent = ch.name[state.lang];
+        btn.querySelector('.sn-place').textContent = ch.place[state.lang];
+        btn.addEventListener('click', function () { state.selected = i; render(); });
+        mapEl.appendChild(btn);
+      });
+      var sel = CH[state.selected];
+      if (state.done.length === CH.length) dialogText.textContent = u.allDone;
+      else if (!unlocked(state.selected)) dialogText.textContent = u.locked;
+      else dialogText.textContent = sel.line[state.lang] + ' ' + sel.mission[state.lang];
+      startBtn.textContent = u.start;
+      startBtn.disabled = !unlocked(state.selected);
+      startBtn.style.opacity = startBtn.disabled ? '.5' : '';
+      document.getElementById('story-skip').textContent = u.skip;
+      CH.forEach(function (ch, i) {
+        var b = banners[i]; if (!b) return;
+        b.querySelector('.sb-ch').textContent = chapterLabel(i) + ' · ' + ch.place[state.lang];
+        b.querySelector('.sb-mission').textContent = state.done.indexOf(i) >= 0 ? '🏅 ' + u.done : ch.mission[state.lang];
+        b.querySelector('.sb-dots').textContent = dots(i);
+      });
+    }
+    function scrollToBoard(i) {
+      var target = i === 7 ? document.querySelector('.gg-fb-boardcol') : document.getElementById(CH[i].panel);
+      if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    }
+    function goChapter(i) {
+      var tab = document.getElementById(CH[i].tab);
+      if (tab) tab.click();
+      scrollToBoard(i);
+    }
+    startBtn.addEventListener('click', function () { if (unlocked(state.selected)) goChapter(state.selected); });
+    document.getElementById('story-skip').addEventListener('click', function () {
+      var t = document.querySelector('.gg-toolbar');
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('story-lang-en').addEventListener('click', function () { state.lang = 'en'; save(); render(); });
+    document.getElementById('story-lang-ko').addEventListener('click', function () { state.lang = 'ko'; save(); render(); });
+
+    function complete(i) {
+      if (state.done.indexOf(i) >= 0) return;
+      state.done.push(i);
+      state.selected = firstOpen();
+      save(); render();
+      if (window.__ggTone) { window.__ggTone(784, .16, 'sine', .06); window.__ggTone(1047, .22, 'sine', .06, .12); window.__ggTone(1319, .3, 'sine', .05, .26); }
+    }
+    /* progress from feedback lines */
+    CH.forEach(function (ch, i) {
+      if (!ch.fb) return;
+      var el = document.getElementById(ch.fb);
+      if (!el) return;
+      var lastText = '', lastAt = 0;
+      new MutationObserver(function () {
+        var ok = /\bok\b/.test(el.className || '') && el.textContent.trim();
+        if (!ok) { lastText = ''; return; }
+        var now = Date.now();
+        if (el.textContent === lastText && now - lastAt < 800) return;
+        lastText = el.textContent; lastAt = now;
+        if (state.done.indexOf(i) >= 0) return;
+        state.counts[i] = (state.counts[i] || 0) + 1;
+        if (state.counts[i] >= ch.goal) complete(i); else { save(); render(); }
+      }).observe(el, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true });
+    });
+    /* Formula Blocks progress from score */
+    var fbScore = document.getElementById('fb-score');
+    if (fbScore) {
+      new MutationObserver(function () {
+        var v = parseInt(fbScore.textContent, 10) || 0;
+        if (v > (state.counts[7] || 0)) {
+          state.counts[7] = v;
+          if (v >= CH[7].goal) complete(7); else { save(); render(); }
+        }
+      }).observe(fbScore, { childList: true, characterData: true, subtree: true });
+    }
+    /* Formula Blocks: keep the whole board + touch buttons on screen.
+       The page header, story map and tabs sit above the panel, so
+       bring the board to the top of the viewport when the game is
+       opened or started; the canvas height is capped in CSS so
+       board + buttons fit inside 100dvh. */
+    var blocksTab = document.getElementById('tab-blocks');
+    if (blocksTab) blocksTab.addEventListener('click', function () { scrollToBoard(7); });
+    var fbStart = document.getElementById('fb-start');
+    if (fbStart) fbStart.addEventListener('click', function () { scrollToBoard(7); });
+
+    render();
   })();
   </script>
 </body>
