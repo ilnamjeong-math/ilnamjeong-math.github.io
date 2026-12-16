@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Math Games — Flash Abacus, Unit Circle Sprint, Make 24, Match the Graph, Graph Sliders | Ilnam Jeong</title>
-  <meta name="description" content="Five short practice games from Ilnam Jeong's classroom at Cal State Fullerton: flash mental arithmetic, an exact-value unit circle sprint, Make 24 with fractions, matching a graph to its equation, and sliding a line, parabola, or sine curve onto a target graph. Scores stay in your browser." />
+  <title>Math Games — Flash Abacus, Unit Circle Sprint, Make 24, Match the Graph, Graph Sliders, Match the Tangent, Graph Coloring | Ilnam Jeong</title>
+  <meta name="description" content="Seven short practice games from Ilnam Jeong's classroom at Cal State Fullerton: flash mental arithmetic, an exact-value unit circle sprint, Make 24 with fractions, matching a graph to its equation, sliding a line, parabola, or sine curve onto a target graph, tilting a line until it is the tangent, and coloring a graph with the fewest colors. Scores stay in your browser." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -33,7 +33,7 @@
     /* ---------- Game switcher tabs ---------- */
     .gg-tabbar {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 0.5rem;
     }
 
@@ -171,11 +171,13 @@
 
     .gg-seg {
       display: inline-flex;
+      flex-wrap: wrap;
       gap: 2px;
       padding: 3px;
       border: 1px solid var(--border);
       border-radius: 11px;
       background: #f4f1ea;
+      max-width: 100%;
     }
     .gg-seg-btn {
       appearance: none;
@@ -606,6 +608,165 @@
       color: var(--faint);
     }
 
+    /* ---------- Game 6 · Match the Tangent ---------- */
+    .gg-tg-dot {
+      display: inline-block;
+      width: 0.62rem;
+      height: 0.62rem;
+      border-radius: 50%;
+      background: var(--orange);
+      vertical-align: middle;
+      margin-right: 0.4rem;
+    }
+    .gg-tg-sol {
+      max-width: 52rem;
+      margin: 0.55rem auto 0;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #f2e2ac;
+      border-radius: 10px;
+      background: var(--soft-gold);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #7a5a09;
+    }
+    .gg-tg-sol .gg-math {
+      font-family: var(--serif);
+      font-size: 1.06rem;
+      color: var(--navy);
+    }
+
+    /* ---------- Game 7 · Graph Coloring ---------- */
+    .gg-cg-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(14.5rem, 1fr);
+      gap: 1rem 1.35rem;
+      align-items: start;
+      margin-top: 0.9rem;
+    }
+    .gg-cg-board-wrap {
+      min-width: 0;
+      padding: 0.35rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fdfcf8;
+    }
+    .gg-cg-board { display: block; width: 100%; height: auto; }
+    .gg-cg-board .cg-edge { stroke: #9fb0c0; stroke-width: 0.55; stroke-linecap: round; }
+    .gg-cg-board .cg-edge.conflict { stroke: #c22c10; stroke-width: 1.15; stroke-dasharray: 2.2 1.4; }
+    .gg-cg-board .cg-vertex { cursor: pointer; outline: none; }
+    .gg-cg-board .cg-body { stroke: var(--navy); stroke-width: 0.7; }
+    .gg-cg-board .cg-vertex:hover .cg-body { stroke-width: 1.15; }
+    .gg-cg-board .cg-vertex:focus-visible .cg-body { stroke: var(--orange); stroke-width: 1.35; }
+    .gg-cg-board .cg-vertex.conflict .cg-body { stroke: #c22c10; stroke-width: 1.3; }
+    .gg-cg-board .cg-halo { fill: none; stroke: var(--orange); stroke-width: 0.8; stroke-dasharray: 1.6 1.2; }
+    .gg-cg-board .cg-num,
+    .gg-cg-board .cg-sym {
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: central;
+      font-family: var(--sans);
+      font-weight: 700;
+    }
+    .gg-cg-board .cg-num { font-size: 3.3px; fill: var(--navy); }
+    .gg-cg-board .cg-sym { font-size: 4.4px; }
+    .gg-cg-side { min-width: 0; }
+    .gg-cg-meta {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .gg-cg-name {
+      margin: 0.1rem 0 0.3rem;
+      font-family: var(--serif);
+      font-size: 1.14rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+    .gg-cg-note {
+      margin-bottom: 0.8rem;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .gg-cg-palette {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem;
+      margin-top: 0.3rem;
+    }
+    .gg-cg-sw {
+      appearance: none;
+      font: inherit;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+      min-height: 2.7rem;
+      padding: 0.35rem 0.5rem;
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .gg-cg-sw:hover { border-color: var(--border-strong); }
+    .gg-cg-sw[aria-pressed="true"] { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(0, 39, 76, 0.16); }
+    .gg-cg-sw .dot {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 39, 76, 0.28);
+      font-size: 0.78rem;
+    }
+    .gg-cg-actions { justify-content: flex-start; margin-top: 0.75rem; gap: 0.4rem; }
+    .gg-cg-actions .gg-btn { font-size: 0.86rem; padding: 0.5rem 0.85rem; }
+    .gg-cg-levels { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .gg-lvl {
+      appearance: none;
+      font: inherit;
+      width: 1.95rem;
+      height: 1.95rem;
+      padding: 0;
+      border: 2px solid var(--border-strong);
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gg-lvl:hover:not(:disabled) { border-color: var(--navy); }
+    .gg-lvl.current { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+    .gg-lvl.done { border-color: var(--orange); color: var(--orange-dark); }
+    .gg-lvl.done.current { background: var(--orange); border-color: var(--orange); color: #ffffff; }
+    .gg-lvl:disabled { background: #f6f2e8; border-color: var(--border); color: #b3aa96; cursor: not-allowed; }
+    .gg-cg-about {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #f8f5ef;
+    }
+    .gg-cg-about h3 {
+      margin-bottom: 0.35rem;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .gg-cg-about p { margin-bottom: 0.5rem; font-size: 0.87rem; line-height: 1.62; color: var(--muted); }
+    .gg-cg-about p:last-child { margin-bottom: 0; }
+
     /* ---------- Footer note on this page ---------- */
     .gg-note {
       margin-top: 0.2rem;
@@ -630,11 +791,18 @@
     @media (max-width: 860px) {
       .gg-unit { grid-template-columns: minmax(0, 1fr); }
       .gg-unit-art { max-width: 20rem; margin: 0 auto; }
+      .gg-cg-layout { grid-template-columns: minmax(0, 1fr); }
+      .gg-cg-board-wrap { max-width: 26rem; margin: 0 auto; }
+    }
+
+    @media (max-width: 1040px) {
+      .gg-tabbar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     @media (max-width: 620px) {
       .gg-tabbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .gg-tabbar .gg-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .gg-tab { flex-basis: 7.4rem; }
       .gg-tab-s { display: none; }
       .gg-sl-top { align-items: flex-start; }
       .gg-sl-controls { gap: 0.55rem 0.9rem; }
@@ -645,6 +813,7 @@
       .gg-controls { gap: 0.6rem 0.75rem; }
       .gg-seg-btn { font-size: 0.8rem; padding: 0.28rem 0.48rem; }
       .gg-opts, .gg-graph-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gg-cg-actions .gg-btn { flex: 1 1 auto; }
       .gg-eq { font-size: 0.95rem; }
       .gg-number { min-height: 6.4rem; }
       .gg-fr { vertical-align: -0.3em; }
@@ -679,12 +848,13 @@
   <section class="page-band">
     <div class="inner">
       <a class="back-link" href="index.html">← Back to home</a>
-      <span class="eyebrow">Practice by play · mental arithmetic · unit circle · 24 · graphs · sliders</span>
+      <span class="eyebrow">Practice by play · mental arithmetic · unit circle · 24 · graphs · sliders · tangents · coloring</span>
       <h1>Math Games</h1>
       <p class="page-sub">
-        Five short games I use to turn recall into reflex. They are the same moves I ask for in class —
+        Seven short games I use to turn recall into reflex. They are the same moves I ask for in class —
         a running total held in the head, exact values on the unit circle, twenty-four from four numbers,
-        a graph read back into an equation, and sliders that slide a curve onto its target — with nothing
+        a graph read back into an equation, sliders that slide a curve onto its target, a line tilted until
+        it just grazes a curve, and a graph colored with the fewest colors it truly needs — with nothing
         to lose and another round always one tap away.
       </p>
     </div>
@@ -717,6 +887,16 @@
         <span class="gg-tab-k">Game 5</span>
         <span class="gg-tab-t">Graph Sliders</span>
         <span class="gg-tab-s">Sliders on a target curve</span>
+      </button>
+      <button type="button" class="gg-tab" id="tab-tangent" role="tab" aria-selected="false" aria-controls="panel-tangent" data-panel="panel-tangent" tabindex="-1">
+        <span class="gg-tab-k">Game 6</span>
+        <span class="gg-tab-t">Match the Tangent</span>
+        <span class="gg-tab-s">Tilt a line onto a curve</span>
+      </button>
+      <button type="button" class="gg-tab" id="tab-coloring" role="tab" aria-selected="false" aria-controls="panel-coloring" data-panel="panel-coloring" tabindex="-1">
+        <span class="gg-tab-k">Game 7</span>
+        <span class="gg-tab-t">Graph Coloring</span>
+        <span class="gg-tab-s">Color without conflicts</span>
       </button>
     </div>
 
@@ -941,6 +1121,133 @@
       </div>
     </section>
 
+    <!-- ===================== GAME 6 ===================== -->
+    <section class="gg-panel" id="panel-tangent" role="tabpanel" aria-labelledby="tab-tangent" tabindex="0" hidden>
+      <div class="gg-board">
+        <div class="gg-board-head">
+          <div>
+            <p class="gg-kicker" id="t-kicker">Game 6 · Calculus</p>
+            <h2 class="gg-title" id="t-title">Match the Tangent</h2>
+            <p class="gg-desc" id="t-desc">
+              A curve and a point on it. Tilt the orange line through the point until it just grazes the
+              curve — that grazing line is the tangent, and its slope is the derivative f′(x) at the point.
+              Five curves, and a guess within 0.15 of the exact slope counts.
+            </p>
+          </div>
+          <div class="gg-hud" aria-label="Your score">
+            <span class="gg-stat"><strong id="t-score">0</strong><span id="t-score-label">score</span></span>
+            <span class="gg-stat"><strong id="t-solved">0</strong><span id="t-solved-label">solved</span></span>
+          </div>
+        </div>
+
+        <div class="gg-sl-top">
+          <div class="gg-group">
+            <span class="gg-group-label" id="t-round-label">Round</span>
+            <div class="gg-seg" id="t-rounds" role="group" aria-labelledby="t-round-label">
+              <button type="button" class="gg-seg-btn is-on" data-round="0" aria-pressed="true">Quadratic</button>
+              <button type="button" class="gg-seg-btn" data-round="1" aria-pressed="false">Cubic</button>
+              <button type="button" class="gg-seg-btn" data-round="2" aria-pressed="false">Sine</button>
+              <button type="button" class="gg-seg-btn" data-round="3" aria-pressed="false">Exponential</button>
+              <button type="button" class="gg-seg-btn" data-round="4" aria-pressed="false">Square root</button>
+            </div>
+          </div>
+          <div class="gg-group">
+            <span class="gg-group-label" id="t-lang-label">Language</span>
+            <div class="gg-seg" role="group" aria-labelledby="t-lang-label">
+              <button type="button" class="gg-seg-btn is-on" id="t-lang-en" aria-pressed="true">EN</button>
+              <button type="button" class="gg-seg-btn" id="t-lang-ko" aria-pressed="false">한국어</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gg-sl-canvas-wrap">
+          <canvas class="gg-sl-canvas" id="t-cv" width="800" height="560" role="img" aria-label="Coordinate plane with a curve, a marked point on the curve, and your line through that point"></canvas>
+        </div>
+        <div class="gg-sl-legend">
+          <span><span class="gg-sl-sw" style="background: var(--navy);"></span><span id="t-legend-curve">Curve y = f(x)</span></span>
+          <span><span class="gg-sl-sw" style="background: var(--orange);"></span><span id="t-legend-line">Your line</span></span>
+          <span><span class="gg-tg-dot"></span><span id="t-legend-point">Point of tangency</span></span>
+          <span id="t-legend-tan-wrap" hidden><span class="gg-sl-sw" style="background: var(--teal);"></span><span id="t-legend-tangent">True tangent</span></span>
+        </div>
+        <div class="gg-sl-eq" id="t-eq" aria-live="polite"></div>
+        <div class="gg-sl-controls" id="t-controls">
+          <div class="gg-sl-ctl">
+            <label for="t-slope"><span id="t-slope-label">Slope of your line, m</span><output id="t-slope-out" for="t-slope">0</output></label>
+            <input id="t-slope" type="range" min="-6" max="6" step="0.05" value="0" />
+            <p class="gg-sl-hint" id="t-slope-hint">Positive slope rises to the right; negative slope falls. Near the point, the tangent should hug the curve without crossing it.</p>
+          </div>
+        </div>
+        <div class="gg-actions">
+          <button type="button" class="gg-btn" id="t-check">Check my slope</button>
+          <button type="button" class="gg-btn ghost" id="t-hint">Hint</button>
+          <button type="button" class="gg-btn ghost" id="t-reset">Reset</button>
+          <button type="button" class="gg-btn ghost" id="t-next" hidden>Next round →</button>
+        </div>
+        <p class="gg-feedback gg-sl-msg" id="t-msg" role="status" aria-live="polite"></p>
+        <div class="gg-tg-sol" id="t-solution" hidden></div>
+      </div>
+    </section>
+
+    <!-- ===================== GAME 7 ===================== -->
+    <section class="gg-panel" id="panel-coloring" role="tabpanel" aria-labelledby="tab-coloring" tabindex="0" hidden>
+      <div class="gg-board">
+        <div class="gg-board-head">
+          <div>
+            <p class="gg-kicker" id="c-kicker">Game 7 · Graph theory</p>
+            <h2 class="gg-title" id="c-title">Graph Coloring</h2>
+            <p class="gg-desc" id="c-desc">
+              Pick a color and tap a dot. Connected dots must never share a color, and every level hands you
+              only as many colors as the graph truly needs — its chromatic number. Finish a level to unlock
+              the next, all the way to the triangle-free Grötzsch graph.
+            </p>
+          </div>
+          <div class="gg-hud" aria-label="Your score">
+            <span class="gg-stat"><strong id="c-score">0</strong><span id="c-score-label">score</span></span>
+            <span class="gg-stat"><strong id="c-solved">0/7</strong><span id="c-solved-label">levels</span></span>
+          </div>
+        </div>
+
+        <div class="gg-sl-top">
+          <div class="gg-group">
+            <span class="gg-group-label" id="c-levels-label">Levels</span>
+            <div class="gg-cg-levels" id="c-levels" role="group" aria-labelledby="c-levels-label"></div>
+          </div>
+          <div class="gg-group">
+            <span class="gg-group-label" id="c-lang-label">Language</span>
+            <div class="gg-seg" role="group" aria-labelledby="c-lang-label">
+              <button type="button" class="gg-seg-btn is-on" id="c-lang-en" aria-pressed="true">EN</button>
+              <button type="button" class="gg-seg-btn" id="c-lang-ko" aria-pressed="false">한국어</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gg-cg-layout">
+          <div class="gg-cg-board-wrap">
+            <svg class="gg-cg-board" id="c-board" viewBox="0 0 100 100" role="group" aria-label="Graph to color. Tab to a dot and press Enter to paint it with the selected color."></svg>
+          </div>
+          <div class="gg-cg-side">
+            <p class="gg-cg-meta" id="c-meta">Level 1 of 7 · 2 colors allowed</p>
+            <h3 class="gg-cg-name" id="c-level-name">The Ring</h3>
+            <p class="gg-cg-note" id="c-level-note"></p>
+            <p class="gg-group-label" id="c-palette-label">Choose a color</p>
+            <div class="gg-cg-palette" id="c-palette" role="group" aria-label="Color palette"></div>
+            <div class="gg-actions gg-cg-actions">
+              <button type="button" class="gg-btn" id="c-check">Check</button>
+              <button type="button" class="gg-btn ghost" id="c-hint">Hint</button>
+              <button type="button" class="gg-btn ghost" id="c-reset">Start over</button>
+              <button type="button" class="gg-btn" id="c-next" hidden>Next level →</button>
+            </div>
+            <p class="gg-feedback" id="c-msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="gg-cg-about">
+          <h3 id="c-about-title">Why graph coloring matters</h3>
+          <div id="c-about-body"></div>
+        </div>
+      </div>
+    </section>
+
     <p class="gg-note">
       Scores, streaks and your best run are kept in this browser only (localStorage) — nothing is uploaded,
       and there is no account to make. <button type="button" id="gg-reset">Reset my scores</button>
@@ -999,8 +1306,8 @@
       return isFinite(v) ? v : fallback;
     }
 
-    var GAME_IDS = ['flash', 'unit', 'm24', 'graph', 'sliders'];
-    var HUD_PREFIX = { flash: 'f', unit: 'u', m24: 'm', graph: 'g', sliders: 's' };
+    var GAME_IDS = ['flash', 'unit', 'm24', 'graph', 'sliders', 'tangent', 'coloring'];
+    var HUD_PREFIX = { flash: 'f', unit: 'u', m24: 'm', graph: 'g', sliders: 's', tangent: 't', coloring: 'c' };
     var scores = {};
 
     function loadScores() {
@@ -1042,9 +1349,14 @@
 
     function renderHud(id) {
       var p = HUD_PREFIX[id], s = scores[id], el;
-      if (id === 'sliders') {
-        el = document.getElementById('s-score'); if (el) el.textContent = String(s.score);
-        el = document.getElementById('s-solved'); if (el) el.textContent = String(s.solved);
+      if (id === 'sliders' || id === 'tangent') {
+        el = document.getElementById(p + '-score'); if (el) el.textContent = String(s.score);
+        el = document.getElementById(p + '-solved'); if (el) el.textContent = String(s.solved);
+        return;
+      }
+      if (id === 'coloring') {
+        el = document.getElementById('c-score'); if (el) el.textContent = String(s.score);
+        el = document.getElementById('c-solved'); if (el) el.textContent = s.solved + '/7';
         return;
       }
       el = document.getElementById(p + '-streak'); if (el) el.textContent = String(s.streak);
@@ -1075,6 +1387,7 @@
       panels.forEach(function (p) { p.hidden = p.id !== id; });
       if (id !== 'panel-flash') flashAbort();
       if (id === 'panel-sliders') slidersOnShow();
+      if (id === 'panel-tangent') tgOnShow();
     }
 
     tabs.forEach(function (t) {
@@ -2368,16 +2681,973 @@
     slStartRound(0);
 
     /* =========================================================
-       9. Reset
+       9. Game 6 — Match the Tangent
        ========================================================= */
+    var TG_TOL = 0.15;
+    var TG_XMIN = -4, TG_XMAX = 4, TG_YMIN = -5, TG_YMAX = 5;
+    var TG_W = 800, TG_H = 560;
+
+    var TG_STR = {
+      en: {
+        kicker: 'Game 6 · Calculus',
+        title: 'Match the Tangent',
+        desc: 'A curve and a point on it. Tilt the orange line through the point until it just grazes the curve — that grazing line is the tangent, and its slope is the derivative f′(x) at the point. Five curves, and a guess within 0.15 of the exact slope counts.',
+        scoreLabel: 'score', solvedLabel: 'solved',
+        roundsLabel: 'Round', langLabel: 'Language',
+        roundNames: ['Quadratic', 'Cubic', 'Sine', 'Exponential', 'Square root'],
+        legendCurve: 'Curve y = f(x)', legendLine: 'Your line', legendPoint: 'Point of tangency',
+        legendTangent: 'True tangent',
+        canvasLabel: 'Coordinate plane with a curve, the marked point on the curve, and your line through that point',
+        eq: function (f, x) { return 'f(x) = ' + f + ', at x = ' + x + ' — what is f′(' + x + ')?'; },
+        slopeLabel: 'Slope of your line, m',
+        slopeHint: 'Positive slope rises to the right; negative slope falls. Near the point, the tangent should hug the curve without crossing it.',
+        check: 'Check my slope', hint: 'Hint', reset: 'Reset', next: 'Next round →',
+        correct: function (slope, pts) { return '<b>Correct!</b> The tangent slope is <b>' + slope + '</b>. (+' + pts + ' points)'; },
+        correctAgain: function (slope) { return '<b>Correct again!</b> The tangent slope is <b>' + slope + '</b>.'; },
+        veryClose: 'Very close — nudge the slider a little.',
+        close: 'Getting warmer. Compare your line with the curve right next to the point.',
+        far: 'Not yet. Use the hint, or first decide whether the curve is rising or falling at the point.',
+        wrongDirection: 'Check the direction: is the curve rising or falling as x increases through the point?',
+        hintText: function (sign, secant) { return 'At the point the curve is ' + sign + '. A nearby secant line has slope ≈ ' + secant + '; as its interval shrinks toward the point, secant slopes approach the tangent slope.'; },
+        rising: 'rising, so the slope is positive',
+        falling: 'falling, so the slope is negative',
+        flat: 'flat at the top or bottom, so the slope is 0',
+        solutionTitle: 'Why?'
+      },
+      ko: {
+        kicker: '게임 6 · 미분',
+        title: '접선 맞히기',
+        desc: '곡선과 그 위의 한 점이 있습니다. 주황색 직선을 슬라이더로 기울여 곡선에 살짝 스치게 만들어 보세요. 그 순간의 직선이 접선이고, 그 기울기가 점에서의 도함수 f′(x)입니다. 다섯 가지 곡선이 있고, 정확한 값과 0.15 이내면 정답입니다.',
+        scoreLabel: '점수', solvedLabel: '완료',
+        roundsLabel: '라운드', langLabel: '언어',
+        roundNames: ['이차함수', '삼차함수', '사인함수', '지수함수', '제곱근함수'],
+        legendCurve: '곡선 y = f(x)', legendLine: '내 직선', legendPoint: '접점',
+        legendTangent: '진짜 접선',
+        canvasLabel: '곡선과 곡선 위의 점, 그 점을 지나는 내 직선이 그려진 좌표평면',
+        eq: function (f, x) { return 'f(x) = ' + f + ', x = ' + x + '에서 f′(' + x + ')는 얼마일까요?'; },
+        slopeLabel: '내 직선의 기울기 m',
+        slopeHint: '양의 기울기는 오른쪽으로 갈수록 올라가고, 음의 기울기는 내려갑니다. 점 근처에서 접선은 곡선을 가로지르지 않고 살짝 닿아야 합니다.',
+        check: '기울기 확인', hint: '힌트', reset: '초기화', next: '다음 라운드 →',
+        correct: function (slope, pts) { return '<b>정답입니다!</b> 접선의 기울기는 <b>' + slope + '</b>입니다. (+' + pts + '점)'; },
+        correctAgain: function (slope) { return '<b>다시 정답!</b> 접선의 기울기는 <b>' + slope + '</b>입니다.'; },
+        veryClose: '아주 가까워요. 슬라이더를 조금만 움직여 보세요.',
+        close: '가까워지고 있어요. 점 바로 옆에서 직선과 곡선을 비교해 보세요.',
+        far: '아직 멀어요. 힌트를 보거나, 점에서 곡선이 올라가는지 내려가는지부터 정해 보세요.',
+        wrongDirection: '방향을 확인해 보세요. 점을 지나며 x가 커질 때 곡선은 올라가나요, 내려가나요?',
+        hintText: function (sign, secant) { return '이 점에서 곡선은 ' + sign + '. 가까운 할선의 기울기는 약 ' + secant + '이며, 구간을 점 쪽으로 줄일수록 할선의 기울기는 접선의 기울기에 가까워집니다.'; },
+        rising: '올라가고 있어 기울기는 양수입니다',
+        falling: '내려가고 있어 기울기는 음수입니다',
+        flat: '꼭대기나 바닥에서 평평해 기울기는 0입니다',
+        solutionTitle: '왜 그럴까요?'
+      }
+    };
+
+    /* Every exact slope below is a multiple of the 0.05 slider step, so the
+       answer is always reachable exactly; each chain is the arithmetic shown
+       after a correct answer and is re-checked as numbers in Python. */
+    var TG_ROUNDS = [
+      {
+        name: { en: 'Quadratic', ko: '이차함수' },
+        fLabel: 'x²',
+        domain: [-4, 4],
+        f: function (x) { return x * x; },
+        fp: function (x) { return 2 * x; },
+        choices: [
+          { x: -2, label: '−2', chain: ['2·(−2)', '−4'] },
+          { x: -1.5, label: '−1.5', chain: ['2·(−1.5)', '−3'] },
+          { x: -1, label: '−1', chain: ['2·(−1)', '−2'] },
+          { x: 1, label: '1', chain: ['2·1', '2'] },
+          { x: 1.5, label: '1.5', chain: ['2·1.5', '3'] },
+          { x: 2, label: '2', chain: ['2·2', '4'] }
+        ]
+      },
+      {
+        name: { en: 'Cubic', ko: '삼차함수' },
+        fLabel: 'x³ − 3x',
+        domain: [-3, 3],
+        f: function (x) { return x * x * x - 3 * x; },
+        fp: function (x) { return 3 * x * x - 3; },
+        choices: [
+          { x: -1.5, label: '−1.5', chain: ['3·(−1.5)² − 3', '3·2.25 − 3', '3.75'] },
+          { x: -1, label: '−1', chain: ['3·(−1)² − 3', '3·1 − 3', '0'] },
+          { x: -0.5, label: '−0.5', chain: ['3·(−0.5)² − 3', '3·0.25 − 3', '−2.25'] },
+          { x: 0, label: '0', chain: ['3·0² − 3', '0 − 3', '−3'] },
+          { x: 0.5, label: '0.5', chain: ['3·0.5² − 3', '3·0.25 − 3', '−2.25'] },
+          { x: 1, label: '1', chain: ['3·1² − 3', '3·1 − 3', '0'] },
+          { x: 1.5, label: '1.5', chain: ['3·1.5² − 3', '3·2.25 − 3', '3.75'] }
+        ]
+      },
+      {
+        name: { en: 'Sine', ko: '사인함수' },
+        fLabel: '2 sin x',
+        domain: [-4, 4],
+        f: function (x) { return 2 * Math.sin(x); },
+        fp: function (x) { return 2 * Math.cos(x); },
+        choices: [
+          { x: 0, label: '0', chain: ['2·cos(0)', '2·1', '2'] },
+          { x: Math.PI / 3, label: 'π/3', chain: ['2·cos(π/3)', '2·(1/2)', '1'] },
+          { x: Math.PI / 2, label: 'π/2', chain: ['2·cos(π/2)', '2·0', '0'] },
+          { x: 2 * Math.PI / 3, label: '2π/3', chain: ['2·cos(2·π/3)', '2·(−1/2)', '−1'] },
+          { x: Math.PI, label: 'π', chain: ['2·cos(π)', '2·(−1)', '−2'] },
+          { x: -Math.PI / 3, label: '−π/3', chain: ['2·cos(−π/3)', '2·(1/2)', '1'] }
+        ]
+      },
+      {
+        name: { en: 'Exponential', ko: '지수함수' },
+        fLabel: 'eˣ',
+        domain: [-4, 2.2],
+        f: function (x) { return Math.exp(x); },
+        fp: function (x) { return Math.exp(x); },
+        choices: [
+          { x: -Math.log(2), label: '−ln 2', chain: ['e^(−ln(2))', '1/2', '0.5'] },
+          { x: 0, label: '0', chain: ['e^(0)', '1', '1'] },
+          { x: Math.log(2), label: 'ln 2', chain: ['e^(ln(2))', '2', '2'] },
+          { x: Math.log(3), label: 'ln 3', chain: ['e^(ln(3))', '3', '3'] },
+          { x: Math.log(4), label: 'ln 4', chain: ['e^(ln(4))', '4', '4'] }
+        ]
+      },
+      {
+        name: { en: 'Square root', ko: '제곱근함수' },
+        fLabel: '√x',
+        domain: [0, 4],
+        f: function (x) { return Math.sqrt(x); },
+        fp: function (x) { return 1 / (2 * Math.sqrt(x)); },
+        choices: [
+          { x: 0.25, label: '1/4', chain: ['1/(2·√(1/4))', '1/(2·0.5)', '1'] },
+          { x: 1, label: '1', chain: ['1/(2·√(1))', '1/(2·1)', '0.5'] },
+          { x: 4, label: '4', chain: ['1/(2·√(4))', '1/(2·2)', '0.25'] }
+        ]
+      }
+    ];
+
+    var tCv = document.getElementById('t-cv');
+    var tCtx = tCv.getContext('2d');
+    var TG = {
+      roundIdx: 0, choice: null, guess: 0, solved: false, awarded: false,
+      tries: 0, hints: 0, msg: null, lang: 'en', sx: 1, sy: 1
+    };
+
+    function tgById(id) { return document.getElementById(id); }
+    function tgRound() { return TG_ROUNDS[TG.roundIdx]; }
+    function tgExact() { return tgRound().fp(TG.choice.x); }
+    function tgFmt(v) {
+      var r = Math.round(v * 100) / 100;
+      return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−');
+    }
+    /* The slider starts away from the answer so no round is ever pre-solved. */
+    function tgStartGuess(exact) { return Math.abs(exact) <= TG_TOL ? 1.5 : 0; }
+    function tgPx(x) { return (x - TG_XMIN) / (TG_XMAX - TG_XMIN) * TG_W; }
+    function tgPy(y) { return TG_H - (y - TG_YMIN) / (TG_YMAX - TG_YMIN) * TG_H; }
+
+    function tgResizeCanvas() {
+      var rect = tCv.getBoundingClientRect();
+      var dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 3));
+      var w = rect.width > 0 ? Math.round(rect.width * dpr) : TG_W * dpr;
+      var h = Math.round(w * TG_H / TG_W);
+      if (w < 1) { w = TG_W; h = TG_H; }
+      if (tCv.width !== w || tCv.height !== h) { tCv.width = w; tCv.height = h; }
+      TG.sx = tCv.width / TG_W;
+      TG.sy = tCv.height / TG_H;
+    }
+
+    /* Stroke a curve from the round's domain, carrying the line right up to the
+       exact intersection with y = YMIN or y = YMAX instead of stopping at the
+       last sample that happened to fall inside the window. */
+    function tgDrawCurve(r, color, width, dash) {
+      var N = 480, i;
+      tCtx.strokeStyle = color;
+      tCtx.lineWidth = width;
+      tCtx.lineJoin = 'round';
+      tCtx.setLineDash(dash || []);
+      tCtx.beginPath();
+      var prevX = r.domain[0], prevY = r.f(prevX);
+      if (!isFinite(prevY)) prevY = prevY > 0 ? TG_YMAX * 1e3 : TG_YMIN * 1e3;
+      var prevIn = prevY >= TG_YMIN && prevY <= TG_YMAX;
+      if (prevIn) tCtx.moveTo(tgPx(prevX), tgPy(prevY));
+      for (i = 1; i <= N; i++) {
+        var x = r.domain[0] + (r.domain[1] - r.domain[0]) * i / N;
+        var y = r.f(x);
+        if (!isFinite(y)) y = y > 0 ? TG_YMAX * 1e3 : TG_YMIN * 1e3;
+        var here = y >= TG_YMIN && y <= TG_YMAX;
+        if (here && prevIn) {
+          tCtx.lineTo(tgPx(x), tgPy(y));
+        } else if (here && !prevIn) {
+          var bnd = prevY < TG_YMIN ? TG_YMIN : TG_YMAX;
+          var t = (bnd - prevY) / (y - prevY);
+          tCtx.moveTo(tgPx(prevX + t * (x - prevX)), tgPy(bnd));
+          tCtx.lineTo(tgPx(x), tgPy(y));
+        } else if (!here && prevIn) {
+          var bnd2 = y < TG_YMIN ? TG_YMIN : TG_YMAX;
+          var t2 = (bnd2 - prevY) / (y - prevY);
+          tCtx.lineTo(tgPx(prevX + t2 * (x - prevX)), tgPy(bnd2));
+        } else if ((prevY < TG_YMIN && y > TG_YMAX) || (prevY > TG_YMAX && y < TG_YMIN)) {
+          var a1 = prevY < TG_YMIN ? TG_YMIN : TG_YMAX;
+          var a2 = prevY < TG_YMIN ? TG_YMAX : TG_YMIN;
+          var ta = (a1 - prevY) / (y - prevY), tb = (a2 - prevY) / (y - prevY);
+          tCtx.moveTo(tgPx(prevX + ta * (x - prevX)), tgPy(a1));
+          tCtx.lineTo(tgPx(prevX + tb * (x - prevX)), tgPy(a2));
+        }
+        prevX = x; prevY = y; prevIn = here;
+      }
+      tCtx.stroke();
+      tCtx.setLineDash([]);
+    }
+
+    /* Stroke the line of slope m through the marked point, clipped to the
+       visible y window at both ends. */
+    function tgStrokeLine(m, color, width, dash) {
+      var y0 = tgRound().f(TG.choice.x);
+      var xa = TG_XMIN, xb = TG_XMAX;
+      var ya = y0 + m * (xa - TG.choice.x), yb = y0 + m * (xb - TG.choice.x);
+      if ((ya < TG_YMIN && yb < TG_YMIN) || (ya > TG_YMAX && yb > TG_YMAX)) return;
+      var dy = yb - ya;
+      if (dy !== 0) {
+        var ta = (TG_YMIN - ya) / dy, tb = (TG_YMAX - ya) / dy;
+        var lo = Math.max(0, Math.min(ta, tb)), hi = Math.min(1, Math.max(ta, tb));
+        if (lo > hi) return;
+        var x1 = xa + lo * (xb - xa), y1 = ya + lo * dy;
+        var x2 = xa + hi * (xb - xa), y2 = ya + hi * dy;
+        xa = x1; ya = y1; xb = x2; yb = y2;
+      }
+      tCtx.strokeStyle = color;
+      tCtx.lineWidth = width;
+      tCtx.setLineDash(dash || []);
+      tCtx.beginPath();
+      tCtx.moveTo(tgPx(xa), tgPy(ya));
+      tCtx.lineTo(tgPx(xb), tgPy(yb));
+      tCtx.stroke();
+      tCtx.setLineDash([]);
+    }
+
+    function tgDraw() {
+      var r = tgRound(), i, x, y;
+      tCtx.setTransform(1, 0, 0, 1, 0, 0);
+      tCtx.clearRect(0, 0, tCv.width, tCv.height);
+      tCtx.setTransform(TG.sx, 0, 0, TG.sy, 0, 0);
+      tCtx.fillStyle = '#ffffff';
+      tCtx.fillRect(0, 0, TG_W, TG_H);
+
+      tCtx.strokeStyle = '#ece7db';
+      tCtx.lineWidth = 1;
+      for (x = Math.ceil(TG_XMIN); x <= TG_XMAX; x++) {
+        tCtx.beginPath(); tCtx.moveTo(tgPx(x), 0); tCtx.lineTo(tgPx(x), TG_H); tCtx.stroke();
+      }
+      for (y = Math.ceil(TG_YMIN); y <= TG_YMAX; y++) {
+        tCtx.beginPath(); tCtx.moveTo(0, tgPy(y)); tCtx.lineTo(TG_W, tgPy(y)); tCtx.stroke();
+      }
+      tCtx.strokeStyle = '#9fb0c0';
+      tCtx.lineWidth = 1.6;
+      tCtx.beginPath(); tCtx.moveTo(tgPx(0), 0); tCtx.lineTo(tgPx(0), TG_H); tCtx.stroke();
+      tCtx.beginPath(); tCtx.moveTo(0, tgPy(0)); tCtx.lineTo(TG_W, tgPy(0)); tCtx.stroke();
+      tCtx.fillStyle = '#5d6f80';
+      tCtx.font = '13px Inter, -apple-system, "Segoe UI", sans-serif';
+      for (x = Math.ceil(TG_XMIN); x <= TG_XMAX; x++) if (x) tCtx.fillText(String(x).replace('-', '−'), tgPx(x) + 3, tgPy(0) - 5);
+      for (y = Math.ceil(TG_YMIN); y <= TG_YMAX; y++) if (y) tCtx.fillText(String(y).replace('-', '−'), tgPx(0) + 5, tgPy(y) - 4);
+
+      tgDrawCurve(r, '#00274c', 3.4, []);
+      tgStrokeLine(TG.guess, '#e85d04', 3.6, []);
+      if (TG.solved) tgStrokeLine(tgExact(), '#0d9488', 2.2, [8, 6]);
+
+      var x0 = TG.choice.x, y0 = r.f(x0);
+      tCtx.beginPath();
+      tCtx.fillStyle = '#e85d04';
+      tCtx.strokeStyle = '#ffffff';
+      tCtx.lineWidth = 2.5;
+      tCtx.arc(tgPx(x0), tgPy(y0), 8, 0, 2 * Math.PI);
+      tCtx.fill();
+      tCtx.stroke();
+    }
+
+    function tgRenderMessage() {
+      var t = TG_STR[TG.lang], el = tgById('t-msg');
+      if (!TG.msg) { el.textContent = ''; el.className = 'gg-feedback gg-sl-msg'; return; }
+      if (TG.msg.kind === 'correct') {
+        el.className = 'gg-feedback gg-sl-msg ok';
+        el.innerHTML = TG.msg.pts > 0 ? t.correct(TG.msg.slope, TG.msg.pts) : t.correctAgain(TG.msg.slope);
+      } else if (TG.msg.kind === 'hint') {
+        el.className = 'gg-feedback gg-sl-msg hint';
+        el.textContent = t.hintText(t[TG.msg.signKey], TG.msg.secant);
+      } else {
+        el.className = 'gg-feedback gg-sl-msg' +
+          (TG.msg.key === 'veryClose' || TG.msg.key === 'close' ? '' : ' bad');
+        el.textContent = t[TG.msg.key];
+      }
+    }
+
+    function tgRenderSolution() {
+      var t = TG_STR[TG.lang], el = tgById('t-solution');
+      if (!TG.solved) { el.hidden = true; el.textContent = ''; return; }
+      el.hidden = false;
+      el.innerHTML = '<b>' + t.solutionTitle + '</b><br><span class="gg-math">f′(' +
+        TG.choice.label + ') = ' + TG.choice.chain.join(' = ') + '</span>';
+    }
+
+    function tgRenderChrome() {
+      var t = TG_STR[TG.lang], r = tgRound();
+      tgById('t-kicker').textContent = t.kicker;
+      tgById('t-title').textContent = t.title;
+      tgById('t-desc').textContent = t.desc;
+      tgById('t-score-label').textContent = t.scoreLabel;
+      tgById('t-solved-label').textContent = t.solvedLabel;
+      tgById('t-round-label').textContent = t.roundsLabel;
+      tgById('t-lang-label').textContent = t.langLabel;
+      tgById('t-legend-curve').textContent = t.legendCurve;
+      tgById('t-legend-line').textContent = t.legendLine;
+      tgById('t-legend-point').textContent = t.legendPoint;
+      tgById('t-legend-tangent').textContent = t.legendTangent;
+      tgById('t-legend-tan-wrap').hidden = !TG.solved;
+      tgById('t-slope-label').textContent = t.slopeLabel;
+      tgById('t-slope').setAttribute('aria-label', t.slopeLabel);
+      tgById('t-slope-hint').textContent = t.slopeHint;
+      tgById('t-slope-out').textContent = tgFmt(TG.guess);
+      tgById('t-check').textContent = t.check;
+      tgById('t-hint').textContent = t.hint;
+      tgById('t-reset').textContent = t.reset;
+      tgById('t-next').textContent = t.next;
+      tgById('t-check').setAttribute('aria-label', t.check);
+      tCv.setAttribute('aria-label', t.canvasLabel);
+      tgById('t-eq').textContent = t.eq(r.fLabel, TG.choice.label);
+      Array.prototype.forEach.call(document.querySelectorAll('#t-rounds .gg-seg-btn'), function (b) {
+        b.textContent = t.roundNames[parseInt(b.getAttribute('data-round'), 10)];
+      });
+      tgById('t-lang-en').setAttribute('aria-pressed', String(TG.lang === 'en'));
+      tgById('t-lang-ko').setAttribute('aria-pressed', String(TG.lang === 'ko'));
+      tgRenderMessage();
+      tgRenderSolution();
+      tgDraw();
+    }
+
+    function tgStartRound(i) {
+      TG.roundIdx = ((i % TG_ROUNDS.length) + TG_ROUNDS.length) % TG_ROUNDS.length;
+      var r = tgRound();
+      TG.choice = r.choices[Math.floor(Math.random() * r.choices.length)];
+      TG.guess = tgStartGuess(r.fp(TG.choice.x));
+      TG.solved = false; TG.awarded = false;
+      TG.tries = 0; TG.hints = 0; TG.msg = null;
+      tgById('t-slope').value = String(TG.guess);
+      tgById('t-next').hidden = true;
+      Array.prototype.forEach.call(document.querySelectorAll('#t-rounds .gg-seg-btn'), function (b) {
+        var on = parseInt(b.getAttribute('data-round'), 10) === TG.roundIdx;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      tgRenderChrome();
+    }
+
+    function tgOnShow() {
+      tgResizeCanvas();
+      tgDraw();
+    }
+
+    tgById('t-slope').addEventListener('input', function (e) {
+      TG.guess = parseFloat(e.target.value);
+      tgById('t-slope-out').textContent = tgFmt(TG.guess);
+      tgDraw();
+    });
+
+    tgById('t-check').addEventListener('click', function () {
+      if (TG.solved) return;
+      TG.tries++;
+      var exact = tgExact(), err = Math.abs(TG.guess - exact);
+      if (err <= TG_TOL) {
+        TG.solved = true;
+        if (!TG.awarded) {
+          var pts = Math.max(40, 100 - 15 * (TG.tries - 1) - 10 * TG.hints);
+          scores.tangent.score += pts;
+          scores.tangent.solved += 1;
+          saveScore('tangent');
+          renderHud('tangent');
+          TG.awarded = true;
+          TG.msg = { kind: 'correct', slope: tgFmt(exact), pts: pts };
+        } else {
+          TG.msg = { kind: 'correct', slope: tgFmt(exact), pts: 0 };
+        }
+        tgById('t-next').hidden = false;
+      } else if (exact !== 0 && Math.sign(TG.guess) !== Math.sign(exact) && Math.abs(TG.guess) > TG_TOL) {
+        TG.msg = { kind: 'text', key: 'wrongDirection' };
+      } else if (err <= 0.45) {
+        TG.msg = { kind: 'text', key: 'veryClose' };
+      } else if (err <= 1.2) {
+        TG.msg = { kind: 'text', key: 'close' };
+      } else {
+        TG.msg = { kind: 'text', key: 'far' };
+      }
+      tgRenderChrome();
+    });
+
+    tgById('t-hint').addEventListener('click', function () {
+      if (TG.solved) return;
+      TG.hints++;
+      var r = tgRound(), exact = tgExact(), x0 = TG.choice.x;
+      var a = Math.max(r.domain[0], x0 - 0.5), b = Math.min(r.domain[1], x0 + 0.5);
+      var secant = (r.f(b) - r.f(a)) / (b - a);
+      var signKey = exact > TG_TOL ? 'rising' : exact < -TG_TOL ? 'falling' : 'flat';
+      TG.msg = { kind: 'hint', signKey: signKey, secant: tgFmt(secant) };
+      tgRenderChrome();
+    });
+
+    tgById('t-reset').addEventListener('click', function () {
+      TG.guess = tgStartGuess(tgExact());
+      TG.solved = false;
+      TG.tries = 0; TG.hints = 0; TG.msg = null;
+      tgById('t-slope').value = String(TG.guess);
+      tgById('t-next').hidden = true;
+      tgRenderChrome();
+    });
+
+    tgById('t-next').addEventListener('click', function () { tgStartRound(TG.roundIdx + 1); });
+
+    Array.prototype.forEach.call(document.querySelectorAll('#t-rounds .gg-seg-btn'), function (b) {
+      b.addEventListener('click', function () {
+        tgStartRound(parseInt(b.getAttribute('data-round'), 10));
+      });
+    });
+
+    function tgSetLang(next) {
+      if (TG.lang === next) return;
+      TG.lang = next;
+      tgRenderChrome();
+    }
+    tgById('t-lang-en').addEventListener('click', function () { tgSetLang('en'); });
+    tgById('t-lang-ko').addEventListener('click', function () { tgSetLang('ko'); });
+
+    function tgResetProgress() {
+      TG.awarded = false;
+      tgStartRound(0);
+    }
+
+    window.addEventListener('resize', function () {
+      if (!tgById('panel-tangent').hidden) {
+        tgResizeCanvas();
+        tgDraw();
+      }
+    });
+
+    tgStartRound(0);
+
+    /* =========================================================
+       10. Game 7 — Graph Coloring
+       ========================================================= */
+    var CG_COLORS = [
+      { hex: '#0F4C4C', sym: '●', text: '#FFFFFF', name: { en: 'Teal', ko: '청록' } },
+      { hex: '#E86A4E', sym: '▲', text: '#FFFFFF', name: { en: 'Coral', ko: '산호' } },
+      { hex: '#E9B44C', sym: '■', text: '#17302B', name: { en: 'Gold', ko: '노랑' } },
+      { hex: '#7C5CBF', sym: '◆', text: '#FFFFFF', name: { en: 'Purple', ko: '보라' } }
+    ];
+
+    /* Each level's color limit equals the graph's chromatic number: the graph
+       can be colored with that many colors, but not with fewer. Verified by
+       exhaustive backtracking search in tools/coloring_math_check.py. */
+    var CG_LEVELS = [
+      {
+        name: { en: 'The Ring', ko: '고리' },
+        note: { en: 'Six dots in a circle. Neighbors must differ — can two colors go all the way around?',
+                ko: '원 모양으로 놓인 여섯 개의 점. 이웃끼리 색이 달라야 하는데, 두 가지 색으로 한 바퀴를 돌 수 있을까요?' },
+        colors: 2,
+        vertices: [[50, 14], [81, 32], [81, 68], [50, 86], [19, 68], [19, 32]],
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]]
+      },
+      {
+        name: { en: 'The House', ko: '집' },
+        note: { en: 'The roof forms a triangle with the top of the walls. A triangle alone forces three different colors.',
+                ko: '지붕이 벽 윗부분과 삼각형을 이룹니다. 삼각형 하나만으로도 서로 다른 세 가지 색이 필요합니다.' },
+        colors: 3,
+        vertices: [[50, 13], [29, 40], [71, 40], [71, 80], [29, 80]],
+        edges: [[0, 1], [0, 2], [1, 2], [1, 4], [2, 3], [3, 4]]
+      },
+      {
+        name: { en: 'The Grid', ko: '격자' },
+        note: { en: 'Nine dots, many connections — but look for a checkerboard pattern before reaching for a third color.',
+                ko: '점은 아홉 개, 연결도 많지만 세 번째 색을 꺼내기 전에 체스판 무늬를 떠올려 보세요.' },
+        colors: 2,
+        vertices: [[24, 22], [50, 22], [76, 22], [24, 50], [50, 50], [76, 50], [24, 78], [50, 78], [76, 78]],
+        edges: [[0, 1], [1, 2], [3, 4], [4, 5], [6, 7], [7, 8], [0, 3], [1, 4], [2, 5], [3, 6], [4, 7], [5, 8]]
+      },
+      {
+        name: { en: 'The Wheel', ko: '바퀴' },
+        note: { en: 'Every rim dot touches the hub, so the hub needs a color of its own.',
+                ko: '바깥 고리의 모든 점이 중심과 연결되어 있어, 중심에는 전용 색이 필요합니다.' },
+        colors: 3,
+        vertices: [[50, 50], [50, 13], [82, 31], [82, 69], [50, 87], [18, 69], [18, 31]],
+        edges: [[1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 1], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6]]
+      },
+      {
+        name: { en: 'The Octahedron', ko: '정팔면체' },
+        note: { en: 'Every dot is connected to all but one other dot. Which pairs are allowed to share a color?',
+                ko: '각 점은 하나를 제외한 모든 점과 연결되어 있습니다. 같은 색을 써도 되는 쌍은 어느 것일까요?' },
+        colors: 3,
+        vertices: [[50, 10], [12, 84], [88, 84], [50, 66], [70, 40], [30, 40]],
+        edges: [[0, 1], [0, 2], [0, 4], [0, 5], [1, 2], [1, 3], [1, 5], [2, 3], [2, 4], [3, 4], [3, 5], [4, 5]]
+      },
+      {
+        name: { en: 'The Map', ko: '지도' },
+        note: { en: 'Hidden inside is a set of four dots, each connected to the other three. That forces a fourth color — just like coloring a real map.',
+                ko: '안쪽에는 서로 모두 연결된 네 개의 점이 숨어 있습니다. 실제 지도 색칠처럼 네 번째 색이 필요해지는 이유입니다.' },
+        colors: 4,
+        vertices: [[50, 20], [20, 76], [80, 76], [50, 54], [26, 34], [50, 91], [74, 34]],
+        edges: [[0, 1], [0, 2], [1, 2], [0, 3], [1, 3], [2, 3], [4, 0], [4, 1], [5, 1], [5, 2], [6, 2], [6, 0]]
+      },
+      {
+        name: { en: 'The Triangle-Free Surprise', ko: '삼각형 없는 반전' },
+        note: { en: 'The Grötzsch graph: there is not a single triangle in it, yet three colors are still not enough. Four will do it — can you find how?',
+                ko: '그뢰츠 그래프입니다. 삼각형이 하나도 없는데도 세 가지 색으로는 부족합니다. 네 가지 색이면 가능합니다 — 방법을 찾아보세요.' },
+        colors: 4,
+        vertices: [[50, 11], [87, 38], [73, 82], [27, 82], [13, 38], [62, 34], [69, 57], [50, 70], [31, 57], [38, 34], [50, 50]],
+        edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0],
+                [5, 4], [5, 1], [6, 0], [6, 2], [7, 1], [7, 3], [8, 2], [8, 4], [9, 3], [9, 0],
+                [10, 5], [10, 6], [10, 7], [10, 8], [10, 9]]
+      }
+    ];
+
+    var CG_STR = {
+      en: {
+        kicker: 'Game 7 · Graph theory',
+        title: 'Graph Coloring',
+        desc: 'Pick a color and tap a dot. Connected dots must never share a color, and every level hands you only as many colors as the graph truly needs — its chromatic number. Finish a level to unlock the next, all the way to the triangle-free Grötzsch graph.',
+        scoreLabel: 'score', solvedLabel: 'levels',
+        levelsLabel: 'Levels', langLabel: 'Language',
+        meta: function (i, n, k) { return 'Level ' + i + ' of ' + n + ' · ' + k + ' colors allowed'; },
+        boardLabel: 'Graph to color. Tab to a dot and press Enter to paint it with the selected color.',
+        paletteLabel: 'Choose a color:', paletteGroup: 'Color palette',
+        eraser: 'Eraser',
+        check: 'Check', hintBtn: 'Hint', reset: 'Start over', next: 'Next level →',
+        levelBtn: function (i, state) { return 'Level ' + i + (state === 'done' ? ' (completed)' : state === 'locked' ? ' (locked)' : ''); },
+        vertexLabel: function (i, colorName) { return 'Dot ' + i + (colorName ? ', colored ' + colorName : ', not colored yet'); },
+        ready: function (left) { return left + (left === 1 ? ' dot' : ' dots') + ' left to color. Tap a dot to paint it.'; },
+        conflictMsg: function (n) { return 'Careful — ' + n + (n === 1 ? ' pair of' : ' pairs of') + ' connected dots share a color (shown in red).'; },
+        incompleteMsg: function (left) { return 'No conflicts so far. ' + left + (left === 1 ? ' dot is' : ' dots are') + ' still uncolored.'; },
+        completeMsg: function (k, pts) { return '<b>Level complete!</b> You colored it with ' + k + ' colors, and fewer is impossible — the chromatic number of this graph is ' + k + '. (+' + pts + ' points)'; },
+        completeAgain: function (k) { return '<b>Complete!</b> A proper coloring with the minimum ' + k + ' colors.'; },
+        finalMsg: function (k, pts) { return '<b>You finished every level!</b> Even the triangle-free Grötzsch graph fell to ' + k + ' colors — the minimum possible. (+' + pts + ' points)'; },
+        hintColor: function (v, name) { return 'Hint: try coloring dot ' + v + ' <b>' + name + '</b>. That color is already selected for you.'; },
+        hintConflict: function (a, b) { return 'Hint: dots ' + a + ' and ' + b + ' are connected but share a color. Recolor one of them first.'; },
+        hintDeadEnd: function (v) { return 'Hint: with the current colors there is no way to finish. Try clearing dot ' + v + ' and rethinking from there.'; },
+        hintDeadEndGeneric: 'Hint: with the current colors there is no way to finish. Clear a few dots and try a different arrangement.',
+        aboutTitle: 'Why graph coloring matters',
+        aboutBody: '<p>A graph is just dots (vertices) joined by lines (edges). Coloring it so that connected dots always differ is called a <b>proper coloring</b>, and the smallest number of colors that can do the job is the graph\'s <b>chromatic number</b> — every level above is set exactly at that minimum.</p>' +
+          '<p>The same idea colors maps so that neighboring regions differ (the famous four color theorem says four colors always suffice for a flat map), schedules exams so that no student has two at once, and assigns radio frequencies so that nearby stations never interfere. In each case, "conflicts" become edges, and a proper coloring is a conflict-free plan.</p>'
+      },
+      ko: {
+        kicker: '게임 7 · 그래프 이론',
+        title: '그래프 색칠',
+        desc: '색을 고른 뒤 점을 눌러 칠해 보세요. 연결된 점끼리는 같은 색이면 안 되고, 각 단계에서는 그 그래프에 꼭 필요한 최소한의 색만 주어집니다. 단계를 마치면 다음 단계가 열립니다. 삼각형이 하나도 없는 그뢰츠 그래프까지 이어집니다.',
+        scoreLabel: '점수', solvedLabel: '단계',
+        levelsLabel: '단계', langLabel: '언어',
+        meta: function (i, n, k) { return '단계 ' + i + ' / ' + n + ' · 사용 가능 색 ' + k + '가지'; },
+        boardLabel: '색칠할 그래프. 탭 키로 점에 이동한 뒤 엔터를 누르면 선택한 색으로 칠해집니다.',
+        paletteLabel: '색을 고르세요:', paletteGroup: '색 팔레트',
+        eraser: '지우개',
+        check: '확인', hintBtn: '힌트', reset: '다시 시작', next: '다음 단계 →',
+        levelBtn: function (i, state) { return i + '단계' + (state === 'done' ? ' (완료)' : state === 'locked' ? ' (잠김)' : ''); },
+        vertexLabel: function (i, colorName) { return i + '번 점' + (colorName ? ', ' + colorName + '색으로 칠해짐' : ', 아직 칠해지지 않음'); },
+        ready: function (left) { return left + '개의 점이 남았습니다. 점을 눌러 칠해 보세요.'; },
+        conflictMsg: function (n) { return '조심하세요 — 연결된 점 ' + n + '쌍이 같은 색입니다 (빨간색으로 표시).'; },
+        incompleteMsg: function (left) { return '지금까지 충돌은 없습니다. 아직 ' + left + '개의 점이 비어 있습니다.'; },
+        completeMsg: function (k, pts) { return '<b>단계 완료!</b> ' + k + '가지 색으로 칠했고, 그보다 적은 색으로는 불가능합니다 — 이 그래프의 채색수가 ' + k + '이기 때문입니다. (+' + pts + '점)'; },
+        completeAgain: function (k) { return '<b>완성!</b> 최소 ' + k + '가지 색으로 바르게 칠했습니다.'; },
+        finalMsg: function (k, pts) { return '<b>모든 단계를 마쳤습니다!</b> 삼각형 없는 그뢰츠 그래프까지 최소 ' + k + '가지 색으로 칠해 냈어요. (+' + pts + '점)'; },
+        hintColor: function (v, name) { return '힌트: ' + v + '번 점을 <b>' + name + '</b>색으로 칠해 보세요. 그 색을 미리 선택해 두었습니다.'; },
+        hintConflict: function (a, b) { return '힌트: ' + a + '번과 ' + b + '번 점이 연결되어 있는데 같은 색입니다. 하나를 먼저 바꿔 보세요.'; },
+        hintDeadEnd: function (v) { return '힌트: 지금 색 배치로는 완성할 수 없습니다. ' + v + '번 점을 지우고 다시 생각해 보세요.'; },
+        hintDeadEndGeneric: '힌트: 지금 색 배치로는 완성할 수 없습니다. 몇 개의 점을 지우고 다른 배치를 시도해 보세요.',
+        aboutTitle: '그래프 색칠이 중요한 이유',
+        aboutBody: '<p>그래프는 점(정점)과 이를 잇는 선(간선)으로 이루어져 있습니다. 연결된 점끼리 항상 다른 색이 되게 칠하는 것을 <b>정상 색칠</b>이라 하고, 이를 위해 필요한 최소 색의 수를 그 그래프의 <b>채색수</b>라고 합니다. 위의 모든 단계는 정확히 그 최소값으로 설정되어 있습니다.</p>' +
+          '<p>같은 원리로 지도에서 이웃한 지역을 다른 색으로 칠하고(평면 지도는 네 가지 색이면 충분하다는 유명한 사색정리), 한 학생의 시험이 겹치지 않게 시간표를 짜고, 가까운 방송국끼리 간섭하지 않게 주파수를 배정합니다. 어느 경우든 "충돌"을 간선으로 바꾸면, 정상 색칠이 곧 충돌 없는 계획이 됩니다.</p>'
+      }
+    };
+
+    var CG = {
+      levelIdx: 0, selected: 0, hintVertex: -1, msgState: { kind: 'ready' }, lang: 'en',
+      maxUnlocked: 0,
+      boards: CG_LEVELS.map(function (l) {
+        return { colors: new Array(l.vertices.length).fill(-1), hintsUsed: 0, solvedOnce: false };
+      })
+    };
+
+    var cgBoardEl = document.getElementById('c-board');
+    var cgPaletteEl = document.getElementById('c-palette');
+    var cgMsgEl = document.getElementById('c-msg');
+    var cgLevelsEl = document.getElementById('c-levels');
+    var CG_SVGNS = 'http://www.w3.org/2000/svg';
+
+    function cgById(id) { return document.getElementById(id); }
+    function cgLevel() { return CG_LEVELS[CG.levelIdx]; }
+    function cgBoard() { return CG.boards[CG.levelIdx]; }
+
+    function cgConflicts() {
+      var c = cgBoard().colors, out = [], i, a, b;
+      for (i = 0; i < cgLevel().edges.length; i++) {
+        a = cgLevel().edges[i][0]; b = cgLevel().edges[i][1];
+        if (c[a] >= 0 && c[a] === c[b]) out.push([a, b]);
+      }
+      return out;
+    }
+    function cgUncoloredCount() {
+      return cgBoard().colors.filter(function (c) { return c < 0; }).length;
+    }
+    function cgIsComplete() {
+      return cgUncoloredCount() === 0 && cgConflicts().length === 0;
+    }
+
+    /* Backtracking search for a proper coloring that extends the current one.
+       Returns a full color array, or null when the current colors cannot be
+       completed (including when they already contain a conflict). */
+    function cgFindCompletion(colors) {
+      var l = cgLevel(), n = l.vertices.length, i;
+      var adj = [];
+      for (i = 0; i < n; i++) adj.push([]);
+      for (i = 0; i < l.edges.length; i++) {
+        adj[l.edges[i][0]].push(l.edges[i][1]);
+        adj[l.edges[i][1]].push(l.edges[i][0]);
+      }
+      var work = colors.slice();
+      for (i = 0; i < l.edges.length; i++) {
+        var a = l.edges[i][0], b = l.edges[i][1];
+        if (work[a] >= 0 && work[a] === work[b]) return null;
+      }
+      var order = [];
+      for (i = 0; i < n; i++) if (work[i] < 0) order.push(i);
+      order.sort(function (x, y) { return adj[y].length - adj[x].length; });
+      function bt(pos) {
+        if (pos === order.length) return true;
+        var v = order[pos], c;
+        for (c = 0; c < l.colors; c++) {
+          var clash = false, j;
+          for (j = 0; j < adj[v].length; j++) if (work[adj[v][j]] === c) { clash = true; break; }
+          if (clash) continue;
+          work[v] = c;
+          if (bt(pos + 1)) return true;
+          work[v] = -1;
+        }
+        return false;
+      }
+      return bt(0) ? work : null;
+    }
+
+    function cgRenderChrome() {
+      var t = CG_STR[CG.lang];
+      cgById('c-kicker').textContent = t.kicker;
+      cgById('c-title').textContent = t.title;
+      cgById('c-desc').textContent = t.desc;
+      cgById('c-score-label').textContent = t.scoreLabel;
+      cgById('c-solved-label').textContent = t.solvedLabel;
+      cgById('c-levels-label').textContent = t.levelsLabel;
+      cgById('c-lang-label').textContent = t.langLabel;
+      cgById('c-palette-label').textContent = t.paletteLabel;
+      cgPaletteEl.setAttribute('aria-label', t.paletteGroup);
+      cgById('c-check').textContent = t.check;
+      cgById('c-hint').textContent = t.hintBtn;
+      cgById('c-reset').textContent = t.reset;
+      cgById('c-next').textContent = t.next;
+      cgById('c-about-title').textContent = t.aboutTitle;
+      cgById('c-about-body').innerHTML = t.aboutBody;
+      cgBoardEl.setAttribute('aria-label', t.boardLabel);
+      cgById('c-lang-en').setAttribute('aria-pressed', String(CG.lang === 'en'));
+      cgById('c-lang-ko').setAttribute('aria-pressed', String(CG.lang === 'ko'));
+      cgRenderLevel();
+    }
+
+    function cgRenderLevel() {
+      var t = CG_STR[CG.lang], l = cgLevel(), b = cgBoard();
+      cgById('c-meta').textContent = t.meta(CG.levelIdx + 1, CG_LEVELS.length, l.colors);
+      cgById('c-level-name').textContent = l.name[CG.lang];
+      cgById('c-level-note').textContent = l.note[CG.lang];
+      cgById('c-next').hidden = !(b.solvedOnce && CG.levelIdx < CG_LEVELS.length - 1);
+      cgRenderPalette();
+      cgRenderBoard();
+      cgRenderLevels();
+      cgRenderMessage();
+    }
+
+    function cgRenderPalette() {
+      var t = CG_STR[CG.lang], l = cgLevel(), i;
+      cgPaletteEl.innerHTML = '';
+      for (i = 0; i < l.colors; i++) {
+        (function (c) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'gg-cg-sw';
+          btn.setAttribute('aria-pressed', String(CG.selected === c));
+          var dot = document.createElement('span');
+          dot.className = 'dot';
+          dot.style.background = CG_COLORS[c].hex;
+          dot.style.color = CG_COLORS[c].text;
+          dot.textContent = CG_COLORS[c].sym;
+          btn.appendChild(dot);
+          btn.appendChild(document.createTextNode(CG_COLORS[c].name[CG.lang]));
+          btn.addEventListener('click', function () { CG.selected = c; cgRenderPalette(); });
+          cgPaletteEl.appendChild(btn);
+        })(i);
+      }
+      var er = document.createElement('button');
+      er.type = 'button';
+      er.className = 'gg-cg-sw';
+      er.setAttribute('aria-pressed', String(CG.selected === -1));
+      var edot = document.createElement('span');
+      edot.className = 'dot';
+      edot.style.background = '#FFFFFF';
+      edot.style.color = '#4F6662';
+      edot.textContent = '⌫';
+      er.appendChild(edot);
+      er.appendChild(document.createTextNode(t.eraser));
+      er.addEventListener('click', function () { CG.selected = -1; cgRenderPalette(); });
+      cgPaletteEl.appendChild(er);
+    }
+
+    function cgRenderBoard() {
+      var t = CG_STR[CG.lang], l = cgLevel(), c = cgBoard().colors;
+      var badV = {}, badE = {}, i, k;
+      var bad = cgConflicts();
+      for (i = 0; i < bad.length; i++) { badV[bad[i][0]] = true; badV[bad[i][1]] = true; badE[bad[i][0] + '-' + bad[i][1]] = true; }
+      var focused = document.activeElement && document.activeElement.dataset
+        ? document.activeElement.dataset.vertex : null;
+      cgBoardEl.innerHTML = '';
+      for (i = 0; i < l.edges.length; i++) {
+        var a = l.edges[i][0], b = l.edges[i][1];
+        var line = document.createElementNS(CG_SVGNS, 'line');
+        line.setAttribute('x1', l.vertices[a][0]); line.setAttribute('y1', l.vertices[a][1]);
+        line.setAttribute('x2', l.vertices[b][0]); line.setAttribute('y2', l.vertices[b][1]);
+        line.setAttribute('class', 'cg-edge' + (badE[a + '-' + b] ? ' conflict' : ''));
+        cgBoardEl.appendChild(line);
+      }
+      for (i = 0; i < l.vertices.length; i++) {
+        (function (idx) {
+          var x = l.vertices[idx][0], y = l.vertices[idx][1];
+          var g = document.createElementNS(CG_SVGNS, 'g');
+          g.setAttribute('class', 'cg-vertex' + (badV[idx] ? ' conflict' : '') + (idx === CG.hintVertex ? ' hinted' : ''));
+          g.setAttribute('tabindex', '0');
+          g.setAttribute('role', 'button');
+          g.dataset.vertex = String(idx);
+          g.setAttribute('aria-label', t.vertexLabel(idx + 1, c[idx] >= 0 ? CG_COLORS[c[idx]].name[CG.lang] : null));
+          if (idx === CG.hintVertex) {
+            var halo = document.createElementNS(CG_SVGNS, 'circle');
+            halo.setAttribute('cx', x); halo.setAttribute('cy', y); halo.setAttribute('r', 7.4);
+            halo.setAttribute('class', 'cg-halo');
+            g.appendChild(halo);
+          }
+          var circle = document.createElementNS(CG_SVGNS, 'circle');
+          circle.setAttribute('cx', x); circle.setAttribute('cy', y); circle.setAttribute('r', 5.4);
+          circle.setAttribute('class', 'cg-body');
+          circle.setAttribute('fill', c[idx] >= 0 ? CG_COLORS[c[idx]].hex : '#FFFFFF');
+          g.appendChild(circle);
+          var text = document.createElementNS(CG_SVGNS, 'text');
+          text.setAttribute('x', x); text.setAttribute('y', y + 0.2);
+          if (c[idx] >= 0) {
+            text.setAttribute('class', 'cg-sym');
+            text.setAttribute('fill', CG_COLORS[c[idx]].text);
+            text.textContent = CG_COLORS[c[idx]].sym;
+          } else {
+            text.setAttribute('class', 'cg-num');
+            text.textContent = String(idx + 1);
+          }
+          g.appendChild(text);
+          g.addEventListener('click', function () { cgPaint(idx); });
+          g.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cgPaint(idx); }
+          });
+          cgBoardEl.appendChild(g);
+        })(i);
+      }
+      if (focused !== null && focused !== undefined) {
+        var el = cgBoardEl.querySelector('[data-vertex="' + focused + '"]');
+        if (el) el.focus({ preventScroll: true });
+      }
+    }
+
+    function cgRenderLevels() {
+      var t = CG_STR[CG.lang], i;
+      cgLevelsEl.innerHTML = '';
+      for (i = 0; i < CG_LEVELS.length; i++) {
+        (function (idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          var state = CG.boards[idx].solvedOnce ? 'done' : idx > CG.maxUnlocked ? 'locked' : 'open';
+          btn.className = 'gg-lvl' + (idx === CG.levelIdx ? ' current' : '') + (state === 'done' ? ' done' : '');
+          btn.textContent = state === 'done' ? '✓' : String(idx + 1);
+          btn.disabled = idx > CG.maxUnlocked;
+          btn.setAttribute('aria-label', t.levelBtn(idx + 1, state));
+          if (idx === CG.levelIdx) btn.setAttribute('aria-current', 'true');
+          btn.addEventListener('click', function () { cgGoToLevel(idx); });
+          cgLevelsEl.appendChild(btn);
+        })(i);
+      }
+    }
+
+    function cgRenderMessage() {
+      var t = CG_STR[CG.lang], l = cgLevel(), m = CG.msgState;
+      cgMsgEl.className = 'gg-feedback';
+      if (m.kind === 'ready') { cgMsgEl.textContent = t.ready(cgUncoloredCount()); }
+      else if (m.kind === 'conflict') { cgMsgEl.className = 'gg-feedback bad'; cgMsgEl.textContent = t.conflictMsg(m.n); }
+      else if (m.kind === 'incomplete') { cgMsgEl.textContent = t.incompleteMsg(m.left); }
+      else if (m.kind === 'complete') { cgMsgEl.className = 'gg-feedback ok'; cgMsgEl.innerHTML = t.completeMsg(l.colors, m.pts); }
+      else if (m.kind === 'completeAgain') { cgMsgEl.className = 'gg-feedback ok'; cgMsgEl.innerHTML = t.completeAgain(l.colors); }
+      else if (m.kind === 'final') { cgMsgEl.className = 'gg-feedback ok'; cgMsgEl.innerHTML = t.finalMsg(l.colors, m.pts); }
+      else if (m.kind === 'hintColor') { cgMsgEl.className = 'gg-feedback hint'; cgMsgEl.innerHTML = t.hintColor(m.vertex + 1, CG_COLORS[m.color].name[CG.lang]); }
+      else if (m.kind === 'hintConflict') { cgMsgEl.className = 'gg-feedback hint'; cgMsgEl.textContent = t.hintConflict(m.a + 1, m.b + 1); }
+      else if (m.kind === 'hintDeadEnd') {
+        cgMsgEl.className = 'gg-feedback hint';
+        cgMsgEl.textContent = m.vertex >= 0 ? t.hintDeadEnd(m.vertex + 1) : t.hintDeadEndGeneric;
+      }
+    }
+
+    function cgSaveProgress() {
+      var bits = CG.boards.map(function (b) { return b.solvedOnce ? '1' : '0'; }).join('');
+      store.set('ijg.coloring.levels', bits);
+      store.set('ijg.coloring.unlocked', CG.maxUnlocked);
+      scores.coloring.solved = CG.boards.filter(function (b) { return b.solvedOnce; }).length;
+      saveScore('coloring');
+      renderHud('coloring');
+    }
+
+    function cgLoadProgress() {
+      var bits = store.get('ijg.coloring.levels', ''), i;
+      for (i = 0; i < CG.boards.length; i++) CG.boards[i].solvedOnce = bits.charAt(i) === '1';
+      CG.maxUnlocked = Math.max(0, Math.min(readInt('ijg.coloring.unlocked', 0), CG_LEVELS.length - 1));
+      for (i = 0; i < CG.boards.length; i++) {
+        if (CG.boards[i].solvedOnce && i < CG_LEVELS.length - 1) CG.maxUnlocked = Math.max(CG.maxUnlocked, i + 1);
+      }
+      scores.coloring.solved = CG.boards.filter(function (b) { return b.solvedOnce; }).length;
+    }
+
+    function cgPaint(i) {
+      var b = cgBoard();
+      if (b.colors[i] === CG.selected) return;
+      b.colors[i] = CG.selected;
+      CG.hintVertex = -1;
+      if (cgIsComplete()) {
+        if (!b.solvedOnce) {
+          b.solvedOnce = true;
+          var pts = Math.max(40, 100 - 10 * b.hintsUsed);
+          scores.coloring.score += pts;
+          CG.maxUnlocked = Math.max(CG.maxUnlocked, Math.min(CG.levelIdx + 1, CG_LEVELS.length - 1));
+          CG.msgState = CG.levelIdx === CG_LEVELS.length - 1 ? { kind: 'final', pts: pts } : { kind: 'complete', pts: pts };
+          cgSaveProgress();
+        } else {
+          CG.msgState = { kind: 'completeAgain' };
+        }
+      } else {
+        var n = cgConflicts().length;
+        CG.msgState = n > 0 ? { kind: 'conflict', n: n } : { kind: 'ready' };
+      }
+      cgRenderLevel();
+    }
+
+    function cgGoToLevel(i) {
+      if (i < 0 || i >= CG_LEVELS.length || i > CG.maxUnlocked) return;
+      CG.levelIdx = i;
+      CG.selected = 0;
+      CG.hintVertex = -1;
+      CG.msgState = cgIsComplete() ? { kind: 'completeAgain' } : { kind: 'ready' };
+      cgRenderLevel();
+    }
+
+    cgById('c-check').addEventListener('click', function () {
+      if (cgIsComplete()) {
+        CG.msgState = { kind: 'completeAgain' };
+      } else {
+        var n = cgConflicts().length;
+        CG.msgState = n > 0 ? { kind: 'conflict', n: n } : { kind: 'incomplete', left: cgUncoloredCount() };
+      }
+      cgRenderMessage();
+    });
+
+    cgById('c-hint').addEventListener('click', function () {
+      var b = cgBoard(), l = cgLevel(), i;
+      if (cgIsComplete()) { CG.msgState = { kind: 'completeAgain' }; cgRenderMessage(); return; }
+      b.hintsUsed++;
+      var bad = cgConflicts();
+      if (bad.length > 0) {
+        CG.hintVertex = bad[0][0];
+        CG.msgState = { kind: 'hintConflict', a: bad[0][0], b: bad[0][1] };
+      } else {
+        var completion = cgFindCompletion(b.colors);
+        if (completion) {
+          var degree = new Array(l.vertices.length).fill(0);
+          for (i = 0; i < l.edges.length; i++) { degree[l.edges[i][0]]++; degree[l.edges[i][1]]++; }
+          var v = -1;
+          for (i = 0; i < l.vertices.length; i++) {
+            if (b.colors[i] < 0 && (v < 0 || degree[i] > degree[v])) v = i;
+          }
+          CG.hintVertex = v;
+          CG.selected = completion[v];
+          CG.msgState = { kind: 'hintColor', vertex: v, color: completion[v] };
+        } else {
+          var culprit = -1;
+          for (i = 0; i < b.colors.length; i++) {
+            if (b.colors[i] < 0) continue;
+            var trial = b.colors.slice();
+            trial[i] = -1;
+            if (cgFindCompletion(trial)) { culprit = i; break; }
+          }
+          CG.hintVertex = culprit;
+          CG.msgState = { kind: 'hintDeadEnd', vertex: culprit };
+        }
+      }
+      cgRenderLevel();
+    });
+
+    cgById('c-reset').addEventListener('click', function () {
+      cgBoard().colors.fill(-1);
+      CG.selected = 0;
+      CG.hintVertex = -1;
+      CG.msgState = { kind: 'ready' };
+      cgRenderLevel();
+    });
+
+    cgById('c-next').addEventListener('click', function () {
+      if (CG.levelIdx < CG_LEVELS.length - 1) cgGoToLevel(CG.levelIdx + 1);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (cgById('panel-coloring').hidden) return;
+      var k = cgLevel().colors;
+      if (e.key >= '1' && e.key <= String(k)) { CG.selected = Number(e.key) - 1; cgRenderPalette(); }
+      else if (e.key === '0' || e.key.toLowerCase() === 'e') { CG.selected = -1; cgRenderPalette(); }
+    });
+
+    function cgSetLang(next) {
+      if (CG.lang === next) return;
+      CG.lang = next;
+      cgRenderChrome();
+    }
+    cgById('c-lang-en').addEventListener('click', function () { cgSetLang('en'); });
+    cgById('c-lang-ko').addEventListener('click', function () { cgSetLang('ko'); });
+
+    function cgResetProgress() {
+      CG.boards.forEach(function (b) {
+        b.colors.fill(-1);
+        b.hintsUsed = 0;
+        b.solvedOnce = false;
+      });
+      CG.maxUnlocked = 0;
+      CG.levelIdx = 0;
+      CG.selected = 0;
+      CG.hintVertex = -1;
+      CG.msgState = { kind: 'ready' };
+      store.set('ijg.coloring.levels', '0000000');
+      store.set('ijg.coloring.unlocked', 0);
+      cgRenderChrome();
+    }
+
+    cgLoadProgress();
+    cgRenderChrome();
+    renderHud('coloring');
+
+    /* =========================================================
+       11. Reset
+       ========================================================= */
+
     document.getElementById('gg-reset').addEventListener('click', function () {
-      var sure = window.confirm('Clear the scores and streaks saved in this browser for all five games?');
+      var sure = window.confirm('Clear the scores and streaks saved in this browser for all seven games?');
       if (!sure) return;
       GAME_IDS.forEach(function (id) {
         scores[id] = { streak: 0, best: 0, right: 0, total: 0, solved: 0, score: 0 };
         saveScore(id);
         renderHud(id);
       });
+      tgResetProgress();
+      cgResetProgress();
     });
   })();
   </script>
