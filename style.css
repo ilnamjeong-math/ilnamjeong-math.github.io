@@ -1679,3 +1679,89 @@ main > *, .grid-2 > *, .grid-3 > *, .entry-grid > *, .course-card-grid > *,
     color: var(--navy);
   }
 }
+
+/* ---------- Skip link, hero actions, tutoring CTA (2026-12-17) ---------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  background: var(--navy);
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 10px 10px;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 0; color: #ffffff; }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.62rem 1.15rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.hero-btn:hover { transform: translateY(-2px); color: #ffffff; background: rgba(255, 255, 255, 0.14); }
+.hero-btn.primary { background: var(--orange); border-color: var(--orange); }
+.hero-btn.primary:hover { background: var(--orange-bright); }
+.hero-btn.dark { color: #ffffff; }
+.hero-btn.dark-outline { border-color: var(--navy); color: var(--navy); }
+.hero-btn.dark-outline:hover { background: var(--soft-blue); color: var(--navy); }
+
+.feature h2 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.22;
+}
+.feature.grape { background: linear-gradient(160deg, #f4efff 0%, #ffffff 72%); border-color: #ddd0fb; }
+.feature.grape .feature-kicker, .feature.grape .go { color: var(--violet); }
+
+.tutoring-cta {
+  margin-top: 1.35rem;
+  padding: 1.6rem 1.7rem;
+  border-radius: var(--radius);
+  border: 1px solid #ccebe4;
+  background: linear-gradient(155deg, #0f4c4c 0%, #0b3a3a 100%);
+  color: #eaf4f2;
+  box-shadow: var(--shadow-md);
+}
+.tutoring-cta .feature-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffb59f;
+}
+.tutoring-cta h2 {
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0.35rem 0 0.7rem;
+}
+.tutoring-cta p { color: #d7e9e5; max-width: 760px; }
+.tutoring-cta .tutoring-note { margin-top: 0.7rem; font-size: 0.92rem; color: #b9d4ce; }
+.tutoring-actions { margin-top: 1.1rem; }
+.tutoring-cta .hero-btn.dark-outline { border-color: rgba(255,255,255,0.55); color: #ffffff; }
+.tutoring-cta .hero-btn.dark-outline:hover { background: rgba(255,255,255,0.14); color: #ffffff; }
+
+@media (max-width: 640px) {
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-btn { justify-content: center; }
+  .tutoring-cta { padding: 1.3rem 1.15rem; }
+}
