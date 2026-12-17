@@ -1796,6 +1796,9 @@ main > *, .grid-2 > *, .grid-3 > *, .entry-grid > *, .course-card-grid > *,
 .faq details p { color: var(--muted); margin-top: 0.4rem; }
 .template-box { width: 100%; min-height: 230px; padding: 1rem 1.1rem; border-radius: 12px; border: 1px solid var(--border-strong, var(--border)); font: inherit; font-size: 0.94rem; line-height: 1.55; color: var(--text); background: #fffdf8; }
 .copy-btn { cursor: pointer; font: inherit; }
+/* Secondary hero button: the <button> default (#efefef) made white text invisible. */
+.hero-btn.copy-btn { background: #ffffff; border-color: #ffffff; color: var(--navy); }
+.hero-btn.copy-btn:hover { background: var(--soft-blue); border-color: var(--soft-blue); color: var(--navy); }
 .record-table { width: 100%; border-collapse: collapse; background: #ffffff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
 .record-table th, .record-table td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.95rem; }
 .record-table th { background: var(--soft-blue); color: var(--navy); }
