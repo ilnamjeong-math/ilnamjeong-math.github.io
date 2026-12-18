@@ -51,7 +51,7 @@
     /* ---------- Game switcher tabs ---------- */
     .gg-tabbar {
       display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.5rem;
     }
 
@@ -94,6 +94,18 @@
     .gg-tab[aria-selected="true"] .gg-tab-k { color: #9fc0dd; }
     .gg-tab[aria-selected="true"] .gg-tab-t { color: #ffffff; }
     .gg-tab[aria-selected="true"] .gg-tab-s { color: #cfe0ee; }
+
+    /* ---------- Game card badges: age, topic, difficulty, time (2026-12-17) ---------- */
+    .gg-tab-badges { display: flex; flex-wrap: wrap; gap: 0.22rem; margin-top: 0.38rem; }
+    .gg-tb {
+      display: inline-block; font-size: 0.62rem; font-weight: 600; line-height: 1.25;
+      padding: 0.1rem 0.4rem; border-radius: 999px; white-space: nowrap;
+      background: var(--soft-blue); color: var(--navy-soft); border: 1px solid #d5e2ef;
+    }
+    .gg-tb.age { background: var(--soft-orange); color: var(--orange-dark); border-color: #f3d2b6; }
+    .gg-tb.diff { background: var(--soft-teal); color: var(--teal-dark); border-color: #bfe7df; }
+    .gg-tb.time { background: var(--soft-violet); color: #5b21b6; border-color: #d8cdf8; }
+    .gg-tab[aria-selected="true"] .gg-tb { background: rgba(255,255,255,0.14); color: #eaf3fb; border-color: rgba(255,255,255,0.32); }
 
     /* ---------- Board ---------- */
     .gg-board {
@@ -899,6 +911,8 @@
       .gg-tabbar .gg-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
       .gg-tab { flex-basis: 7.4rem; }
       .gg-tab-s { display: none; }
+      .gg-tb { font-size: 0.58rem; padding: 0.08rem 0.34rem; }
+      .gg-tabbar .gg-tab { min-width: 8.6rem; }
       .gg-sl-top { align-items: flex-start; }
       .gg-sl-controls { gap: 0.55rem 0.9rem; }
       .gg-board { padding: 1rem 0.95rem 1.15rem; }
@@ -1442,7 +1456,7 @@
     .gg-fb-touch { grid-template-columns: repeat(5, 1fr); }
   </style>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header>
@@ -1550,42 +1564,82 @@
       <button type="button" class="gg-tab" id="tab-flash" role="tab" aria-selected="true" aria-controls="panel-flash" data-panel="panel-flash">
         <span class="gg-tab-k">Game 1</span>
         <span class="gg-tab-t">Flash Abacus</span>
-        <span class="gg-tab-s">Mental arithmetic</span>
+        <span class="gg-tab-badges">
+          <span class="gg-tb age">Ages 7+</span>
+          <span class="gg-tb topic">Mental arithmetic</span>
+          <span class="gg-tb diff">Easy–Medium</span>
+          <span class="gg-tb time">~2 min</span>
+        </span>
       </button>
       <button type="button" class="gg-tab" id="tab-unit" role="tab" aria-selected="false" aria-controls="panel-unit" data-panel="panel-unit" tabindex="-1">
         <span class="gg-tab-k">Game 2</span>
         <span class="gg-tab-t">Unit Circle Sprint</span>
-        <span class="gg-tab-s">Exact trig values</span>
+        <span class="gg-tab-badges">
+          <span class="gg-tb age">Ages 14+</span>
+          <span class="gg-tb topic">Exact trig values</span>
+          <span class="gg-tb diff">Medium</span>
+          <span class="gg-tb time">~2 min</span>
+        </span>
       </button>
       <button type="button" class="gg-tab" id="tab-m24" role="tab" aria-selected="false" aria-controls="panel-m24" data-panel="panel-m24" tabindex="-1">
         <span class="gg-tab-k">Game 3</span>
         <span class="gg-tab-t">Make the Number</span>
-        <span class="gg-tab-s">Four numbers, one target</span>
+        <span class="gg-tab-badges">
+          <span class="gg-tb age">Ages 9+</span>
+          <span class="gg-tb topic">Four numbers, one target</span>
+          <span class="gg-tb diff">Easy–Medium</span>
+          <span class="gg-tb time">~3 min</span>
+        </span>
       </button>
       <button type="button" class="gg-tab" id="tab-graph" role="tab" aria-selected="false" aria-controls="panel-graph" data-panel="panel-graph" tabindex="-1">
         <span class="gg-tab-k">Game 4</span>
         <span class="gg-tab-t">Match the Graph</span>
-        <span class="gg-tab-s">Equation from shape</span>
+        <span class="gg-tab-badges">
+          <span class="gg-tb age">Ages 14+</span>
+          <span class="gg-tb topic">Equation from shape</span>
+          <span class="gg-tb diff">Medium</span>
+          <span class="gg-tb time">~2 min</span>
+        </span>
       </button>
       <button type="button" class="gg-tab" id="tab-sliders" role="tab" aria-selected="false" aria-controls="panel-sliders" data-panel="panel-sliders" tabindex="-1">
         <span class="gg-tab-k">Game 5</span>
         <span class="gg-tab-t">Graph Sliders</span>
-        <span class="gg-tab-s">Sliders on a target curve</span>
+        <span class="gg-tab-badges">
+          <span class="gg-tb age">Ages 14+</span>
+          <span class="gg-tb topic">Sliders on a target curve</span>
+          <span class="gg-tb diff">Medium–Hard</span>
+          <span class="gg-tb time">~3 min</span>
+        </span>
       </button>
       <button type="button" class="gg-tab" id="tab-tangent" role="tab" aria-selected="false" aria-controls="panel-tangent" data-panel="panel-tangent" tabindex="-1">
         <span class="gg-tab-k">Game 6</span>
         <span class="gg-tab-t">Match the Tangent</span>
-        <span class="gg-tab-s">Tilt a line onto a curve</span>
+        <span class="gg-tab-badges">
+          <span class="gg-tb age">Ages 15+</span>
+          <span class="gg-tb topic">Tilt a line onto a curve</span>
+          <span class="gg-tb diff">Hard</span>
+          <span class="gg-tb time">~3 min</span>
+        </span>
       </button>
       <button type="button" class="gg-tab" id="tab-coloring" role="tab" aria-selected="false" aria-controls="panel-coloring" data-panel="panel-coloring" tabindex="-1">
         <span class="gg-tab-k">Game 7</span>
         <span class="gg-tab-t">Graph Coloring</span>
-        <span class="gg-tab-s">Color without conflicts</span>
+        <span class="gg-tab-badges">
+          <span class="gg-tb age">Ages 10+</span>
+          <span class="gg-tb topic">Color without conflicts</span>
+          <span class="gg-tb diff">Easy–Medium</span>
+          <span class="gg-tb time">~3 min</span>
+        </span>
       </button>
       <button type="button" class="gg-tab" id="tab-blocks" role="tab" aria-selected="false" aria-controls="panel-blocks" data-panel="panel-blocks" tabindex="-1">
         <span class="gg-tab-k">Game 8</span>
         <span class="gg-tab-t">Formula Blocks</span>
-        <span class="gg-tab-s">Match equal expressions</span>
+        <span class="gg-tab-badges">
+          <span class="gg-tb age">Ages 12+</span>
+          <span class="gg-tb topic">Match equal expressions</span>
+          <span class="gg-tb diff">Medium</span>
+          <span class="gg-tb time">~3 min</span>
+        </span>
       </button>
     </div>
 
@@ -2002,6 +2056,8 @@
     </p>
 
   </main>
+
+  <a class="to-top" href="#top">↑ Top</a>
 
   <footer>
     <nav class="foot-nav" aria-label="Footer navigation">
@@ -6371,5 +6427,23 @@ var C = window.AudioContext || window.webkitAudioContext;music.ctx = new C();mus
 window.clearInterval(music.timer);if (music.ctx && music.ctx.state === 'running') music.ctx.suspend();}musicLabel();});musicLabel();document.addEventListener('pointerdown',function(){if(music.on&&music.ctx&&music.ctx.state==='suspended')music.ctx.resume();});['en', 'ko'].forEach(function (l) {
 var b = $('story-lang-' + l);if (b) b.addEventListener('click', function () {
 lang = l; musicLabel();if (cel && !cel.hidden && celIndex >= 0) celebrate(celIndex);});});window.__gpPolish = { celebrate: celebrate, transition: showTransition, music: music };})();</script>
+  <script>
+    (function () {
+      var btn = document.querySelector('.to-top');
+      if (!btn) return;
+      function update() {
+        if (window.scrollY > 480) btn.classList.add('show'); else btn.classList.remove('show');
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        var h1 = document.querySelector('h1');
+        if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+      });
+    })();
+  </script>
+
 </body>
 </html>

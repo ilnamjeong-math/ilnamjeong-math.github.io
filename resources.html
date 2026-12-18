@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header>
@@ -47,17 +47,33 @@
       <h1>Student Resources</h1>
       <p class="page-sub">Free, high-quality tools I use in my own classes — each one works on a phone, a tablet, or a library computer, at no cost. Plus formula guides, proofs, and practice worksheets I wrote for my students.</p>
       <div class="jump-chips" aria-label="On this page">
+        <a class="badge b-rose" href="#study-guides">Study guides</a>
         <a class="badge b-blue" href="#tools">Tools</a>
         <a class="badge b-orange" href="#formulas">Where formulas come from</a>
         <a class="badge b-teal" href="#proofs">Proofs</a>
         <a class="badge b-emerald" href="#worksheets">Worksheets</a>
-        <a class="badge b-rose" href="#study-guides">Study guides</a>
         <a class="badge b-violet" href="#abacus">주산 curriculum</a>
       </div>
     </div>
   </section>
 
   <main id="main">
+
+    <!-- ====================== SUBJECT QUICK JUMP ====================== -->
+    <nav class="quick-jump" aria-label="Quick jump to your subject study guide">
+      <span class="quick-jump-label">Jump to your subject</span>
+      <a href="#guide-college-algebra">College Algebra</a>
+      <a href="#guide-precalculus-trigonometry">Precalculus &amp; Trigonometry</a>
+      <a href="#guide-ap-calculus-ab">AP Calculus AB</a>
+      <a href="#guide-calculus-i">Calculus I</a>
+      <a href="#guide-calculus-ii">Calculus II</a>
+      <a href="#guide-calculus-iii">Calculus III</a>
+      <a href="#guide-discrete-math">Discrete Math &amp; Proofs</a>
+      <a href="#guide-linear-algebra">Linear Algebra &amp; Diff Eq</a>
+      <a href="#guide-algebra-1">Algebra 1</a>
+      <a href="#guide-geometry">Geometry</a>
+      <a href="#guide-algebra-2">Algebra 2</a>
+    </nav>
 
     <!-- ============================ TOOLS ============================ -->
     <section id="tools">
@@ -96,6 +112,373 @@
           <span class="res-url">myopenmath.com</span>
         </div>
       </div>
+    </section>
+
+    <!-- ====================== FULL COURSE STUDY GUIDES ====================== -->
+    <section id="study-guides">
+      <h2>Full Course Study Guides</h2>
+      <p class="lead">
+        One PDF per course, and everything a student needs for the whole term in it: a formula-and-concept summary organized by
+        topic — every rule with the conditions that make it true — then original practice problems with fully worked solutions,
+        and for each problem the mistake students most often make on that type. Preview the first page of any guide below, then
+        download and print it — free, no sign-up.
+      </p>
+
+      <h3 style="margin: 1.6rem 0 0.2rem; font-family: inherit; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--text);">High school &amp; AP</h3>
+      <div class="ws-grid">
+        <article class="ws-card" id="guide-algebra-1" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
+          <a href="files/algebra-1-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Algebra 1 study guide (PDF)"
+             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
+            <img src="files/previews/algebra-1-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
+                 alt="Page 1 of the Algebra 1 study guide: the title band, then Topic 1 (linear equations and inequalities) and Topic 2 (functions) cards with their formula lists."
+                 style="display: block; width: 100%; height: auto;">
+            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
+          </a>
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <span class="ws-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+                <path d="M14 2.5v5h5" />
+                <line x1="8.5" y1="13" x2="15.5" y2="13" />
+                <line x1="8.5" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div class="ws-body">
+              <span class="ws-code">Free PDF · full study guide</span>
+              <h3 class="ws-title">Algebra 1</h3>
+              <p class="ws-desc">Linear equations and inequalities, functions, slope and lines, systems, exponents, polynomials and factoring, quadratics, statistics.</p>
+              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
+            <a class="ws-cta" href="files/algebra-1-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Algebra 1 study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
+            <a class="ws-cta" href="files/algebra-1-free-resource.pdf" download aria-label="Download the Algebra 1 study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
+          </div>
+        </article>
+        <article class="ws-card" id="guide-geometry" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
+          <a href="files/geometry-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Geometry study guide (PDF)"
+             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
+            <img src="files/previews/geometry-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
+                 alt="Page 1 of the Geometry study guide: the title band, then Topic 1 (congruence and similarity) and Topic 2 (triangles) cards, with the congruent-triangle and similarity diagrams."
+                 style="display: block; width: 100%; height: auto;">
+            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
+          </a>
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <span class="ws-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+                <path d="M14 2.5v5h5" />
+                <line x1="8.5" y1="13" x2="15.5" y2="13" />
+                <line x1="8.5" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div class="ws-body">
+              <span class="ws-code">Free PDF · full study guide</span>
+              <h3 class="ws-title">Geometry</h3>
+              <p class="ws-desc">Congruence and similarity, triangle theorems and inequalities, parallel lines, quadrilaterals and polygons, circles, area and volume, coordinates, transformations, right-triangle trigonometry, proof.</p>
+              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
+            <a class="ws-cta" href="files/geometry-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Geometry study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
+            <a class="ws-cta" href="files/geometry-free-resource.pdf" download aria-label="Download the Geometry study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
+          </div>
+        </article>
+        <article class="ws-card" id="guide-algebra-2" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
+          <a href="files/algebra-2-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Algebra 2 study guide (PDF)"
+             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
+            <img src="files/previews/algebra-2-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
+                 alt="Page 1 of the Algebra 2 study guide: the title band, then Topic 1 (functions and transformations) and Topic 2 (quadratics) cards."
+                 style="display: block; width: 100%; height: auto;">
+            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
+          </a>
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <span class="ws-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+                <path d="M14 2.5v5h5" />
+                <line x1="8.5" y1="13" x2="15.5" y2="13" />
+                <line x1="8.5" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div class="ws-body">
+              <span class="ws-code">Free PDF · full study guide</span>
+              <h3 class="ws-title">Algebra 2</h3>
+              <p class="ws-desc">Function families and transformations, quadratics, polynomials, rational functions, radicals, exponentials and logarithms, sequences and series, conics, complex numbers, trigonometry basics.</p>
+              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
+            <a class="ws-cta" href="files/algebra-2-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Algebra 2 study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
+            <a class="ws-cta" href="files/algebra-2-free-resource.pdf" download aria-label="Download the Algebra 2 study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
+          </div>
+        </article>
+        <article class="ws-card" id="guide-precalculus-trigonometry" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
+          <a href="files/precalculus-trigonometry-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Precalculus & Trigonometry study guide (PDF)"
+             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
+            <img src="files/previews/precalculus-trigonometry-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
+                 alt="Page 1 of the Precalculus & Trigonometry study guide: the title band, then sections 1 and 2 (functions, transformations) with the key formulas."
+                 style="display: block; width: 100%; height: auto;">
+            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
+          </a>
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <span class="ws-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+                <path d="M14 2.5v5h5" />
+                <line x1="8.5" y1="13" x2="15.5" y2="13" />
+                <line x1="8.5" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div class="ws-body">
+              <span class="ws-code">Free PDF · full study guide</span>
+              <h3 class="ws-title">Precalculus &amp; Trigonometry</h3>
+              <p class="ws-desc">Functions and inverses, polynomial and rational functions, exponential and logarithmic functions, trigonometric functions, identities and equations, the law of sines and cosines, polar and parametric curves, sequences, conics, and limits.</p>
+              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
+            <a class="ws-cta" href="files/precalculus-trigonometry-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Precalculus & Trigonometry study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
+            <a class="ws-cta" href="files/precalculus-trigonometry-free-resource.pdf" download aria-label="Download the Precalculus & Trigonometry study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
+          </div>
+        </article>
+        <article class="ws-card" id="guide-ap-calculus-ab" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
+          <a href="files/ap-calculus-ab-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the AP Calculus AB study guide (PDF)"
+             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
+            <img src="files/previews/ap-calculus-ab-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
+                 alt="Page 1 of the AP Calculus AB study guide: the title band, then Unit 1 (limits and continuity) and Unit 2 (the derivative) cards."
+                 style="display: block; width: 100%; height: auto;">
+            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
+          </a>
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <span class="ws-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+                <path d="M14 2.5v5h5" />
+                <line x1="8.5" y1="13" x2="15.5" y2="13" />
+                <line x1="8.5" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div class="ws-body">
+              <span class="ws-code">Free PDF · full study guide</span>
+              <h3 class="ws-title">AP Calculus AB</h3>
+              <p class="ws-desc">Limits and continuity, derivatives and every differentiation rule, implicit and inverse functions, applications of the derivative, integrals and the Fundamental Theorem, differential equations, area and volume.</p>
+              <span class="ws-meta">PDF · 8 pages · 19 problems · full solutions · updated 2026-12</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
+            <a class="ws-cta" href="files/ap-calculus-ab-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the AP Calculus AB study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
+            <a class="ws-cta" href="files/ap-calculus-ab-free-resource.pdf" download aria-label="Download the AP Calculus AB study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
+          </div>
+        </article>
+      </div>
+
+      <h3 style="margin: 1.9rem 0 0.2rem; font-family: inherit; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--text);">College &amp; university</h3>
+      <div class="ws-grid">
+        <article class="ws-card" id="guide-college-algebra" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
+          <a href="files/college-algebra-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the College Algebra study guide (PDF)"
+             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
+            <img src="files/previews/college-algebra-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
+                 alt="Page 1 of the College Algebra study guide: the title band, then Topic 1 (equations and inequalities) and Topic 2 (functions) cards."
+                 style="display: block; width: 100%; height: auto;">
+            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
+          </a>
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <span class="ws-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+                <path d="M14 2.5v5h5" />
+                <line x1="8.5" y1="13" x2="15.5" y2="13" />
+                <line x1="8.5" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div class="ws-body">
+              <span class="ws-code">Free PDF · full study guide</span>
+              <h3 class="ws-title">College Algebra</h3>
+              <p class="ws-desc">Equations and inequalities with conditions, functions and transformations, polynomial and rational functions, exponentials and logarithms, systems and matrices, sequences and series, conics, the binomial theorem.</p>
+              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
+            <a class="ws-cta" href="files/college-algebra-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the College Algebra study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
+            <a class="ws-cta" href="files/college-algebra-free-resource.pdf" download aria-label="Download the College Algebra study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
+          </div>
+        </article>
+        <article class="ws-card" id="guide-calculus-i" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
+          <a href="files/calculus-i-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus I study guide (PDF)"
+             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
+            <img src="files/previews/calculus-i-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
+                 alt="Page 1 of the Calculus I study guide: the title band, then Topic 1 (limits) and Topic 2 (common limits and L'Hôpital) cards."
+                 style="display: block; width: 100%; height: auto;">
+            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
+          </a>
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <span class="ws-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+                <path d="M14 2.5v5h5" />
+                <line x1="8.5" y1="13" x2="15.5" y2="13" />
+                <line x1="8.5" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div class="ws-body">
+              <span class="ws-code">Free PDF · full study guide</span>
+              <h3 class="ws-title">Calculus I</h3>
+              <p class="ws-desc">Limits and one-sided limits, continuity and the Intermediate Value Theorem, the derivative and its rules, implicit and logarithmic differentiation, applications, curve sketching and optimization, antiderivatives and the definite integral.</p>
+              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
+            <a class="ws-cta" href="files/calculus-i-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus I study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
+            <a class="ws-cta" href="files/calculus-i-free-resource.pdf" download aria-label="Download the Calculus I study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
+          </div>
+        </article>
+        <article class="ws-card" id="guide-calculus-ii" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
+          <a href="files/calculus-ii-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus II study guide (PDF)"
+             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
+            <img src="files/previews/calculus-ii-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
+                 alt="Page 1 of the Calculus II study guide: the title band, then sections 1 and 2 (integration techniques, trigonometric integrals) with the key formulas."
+                 style="display: block; width: 100%; height: auto;">
+            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
+          </a>
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <span class="ws-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+                <path d="M14 2.5v5h5" />
+                <line x1="8.5" y1="13" x2="15.5" y2="13" />
+                <line x1="8.5" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div class="ws-body">
+              <span class="ws-code">Free PDF · full study guide</span>
+              <h3 class="ws-title">Calculus II</h3>
+              <p class="ws-desc">Every integration technique, improper integrals, areas, volumes, arc length and work, sequences and series, all convergence tests, power series and Taylor expansions, parametric and polar curves.</p>
+              <span class="ws-meta">PDF · 8 pages · 19 problems · full solutions · updated 2026-12</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
+            <a class="ws-cta" href="files/calculus-ii-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus II study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
+            <a class="ws-cta" href="files/calculus-ii-free-resource.pdf" download aria-label="Download the Calculus II study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
+          </div>
+        </article>
+        <article class="ws-card" id="guide-calculus-iii" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
+          <a href="files/calculus-iii-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus III study guide (PDF)"
+             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
+            <img src="files/previews/calculus-iii-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
+                 alt="Page 1 of the Calculus III study guide: the title band, then Topic 1 (vectors, lines, planes) and Topic 2 (vector functions) cards."
+                 style="display: block; width: 100%; height: auto;">
+            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 7 · open the full PDF ↗</span>
+          </a>
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <span class="ws-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+                <path d="M14 2.5v5h5" />
+                <line x1="8.5" y1="13" x2="15.5" y2="13" />
+                <line x1="8.5" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div class="ws-body">
+              <span class="ws-code">Free PDF · full study guide</span>
+              <h3 class="ws-title">Calculus III</h3>
+              <p class="ws-desc">Vectors, lines and planes, vector-valued functions, partial derivatives, optimization and Lagrange multipliers, multiple integrals in every coordinate system, line and surface integrals, Green, Stokes and the divergence theorem.</p>
+              <span class="ws-meta">PDF · 7 pages · 20 problems · full solutions · updated 2026-12</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
+            <a class="ws-cta" href="files/calculus-iii-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus III study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
+            <a class="ws-cta" href="files/calculus-iii-free-resource.pdf" download aria-label="Download the Calculus III study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
+          </div>
+        </article>
+        <article class="ws-card" id="guide-discrete-math" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
+          <a href="files/discrete-math-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Discrete Math & Proofs study guide (PDF)"
+             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
+            <img src="files/previews/discrete-math-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
+                 alt="Page 1 of the Discrete Math & Proofs study guide: the title band, then the logic and proof-method cards with the quantifier laws and proof templates."
+                 style="display: block; width: 100%; height: auto;">
+            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 7 · open the full PDF ↗</span>
+          </a>
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <span class="ws-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+                <path d="M14 2.5v5h5" />
+                <line x1="8.5" y1="13" x2="15.5" y2="13" />
+                <line x1="8.5" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div class="ws-body">
+              <span class="ws-code">Free PDF · full study guide</span>
+              <h3 class="ws-title">Discrete Math &amp; Proofs</h3>
+              <p class="ws-desc">Logic and quantifiers, proof methods, sets, functions and relations, counting, probability, induction and strong induction, recurrences, graph theory, number theory.</p>
+              <span class="ws-meta">PDF · 7 pages · 19 problems · full solutions · updated 2026-12</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
+            <a class="ws-cta" href="files/discrete-math-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Discrete Math & Proofs study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
+            <a class="ws-cta" href="files/discrete-math-free-resource.pdf" download aria-label="Download the Discrete Math & Proofs study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
+          </div>
+        </article>
+        <article class="ws-card" id="guide-linear-algebra" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
+          <a href="files/linear-algebra-differential-equations-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Linear Algebra & Differential Equations study guide (PDF)"
+             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
+            <img src="files/previews/linear-algebra-differential-equations-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
+                 alt="Page 1 of the Linear Algebra & Differential Equations study guide: the title band, then the systems-and-matrices and determinants cards with the key procedures."
+                 style="display: block; width: 100%; height: auto;">
+            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
+          </a>
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <span class="ws-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+                <path d="M14 2.5v5h5" />
+                <line x1="8.5" y1="13" x2="15.5" y2="13" />
+                <line x1="8.5" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div class="ws-body">
+              <span class="ws-code">Free PDF · full study guide</span>
+              <h3 class="ws-title">Linear Algebra &amp; Differential Equations</h3>
+              <p class="ws-desc">Systems and matrices, determinants, subspaces, bases and rank, linear transformations, eigenvalues and diagonalization, orthogonality and least squares, plus first- and second-order differential equations, the Laplace transform, and linear systems.</p>
+              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
+            <a class="ws-cta" href="files/linear-algebra-differential-equations-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Linear Algebra & Differential Equations study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
+            <a class="ws-cta" href="files/linear-algebra-differential-equations-free-resource.pdf" download aria-label="Download the Linear Algebra & Differential Equations study guide (PDF)"
+               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="section-note">
+        <strong>Every guide follows the same structure.</strong> Part I is the formula and concept summary with the conditions
+        attached; Part II is the problem set; Part III is the worked solutions with the common mistake named; and each one ends with
+        a checklist you can run through the night before a test. All eleven are free to print and adapt for teaching — just
+        <a href="mailto:ijeong@fullerton.edu?subject=Study%20Guide%20Use">let me know how they work</a>.
+      </p>
     </section>
 
     <!-- ==================== WHERE FORMULAS COME FROM ==================== -->
@@ -1894,373 +2277,6 @@
       </p>
     </section>
 
-    <!-- ====================== FULL COURSE STUDY GUIDES ====================== -->
-    <section id="study-guides">
-      <h2>Full Course Study Guides</h2>
-      <p class="lead">
-        One PDF per course, and everything a student needs for the whole term in it: a formula-and-concept summary organized by
-        topic — every rule with the conditions that make it true — then original practice problems with fully worked solutions,
-        and for each problem the mistake students most often make on that type. Preview the first page of any guide below, then
-        download and print it — free, no sign-up.
-      </p>
-
-      <h3 style="margin: 1.6rem 0 0.2rem; font-family: inherit; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--text);">High school &amp; AP</h3>
-      <div class="ws-grid">
-        <article class="ws-card" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
-          <a href="files/algebra-1-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Algebra 1 study guide (PDF)"
-             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
-            <img src="files/previews/algebra-1-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
-                 alt="Page 1 of the Algebra 1 study guide: the title band, then Topic 1 (linear equations and inequalities) and Topic 2 (functions) cards with their formula lists."
-                 style="display: block; width: 100%; height: auto;">
-            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
-          </a>
-          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
-            <span class="ws-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-                <path d="M14 2.5v5h5" />
-                <line x1="8.5" y1="13" x2="15.5" y2="13" />
-                <line x1="8.5" y1="17" x2="13" y2="17" />
-              </svg>
-            </span>
-            <div class="ws-body">
-              <span class="ws-code">Free PDF · full study guide</span>
-              <h3 class="ws-title">Algebra 1</h3>
-              <p class="ws-desc">Linear equations and inequalities, functions, slope and lines, systems, exponents, polynomials and factoring, quadratics, statistics.</p>
-              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
-            <a class="ws-cta" href="files/algebra-1-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Algebra 1 study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
-            <a class="ws-cta" href="files/algebra-1-free-resource.pdf" download aria-label="Download the Algebra 1 study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
-          </div>
-        </article>
-        <article class="ws-card" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
-          <a href="files/geometry-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Geometry study guide (PDF)"
-             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
-            <img src="files/previews/geometry-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
-                 alt="Page 1 of the Geometry study guide: the title band, then Topic 1 (congruence and similarity) and Topic 2 (triangles) cards, with the congruent-triangle and similarity diagrams."
-                 style="display: block; width: 100%; height: auto;">
-            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
-          </a>
-          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
-            <span class="ws-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-                <path d="M14 2.5v5h5" />
-                <line x1="8.5" y1="13" x2="15.5" y2="13" />
-                <line x1="8.5" y1="17" x2="13" y2="17" />
-              </svg>
-            </span>
-            <div class="ws-body">
-              <span class="ws-code">Free PDF · full study guide</span>
-              <h3 class="ws-title">Geometry</h3>
-              <p class="ws-desc">Congruence and similarity, triangle theorems and inequalities, parallel lines, quadrilaterals and polygons, circles, area and volume, coordinates, transformations, right-triangle trigonometry, proof.</p>
-              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
-            <a class="ws-cta" href="files/geometry-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Geometry study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
-            <a class="ws-cta" href="files/geometry-free-resource.pdf" download aria-label="Download the Geometry study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
-          </div>
-        </article>
-        <article class="ws-card" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
-          <a href="files/algebra-2-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Algebra 2 study guide (PDF)"
-             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
-            <img src="files/previews/algebra-2-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
-                 alt="Page 1 of the Algebra 2 study guide: the title band, then Topic 1 (functions and transformations) and Topic 2 (quadratics) cards."
-                 style="display: block; width: 100%; height: auto;">
-            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
-          </a>
-          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
-            <span class="ws-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-                <path d="M14 2.5v5h5" />
-                <line x1="8.5" y1="13" x2="15.5" y2="13" />
-                <line x1="8.5" y1="17" x2="13" y2="17" />
-              </svg>
-            </span>
-            <div class="ws-body">
-              <span class="ws-code">Free PDF · full study guide</span>
-              <h3 class="ws-title">Algebra 2</h3>
-              <p class="ws-desc">Function families and transformations, quadratics, polynomials, rational functions, radicals, exponentials and logarithms, sequences and series, conics, complex numbers, trigonometry basics.</p>
-              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
-            <a class="ws-cta" href="files/algebra-2-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Algebra 2 study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
-            <a class="ws-cta" href="files/algebra-2-free-resource.pdf" download aria-label="Download the Algebra 2 study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
-          </div>
-        </article>
-        <article class="ws-card" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
-          <a href="files/precalculus-trigonometry-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Precalculus & Trigonometry study guide (PDF)"
-             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
-            <img src="files/previews/precalculus-trigonometry-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
-                 alt="Page 1 of the Precalculus & Trigonometry study guide: the title band, then sections 1 and 2 (functions, transformations) with the key formulas."
-                 style="display: block; width: 100%; height: auto;">
-            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
-          </a>
-          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
-            <span class="ws-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-                <path d="M14 2.5v5h5" />
-                <line x1="8.5" y1="13" x2="15.5" y2="13" />
-                <line x1="8.5" y1="17" x2="13" y2="17" />
-              </svg>
-            </span>
-            <div class="ws-body">
-              <span class="ws-code">Free PDF · full study guide</span>
-              <h3 class="ws-title">Precalculus &amp; Trigonometry</h3>
-              <p class="ws-desc">Functions and inverses, polynomial and rational functions, exponential and logarithmic functions, trigonometric functions, identities and equations, the law of sines and cosines, polar and parametric curves, sequences, conics, and limits.</p>
-              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
-            <a class="ws-cta" href="files/precalculus-trigonometry-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Precalculus & Trigonometry study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
-            <a class="ws-cta" href="files/precalculus-trigonometry-free-resource.pdf" download aria-label="Download the Precalculus & Trigonometry study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
-          </div>
-        </article>
-        <article class="ws-card" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
-          <a href="files/ap-calculus-ab-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the AP Calculus AB study guide (PDF)"
-             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
-            <img src="files/previews/ap-calculus-ab-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
-                 alt="Page 1 of the AP Calculus AB study guide: the title band, then Unit 1 (limits and continuity) and Unit 2 (the derivative) cards."
-                 style="display: block; width: 100%; height: auto;">
-            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
-          </a>
-          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
-            <span class="ws-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-                <path d="M14 2.5v5h5" />
-                <line x1="8.5" y1="13" x2="15.5" y2="13" />
-                <line x1="8.5" y1="17" x2="13" y2="17" />
-              </svg>
-            </span>
-            <div class="ws-body">
-              <span class="ws-code">Free PDF · full study guide</span>
-              <h3 class="ws-title">AP Calculus AB</h3>
-              <p class="ws-desc">Limits and continuity, derivatives and every differentiation rule, implicit and inverse functions, applications of the derivative, integrals and the Fundamental Theorem, differential equations, area and volume.</p>
-              <span class="ws-meta">PDF · 8 pages · 19 problems · full solutions · updated 2026-12</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
-            <a class="ws-cta" href="files/ap-calculus-ab-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the AP Calculus AB study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
-            <a class="ws-cta" href="files/ap-calculus-ab-free-resource.pdf" download aria-label="Download the AP Calculus AB study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
-          </div>
-        </article>
-      </div>
-
-      <h3 style="margin: 1.9rem 0 0.2rem; font-family: inherit; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--text);">College &amp; university</h3>
-      <div class="ws-grid">
-        <article class="ws-card" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
-          <a href="files/college-algebra-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the College Algebra study guide (PDF)"
-             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
-            <img src="files/previews/college-algebra-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
-                 alt="Page 1 of the College Algebra study guide: the title band, then Topic 1 (equations and inequalities) and Topic 2 (functions) cards."
-                 style="display: block; width: 100%; height: auto;">
-            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
-          </a>
-          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
-            <span class="ws-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-                <path d="M14 2.5v5h5" />
-                <line x1="8.5" y1="13" x2="15.5" y2="13" />
-                <line x1="8.5" y1="17" x2="13" y2="17" />
-              </svg>
-            </span>
-            <div class="ws-body">
-              <span class="ws-code">Free PDF · full study guide</span>
-              <h3 class="ws-title">College Algebra</h3>
-              <p class="ws-desc">Equations and inequalities with conditions, functions and transformations, polynomial and rational functions, exponentials and logarithms, systems and matrices, sequences and series, conics, the binomial theorem.</p>
-              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
-            <a class="ws-cta" href="files/college-algebra-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the College Algebra study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
-            <a class="ws-cta" href="files/college-algebra-free-resource.pdf" download aria-label="Download the College Algebra study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
-          </div>
-        </article>
-        <article class="ws-card" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
-          <a href="files/calculus-i-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus I study guide (PDF)"
-             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
-            <img src="files/previews/calculus-i-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
-                 alt="Page 1 of the Calculus I study guide: the title band, then Topic 1 (limits) and Topic 2 (common limits and L'Hôpital) cards."
-                 style="display: block; width: 100%; height: auto;">
-            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
-          </a>
-          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
-            <span class="ws-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-                <path d="M14 2.5v5h5" />
-                <line x1="8.5" y1="13" x2="15.5" y2="13" />
-                <line x1="8.5" y1="17" x2="13" y2="17" />
-              </svg>
-            </span>
-            <div class="ws-body">
-              <span class="ws-code">Free PDF · full study guide</span>
-              <h3 class="ws-title">Calculus I</h3>
-              <p class="ws-desc">Limits and one-sided limits, continuity and the Intermediate Value Theorem, the derivative and its rules, implicit and logarithmic differentiation, applications, curve sketching and optimization, antiderivatives and the definite integral.</p>
-              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
-            <a class="ws-cta" href="files/calculus-i-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus I study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
-            <a class="ws-cta" href="files/calculus-i-free-resource.pdf" download aria-label="Download the Calculus I study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
-          </div>
-        </article>
-        <article class="ws-card" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
-          <a href="files/calculus-ii-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus II study guide (PDF)"
-             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
-            <img src="files/previews/calculus-ii-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
-                 alt="Page 1 of the Calculus II study guide: the title band, then sections 1 and 2 (integration techniques, trigonometric integrals) with the key formulas."
-                 style="display: block; width: 100%; height: auto;">
-            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
-          </a>
-          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
-            <span class="ws-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-                <path d="M14 2.5v5h5" />
-                <line x1="8.5" y1="13" x2="15.5" y2="13" />
-                <line x1="8.5" y1="17" x2="13" y2="17" />
-              </svg>
-            </span>
-            <div class="ws-body">
-              <span class="ws-code">Free PDF · full study guide</span>
-              <h3 class="ws-title">Calculus II</h3>
-              <p class="ws-desc">Every integration technique, improper integrals, areas, volumes, arc length and work, sequences and series, all convergence tests, power series and Taylor expansions, parametric and polar curves.</p>
-              <span class="ws-meta">PDF · 8 pages · 19 problems · full solutions · updated 2026-12</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
-            <a class="ws-cta" href="files/calculus-ii-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus II study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
-            <a class="ws-cta" href="files/calculus-ii-free-resource.pdf" download aria-label="Download the Calculus II study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
-          </div>
-        </article>
-        <article class="ws-card" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
-          <a href="files/calculus-iii-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus III study guide (PDF)"
-             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
-            <img src="files/previews/calculus-iii-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
-                 alt="Page 1 of the Calculus III study guide: the title band, then Topic 1 (vectors, lines, planes) and Topic 2 (vector functions) cards."
-                 style="display: block; width: 100%; height: auto;">
-            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 7 · open the full PDF ↗</span>
-          </a>
-          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
-            <span class="ws-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-                <path d="M14 2.5v5h5" />
-                <line x1="8.5" y1="13" x2="15.5" y2="13" />
-                <line x1="8.5" y1="17" x2="13" y2="17" />
-              </svg>
-            </span>
-            <div class="ws-body">
-              <span class="ws-code">Free PDF · full study guide</span>
-              <h3 class="ws-title">Calculus III</h3>
-              <p class="ws-desc">Vectors, lines and planes, vector-valued functions, partial derivatives, optimization and Lagrange multipliers, multiple integrals in every coordinate system, line and surface integrals, Green, Stokes and the divergence theorem.</p>
-              <span class="ws-meta">PDF · 7 pages · 20 problems · full solutions · updated 2026-12</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
-            <a class="ws-cta" href="files/calculus-iii-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Calculus III study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
-            <a class="ws-cta" href="files/calculus-iii-free-resource.pdf" download aria-label="Download the Calculus III study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
-          </div>
-        </article>
-        <article class="ws-card" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
-          <a href="files/discrete-math-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Discrete Math & Proofs study guide (PDF)"
-             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
-            <img src="files/previews/discrete-math-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
-                 alt="Page 1 of the Discrete Math & Proofs study guide: the title band, then the logic and proof-method cards with the quantifier laws and proof templates."
-                 style="display: block; width: 100%; height: auto;">
-            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 7 · open the full PDF ↗</span>
-          </a>
-          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
-            <span class="ws-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-                <path d="M14 2.5v5h5" />
-                <line x1="8.5" y1="13" x2="15.5" y2="13" />
-                <line x1="8.5" y1="17" x2="13" y2="17" />
-              </svg>
-            </span>
-            <div class="ws-body">
-              <span class="ws-code">Free PDF · full study guide</span>
-              <h3 class="ws-title">Discrete Math &amp; Proofs</h3>
-              <p class="ws-desc">Logic and quantifiers, proof methods, sets, functions and relations, counting, probability, induction and strong induction, recurrences, graph theory, number theory.</p>
-              <span class="ws-meta">PDF · 7 pages · 19 problems · full solutions · updated 2026-12</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
-            <a class="ws-cta" href="files/discrete-math-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Discrete Math & Proofs study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
-            <a class="ws-cta" href="files/discrete-math-free-resource.pdf" download aria-label="Download the Discrete Math & Proofs study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
-          </div>
-        </article>
-        <article class="ws-card" style="flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 1rem;">
-          <a href="files/linear-algebra-differential-equations-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Linear Algebra & Differential Equations study guide (PDF)"
-             style="display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff;">
-            <img src="files/previews/linear-algebra-differential-equations-free-resource-p1.png" width="1224" height="1584" loading="lazy" decoding="async"
-                 alt="Page 1 of the Linear Algebra & Differential Equations study guide: the title band, then the systems-and-matrices and determinants cards with the key procedures."
-                 style="display: block; width: 100%; height: auto;">
-            <span style="display: block; padding: 0.4rem 0.6rem; border-top: 1px solid var(--border); background: #fcfbf7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);">Page 1 of 8 · open the full PDF ↗</span>
-          </a>
-          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
-            <span class="ws-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2.5H7A2 2 0 0 0 5 4.5v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-                <path d="M14 2.5v5h5" />
-                <line x1="8.5" y1="13" x2="15.5" y2="13" />
-                <line x1="8.5" y1="17" x2="13" y2="17" />
-              </svg>
-            </span>
-            <div class="ws-body">
-              <span class="ws-code">Free PDF · full study guide</span>
-              <h3 class="ws-title">Linear Algebra &amp; Differential Equations</h3>
-              <p class="ws-desc">Systems and matrices, determinants, subspaces, bases and rank, linear transformations, eigenvalues and diagonalization, orthogonality and least squares, plus first- and second-order differential equations, the Laplace transform, and linear systems.</p>
-              <span class="ws-meta">PDF · 8 pages · 20 problems · full solutions · updated 2026-12</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto;">
-            <a class="ws-cta" href="files/linear-algebra-differential-equations-free-resource.pdf" target="_blank" rel="noopener" aria-label="Preview the Linear Algebra & Differential Equations study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);">Preview PDF ↗</a>
-            <a class="ws-cta" href="files/linear-algebra-differential-equations-free-resource.pdf" download aria-label="Download the Linear Algebra & Differential Equations study guide (PDF)"
-               style="margin-top: 0; padding: 0.42rem 0.95rem; border: 1px solid var(--orange); border-radius: 999px; background: var(--orange); color: #fff;">Download PDF ↓</a>
-          </div>
-        </article>
-      </div>
-
-      <p class="section-note">
-        <strong>Every guide follows the same structure.</strong> Part I is the formula and concept summary with the conditions
-        attached; Part II is the problem set; Part III is the worked solutions with the common mistake named; and each one ends with
-        a checklist you can run through the night before a test. All eleven are free to print and adapt for teaching — just
-        <a href="mailto:ijeong@fullerton.edu?subject=Study%20Guide%20Use">let me know how they work</a>.
-      </p>
-    </section>
-
     <!-- =========================== CURRICULUM =========================== -->
     <section id="abacus">
       <h2>Curriculum Project</h2>
@@ -2299,6 +2315,8 @@
       </div>
     </section>
   </main>
+
+  <a class="to-top" href="#top">↑ Top</a>
 
   <footer>
     <nav class="foot-nav" aria-label="Footer navigation">
@@ -2354,6 +2372,24 @@
 
       window.addEventListener('hashchange', openFromHash);
       openFromHash();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.to-top');
+      if (!btn) return;
+      function update() {
+        if (window.scrollY > 480) btn.classList.add('show'); else btn.classList.remove('show');
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        var h1 = document.querySelector('h1');
+        if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+      });
     })();
   </script>
 

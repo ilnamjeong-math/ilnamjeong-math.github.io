@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header>
@@ -58,6 +58,37 @@
   </section>
 
   <main id="main">
+
+    <aside class="summary30" aria-labelledby="summary30-heading">
+      <span class="summary30-kicker">30-second summary</span>
+      <h2 id="summary30-heading">Firecracker trees and radio labelings in a minute</h2>
+      <p>
+        A <strong>firecracker tree</strong> <span class="math">F(n,k)</span> is a path of <span class="math">n</span> vertices with a star of
+        <span class="math">k − 1</span> leaves hanging from every vertex of the path. A <strong>radio labeling</strong> assigns the
+        vertices whole numbers so that vertices close together in the tree receive numbers far apart; the smallest possible spread of
+        numbers is the tree&rsquo;s <strong>radio number</strong>, <span class="math">rn(F(n,k))</span>.
+      </p>
+      <ul>
+        <li><strong>Known result (literature):</strong> an exact formula for the radio number of every ordinary firecracker tree, from Bantva, Vaidya and Zhou.</li>
+        <li><strong>New result (my 2019 work):</strong> for the extended family <span class="math">F<sub>m</sub>(n,k)</span> with <span class="math">m</span> stars at each spine vertex, the radio number equals Liu&rsquo;s lower bound — the trees are lower-bound tight (LBT).</li>
+        <li><strong>Open direction:</strong> when the symmetry is broken (stars of different sizes or numbers at different spine vertices), which extension firecracker trees become non-LBT, and what structural condition pushes their radio number above the bound.</li>
+      </ul>
+    </aside>
+
+    <nav class="toc-box" aria-labelledby="toc-heading">
+      <h2 class="toc-title" id="toc-heading">Quick jump · Table of contents</h2>
+      <ul class="toc-list">
+        <li><a href="#interests">Research interests</a></li>
+        <li><a href="#definition">1 · What is a firecracker tree?</a></li>
+        <li><a href="#radio-labeling">2 · Radio labeling</a></li>
+        <li><a href="#lower-bound">3 · Lower bound &amp; LBT trees</a></li>
+        <li><a href="#known-result">4 · Known result: rn(F(n,k))</a></li>
+        <li><a href="#new-result">5 · New result: F<sub>m</sub>(n,k)</a></li>
+        <li><a href="#scope">Scope and sources</a></li>
+        <li><a href="#references">References</a></li>
+        <li><a href="#honors">Presentations &amp; honors</a></li>
+      </ul>
+    </nav>
     <section id="interests">
       <h2>Research Interests</h2>
       <p class="lead">
@@ -817,6 +848,8 @@
     </section>
   </main>
 
+  <a class="to-top" href="#top">↑ Top</a>
+
   <footer>
     <nav class="foot-nav" aria-label="Footer navigation">
       <a href="index.html">Home</a>
@@ -838,6 +871,24 @@
 
   <!-- GoatCounter analytics (privacy-friendly, no cookies) -->
   <script data-goatcounter="https://ilnamjeong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.to-top');
+      if (!btn) return;
+      function update() {
+        if (window.scrollY > 480) btn.classList.add('show'); else btn.classList.remove('show');
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        var h1 = document.querySelector('h1');
+        if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+      });
+    })();
+  </script>
 
 </body>
 </html>

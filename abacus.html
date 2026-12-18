@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header>
@@ -61,6 +61,18 @@
   </section>
 
   <main id="main">
+
+    <nav class="toc-box" aria-labelledby="toc-heading">
+      <h2 class="toc-title" id="toc-heading">Quick jump · Table of contents</h2>
+      <ul class="toc-list">
+        <li><a href="#what">What the abacus is</a></li>
+        <li><a href="#mental">How it becomes mental arithmetic</a></li>
+        <li><a href="#research">What the research suggests</a></li>
+        <li><a href="#limits">Honest limits</a></li>
+        <li><a href="#children">Who it is for — my recommendation</a></li>
+        <li><a href="#references">References</a></li>
+      </ul>
+    </nav>
 
     <section id="what">
       <h2>What the abacus is</h2>
@@ -866,6 +878,8 @@
 
   </main>
 
+  <a class="to-top" href="#top">↑ Top</a>
+
   <footer>
     <nav class="foot-nav" aria-label="Footer navigation">
       <a href="index.html">Home</a>
@@ -887,6 +901,24 @@
 
   <!-- GoatCounter analytics (privacy-friendly, no cookies) -->
   <script data-goatcounter="https://ilnamjeong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.to-top');
+      if (!btn) return;
+      function update() {
+        if (window.scrollY > 480) btn.classList.add('show'); else btn.classList.remove('show');
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        var h1 = document.querySelector('h1');
+        if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+      });
+    })();
+  </script>
 
 </body>
 </html>
