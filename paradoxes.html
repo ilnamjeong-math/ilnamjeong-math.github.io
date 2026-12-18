@@ -310,6 +310,36 @@
       .plain p { font-size: 0.97rem; }
       .math-body { padding: 0.8rem 0.8rem 0.9rem; }
     }
+
+    /* ---------- Riemann rearrangement visual ---------- */
+    .riemann-visual{margin:1.15rem 0 .4rem;padding:1rem;border:1px solid #c8e8e1;border-radius:16px;background:linear-gradient(180deg,#ffffff,#f2fbf8)}
+    .riemann-visual h3{margin:.1rem 0 .35rem;color:var(--navy);font-size:1.18rem}
+    .riemann-visual h3::after{display:none}
+    .riemann-visual .rv-intro{color:var(--muted);font-size:.98rem;margin:.2rem 0 .9rem}
+    .rv-row{padding:.85rem;border:1px solid var(--border);border-radius:14px;background:#fff;margin:.75rem 0}
+    .rv-row-head{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.65rem}
+    .rv-row-title{font-weight:700;color:var(--navy);font-size:1.02rem}
+    .rv-total{font-family:var(--serif);font-size:clamp(1.45rem,4vw,2rem);font-weight:700;color:var(--teal-dark);line-height:1}
+    .rv-row.reordered .rv-total{color:var(--orange-dark)}
+    .rv-total small{display:block;font-family:inherit;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);text-align:right;margin-top:.25rem}
+    .rv-terms{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;min-height:3.4rem}
+    .rv-chip{display:inline-flex;align-items:center;justify-content:center;min-width:3.35rem;padding:.48rem .62rem;border-radius:999px;font-family:var(--serif);font-size:clamp(1.18rem,3.4vw,1.55rem);font-weight:700;line-height:1;border:2px solid}
+    .rv-chip.pos{color:#075e56;background:#dff5ef;border-color:#0b8f84}
+    .rv-chip.neg{color:#9a3d00;background:#fff0e6;border-color:#e85d04}
+    .rv-chip.latest{box-shadow:0 0 0 4px rgba(0,39,76,.14);transform:translateY(-2px)}
+    .rv-group{display:inline-flex;flex-wrap:wrap;gap:.35rem;padding:.35rem;border:2px dashed rgba(232,93,4,.55);border-radius:16px;background:rgba(255,240,230,.45)}
+    .rv-bar-wrap{height:.85rem;background:#e8eef2;border-radius:999px;overflow:hidden;margin-top:.75rem;position:relative}
+    .rv-bar{height:100%;width:0;border-radius:999px;background:var(--teal);transition:width .35s ease}
+    .rv-row.reordered .rv-bar{background:#e85d04}
+    .rv-scale{display:flex;justify-content:space-between;color:var(--faint);font-size:.78rem;margin-top:.3rem}
+    .rv-controls{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.9rem}
+    .rv-btn{appearance:none;border:0;border-radius:999px;padding:.72rem 1.05rem;font:inherit;font-weight:700;cursor:pointer;background:var(--navy);color:#fff}
+    .rv-btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--border-strong)}
+    .rv-btn:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+    .rv-step{color:var(--muted);font-size:.95rem}
+    .rv-note{font-size:.92rem;color:var(--muted);margin:.75rem 0 0}
+    @media (max-width:720px){.riemann-visual{padding:.8rem}.rv-row{padding:.7rem}.rv-chip{min-width:2.9rem;padding:.42rem .5rem}.rv-total small{text-align:left}}
+    @media (prefers-reduced-motion:reduce){.rv-bar{transition:none}.rv-chip.latest{transform:none}}
   </style>
 </head>
 <body>
@@ -733,6 +763,62 @@
           are steering to one.
         </p>
       </div>
+
+
+      <div class="riemann-visual" aria-labelledby="riemann-visual-title">
+        <h3 id="riemann-visual-title">Watch the adding happen</h3>
+        <p class="rv-intro">Press <strong>Add the next term</strong>. The same fractions are used in both rows — only the order changes. Green chips push the total up; orange chips pull it down.</p>
+
+        <div class="rv-row usual">
+          <div class="rv-row-head"><span class="rv-row-title">Usual order: + − + − + − …</span><span class="rv-total"><span id="rv-usual-total">0.000</span><small>running total → ln 2 ≈ 0.693</small></span></div>
+          <div class="rv-terms" id="rv-usual-terms" aria-label="Terms added in the usual order"></div>
+          <div class="rv-bar-wrap" aria-hidden="true"><div class="rv-bar" id="rv-usual-bar"></div></div>
+          <div class="rv-scale" aria-hidden="true"><span>0</span><span>running total</span><span>1</span></div>
+        </div>
+
+        <div class="rv-row reordered">
+          <div class="rv-row-head"><span class="rv-row-title">Reordered: one plus, then two minuses</span><span class="rv-total"><span id="rv-reordered-total">0.000</span><small>running total → ½ ln 2 ≈ 0.347</small></span></div>
+          <div class="rv-terms" id="rv-reordered-terms" aria-label="Terms added in the reordered order, grouped as one positive and two negatives"></div>
+          <div class="rv-bar-wrap" aria-hidden="true"><div class="rv-bar" id="rv-reordered-bar"></div></div>
+          <div class="rv-scale" aria-hidden="true"><span>0</span><span>running total</span><span>1</span></div>
+        </div>
+
+        <div class="rv-controls">
+          <button class="rv-btn" type="button" id="rv-next">Add the next term</button>
+          <button class="rv-btn secondary" type="button" id="rv-reset">Start again</button>
+          <span class="rv-step" id="rv-step" aria-live="polite">No terms added yet.</span>
+        </div>
+        <p class="rv-note">After 12 terms the totals are about <strong>0.653</strong> and <strong>0.317</strong> — not yet at their limits, but already heading to different places. The graph below shows the same race as two curves.</p>
+        <details class="math-details">
+          <summary>Text version of the first 12 running totals</summary>
+          <div class="math-body"><p>Usual order: 1.000, 0.500, 0.833, 0.583, 0.783, 0.617, 0.760, 0.635, 0.746, 0.646, 0.737, 0.653. Reordered: 1.000, 0.500, 0.250, 0.583, 0.417, 0.292, 0.492, 0.392, 0.308, 0.451, 0.380, 0.317.</p></div>
+        </details>
+      </div>
+      <script>
+      (function(){
+        var usual=[[1,1],[-1,2],[1,3],[-1,4],[1,5],[-1,6],[1,7],[-1,8],[1,9],[-1,10],[1,11],[-1,12]];
+        var reordered=[[1,1],[-1,2],[-1,4],[1,3],[-1,6],[-1,8],[1,5],[-1,10],[-1,12],[1,7],[-1,14],[-1,16]];
+        var step=0;
+        function label(t){return (t[0]>0?'+':'−')+(t[1]===1?'1':'1/'+t[1]);}
+        function chip(t,latest){var s=document.createElement('span');s.className='rv-chip '+(t[0]>0?'pos':'neg')+(latest?' latest':'');s.textContent=label(t);return s;}
+        function render(){
+          var u=document.getElementById('rv-usual-terms'),r=document.getElementById('rv-reordered-terms');
+          if(!u||!r)return;u.innerHTML='';r.innerHTML='';var ut=0,rt=0;
+          for(var i=0;i<step;i++){ut+=usual[i][0]/usual[i][1];u.appendChild(chip(usual[i],i===step-1));}
+          for(var g=0;g<step;g+=3){var group=document.createElement('span');group.className='rv-group';for(var j=g;j<Math.min(g+3,step);j++){rt+=reordered[j][0]/reordered[j][1];group.appendChild(chip(reordered[j],j===step-1));}r.appendChild(group);}
+          document.getElementById('rv-usual-total').textContent=ut.toFixed(3);
+          document.getElementById('rv-reordered-total').textContent=rt.toFixed(3);
+          document.getElementById('rv-usual-bar').style.width=Math.max(0,Math.min(100,ut*100))+'%';
+          document.getElementById('rv-reordered-bar').style.width=Math.max(0,Math.min(100,rt*100))+'%';
+          document.getElementById('rv-step').textContent=step===0?'No terms added yet.':('After '+step+' term'+(step===1?'':'s')+': usual '+ut.toFixed(3)+', reordered '+rt.toFixed(3)+'.');
+          document.getElementById('rv-next').textContent=step>=12?'All 12 terms added':'Add the next term';
+          document.getElementById('rv-next').disabled=step>=12;
+        }
+        document.getElementById('rv-next').addEventListener('click',function(){if(step<12){step++;render();}});
+        document.getElementById('rv-reset').addEventListener('click',function(){step=0;render();});
+        render();
+      })();
+      </script>
 
       <figure class="figure">
                 <svg viewBox="0 0 720 400" role="img" aria-label="Two curves of partial sums against the number of terms: the usual order oscillates down to 0.693, while the reordered sum settles at 0.347." xmlns="http://www.w3.org/2000/svg"><text x="40.0" y="44.0" text-anchor="start" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="25" font-weight="600" font-style="normal" fill="#00274c">Same numbers, two orders</text><line x1="82" y1="330" x2="568" y2="330" stroke="#00274c" stroke-width="2"/><line x1="96" y1="340" x2="96" y2="68" stroke="#00274c" stroke-width="2"/><line x1="86" y1="207.0" x2="96" y2="207.0" stroke="#00274c" stroke-width="2"/><text x="80.0" y="214.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="400" font-style="normal" fill="#748699">0.5</text><line x1="86" y1="84.0" x2="96" y2="84.0" stroke="#00274c" stroke-width="2"/><text x="80.0" y="91.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="400" font-style="normal" fill="#748699">1.0</text><text x="80.0" y="337.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="400" font-style="normal" fill="#748699">0</text><text x="566.0" y="360.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="400" font-style="normal" fill="#748699">terms →</text><line x1="96" y1="159.5" x2="556" y2="159.5" stroke="#0b8f84" stroke-width="2" stroke-dasharray="7 6" opacity="0.85"/><text x="566.0" y="155.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23" font-weight="600" font-style="normal" fill="#0b8f84">0.693</text><text x="566.0" y="179.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">usual order</text><line x1="96" y1="244.7" x2="556" y2="244.7" stroke="#e85d04" stroke-width="2" stroke-dasharray="7 6" opacity="0.85"/><text x="566.0" y="240.7" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23" font-weight="600" font-style="normal" fill="#e85d04">0.347</text><text x="566.0" y="264.7" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400" font-style="normal" fill="#42576a">reordered</text><path d="M 96.0 84.0 L 131.4 207.0 L 166.8 125.0 L 202.2 186.5 L 237.5 137.3 L 272.9 178.3 L 308.3 143.2 L 343.7 173.9 L 379.1 146.6 L 414.5 171.2 L 449.8 148.8 L 485.2 169.3 L 520.6 150.4" fill="none" stroke="#0b8f84" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M 96.0 84.0 L 131.4 207.0 L 166.8 268.5 L 202.2 186.5 L 237.5 227.5 L 272.9 258.2 L 308.3 209.1 L 343.7 233.7 L 379.1 254.2 L 414.5 219.0 L 449.8 236.6 L 485.2 252.0 L 520.6 224.6" fill="none" stroke="#e85d04" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="96.0" cy="84.0" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="131.4" cy="207.0" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="166.8" cy="125.0" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="202.2" cy="186.5" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="237.5" cy="137.3" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="272.9" cy="178.3" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="308.3" cy="143.2" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="343.7" cy="173.9" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="379.1" cy="146.6" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="414.5" cy="171.2" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="449.8" cy="148.8" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="485.2" cy="169.3" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="520.6" cy="150.4" r="5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.6"/><circle cx="96.0" cy="84.0" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="131.4" cy="207.0" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="166.8" cy="268.5" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="202.2" cy="186.5" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="237.5" cy="227.5" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="272.9" cy="258.2" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="308.3" cy="209.1" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="343.7" cy="233.7" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="379.1" cy="254.2" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="414.5" cy="219.0" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="449.8" cy="236.6" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="485.2" cy="252.0" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/><circle cx="520.6" cy="224.6" r="5" fill="#ffffff" stroke="#e85d04" stroke-width="2.6"/></svg>
