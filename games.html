@@ -1469,6 +1469,7 @@
         <a href="abacus.html">Abacus</a>
         <a href="games.html" aria-current="page">Games</a>
         <a href="paradoxes.html">Paradoxes</a>
+        <a href="tutoring.html">Tutoring</a>
         <a href="hire.html">Profile</a>
         <a href="about.html">About</a>
       </nav>
@@ -1487,6 +1488,10 @@
         it just grazes a curve, a graph colored with the fewest colors it truly needs, and falling blocks
         blasted away by matching equal expressions — with nothing
         to lose and another round always one tap away.
+      </p>
+      <p class="games-free-note">
+        <strong>All games are free and playable right away</strong> — no account, no sign-up, and nothing locked.
+        Story mode is an optional adventure layered on top; every game below opens from the start.
       </p>
     </div>
   </section>
@@ -1518,7 +1523,6 @@
           </div>
         </div>
       </div>
-      <p class="story-free" id="story-free"></p>
     </section>
 
     <div class="gg-arcade" id="gg-arcade" aria-label="Player level, rewards and sound">
@@ -6251,7 +6255,6 @@ requestAnimationFrame(loop);
       document.getElementById('story-title').textContent = u.title;
       document.getElementById('story-sub').textContent = u.sub;
       document.getElementById('story-dialog-name').textContent = u.guide;
-      document.getElementById('story-free').textContent = u.free;
       document.getElementById('story-lang-en').setAttribute('aria-pressed', String(state.lang === 'en'));
       document.getElementById('story-lang-ko').setAttribute('aria-pressed', String(state.lang === 'ko'));
       document.getElementById('story-progress-fill').style.width = (state.done.length / CH.length * 100) + '%';

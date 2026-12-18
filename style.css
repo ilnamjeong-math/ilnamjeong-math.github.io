@@ -1554,9 +1554,15 @@ footer a.inline-mail { color: #ffc98f; }
    cannot add up to a large empty gap above the target. */
 html { scroll-padding-top: 0; }
 section[id], h2[id], h3[id], article[id] { scroll-margin-top: 110px; }
+/* 721-930px: the nine-link top nav wraps to two lines, so the sticky header is ~114px tall.
+   The +18px also absorbs design.js's .reveal translateY(18px), which lifts a section after it scrolls in. */
+@media (max-width: 930px) {
+  section[id], h2[id], h3[id], article[id] { scroll-margin-top: 142px; }
+}
 @media (max-width: 720px) {
   html { scroll-padding-top: 0; }
-  section[id], h2[id], h3[id], article[id] { scroll-margin-top: 130px; }
+  /* the stacked mobile header (brand + two nav rows) is ~152px tall; +18px for design.js's .reveal lift */
+  section[id], h2[id], h3[id], article[id] { scroll-margin-top: 184px; }
 }
 
 /* Nothing may push the page wider than the screen */
@@ -2098,3 +2104,17 @@ footer .foot-nav, footer .copy, footer p { position: relative; z-index: 1; }
   .reveal { opacity: 1; transform: none; }
   h1 .accent-word { -webkit-text-fill-color: currentColor; color: inherit; background: none; }
 }
+
+/* ---------- 2026-12-17 evening: since-2019 line, tutoring reply, AP note, games notice ---------- */
+.since-line { margin-top: 0.4rem; color: #ffffff; font-weight: 600; }
+.tutoring-reply { margin-top: 0.85rem; max-width: 760px; font-size: 0.95rem; color: #d7e3ee; line-height: 1.5; }
+.tutoring-reply strong { color: #ffffff; }
+.tutoring-reply span[lang="ko"] { display: block; margin-top: 0.15rem; color: #cfe0ee; }
+.form-reply { margin-top: 0.75rem; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+.form-reply strong { color: #0f4c4c; }
+.form-reply span[lang="ko"] { display: block; margin-top: 0.15rem; }
+.ap-note { margin-top: 0.9rem; padding: 0.65rem 0.9rem; border: 1px solid #f1d2b5; border-radius: 12px; background: #fff6ec; color: #6b3a10; font-size: 0.95rem; line-height: 1.55; }
+.ap-note strong { color: #7a3b00; }
+.ap-note a { font-weight: 600; color: var(--navy); }
+.games-free-note { margin-top: 0.9rem; max-width: 780px; padding: 0.65rem 0.9rem; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 12px; background: rgba(255, 255, 255, 0.13); color: #eaf3fb; font-size: 0.95rem; line-height: 1.55; }
+.games-free-note strong { color: #ffffff; }
