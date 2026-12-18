@@ -311,85 +311,73 @@
       .math-body { padding: 0.8rem 0.8rem 0.9rem; }
     }
 
-    /* ---------- Riemann rearrangement visual (2026-12-17: term pairing + convergence chart) ---------- */
+    /* ---------- Riemann rearrangement visual (2026-12-17f: one fly-down comparison stage + static chart) ---------- */
     .riemann-visual{margin:1.15rem 0 .4rem;padding:1rem;border:1px solid #c8e8e1;border-radius:16px;background:linear-gradient(180deg,#ffffff,#f2fbf8)}
     .riemann-visual h3{margin:.1rem 0 .35rem;color:var(--navy);font-size:1.18rem}
     .riemann-visual h3::after{display:none}
     .riemann-visual .rv-intro{color:var(--muted);font-size:.96rem;margin:.2rem 0 .9rem}
-    .rv-idx{font-family:var(--sans);font-size:.72em;font-weight:700;letter-spacing:.01em;white-space:nowrap;opacity:.8}
-    .rv-intro .rv-idx{color:var(--navy);opacity:1}
-    .rv-row{padding:.85rem;border:1px solid var(--border);border-radius:14px;background:#fff;margin:.75rem 0}
-    .rv-row-head{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.65rem}
-    .rv-row-title{font-weight:700;color:var(--navy);font-size:1.02rem}
-    .rv-total{font-family:var(--serif);font-size:clamp(1.45rem,4vw,2rem);font-weight:700;color:var(--teal-dark);line-height:1}
-    .rv-row.reordered .rv-total{color:var(--orange-dark)}
-    .rv-total small{display:block;font-family:inherit;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);text-align:right;margin-top:.25rem}
-    .rv-terms{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;min-height:3.4rem}
-    .rv-window{flex:0 0 100%;font-size:.8rem;color:var(--faint);margin:.1rem 0 .15rem}
-    .rv-chip{appearance:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-width:3.7rem;padding:.36rem .58rem .32rem;border-radius:999px;font-family:var(--serif);font-size:clamp(1.1rem,3.2vw,1.45rem);font-weight:700;line-height:1;border:2px solid;cursor:pointer;background:transparent}
-    .rv-chip.pos{color:#075e56;background:#dff5ef;border-color:#0b8f84}
-    .rv-chip.neg{color:#9a3d00;background:#fff0e6;border-color:#e85d04}
-    .rv-chip .rv-idx{font-size:.6rem;letter-spacing:.02em;opacity:.72}
-    .rv-chip:hover{border-color:var(--navy)}
-    .rv-chip:focus-visible,.rv-chip:focus{outline:3px solid #f2b705;outline-offset:2px}
-    .rv-chip.is-picked{box-shadow:0 0 0 4px rgba(0,39,76,.35);transform:translateY(-2px)}
-    .rv-group{display:inline-flex;flex-wrap:wrap;gap:.35rem;padding:.35rem;border:2px dashed rgba(232,93,4,.55);border-radius:16px;background:rgba(255,240,230,.45)}
-    .rv-bar-wrap{height:.85rem;background:#e8eef2;border-radius:999px;overflow:hidden;margin-top:.75rem;position:relative}
-    .rv-bar{height:100%;width:0;border-radius:999px;background:var(--teal);transition:width .35s ease}
-    .rv-row.reordered .rv-bar{background:#e85d04}
-    .rv-scale{display:flex;justify-content:space-between;color:var(--faint);font-size:.78rem;margin-top:.3rem}
+    .rv-stage-wrap{position:relative}
+    .rv-lane{border:1px solid var(--border);border-radius:14px;background:#fff;padding:.8rem .85rem;margin:.55rem 0}
+    .rv-lane.rv-top{border-color:#9ed9d0;background:linear-gradient(180deg,#ffffff,#f4fbf9)}
+    .rv-lane.rv-bottom{border-color:#f6c9a2;background:linear-gradient(180deg,#ffffff,#fff7f0)}
+    .rv-lane-head{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin-bottom:.6rem}
+    .rv-lane-title{display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-weight:700;color:var(--navy);font-size:1.02rem}
+    .rv-tag{display:inline-block;font-family:var(--sans);font-size:.68rem;font-weight:800;letter-spacing:.08em;padding:.16rem .45rem;border-radius:999px;color:#fff;background:var(--teal)}
+    .rv-tag.b{background:#e85d04}
+    .rv-order{font-family:var(--serif);font-size:.98rem;color:var(--muted);font-weight:600;letter-spacing:.03em}
+    .rv-lane-sum{display:flex;flex-direction:column;align-items:flex-end;gap:.12rem}
+    .rv-big{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2rem);font-weight:700;line-height:1;color:var(--teal-dark)}
+    .rv-lane.rv-bottom .rv-big{color:var(--orange-dark)}
+    .rv-lane-sum small{font-family:var(--sans);font-size:.74rem;letter-spacing:.02em;color:var(--faint)}
+    .rv-chips{display:flex;flex-wrap:wrap;gap:.42rem;align-items:center}
+    .rv-groups{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+    .rv-group{display:inline-flex;flex-wrap:wrap;gap:.28rem;padding:.32rem;border:2px dashed rgba(232,93,4,.5);border-radius:16px;background:rgba(255,240,230,.4)}
+    .rv-tk{display:inline-flex;align-items:center;justify-content:center;min-width:3.5rem;padding:.4rem .5rem;border-radius:999px;border:2px solid;font-family:var(--serif);font-size:clamp(1.02rem,2.6vw,1.18rem);font-weight:700;line-height:1.1;background:#fff;white-space:nowrap;box-sizing:border-box}
+    .rv-tk.pos{color:#075e56;background:#dff5ef;border-color:#0b8f84}
+    .rv-tk.neg{color:#9a3d00;background:#fff0e6;border-color:#e85d04}
+    .rv-tk.rv-next{border-style:dashed;background:#fff;opacity:.62;font-weight:600}
+    .rv-sep{width:0;align-self:stretch;border-left:2px solid var(--border);margin:.05rem .15rem;min-height:2rem}
+    .rv-more{color:var(--faint);font-weight:700;font-size:1.25rem;padding:0 .1rem}
+    .rv-slot{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+    .rv-slot:not(.filled){outline:2px dashed #eed3bb;outline-offset:2px;background:rgba(255,255,255,.55);border-radius:999px}
+    .rv-slot .ghost{visibility:hidden}
+    .rv-fly{position:absolute;z-index:30;pointer-events:none;box-shadow:0 10px 20px rgba(0,39,76,.22);will-change:transform}
+    .rv-flash{animation:rvPulse .55s ease-out}
+    @keyframes rvPulse{0%{box-shadow:0 0 0 0 rgba(0,39,76,.35)}100%{box-shadow:0 0 0 10px rgba(0,39,76,0)}}
+    .rv-land{animation:rvLand .3s ease-out}
+    @keyframes rvLand{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+    .rv-down-arrow{text-align:center;color:var(--faint);font-size:.8rem;font-weight:700;letter-spacing:.04em;margin:.1rem 0}
     .rv-controls{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.9rem}
     .rv-btn{appearance:none;border:0;border-radius:999px;padding:.72rem 1.05rem;font:inherit;font-weight:700;cursor:pointer;background:var(--navy);color:#fff}
+    .rv-btn.main{font-size:1.02rem;font-weight:800;padding:.82rem 1.25rem}
     .rv-btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--border-strong)}
-    .rv-btn:disabled{opacity:.45;cursor:default}
+    .rv-btn:disabled{opacity:.55;cursor:default}
     .rv-btn:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
-    .rv-step{color:var(--muted);font-size:.95rem}
-    .rv-pair{margin:.85rem 0 0;padding:.6rem .8rem;border-radius:10px;background:#f1f7fb;border:1px solid #d7e5ee;color:var(--navy);font-size:.92rem;line-height:1.5;min-height:2.6em}
+    .rv-status{color:var(--muted);font-size:.9rem;flex:1 1 15rem;min-width:10rem;line-height:1.45}
+    .rv-compare{margin-top:.9rem;border:1px solid var(--border);border-radius:14px;background:#fff;padding:.7rem .85rem}
+    .rv-cmp-title{display:flex;justify-content:space-between;gap:.3rem .8rem;flex-wrap:wrap;font-weight:700;color:var(--navy);font-size:.95rem;margin-bottom:.45rem}
+    .rv-cmp-title small{font-weight:600;color:var(--faint);font-size:.76rem}
+    .rv-cmp-row{display:grid;grid-template-columns:8.5rem 1fr 3.6rem;align-items:center;gap:.55rem;margin:.3rem 0}
+    .rv-cmp-lab{font-size:.84rem;font-weight:700;color:var(--navy)}
+    .rv-cmp-track{position:relative;height:1rem;border-radius:999px;background:#e8eef2}
+    .rv-cmp-fill{height:100%;border-radius:999px;width:0;transition:width .45s ease}
+    .rv-cmp-fill.top{background:var(--teal)}
+    .rv-cmp-fill.bot{background:#e85d04}
+    .rv-cmp-limit{position:absolute;top:-.22rem;bottom:-.22rem;width:0;border-left:2px dashed rgba(0,39,76,.55)}
+    .rv-cmp-val{font-family:var(--serif);font-weight:700;font-size:1.15rem;text-align:right;color:var(--teal-dark);line-height:1}
+    .rv-cmp-val.rv-cmp-val-bot{color:var(--orange-dark)}
+    .rv-cmp-note{font-size:.86rem;color:var(--muted);margin:.5rem 0 0}
     .rv-note{font-size:.92rem;color:var(--muted);margin:.75rem 0 0}
     .rv-svg{display:block;width:100%;height:auto}
-    @media (max-width:720px){.riemann-visual{padding:.8rem}.rv-row{padding:.7rem}.rv-chip{min-width:3.1rem;padding:.32rem .44rem .28rem;font-size:1.1rem}.rv-total small{text-align:left}}
-    @media (prefers-reduced-motion:reduce){.rv-bar{transition:none}.rv-chip{transform:none}}
-
-    /* Riemann redesign: one shared ingredient pool */
-    #riemann{scroll-margin-top:110px}
-    .riemann-visual .rv-pool{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:.9rem;margin:.8rem 0}
-    .rv-pool h4{margin:.1rem 0 .35rem;color:var(--navy);font-size:1.05rem}
-    .rv-pool p{margin:.25rem 0 .7rem;color:var(--muted);font-size:.94rem;line-height:1.55}
-    .rv-pool-row{display:flex;flex-wrap:wrap;gap:.38rem;align-items:center;margin:.45rem 0}
-    .rv-pool-label{flex:0 0 100%;font-weight:800;color:var(--navy);font-size:.82rem;letter-spacing:.05em;text-transform:uppercase}
-    .rv-pool-chip{position:relative;display:inline-flex;align-items:center;gap:.28rem;min-width:3.35rem;justify-content:center;padding:.42rem .45rem;border-radius:999px;border:2px solid;font-family:var(--serif);font-weight:800;font-size:1.02rem;line-height:1;background:#fff}
-    .rv-pool-chip.pos{color:#075e56;border-color:#0b8f84;background:#e7f7f2}
-    .rv-pool-chip.neg{color:#9a3d00;border-color:#e85d04;background:#fff3ea}
-    .rv-pool-chip .rv-marks{display:inline-flex;gap:.14rem}
-    .rv-mark{width:1.05rem;height:1.05rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.68rem;font-weight:900;color:#fff;background:transparent;opacity:0;transition:opacity .25s}
-    .rv-mark.u.on{background:#0b8f84;opacity:1}.rv-mark.r.on{background:#e85d04;opacity:1}
-    .rv-pool-chip.both{opacity:.58}
-    .rv-pool-chip.both .rv-frac{text-decoration:line-through;text-decoration-thickness:2px}
-    .rv-legend{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.88rem;color:var(--muted);margin-top:.55rem}
-    .rv-dot{display:inline-block;width:.75rem;height:.75rem;border-radius:50%;vertical-align:-.08rem;margin-right:.3rem}
-    .rv-arrow{text-align:center;color:var(--navy);font-weight:800;margin:.35rem 0}
-    .rv-bar-wrap{overflow:visible}
-    .rv-limit-mark{position:absolute;top:-.28rem;bottom:-.28rem;width:0;border-left:3px dashed var(--navy);opacity:.75}
-    .rv-limit-mark span{position:absolute;top:-1.15rem;transform:translateX(-50%);white-space:nowrap;font-size:.72rem;font-weight:800;color:var(--navy)}
-    .rv-row{margin-top:1.25rem}
-    .rv-empty{color:var(--faint);font-size:1rem}
-    @media (max-width:720px){.rv-pool-chip{min-width:2.85rem;font-size:.94rem;padding:.38rem .34rem}.rv-mark{width:.92rem;height:.92rem}.rv-controls .rv-btn{flex:1 1 42%}}
-
-    /* Flying-chips centerpiece */
-    .rv-stage{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:.95rem;margin:.8rem 0}
-    .rv-stage h4{margin:.1rem 0 .3rem;color:var(--navy);font-size:1.08rem}
-    .rv-stage p{margin:.25rem 0 .7rem;color:var(--muted);font-size:.95rem;line-height:1.55}
-    .rv-tray-label{font-weight:800;color:var(--navy);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin:.55rem 0 .35rem}
-    .rv-tray{display:flex;flex-wrap:wrap;gap:.42rem;align-items:center;min-height:3.6rem;padding:.55rem;border:1.5px dashed #b9cbd8;border-radius:14px;background:#f7fbfa}
-    .rv-tray.main{border-style:solid;border-color:#c8e8e1;background:linear-gradient(180deg,#ffffff,#f2fbf8);min-height:7.6rem;align-content:flex-start}
-    .rv-fly-chip{display:inline-flex;align-items:center;justify-content:center;min-width:3.9rem;padding:.5rem .6rem;border-radius:999px;border:2px solid;font-family:var(--serif);font-weight:800;font-size:1.25rem;line-height:1;will-change:transform}
-    .rv-fly-chip.pos{color:#075e56;border-color:#0b8f84;background:#dff5ef}
-    .rv-fly-chip.neg{color:#9a3d00;border-color:#e85d04;background:#fff0e6}
-    .rv-stage-total{font-family:var(--serif);font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800;color:var(--navy);margin:.65rem 0 .1rem}
-    .rv-stage-total small{display:block;font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
-    .rv-stage .rv-controls{margin-top:.7rem}
-    @media (max-width:720px){.rv-fly-chip{min-width:3.15rem;font-size:1.08rem;padding:.45rem .45rem}.rv-tray.main{min-height:9rem}}
-    @media (prefers-reduced-motion:reduce){.rv-fly-chip{transition:none!important}}
+    @media (max-width:720px){
+      .riemann-visual{padding:.8rem}
+      .rv-lane{padding:.7rem .65rem}
+      .rv-lane-sum{align-items:flex-start}
+      .rv-tk{min-width:3.2rem;padding:.4rem .42rem;font-size:1.02rem}
+      .rv-cmp-row{grid-template-columns:5.5rem 1fr 3.2rem;gap:.4rem}
+      .rv-controls .rv-btn.main{flex:1 1 100%}
+    }
+    @media (prefers-reduced-motion:reduce){.rv-cmp-fill{transition:none}.rv-flash,.rv-land{animation:none}}
   </style>
 </head>
 <body>
@@ -520,98 +508,6 @@
         </p>
       </div>
 
-
-      <script>
-      document.addEventListener('DOMContentLoaded',function(){
-        var tray=document.getElementById('rv-tray'), stage=document.getElementById('rv-stage-row');
-        var totalEl=document.getElementById('rv-stage-total'), capEl=document.getElementById('rv-stage-caption');
-        var labelEl=document.getElementById('rv-stage-label'), noteEl=document.getElementById('rv-fly-note');
-        var btnU=document.getElementById('rv-fly-usual'), btnR=document.getElementById('rv-fly-rearrange');
-        var btnB=document.getElementById('rv-fly-back'), btnReset=document.getElementById('rv-fly-reset');
-        if(!tray||!stage) return;
-        var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var usual=[1,2,3,4,5,6,7,8,9,10,11,12];
-        var rearranged=[1,2,4,3,6,8,5,10,12,7,14,16];
-        var chips={}, busy=false, mode='tray';
-        function frac(m){return (m%2?'+':'−')+(m===1?'1':'1/'+m);}
-        function term(m){return (m%2?1:-1)/m;}
-        for(var m=1;m<=16;m++){
-          var c=document.createElement('span');
-          c.className='rv-fly-chip '+(m%2?'pos':'neg'); c.textContent=frac(m);
-          c.setAttribute('aria-label','Chip '+frac(m));
-          tray.appendChild(c); chips[m]=c;
-        }
-        function sumOf(list){var s=0;for(var i=0;i<list.length;i++)s+=term(list[i]);return s;}
-        function setTotal(v,caption){totalEl.textContent=v.toFixed(3);capEl.textContent=caption;}
-        function flipMove(moves,done){
-          // moves: [{chip,parent}] applied in order; FLIP-animate each chip from old to new rect
-          if(reduced){moves.forEach(function(mv){mv.parent.appendChild(mv.chip);});done&&done();return;}
-          var first=moves.map(function(mv){return mv.chip.getBoundingClientRect();});
-          moves.forEach(function(mv){mv.parent.appendChild(mv.chip);});
-          moves.forEach(function(mv,i){
-            var last=mv.chip.getBoundingClientRect();
-            var dx=first[i].left-last.left, dy=first[i].top-last.top;
-            mv.chip.style.transition='none';
-            mv.chip.style.transform='translate('+dx+'px,'+dy+'px)';
-          });
-          requestAnimationFrame(function(){requestAnimationFrame(function(){
-            moves.forEach(function(mv,i){
-              mv.chip.style.transition='transform .85s cubic-bezier(.22,.9,.28,1) '+(i*70)+'ms';
-              mv.chip.style.transform='';
-            });
-            setTimeout(function(){
-              moves.forEach(function(mv){mv.chip.style.transition='';});
-              done&&done();
-            },900+moves.length*70);
-          });});
-        }
-        function countTo(target,caption,dur){
-          if(reduced||dur===0){setTotal(target,caption);return;}
-          var from=parseFloat(totalEl.textContent)||0, t0=null;
-          function tick(t){
-            if(!t0)t0=t; var k=Math.min(1,(t-t0)/dur);
-            setTotal(from+(target-from)*k,caption);
-            if(k<1)requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-        }
-        function goUsual(){
-          if(busy)return; busy=true; btnU.disabled=true; btnR.disabled=true; btnB.disabled=true;
-          labelEl.textContent='Adding stage — usual order: + − + − …';
-          var moves=usual.map(function(m){return {chip:chips[m],parent:stage};});
-          // send non-usual chips back to tray first
-          [13,14,15,16].forEach(function(m){tray.appendChild(chips[m]);});
-          flipMove(moves,function(){
-            busy=false; mode='usual'; btnR.disabled=false; btnReset.disabled=false;
-            noteEl.textContent='Twelve chips added in the usual order: total 0.653, on its way to ln 2 ≈ 0.693. Now press step 2 and watch the same chips move.';
-          });
-          countTo(sumOf(usual),'usual order · 12 terms → ln 2 ≈ 0.693',reduced?0:1500);
-        }
-        function goRearranged(){
-          if(busy)return; busy=true; btnR.disabled=true; btnU.disabled=true; btnB.disabled=true;
-          labelEl.textContent='Adding stage — rearranged: + − − , + − − , …';
-          var moves=rearranged.map(function(m){return {chip:chips[m],parent:stage};});
-          moves.push({chip:chips[9],parent:tray},{chip:chips[11],parent:tray},{chip:chips[13],parent:tray},{chip:chips[15],parent:tray});
-          flipMove(moves,function(){
-            busy=false; mode='rearranged'; btnB.disabled=false;
-            noteEl.textContent='The same chips, rearranged: total 0.317, on its way to ½ ln 2 ≈ 0.347. +1/9 and +1/11 are waiting in the tray — this order reaches them later, while −1/14 and −1/16 were needed sooner. In the full infinite process every chip is used exactly once in both orders.';
-          });
-          countTo(sumOf(rearranged),'rearranged order · 12 terms → ½ ln 2 ≈ 0.347',reduced?0:1600);
-        }
-        function reset(){
-          if(busy)return;
-          for(var m=1;m<=16;m++)tray.appendChild(chips[m]);
-          mode='tray'; setTotal(0,'running total');
-          labelEl.textContent='Adding stage — press step 1';
-          noteEl.textContent='The chips in the tray are +1, −1/2, +1/3, −1/4, … up to −1/16.';
-          btnU.disabled=false; btnR.disabled=true; btnB.disabled=true;
-        }
-        btnU.addEventListener('click',goUsual);
-        btnR.addEventListener('click',goRearranged);
-        btnB.addEventListener('click',goUsual);
-        btnReset.addEventListener('click',reset);
-      });
-      </script>
 
       <div class="claim-box">
         <span class="label-mini">The puzzle</span>
@@ -904,74 +800,102 @@
       </div>
 
       <div class="riemann-visual" aria-labelledby="riemann-visual-title">
-        <h3 id="riemann-visual-title">One ingredient list, two ways to add it</h3>
+        <h3 id="riemann-visual-title">One list, two orders — watch the same chips fly down</h3>
         <p class="rv-intro">
-          Watch the check marks in the ingredient box. A <strong style="color:#0b8f84">teal ✓</strong> means the
-          usual order has used that ingredient; an <strong style="color:#e85d04">orange ✓</strong> means the
-          rearranged order has used <em>the same</em> ingredient. Both rows eventually check every ingredient exactly
-          once — they just reach them in a different sequence.
+          <strong>Top row:</strong> the first twelve terms in the usual order (+ − + − …) add up to <strong>0.653</strong>.
+          Press <strong>▶ Rearrange &amp; Add Below</strong>: each chip sends a flying copy down into the bottom row,
+          placed in a new order — one plus, then two minuses. The original chips and the top total stay where they are, so
+          the two totals can be compared side by side. The bottom row borrows −1/14 and −1/16 from the next terms (shown
+          lighter in the top row); +1/9 and +1/11 wait their turn.
         </p>
 
-
-        <div class="rv-stage" aria-labelledby="rv-stage-title">
-          <h4 id="rv-stage-title">✈️ Watch the same chips move</h4>
-          <p>First, twelve chips are added in the usual order. Then <strong>those very chips fly into new positions</strong> — one plus, two minuses — and we add them again. Two chips (+1/9 and +1/11) step aside to wait their turn, and −1/14 and −1/16 fly in from the tray, because the rearranged order reaches them sooner.</p>
-          <div class="rv-tray-label">Ingredient tray</div>
-          <div class="rv-tray" id="rv-tray" aria-label="Ingredient tray"></div>
-          <div class="rv-tray-label" id="rv-stage-label">Adding stage — press step 1</div>
-          <div class="rv-tray main" id="rv-stage-row" aria-label="Adding stage"></div>
-          <div class="rv-stage-total"><span id="rv-stage-total">0.000</span><small id="rv-stage-caption">running total</small></div>
-          <div class="rv-controls">
-            <button class="rv-btn" type="button" id="rv-fly-usual">1 · Add in usual order</button>
-            <button class="rv-btn" type="button" id="rv-fly-rearrange" disabled>2 · Rearrange the same chips →</button>
-            <button class="rv-btn secondary" type="button" id="rv-fly-back" disabled>↩ Back to usual order</button>
-            <button class="rv-btn secondary" type="button" id="rv-fly-reset">Reset chips</button>
+        <div class="rv-stage-wrap" id="rv-stage-wrap">
+          <div class="rv-lane rv-top" id="rv-top">
+            <div class="rv-lane-head">
+              <span class="rv-lane-title"><span class="rv-tag">TOP</span> Usual order <span class="rv-order">+ − + − + − …</span></span>
+              <span class="rv-lane-sum"><span class="rv-big" id="rv-top-sum">0.653</span><small>first 12 terms → ln 2 ≈ 0.693</small></span>
+            </div>
+            <div class="rv-chips" id="rv-top-chips" aria-label="Top row: the first twelve terms in the usual order, then the next four">
+              <span class="rv-tk pos" data-term="1">+1</span>
+              <span class="rv-tk neg" data-term="2">−1/2</span>
+              <span class="rv-tk pos" data-term="3">+1/3</span>
+              <span class="rv-tk neg" data-term="4">−1/4</span>
+              <span class="rv-tk pos" data-term="5">+1/5</span>
+              <span class="rv-tk neg" data-term="6">−1/6</span>
+              <span class="rv-tk pos" data-term="7">+1/7</span>
+              <span class="rv-tk neg" data-term="8">−1/8</span>
+              <span class="rv-tk pos" data-term="9">+1/9</span>
+              <span class="rv-tk neg" data-term="10">−1/10</span>
+              <span class="rv-tk pos" data-term="11">+1/11</span>
+              <span class="rv-tk neg" data-term="12">−1/12</span>
+              <span class="rv-sep" aria-hidden="true"></span>
+              <span class="rv-tk pos rv-next" data-term="13">+1/13</span>
+              <span class="rv-tk neg rv-next" data-term="14">−1/14</span>
+              <span class="rv-tk pos rv-next" data-term="15">+1/15</span>
+              <span class="rv-tk neg rv-next" data-term="16">−1/16</span>
+              <span class="rv-more" aria-hidden="true">…</span>
+            </div>
           </div>
-          <p class="rv-note" id="rv-fly-note" aria-live="polite">The chips in the tray are +1, −1/2, +1/3, −1/4, … up to −1/16.</p>
-        </div>
 
-        <div class="rv-pool" aria-label="Shared pool of terms">
-          <h4>🧺 The shared ingredients</h4>
-          <p>These are the only ingredients either row may use. The first 42 are shown; the pattern continues forever.</p>
-          <div class="rv-pool-row" id="rv-pool-pos"><span class="rv-pool-label">Pluses</span></div>
-          <div class="rv-pool-row" id="rv-pool-neg"><span class="rv-pool-label">Minuses</span></div>
-          <div class="rv-legend">
-            <span><span class="rv-dot" style="background:#0b8f84"></span>✓ = used by usual order</span>
-            <span><span class="rv-dot" style="background:#e85d04"></span>✓ = used by rearranged order</span>
-            <span>Crossed out = both rows have used it</span>
+          <div class="rv-down-arrow" aria-hidden="true">↓ the same chips, rearranged ↓</div>
+
+          <div class="rv-lane rv-bottom" id="rv-bottom">
+            <div class="rv-lane-head">
+              <span class="rv-lane-title"><span class="rv-tag b">BOTTOM</span> Rearranged <span class="rv-order">+ − − &nbsp; + − − &nbsp; …</span></span>
+              <span class="rv-lane-sum"><span class="rv-big" id="rv-bottom-sum">—</span><small>running total → ½ ln 2 ≈ 0.347</small></span>
+            </div>
+            <div class="rv-groups" id="rv-bottom-groups" aria-label="Bottom row: the same chips rearranged in groups of one plus and two minuses">
+              <div class="rv-group" aria-label="Group 1: +1, −1/2, −1/4">
+                <span class="rv-slot" data-term="1"><span class="rv-tk pos ghost" aria-hidden="true">+1</span></span>
+                <span class="rv-slot" data-term="2"><span class="rv-tk neg ghost" aria-hidden="true">−1/2</span></span>
+                <span class="rv-slot" data-term="4"><span class="rv-tk neg ghost" aria-hidden="true">−1/4</span></span>
+              </div>
+              <div class="rv-group" aria-label="Group 2: +1/3, −1/6, −1/8">
+                <span class="rv-slot" data-term="3"><span class="rv-tk pos ghost" aria-hidden="true">+1/3</span></span>
+                <span class="rv-slot" data-term="6"><span class="rv-tk neg ghost" aria-hidden="true">−1/6</span></span>
+                <span class="rv-slot" data-term="8"><span class="rv-tk neg ghost" aria-hidden="true">−1/8</span></span>
+              </div>
+              <div class="rv-group" aria-label="Group 3: +1/5, −1/10, −1/12">
+                <span class="rv-slot" data-term="5"><span class="rv-tk pos ghost" aria-hidden="true">+1/5</span></span>
+                <span class="rv-slot" data-term="10"><span class="rv-tk neg ghost" aria-hidden="true">−1/10</span></span>
+                <span class="rv-slot" data-term="12"><span class="rv-tk neg ghost" aria-hidden="true">−1/12</span></span>
+              </div>
+              <div class="rv-group" aria-label="Group 4: +1/7, −1/14, −1/16">
+                <span class="rv-slot" data-term="7"><span class="rv-tk pos ghost" aria-hidden="true">+1/7</span></span>
+                <span class="rv-slot" data-term="14"><span class="rv-tk neg ghost" aria-hidden="true">−1/14</span></span>
+                <span class="rv-slot" data-term="16"><span class="rv-tk neg ghost" aria-hidden="true">−1/16</span></span>
+              </div>
+            </div>
           </div>
-        </div>
-
-        <div class="rv-arrow" aria-hidden="true">↓ &nbsp; both rows take from this same box &nbsp; ↓</div>
-
-        <div class="rv-row usual">
-          <div class="rv-row-head"><span class="rv-row-title">A · Usual order: + − + − + − …</span><span class="rv-total"><span id="rv-usual-total">0.000</span><small>running total → ln 2 ≈ 0.693</small></span></div>
-          <div class="rv-terms" id="rv-usual-terms" aria-label="Terms added in the usual order"></div>
-          <div class="rv-bar-wrap" aria-hidden="true"><div class="rv-bar" id="rv-usual-bar"></div><div class="rv-limit-mark" style="left:69.3%"><span>ln 2</span></div></div>
-          <div class="rv-scale" aria-hidden="true"><span>0</span><span>running total</span><span>1.0</span></div>
-        </div>
-
-        <div class="rv-row reordered">
-          <div class="rv-row-head"><span class="rv-row-title">B · Rearranged: + − − , + − − , …</span><span class="rv-total"><span id="rv-reordered-total">0.000</span><small>running total → ½ ln 2 ≈ 0.347</small></span></div>
-          <div class="rv-terms" id="rv-reordered-terms" aria-label="Terms added in the rearranged order, grouped as one positive and two negatives"></div>
-          <div class="rv-bar-wrap" aria-hidden="true"><div class="rv-bar" id="rv-reordered-bar"></div><div class="rv-limit-mark" style="left:34.7%"><span>½ ln 2</span></div></div>
-          <div class="rv-scale" aria-hidden="true"><span>0</span><span>running total</span><span>1.0</span></div>
         </div>
 
         <div class="rv-controls">
-          <button class="rv-btn" type="button" id="rv-add1">Add next term</button>
-          <button class="rv-btn" type="button" id="rv-play" aria-pressed="false">▶ Play</button>
-          <button class="rv-btn" type="button" id="rv-jump12">Jump to 12 terms</button>
-          <button class="rv-btn" type="button" id="rv-jump30">Jump to 30 terms</button>
+          <button class="rv-btn main" type="button" id="rv-rearrange">▶ Rearrange &amp; Add Below</button>
           <button class="rv-btn secondary" type="button" id="rv-reset">Reset</button>
-          <span class="rv-step" id="rv-step" aria-live="polite">No terms added yet. Press “Add next term” or jump ahead.</span>
+          <span class="rv-status" id="rv-status" aria-live="polite">Top row: twelve terms in the usual order, total 0.653. Press the button to send them down rearranged.</span>
         </div>
+
+        <div class="rv-compare" aria-label="Comparison bar of the two totals on a 0 to 1 scale">
+          <div class="rv-cmp-title"><span>Same chips, two totals</span><small>scale 0 → 1.0 · dashed lines = infinite limits</small></div>
+          <div class="rv-cmp-row">
+            <span class="rv-cmp-lab">Top · usual</span>
+            <div class="rv-cmp-track"><div class="rv-cmp-fill top" id="rv-bar-top" style="width:65.3%"></div><span class="rv-cmp-limit" style="left:69.3%"></span></div>
+            <span class="rv-cmp-val" id="rv-num-top">0.653</span>
+          </div>
+          <div class="rv-cmp-row">
+            <span class="rv-cmp-lab">Bottom · rearranged</span>
+            <div class="rv-cmp-track"><div class="rv-cmp-fill bot" id="rv-bar-bot" style="width:0%"></div><span class="rv-cmp-limit" style="left:34.7%"></span></div>
+            <span class="rv-cmp-val rv-cmp-val-bot" id="rv-num-bot">0.000</span>
+          </div>
+          <p class="rv-cmp-note" id="rv-cmp-note">The bottom bar fills as the chips land. Same twelve chips — different total.</p>
+        </div>
+
         <p class="rv-note">
-          <strong>Honest fine print:</strong> after finitely many steps the two rows have usually checked different
-          subsets of the box — one row has reached some ingredients earlier than the other. The paradox is about the
-          completed infinite process: both orderings eventually use every ingredient exactly once, yet their limits differ.
+          <strong>Honest fine print:</strong> after these twelve terms the bottom row has used ten of the top row's first
+          twelve terms plus −1/14 and −1/16; +1/9 and +1/11 are still waiting. That is the whole paradox: keep going in
+          this “one plus, two minuses” pattern and both rows eventually use every term exactly once, yet their infinite
+          totals are different — <strong>ln 2 ≈ 0.693</strong> and <strong>½ ln 2 ≈ 0.347</strong>.
         </p>
-        <p class="rv-note">After 12 terms in each row, the usual order is at <strong>0.653</strong> and the rearranged order at <strong>0.317</strong>. After 30 terms: <strong>0.677</strong> versus <strong>0.334</strong> — closing in on 0.693 and 0.347.</p>
         <details class="math-details">
           <summary>Text version of the first 12 running totals</summary>
           <div class="math-body"><p>Usual order: 1.000, 0.500, 0.833, 0.583, 0.783, 0.617, 0.760, 0.635, 0.746, 0.646, 0.737, 0.653. Rearranged (+ − −): 1.000, 0.500, 0.250, 0.583, 0.417, 0.292, 0.492, 0.392, 0.308, 0.451, 0.380, 0.317.</p></div>
@@ -979,127 +903,183 @@
       </div>
 
       <figure class="figure">
-        <svg id="rv-chart" class="rv-svg svg-wide" viewBox="0 0 720 330" role="img" aria-label="Chart of running totals against number of terms, logarithmic scale from 1 to 1000. The usual order approaches ln 2, about 0.693. The rearranged order, one plus then two minuses, approaches one half ln 2, about 0.347." xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="rv-chart" class="rv-svg svg-wide" viewBox="0 0 720 330" role="img" aria-label="Chart of running totals against number of terms, logarithmic scale from 1 to 1000. The usual order approaches ln 2, about 0.693. The rearranged order, one plus then two minuses, approaches one half ln 2, about 0.347. The dots mark N = 12: 0.653 and 0.317." xmlns="http://www.w3.org/2000/svg"><g font-family="Inter, Arial, sans-serif"><title>Same ingredients, two orders — running totals</title><text x="64" y="28" font-family="Georgia, serif" font-size="22" font-weight="600" fill="#00274c">Same ingredients, two orders</text><line x1="64" y1="53" x2="92" y2="53" stroke="#0b8f84" stroke-width="3" stroke-linecap="round"/><text x="98" y="57.5" font-size="13" fill="#42576a">Usual (+ − + − …)</text><line x1="360" y1="53" x2="388" y2="53" stroke="#e85d04" stroke-width="3" stroke-linecap="round"/><text x="394" y="57.5" font-size="13" fill="#42576a">Rearranged (+ − − …)</text><line x1="64" y1="268.0" x2="696" y2="268.0" stroke="#e3ecf1"/><text x="56" y="272.0" text-anchor="end" font-size="13" fill="#748699">0.0</text><line x1="64" y1="233.8" x2="696" y2="233.8" stroke="#e3ecf1"/><text x="56" y="237.8" text-anchor="end" font-size="13" fill="#748699">0.2</text><line x1="64" y1="199.6" x2="696" y2="199.6" stroke="#e3ecf1"/><text x="56" y="203.6" text-anchor="end" font-size="13" fill="#748699">0.4</text><line x1="64" y1="165.5" x2="696" y2="165.5" stroke="#e3ecf1"/><text x="56" y="169.5" text-anchor="end" font-size="13" fill="#748699">0.6</text><line x1="64" y1="131.3" x2="696" y2="131.3" stroke="#e3ecf1"/><text x="56" y="135.3" text-anchor="end" font-size="13" fill="#748699">0.8</text><line x1="64" y1="97.1" x2="696" y2="97.1" stroke="#e3ecf1"/><text x="56" y="101.1" text-anchor="end" font-size="13" fill="#748699">1.0</text><line x1="64.0" y1="268" x2="64.0" y2="273" stroke="#00274c"/><text x="64.0" y="288" text-anchor="middle" font-size="13" fill="#748699">1</text><line x1="274.7" y1="268" x2="274.7" y2="273" stroke="#00274c"/><text x="274.7" y="288" text-anchor="middle" font-size="13" fill="#748699">10</text><line x1="485.3" y1="268" x2="485.3" y2="273" stroke="#00274c"/><text x="485.3" y="288" text-anchor="middle" font-size="13" fill="#748699">100</text><line x1="696.0" y1="268" x2="696.0" y2="273" stroke="#00274c"/><text x="696.0" y="288" text-anchor="middle" font-size="13" fill="#748699">1,000</text><line x1="64" y1="268" x2="696" y2="268" stroke="#00274c" stroke-width="1.6"/><line x1="64" y1="80" x2="64" y2="268" stroke="#00274c" stroke-width="1.6"/><text x="380" y="311" text-anchor="middle" font-size="13" fill="#748699">number of terms N (log scale)</text><line x1="64" y1="149.5" x2="696" y2="149.5" stroke="#0b8f84" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.85"/><text x="690" y="142.5" text-anchor="end" font-size="14" font-weight="700" fill="#0b8f84" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">ln 2 ≈ 0.693</text><line x1="64" y1="208.8" x2="696" y2="208.8" stroke="#e85d04" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.85"/><text x="690" y="201.8" text-anchor="end" font-size="14" font-weight="700" fill="#e85d04" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">½ ln 2 ≈ 0.347</text><path d="M64.0 97.1 L127.4 182.5 L164.5 125.6 L190.8 168.3 L211.2 134.1 L227.9 162.6 L242.0 138.2 L254.3 159.6 L265.0 140.6 L274.7 157.7 L283.4 142.1 L291.3 156.4 L298.7 143.2 L305.5 155.4 L311.8 144.0 L317.7 154.7 L323.2 144.7 L328.4 154.2 L333.4 145.2 L338.1 153.7 L342.5 145.6 L346.8 153.3 L350.9 145.9 L354.8 153.0 L362.1 152.8 L372.1 146.6 L381.1 152.2 L389.3 147.1 L396.8 151.8 L406.0 151.5 L414.3 151.4 L423.7 147.9 L432.3 151.0 L441.6 150.9 L450.0 150.8 L459.0 148.4 L467.2 150.6 L475.7 150.5 L484.4 148.7 L493.2 148.8 L502.0 150.2 L510.7 150.2 L519.3 148.9 L528.3 150.1 L537.1 150.0 L546.0 150.0 L554.5 149.1 L563.1 149.9 L571.7 149.2 L580.5 149.2 L589.1 149.3 L597.8 149.8 L606.5 149.8 L615.3 149.7 L624.0 149.3 L632.8 149.4 L641.5 149.4 L650.2 149.7 L658.9 149.4 L667.7 149.7 L676.4 149.4 L685.1 149.6 L693.9 149.4 L696.0 149.6 " fill="none" stroke="#0b8f84" stroke-width="1.7" opacity="0.30" stroke-linejoin="round" stroke-linecap="round"/><path d="M64.0 97.1 L127.4 182.5 L164.5 225.3 L190.8 168.3 L211.2 196.8 L227.9 218.2 L242.0 184.0 L254.3 201.1 L265.0 215.3 L274.7 190.9 L283.4 203.1 L291.3 213.8 L298.7 194.8 L305.5 204.3 L311.8 212.8 L317.7 197.3 L323.2 205.1 L328.4 212.2 L333.4 199.0 L338.1 205.6 L342.5 211.7 L346.8 200.3 L350.9 206.0 L354.8 211.4 L362.1 206.3 L372.1 206.6 L381.1 206.8 L389.3 207.0 L396.8 207.1 L406.0 210.3 L414.3 204.7 L423.7 210.0 L432.3 207.6 L441.6 207.7 L450.0 207.8 L459.0 209.6 L467.2 206.4 L475.7 209.5 L484.4 209.4 L493.2 207.0 L502.0 209.3 L510.7 209.3 L519.3 207.4 L528.3 207.6 L537.1 208.4 L546.0 208.4 L554.5 209.1 L563.1 209.0 L571.7 208.5 L580.5 208.1 L589.1 208.6 L597.8 209.0 L606.5 208.3 L615.3 208.9 L624.0 208.6 L632.8 208.9 L641.5 208.7 L650.2 208.9 L658.9 208.5 L667.7 208.7 L676.4 208.8 L685.1 208.8 L693.9 208.7 L696.0 208.6 " fill="none" stroke="#e85d04" stroke-width="1.7" opacity="0.30" stroke-linejoin="round" stroke-linecap="round"/><line x1="291.3" y1="80" x2="291.3" y2="268" stroke="#94a3b8" stroke-dasharray="3 4"/><text x="291.3" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#00274c" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">N = 12</text><circle cx="291.3" cy="156.4" r="5.5" fill="#fff" stroke="#0b8f84" stroke-width="2.8"/><circle cx="291.3" cy="213.8" r="5.5" fill="#fff" stroke="#e85d04" stroke-width="2.8"/><text x="300.3" y="160.4" font-size="12" font-weight="700" fill="#0b5e56" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">0.653</text><text x="300.3" y="217.8" font-size="12" font-weight="700" fill="#9a3d00" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">0.317</text></g></svg>
         <figcaption class="figcap">
-          <strong>Figure 5. Same ingredients, two orders.</strong> Each curve is the running total after N terms.
-          The usual order (teal) settles at ln 2 ≈ 0.693; the same terms taken as one plus and two minuses (orange)
-          settle at ½ ln 2 ≈ 0.347. The dots mark the current N chosen above.
+          <strong>Figure 5. Same ingredients, two orders.</strong> Each curve is the running total after N terms,
+          N from 1 to 1,000 (log scale). The usual order (teal) settles at ln 2 ≈ 0.693; the same terms taken as one
+          plus and two minuses (orange) settle at ½ ln 2 ≈ 0.347. The dots mark N = 12 — the totals in the
+          demonstration above: 0.653 and 0.317.
         </figcaption>
       </figure>
 
       <script>
       (function(){
-        var MAXN=1000, POOL=42, WIN=12, step=0, timer=null;
-        var U=new Float64Array(MAXN+1), R=new Float64Array(MAXN+1), u=0, r=0, i;
-        function term(m){return (m%2?1:-1)/m;}
-        function reIdx(n){var g=Math.floor((n-1)/3), j=(n-1)%3; return j===0?2*g+1:4*g+2*j;}
-        for(i=1;i<=MAXN;i++){u+=term(i);U[i]=u;r+=term(reIdx(i));R[i]=r;}
-        var poolPos=document.getElementById('rv-pool-pos'), poolNeg=document.getElementById('rv-pool-neg');
-        var usualBox=document.getElementById('rv-usual-terms'), rearBox=document.getElementById('rv-reordered-terms');
-        var totalU=document.getElementById('rv-usual-total'), totalR=document.getElementById('rv-reordered-total');
-        var barU=document.getElementById('rv-usual-bar'), barR=document.getElementById('rv-reordered-bar');
-        var stepEl=document.getElementById('rv-step'), svg=document.getElementById('rv-chart');
-        var playBtn=document.getElementById('rv-play');
-        if(!poolPos||!usualBox||!svg) return;
-        function frac(m){return (m%2?'+':'−')+(m===1?'1':'1/'+m);}
-        var poolChips={};
-        for(i=1;i<=POOL;i++){
-          var c=document.createElement('span'); c.className='rv-pool-chip '+(i%2?'pos':'neg');
-          c.setAttribute('aria-label','Ingredient '+frac(i));
-          c.innerHTML='<span class="rv-frac">'+frac(i)+'</span><span class="rv-marks"><span class="rv-mark u" title="Used by usual order">✓</span><span class="rv-mark r" title="Used by rearranged order">✓</span></span>';
-          (i%2?poolPos:poolNeg).appendChild(c); poolChips[i]=c;
+        var wrap=document.getElementById('rv-stage-wrap');
+        var topChips=document.getElementById('rv-top-chips');
+        var groups=document.getElementById('rv-bottom-groups');
+        var bottomSum=document.getElementById('rv-bottom-sum');
+        var btn=document.getElementById('rv-rearrange');
+        var resetBtn=document.getElementById('rv-reset');
+        var statusEl=document.getElementById('rv-status');
+        var barBot=document.getElementById('rv-bar-bot');
+        var numBot=document.getElementById('rv-num-bot');
+        var cmpNote=document.getElementById('rv-cmp-note');
+        if(!wrap||!topChips||!groups||!btn) return;
+
+        var ORDER=[1,2,4,3,6,8,5,10,12,7,14,16];
+        var STAGGER=170, FLY=700;
+        var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        function termVal(t){return (t%2?1:-1)/t;}
+        function fmt(t){return (t%2?'+':'−')+(t===1?'1':'1/'+t);}
+        function srcChip(t){return topChips.querySelector('.rv-tk[data-term="'+t+'"]');}
+        function slotOf(t){return groups.querySelector('.rv-slot[data-term="'+t+'"]');}
+
+        var timers=[], gen=0, busy=false, botShown=0, rafId=0;
+
+        function clearTimers(){for(var i=0;i<timers.length;i++)clearTimeout(timers[i]);timers=[];}
+        function cancelRaf(){if(rafId){cancelAnimationFrame(rafId);rafId=0;}}
+
+        function paintBot(v){
+          if(bottomSum) bottomSum.textContent=v.toFixed(3);
+          if(numBot) numBot.textContent=v.toFixed(3);
+          if(barBot) barBot.style.width=(Math.max(0,Math.min(1,v))*100).toFixed(1)+'%';
         }
-        function makeChip(m){
-          var s=document.createElement('span'); s.className='rv-chip '+(m%2?'pos':'neg');
-          s.innerHTML='<span class="rv-frac">'+frac(m)+'</span>';
-          return s;
+        function animateBot(target){
+          if(reduce){botShown=target;paintBot(target);return;}
+          cancelRaf();
+          var from=botShown, t0=null, dur=260;
+          function tick(ts){
+            if(!t0) t0=ts;
+            var k=Math.min(1,(ts-t0)/dur);
+            var v=from+(target-from)*k;
+            botShown=v; paintBot(v);
+            if(k<1){rafId=requestAnimationFrame(tick);}
+            else{rafId=0;botShown=target;paintBot(target);}
+          }
+          rafId=requestAnimationFrame(tick);
         }
-        function note(t){var s=document.createElement('span');s.className='rv-window';s.textContent=t;return s;}
-        function renderRows(){
-          usualBox.innerHTML=''; rearBox.innerHTML='';
-          if(step===0){
-            usualBox.innerHTML='<span class="rv-empty">Nothing added yet.</span>';
-            rearBox.innerHTML='<span class="rv-empty">Nothing added yet.</span>';
+
+        function chipHtml(t){return '<span class="rv-tk '+(t%2?'pos':'neg')+'">'+fmt(t)+'</span>';}
+        function ghostHtml(t){return '<span class="rv-tk '+(t%2?'pos':'neg')+' ghost" aria-hidden="true">'+fmt(t)+'</span>';}
+
+        function fillSlot(t){
+          var sl=slotOf(t); if(!sl) return null;
+          sl.classList.add('filled');
+          sl.innerHTML=chipHtml(t);
+          return sl.firstChild;
+        }
+
+        function finish(my){
+          if(my!==gen) return;
+          busy=false;
+          btn.disabled=true;
+          btn.textContent='✓ Rearranged — Reset to try again';
+          if(statusEl) statusEl.textContent='Done — same twelve chips: top 0.653, bottom 0.317. Different order, different total.';
+          if(cmpNote) cmpNote.textContent='Same twelve chips, two totals: 0.653 (usual) vs 0.317 (rearranged). The chart below closes in on ln 2 ≈ 0.693 and ½ ln 2 ≈ 0.347.';
+        }
+
+        function launch(t, my, onLand){
+          var src=srcChip(t), dst=slotOf(t);
+          if(!src||!dst) return;
+          src.classList.remove('rv-flash');
+          void src.offsetWidth;
+          src.classList.add('rv-flash');
+          timers.push(setTimeout(function(){src.classList.remove('rv-flash');},700));
+          if(reduce){ onLand(); return; }
+          var wr=wrap.getBoundingClientRect(), sr=src.getBoundingClientRect(), dr=dst.getBoundingClientRect();
+          var clone=document.createElement('span');
+          clone.className='rv-tk rv-fly '+(t%2?'pos':'neg');
+          clone.textContent=fmt(t);
+          clone.setAttribute('aria-hidden','true');
+          clone.style.left=(sr.left-wr.left)+'px';
+          clone.style.top=(sr.top-wr.top)+'px';
+          clone.style.width=sr.width+'px';
+          clone.style.height=sr.height+'px';
+          wrap.appendChild(clone);
+          var dx=(dr.left-wr.left)-(sr.left-wr.left);
+          var dy=(dr.top-wr.top)-(sr.top-wr.top);
+          var landed=false;
+          function fin(){
+            if(landed) return; landed=true;
+            if(clone.parentNode) clone.parentNode.removeChild(clone);
+            if(my!==gen) return;
+            onLand();
+          }
+          if(clone.animate){
+            var anim=clone.animate([
+              {transform:'translate(0px,0px) scale(1)'},
+              {transform:'translate('+(dx*0.55)+'px,'+(dy*0.5-14)+'px) scale(1.06)',offset:0.55},
+              {transform:'translate('+dx+'px,'+dy+'px) scale(1)'}
+            ],{duration:FLY,easing:'cubic-bezier(.3,.75,.35,1)',fill:'forwards'});
+            anim.onfinish=fin;
+            anim.oncancel=fin;
+          } else {
+            clone.style.transition='transform '+FLY+'ms cubic-bezier(.3,.75,.35,1)';
+            requestAnimationFrame(function(){requestAnimationFrame(function(){clone.style.transform='translate('+dx+'px,'+dy+'px)';});});
+          }
+          timers.push(setTimeout(fin,FLY+50));
+        }
+
+        function run(){
+          if(busy) return;
+          busy=true;
+          btn.disabled=true;
+          btn.textContent='Rearranging…';
+          var my=++gen;
+          var running=0;
+          if(reduce){
+            for(var i=0;i<ORDER.length;i++){var rt=ORDER[i]; running+=termVal(rt); fillSlot(rt);}
+            animateBot(running);
+            if(statusEl) statusEl.textContent='All twelve chips placed: bottom total 0.317.';
+            finish(my);
             return;
           }
-          var start=Math.max(1,step-WIN+1);
-          if(start>1) usualBox.appendChild(note('… first '+(start-1)+' terms already added · showing the latest '+WIN));
-          for(var m=start;m<=step;m++) usualBox.appendChild(makeChip(m));
-          var rstart=start-((start-1)%3);
-          if(rstart>1) rearBox.appendChild(note('… first '+(rstart-1)+' terms already added · showing the latest ones, grouped + − −'));
-          for(var g=rstart;g<=step;g+=3){
-            var grp=document.createElement('span'); grp.className='rv-group';
-            for(var n=g;n<g+3&&n<=step;n++) grp.appendChild(makeChip(reIdx(n)));
-            rearBox.appendChild(grp);
+          var k=0;
+          function next(){
+            if(my!==gen||k>=ORDER.length) return;
+            var t=ORDER[k], idx=k; k++;
+            launch(t,my,function(){
+              if(my!==gen) return;
+              running+=termVal(t);
+              var chip=fillSlot(t);
+              if(chip&&chip.classList) chip.classList.add('rv-land');
+              animateBot(running);
+              if(statusEl) statusEl.textContent='Chip '+(idx+1)+' of '+ORDER.length+' lands: '+fmt(t)+' → bottom total '+running.toFixed(3)+'.';
+              if(idx===ORDER.length-1) finish(my);
+            });
+            if(k<ORDER.length) timers.push(setTimeout(next,STAGGER));
           }
+          next();
         }
-        function renderPool(){
-          var usedU={}, usedR={}, k;
-          for(k=1;k<=step;k++){usedU[k]=1; usedR[reIdx(k)]=1;}
-          for(k=1;k<=POOL;k++){
-            var chip=poolChips[k];
-            chip.querySelector('.rv-mark.u').classList.toggle('on',!!usedU[k]);
-            chip.querySelector('.rv-mark.r').classList.toggle('on',!!usedR[k]);
-            chip.classList.toggle('both',!!(usedU[k]&&usedR[k]));
+
+        function reset(){
+          gen++;
+          clearTimers(); cancelRaf();
+          busy=false;
+          var flies=wrap.querySelectorAll('.rv-fly');
+          for(var c=0;c<flies.length;c++) if(flies[c].parentNode) flies[c].parentNode.removeChild(flies[c]);
+          var slots=groups.querySelectorAll('.rv-slot');
+          for(var i=0;i<slots.length;i++){
+            var sl=slots[i], t=parseInt(sl.getAttribute('data-term'),10);
+            sl.classList.remove('filled');
+            sl.innerHTML=ghostHtml(t);
           }
+          var fl=topChips.querySelectorAll('.rv-flash');
+          for(var f=0;f<fl.length;f++) fl[f].classList.remove('rv-flash');
+          botShown=0;
+          paintBot(0);
+          if(bottomSum) bottomSum.textContent='—';
+          if(numBot) numBot.textContent='0.000';
+          if(barBot) barBot.style.width='0%';
+          btn.disabled=false;
+          btn.textContent='▶ Rearrange & Add Below';
+          if(statusEl) statusEl.textContent='Top row: twelve terms in the usual order, total 0.653. Press the button to send them down rearranged.';
+          if(cmpNote) cmpNote.textContent='The bottom bar fills as the chips land. Same twelve chips — different total.';
         }
-        var X0=64,X1=696,Y0=80,Y1=268,YMIN=0,YMAX=1.1;
-        function cx(n){return X0+Math.log(Math.max(1,n))/Math.log(MAXN)*(X1-X0);}
-        function cy(v){return Y1-(v-YMIN)/(YMAX-YMIN)*(Y1-Y0);}
-        var SAMPLE=[]; (function(){var n=1;while(n<24){SAMPLE.push(n);n++;}while(n<MAXN){SAMPLE.push(n);n=Math.max(n+1,Math.round(n*1.12));}SAMPLE.push(MAXN);})();
-        function path(vals,upto){
-          var d='',k,n;
-          for(k=0;k<SAMPLE.length;k++){n=SAMPLE[k];if(n>upto)break;d+=(d?'L':'M')+cx(n).toFixed(1)+' '+cy(vals[n]).toFixed(1)+' ';}
-          if(upto>=1&&SAMPLE.indexOf(upto)<0&&upto<=MAXN)d+='L'+cx(upto).toFixed(1)+' '+cy(vals[upto]).toFixed(1)+' ';
-          return d;
-        }
-        function drawChart(){
-          var o=[],a,b,yt=[0,0.2,0.4,0.6,0.8,1.0],xt=[1,10,100,1000];
-          o.push('<title>Same ingredients, two orders — running totals</title>');
-          o.push('<text x="64" y="28" font-family="Georgia, serif" font-size="22" font-weight="600" fill="#00274c">Same ingredients, two orders</text>');
-          o.push('<line x1="64" y1="53" x2="92" y2="53" stroke="#0b8f84" stroke-width="3" stroke-linecap="round"/><text x="98" y="57.5" font-size="13" fill="#42576a">Usual (+ − + − …)</text>');
-          o.push('<line x1="300" y1="53" x2="328" y2="53" stroke="#e85d04" stroke-width="3" stroke-linecap="round"/><text x="334" y="57.5" font-size="13" fill="#42576a">Rearranged (+ − − …)</text>');
-          for(a=0;a<yt.length;a++){o.push('<line x1="64" y1="'+cy(yt[a]).toFixed(1)+'" x2="696" y2="'+cy(yt[a]).toFixed(1)+'" stroke="#e3ecf1"/><text x="56" y="'+(cy(yt[a])+4).toFixed(1)+'" text-anchor="end" font-size="13" fill="#748699">'+yt[a].toFixed(1)+'</text>');}
-          for(b=0;b<xt.length;b++){var xx=cx(xt[b]).toFixed(1);o.push('<line x1="'+xx+'" y1="268" x2="'+xx+'" y2="273" stroke="#00274c"/><text x="'+xx+'" y="288" text-anchor="middle" font-size="13" fill="#748699">'+xt[b].toLocaleString('en-US')+'</text>');}
-          o.push('<line x1="64" y1="268" x2="696" y2="268" stroke="#00274c" stroke-width="1.6"/><line x1="64" y1="80" x2="64" y2="268" stroke="#00274c" stroke-width="1.6"/>');
-          o.push('<text x="380" y="311" text-anchor="middle" font-size="13" fill="#748699">number of terms N (log scale)</text>');
-          o.push('<line x1="64" y1="'+cy(Math.LN2).toFixed(1)+'" x2="696" y2="'+cy(Math.LN2).toFixed(1)+'" stroke="#0b8f84" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.85"/><text x="690" y="'+(cy(Math.LN2)-7).toFixed(1)+'" text-anchor="end" font-size="14" font-weight="700" fill="#0b8f84">ln 2 ≈ 0.693</text>');
-          o.push('<line x1="64" y1="'+cy(Math.LN2/2).toFixed(1)+'" x2="696" y2="'+cy(Math.LN2/2).toFixed(1)+'" stroke="#e85d04" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.85"/><text x="690" y="'+(cy(Math.LN2/2)-7).toFixed(1)+'" text-anchor="end" font-size="14" font-weight="700" fill="#e85d04">½ ln 2 ≈ 0.347</text>');
-          o.push('<path d="'+path(U,MAXN)+'" fill="none" stroke="#0b8f84" stroke-width="1.7" opacity="0.30"/>');
-          o.push('<path d="'+path(R,MAXN)+'" fill="none" stroke="#e85d04" stroke-width="1.7" opacity="0.30"/>');
-          if(step>0){
-            o.push('<path d="'+path(U,step)+'" fill="none" stroke="#0b8f84" stroke-width="2.8"/>');
-            o.push('<path d="'+path(R,step)+'" fill="none" stroke="#e85d04" stroke-width="2.8"/>');
-            var xn=cx(step);
-            o.push('<line x1="'+xn.toFixed(1)+'" y1="80" x2="'+xn.toFixed(1)+'" y2="268" stroke="#94a3b8" stroke-dasharray="3 4"/>');
-            o.push('<circle cx="'+xn.toFixed(1)+'" cy="'+cy(U[step]).toFixed(1)+'" r="5.5" fill="#fff" stroke="#0b8f84" stroke-width="2.8"/>');
-            o.push('<circle cx="'+xn.toFixed(1)+'" cy="'+cy(R[step]).toFixed(1)+'" r="5.5" fill="#fff" stroke="#e85d04" stroke-width="2.8"/>');
-            o.push('<text x="'+Math.min(690,Math.max(70,xn)).toFixed(1)+'" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#00274c">N = '+step+'</text>');
-          }
-          svg.innerHTML='<g font-family="Inter, Arial, sans-serif">'+o.join('')+'</g>';
-        }
-        function render(){
-          renderPool(); renderRows();
-          totalU.textContent=U[step].toFixed(3); totalR.textContent=R[step].toFixed(3);
-          barU.style.width=Math.max(0,Math.min(100,U[step]*100))+'%';
-          barR.style.width=Math.max(0,Math.min(100,R[step]*100))+'%';
-          stepEl.textContent=step===0?'No terms added yet. Press “Add next term” or jump ahead.':
-            'N = '+step+' terms in each row — usual '+U[step].toFixed(3)+', rearranged '+R[step].toFixed(3)+'.';
-          drawChart();
-        }
-        function stopPlay(){if(timer){clearInterval(timer);timer=null;}playBtn.textContent='▶ Play';playBtn.setAttribute('aria-pressed','false');}
-        function setStep(n){step=Math.max(0,Math.min(MAXN,n));render();}
-        document.getElementById('rv-add1').addEventListener('click',function(){stopPlay();setStep(step+1);});
-        document.getElementById('rv-jump12').addEventListener('click',function(){stopPlay();setStep(12);});
-        document.getElementById('rv-jump30').addEventListener('click',function(){stopPlay();setStep(30);});
-        document.getElementById('rv-reset').addEventListener('click',function(){stopPlay();setStep(0);});
-        playBtn.addEventListener('click',function(){
-          if(timer){stopPlay();return;}
-          if(step>=60) setStep(0);
-          playBtn.textContent='⏸ Pause'; playBtn.setAttribute('aria-pressed','true');
-          timer=setInterval(function(){ if(step>=60){stopPlay();return;} setStep(step+1); },650);
-        });
-        render();
+
+        btn.addEventListener('click',run);
+        if(resetBtn) resetBtn.addEventListener('click',reset);
       })();
       </script>
 
