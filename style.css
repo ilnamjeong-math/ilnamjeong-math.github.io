@@ -1928,3 +1928,173 @@ main > *, .grid-2 > *, .grid-3 > *, .entry-grid > *, .course-card-grid > *,
 .form-note { margin-top: 0.6rem; font-size: 0.88rem; color: var(--muted); }
 button.hero-btn { cursor: pointer; font: inherit; }
 .hire-action-note { margin-top: 0.55rem; font-size: 0.86rem; color: #cfe0ee; }
+
+/* ============================================================
+   Design upgrade layer (2026-12-17)
+   Palette discipline + wow polish. Appended last so it wins
+   over earlier rules without rewriting page content.
+   Core palette only: navy / teal / orange / gold on cream.
+   ============================================================ */
+:root {
+  /* Retire rainbow accents: remap legacy vars onto core palette */
+  --violet: #12456f;        /* was purple -> navy-soft */
+  --blue: #12456f;          /* was bright blue -> navy-soft */
+  --emerald: #0b7c72;       /* was emerald -> teal-dark */
+  --rose: #c24b00;          /* was rose/magenta -> orange-dark */
+  --gold: #c98a1b;
+  --gold-bright: #f2b134;
+  --soft-violet: #e9f0f7;   /* -> soft navy */
+  --soft-emerald: #ddf3ef;  /* -> soft teal */
+  --soft-rose: #ffeddd;     /* -> soft orange */
+  --faint: #5f7185;         /* darker: small-text contrast on cream */
+}
+
+/* ---------- Scroll progress bar (injected by design.js) ---------- */
+#scroll-progress {
+  position: fixed; inset: 0 auto auto 0; height: 3px; width: 0;
+  background: linear-gradient(90deg, var(--orange-bright), var(--gold-bright), var(--teal));
+  z-index: 200; pointer-events: none;
+}
+
+/* ---------- Hero graph-network canvas (injected by design.js) ---------- */
+.hero, .page-band { isolation: isolate; }
+.graph-net {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; opacity: 0.55;
+}
+.hero-inner, .page-band .inner { position: relative; z-index: 1; }
+
+/* ---------- Gradient-italic accent word in H1 (design.js wraps) ---------- */
+h1 .accent-word {
+  font-style: italic;
+  background: linear-gradient(92deg, #ffb25e 0%, var(--gold-bright) 55%, #ffd98a 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  padding-right: 0.06em; /* italic overhang room */
+}
+
+/* ---------- Glass credential chips in heroes ---------- */
+.hero-badges .badge, .glass-chip {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+/* ---------- Unified buttons ---------- */
+.hero-btn, .btn, .btn-primary, .btn-secondary, .btn-quiet {
+  border-radius: 999px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.hero-btn.primary, .btn-primary {
+  background: linear-gradient(135deg, var(--orange-bright), var(--orange-dark));
+  border-color: transparent; color: #ffffff;
+  box-shadow: 0 10px 22px -12px rgba(232, 93, 4, 0.75);
+}
+.hero-btn.primary:hover, .btn-primary:hover {
+  transform: translateY(-2px); color: #ffffff;
+  box-shadow: 0 14px 26px -12px rgba(232, 93, 4, 0.8);
+}
+
+/* Inline links: underline so color is never the only cue */
+main p a, main li a, .lead a {
+  text-decoration: underline;
+  text-decoration-color: rgba(232, 93, 4, 0.45);
+  text-underline-offset: 3px;
+}
+main p a:hover, main li a:hover { text-decoration-color: var(--orange); }
+.entry-card, .card a, .foot-nav a, .main-nav a, .hero-btn, .badge { text-decoration: none; }
+
+/* ---------- Readable measure + body color ---------- */
+.lead, .page-sub, .hero-intro { max-width: 70ch; }
+main section > p, main .prose p { max-width: 72ch; }
+body { color: var(--text); }
+
+/* ---------- Cards: lift, shadow, CTA pinned to bottom ---------- */
+.card, .entry-card, .course-card, .feature, .ws-card, .subject-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.card:hover, .course-card:hover, .feature:hover, .ws-card:hover, .subject-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.card, .course-card, .feature { display: flex; flex-direction: column; }
+.card > a:last-child, .course-card > a:last-child, .feature > a:last-child,
+.card .card-cta, .course-card .card-cta { margin-top: auto; padding-top: 0.8rem; }
+.card h3, .course-card h3, .feature h3, .subject-card h3 {
+  font-family: var(--serif); color: var(--navy);
+}
+/* Arrow slide on card CTAs */
+.card a .arrow, .entry-card .arrow, a .arrow {
+  display: inline-block; transition: transform 0.2s ease;
+}
+.card:hover a .arrow, .entry-card:hover .arrow { transform: translateX(4px); }
+
+/* Entry-card top bars: core palette only */
+.entry-card:nth-child(3)::before { background: linear-gradient(90deg, var(--teal), var(--teal-dark)); }
+.entry-card:nth-child(4)::before { background: linear-gradient(90deg, var(--gold), var(--orange)); }
+.entry-card:nth-child(4) .entry-icon { background: var(--soft-gold); color: var(--gold); }
+.card.stack:nth-of-type(4) { border-top-color: var(--gold); }
+.card.stack:nth-of-type(5) { border-top-color: var(--navy-soft); }
+
+/* ---------- Section numbering (design.js adds data-num) ---------- */
+section h2[data-num]::before {
+  content: attr(data-num);
+  display: inline-block; margin-right: 0.65rem;
+  font-family: var(--sans); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.14em; color: var(--orange-dark);
+  vertical-align: 0.55em;
+}
+
+/* ---------- Scroll reveal (design.js adds .reveal / .in) ---------- */
+.reveal { opacity: 0; transform: translateY(18px); }
+.reveal.in {
+  opacity: 1; transform: none;
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- Contrast fixes ---------- */
+.eyebrow { color: var(--orange-dark); }
+.hero .eyebrow, .page-band .eyebrow { color: #ffc98f; }
+.story-node.is-locked { opacity: 0.78; filter: grayscale(0.35); }
+.ga-badge.is-locked .gb-t { color: var(--muted); }
+footer .copy { color: #aebfd2; }
+.foot-nav a { color: #d7e3ee; }
+
+/* ---------- Footer: big-type sign-off, no rainbow ---------- */
+footer {
+  overflow: hidden;
+  padding: 2.6rem 1.5rem 3.2rem;
+}
+footer::before {
+  background: linear-gradient(90deg, var(--teal), var(--orange-bright) 55%, var(--gold-bright));
+}
+footer::after {
+  content: "Ilnam Jeong";
+  position: absolute; left: 50%; bottom: -0.34em;
+  transform: translateX(-50%);
+  font-family: var(--serif); font-style: italic; font-weight: 600;
+  font-size: clamp(4.2rem, 13vw, 9.5rem); line-height: 1;
+  letter-spacing: -0.02em; white-space: nowrap;
+  color: rgba(255, 255, 255, 0.055);
+  pointer-events: none; user-select: none;
+}
+footer .foot-nav, footer .copy, footer p { position: relative; z-index: 1; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .card, .entry-card, .course-card, .feature, .hero-btn { transition: none; }
+  .card:hover, .course-card:hover, .feature:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Print: keep it clean ---------- */
+@media print {
+  #scroll-progress, .graph-net { display: none !important; }
+  footer::after { display: none; }
+  .reveal { opacity: 1; transform: none; }
+  h1 .accent-word { -webkit-text-fill-color: currentColor; color: inherit; background: none; }
+}
