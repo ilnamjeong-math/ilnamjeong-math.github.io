@@ -374,6 +374,22 @@
     .rv-row{margin-top:1.25rem}
     .rv-empty{color:var(--faint);font-size:1rem}
     @media (max-width:720px){.rv-pool-chip{min-width:2.85rem;font-size:.94rem;padding:.38rem .34rem}.rv-mark{width:.92rem;height:.92rem}.rv-controls .rv-btn{flex:1 1 42%}}
+
+    /* Flying-chips centerpiece */
+    .rv-stage{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:.95rem;margin:.8rem 0}
+    .rv-stage h4{margin:.1rem 0 .3rem;color:var(--navy);font-size:1.08rem}
+    .rv-stage p{margin:.25rem 0 .7rem;color:var(--muted);font-size:.95rem;line-height:1.55}
+    .rv-tray-label{font-weight:800;color:var(--navy);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin:.55rem 0 .35rem}
+    .rv-tray{display:flex;flex-wrap:wrap;gap:.42rem;align-items:center;min-height:3.6rem;padding:.55rem;border:1.5px dashed #b9cbd8;border-radius:14px;background:#f7fbfa}
+    .rv-tray.main{border-style:solid;border-color:#c8e8e1;background:linear-gradient(180deg,#ffffff,#f2fbf8);min-height:7.6rem;align-content:flex-start}
+    .rv-fly-chip{display:inline-flex;align-items:center;justify-content:center;min-width:3.9rem;padding:.5rem .6rem;border-radius:999px;border:2px solid;font-family:var(--serif);font-weight:800;font-size:1.25rem;line-height:1;will-change:transform}
+    .rv-fly-chip.pos{color:#075e56;border-color:#0b8f84;background:#dff5ef}
+    .rv-fly-chip.neg{color:#9a3d00;border-color:#e85d04;background:#fff0e6}
+    .rv-stage-total{font-family:var(--serif);font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800;color:var(--navy);margin:.65rem 0 .1rem}
+    .rv-stage-total small{display:block;font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+    .rv-stage .rv-controls{margin-top:.7rem}
+    @media (max-width:720px){.rv-fly-chip{min-width:3.15rem;font-size:1.08rem;padding:.45rem .45rem}.rv-tray.main{min-height:9rem}}
+    @media (prefers-reduced-motion:reduce){.rv-fly-chip{transition:none!important}}
   </style>
 </head>
 <body>
@@ -503,6 +519,99 @@
           <span class="math">b</span> gives <span class="math nw">2 = 1</span>.
         </p>
       </div>
+
+
+      <script>
+      (function(){
+        var tray=document.getElementById('rv-tray'), stage=document.getElementById('rv-stage-row');
+        var totalEl=document.getElementById('rv-stage-total'), capEl=document.getElementById('rv-stage-caption');
+        var labelEl=document.getElementById('rv-stage-label'), noteEl=document.getElementById('rv-fly-note');
+        var btnU=document.getElementById('rv-fly-usual'), btnR=document.getElementById('rv-fly-rearrange');
+        var btnB=document.getElementById('rv-fly-back'), btnReset=document.getElementById('rv-fly-reset');
+        if(!tray||!stage) return;
+        var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var usual=[1,2,3,4,5,6,7,8,9,10,11,12];
+        var rearranged=[1,2,4,3,6,8,5,10,12,7,14,16];
+        var chips={}, busy=false, mode='tray';
+        function frac(m){return (m%2?'+':'−')+(m===1?'1':'1/'+m);}
+        function term(m){return (m%2?1:-1)/m;}
+        for(var m=1;m<=16;m++){
+          var c=document.createElement('span');
+          c.className='rv-fly-chip '+(m%2?'pos':'neg'); c.textContent=frac(m);
+          c.setAttribute('aria-label','Chip '+frac(m));
+          tray.appendChild(c); chips[m]=c;
+        }
+        function sumOf(list){var s=0;for(var i=0;i<list.length;i++)s+=term(list[i]);return s;}
+        function setTotal(v,caption){totalEl.textContent=v.toFixed(3);capEl.textContent=caption;}
+        function flipMove(moves,done){
+          // moves: [{chip,parent}] applied in order; FLIP-animate each chip from old to new rect
+          if(reduced){moves.forEach(function(mv){mv.parent.appendChild(mv.chip);});done&&done();return;}
+          var first=moves.map(function(mv){return mv.chip.getBoundingClientRect();});
+          moves.forEach(function(mv){mv.parent.appendChild(mv.chip);});
+          moves.forEach(function(mv,i){
+            var last=mv.chip.getBoundingClientRect();
+            var dx=first[i].left-last.left, dy=first[i].top-last.top;
+            mv.chip.style.transition='none';
+            mv.chip.style.transform='translate('+dx+'px,'+dy+'px)';
+          });
+          requestAnimationFrame(function(){requestAnimationFrame(function(){
+            moves.forEach(function(mv,i){
+              mv.chip.style.transition='transform .85s cubic-bezier(.22,.9,.28,1) '+(i*70)+'ms';
+              mv.chip.style.transform='';
+            });
+            setTimeout(function(){
+              moves.forEach(function(mv){mv.chip.style.transition='';});
+              done&&done();
+            },900+moves.length*70);
+          });});
+        }
+        function countTo(target,caption,dur){
+          if(reduced||dur===0){setTotal(target,caption);return;}
+          var from=parseFloat(totalEl.textContent)||0, t0=null;
+          function tick(t){
+            if(!t0)t0=t; var k=Math.min(1,(t-t0)/dur);
+            setTotal(from+(target-from)*k,caption);
+            if(k<1)requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+        function goUsual(){
+          if(busy)return; busy=true; btnU.disabled=true; btnR.disabled=true; btnB.disabled=true;
+          labelEl.textContent='Adding stage — usual order: + − + − …';
+          var moves=usual.map(function(m){return {chip:chips[m],parent:stage};});
+          // send non-usual chips back to tray first
+          [13,14,15,16].forEach(function(m){tray.appendChild(chips[m]);});
+          flipMove(moves,function(){
+            busy=false; mode='usual'; btnR.disabled=false; btnReset.disabled=false;
+            noteEl.textContent='Twelve chips added in the usual order: total 0.653, on its way to ln 2 ≈ 0.693. Now press step 2 and watch the same chips move.';
+          });
+          countTo(sumOf(usual),'usual order · 12 terms → ln 2 ≈ 0.693',reduced?0:1500);
+        }
+        function goRearranged(){
+          if(busy)return; busy=true; btnR.disabled=true; btnU.disabled=true; btnB.disabled=true;
+          labelEl.textContent='Adding stage — rearranged: + − − , + − − , …';
+          var moves=rearranged.map(function(m){return {chip:chips[m],parent:stage};});
+          moves.push({chip:chips[9],parent:tray},{chip:chips[11],parent:tray},{chip:chips[13],parent:tray},{chip:chips[15],parent:tray});
+          flipMove(moves,function(){
+            busy=false; mode='rearranged'; btnB.disabled=false;
+            noteEl.textContent='The same chips, rearranged: total 0.317, on its way to ½ ln 2 ≈ 0.347. +1/9 and +1/11 are waiting in the tray — this order reaches them later, while −1/14 and −1/16 were needed sooner. In the full infinite process every chip is used exactly once in both orders.';
+          });
+          countTo(sumOf(rearranged),'rearranged order · 12 terms → ½ ln 2 ≈ 0.347',reduced?0:1600);
+        }
+        function reset(){
+          if(busy)return;
+          for(var m=1;m<=16;m++)tray.appendChild(chips[m]);
+          mode='tray'; setTotal(0,'running total');
+          labelEl.textContent='Adding stage — press step 1';
+          noteEl.textContent='The chips in the tray are +1, −1/2, +1/3, −1/4, … up to −1/16.';
+          btnU.disabled=false; btnR.disabled=true; btnB.disabled=true;
+        }
+        btnU.addEventListener('click',goUsual);
+        btnR.addEventListener('click',goRearranged);
+        btnB.addEventListener('click',goUsual);
+        btnReset.addEventListener('click',reset);
+      })();
+      </script>
 
       <div class="claim-box">
         <span class="label-mini">The puzzle</span>
@@ -802,6 +911,24 @@
           rearranged order has used <em>the same</em> ingredient. Both rows eventually check every ingredient exactly
           once — they just reach them in a different sequence.
         </p>
+
+
+        <div class="rv-stage" aria-labelledby="rv-stage-title">
+          <h4 id="rv-stage-title">✈️ Watch the same chips move</h4>
+          <p>First, twelve chips are added in the usual order. Then <strong>those very chips fly into new positions</strong> — one plus, two minuses — and we add them again. Two chips (+1/9 and +1/11) step aside to wait their turn, and −1/14 and −1/16 fly in from the tray, because the rearranged order reaches them sooner.</p>
+          <div class="rv-tray-label">Ingredient tray</div>
+          <div class="rv-tray" id="rv-tray" aria-label="Ingredient tray"></div>
+          <div class="rv-tray-label" id="rv-stage-label">Adding stage — press step 1</div>
+          <div class="rv-tray main" id="rv-stage-row" aria-label="Adding stage"></div>
+          <div class="rv-stage-total"><span id="rv-stage-total">0.000</span><small id="rv-stage-caption">running total</small></div>
+          <div class="rv-controls">
+            <button class="rv-btn" type="button" id="rv-fly-usual">1 · Add in usual order</button>
+            <button class="rv-btn" type="button" id="rv-fly-rearrange" disabled>2 · Rearrange the same chips →</button>
+            <button class="rv-btn secondary" type="button" id="rv-fly-back" disabled>↩ Back to usual order</button>
+            <button class="rv-btn secondary" type="button" id="rv-fly-reset">Reset chips</button>
+          </div>
+          <p class="rv-note" id="rv-fly-note" aria-live="polite">The chips in the tray are +1, −1/2, +1/3, −1/4, … up to −1/16.</p>
+        </div>
 
         <div class="rv-pool" aria-label="Shared pool of terms">
           <h4>🧺 The shared ingredients</h4>
