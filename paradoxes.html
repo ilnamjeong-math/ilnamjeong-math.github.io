@@ -349,6 +349,31 @@
     .rv-svg{display:block;width:100%;height:auto}
     @media (max-width:720px){.riemann-visual{padding:.8rem}.rv-row{padding:.7rem}.rv-chip{min-width:3.1rem;padding:.32rem .44rem .28rem;font-size:1.1rem}.rv-total small{text-align:left}}
     @media (prefers-reduced-motion:reduce){.rv-bar{transition:none}.rv-chip{transform:none}}
+
+    /* Riemann redesign: one shared ingredient pool */
+    #riemann{scroll-margin-top:110px}
+    .riemann-visual .rv-pool{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:.9rem;margin:.8rem 0}
+    .rv-pool h4{margin:.1rem 0 .35rem;color:var(--navy);font-size:1.05rem}
+    .rv-pool p{margin:.25rem 0 .7rem;color:var(--muted);font-size:.94rem;line-height:1.55}
+    .rv-pool-row{display:flex;flex-wrap:wrap;gap:.38rem;align-items:center;margin:.45rem 0}
+    .rv-pool-label{flex:0 0 100%;font-weight:800;color:var(--navy);font-size:.82rem;letter-spacing:.05em;text-transform:uppercase}
+    .rv-pool-chip{position:relative;display:inline-flex;align-items:center;gap:.28rem;min-width:3.35rem;justify-content:center;padding:.42rem .45rem;border-radius:999px;border:2px solid;font-family:var(--serif);font-weight:800;font-size:1.02rem;line-height:1;background:#fff}
+    .rv-pool-chip.pos{color:#075e56;border-color:#0b8f84;background:#e7f7f2}
+    .rv-pool-chip.neg{color:#9a3d00;border-color:#e85d04;background:#fff3ea}
+    .rv-pool-chip .rv-marks{display:inline-flex;gap:.14rem}
+    .rv-mark{width:1.05rem;height:1.05rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.68rem;font-weight:900;color:#fff;background:#cbd5e1}
+    .rv-mark.u.on{background:#0b8f84}.rv-mark.r.on{background:#e85d04}
+    .rv-pool-chip.both{opacity:.58}
+    .rv-pool-chip.both .rv-frac{text-decoration:line-through;text-decoration-thickness:2px}
+    .rv-legend{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.88rem;color:var(--muted);margin-top:.55rem}
+    .rv-dot{display:inline-block;width:.75rem;height:.75rem;border-radius:50%;vertical-align:-.08rem;margin-right:.3rem}
+    .rv-arrow{text-align:center;color:var(--navy);font-weight:800;margin:.35rem 0}
+    .rv-bar-wrap{overflow:visible}
+    .rv-limit-mark{position:absolute;top:-.28rem;bottom:-.28rem;width:0;border-left:3px dashed var(--navy);opacity:.75}
+    .rv-limit-mark span{position:absolute;top:-1.15rem;transform:translateX(-50%);white-space:nowrap;font-size:.72rem;font-weight:800;color:var(--navy)}
+    .rv-row{margin-top:1.25rem}
+    .rv-empty{color:var(--faint);font-size:1rem}
+    @media (max-width:720px){.rv-pool-chip{min-width:2.85rem;font-size:.94rem;padding:.38rem .34rem}.rv-mark{width:.92rem;height:.92rem}.rv-controls .rv-btn{flex:1 1 42%}}
   </style>
 </head>
 <body>
@@ -746,291 +771,207 @@
 
     <!-- ---------------------------------------------------------- 3 RIEMANN -->
     <section id="riemann">
-      <h2>3 · Riemann's Rearrangement — the same numbers, added twice</h2>
+      <h2>3 · Riemann's Rearrangement — same ingredients, different order, different answer</h2>
       <p class="lead">
-        Add these numbers in this order: +1, −½, +⅓, −¼, +⅕, −⅙, and on forever. The total is ln 2 ≈ 0.693.
-        Now take exactly the same numbers — every fraction once — and put two pluses before each minus:
-        +1, +⅓, −½, +⅕, +⅐, −¼, and on forever. The total is 3⁄2 ln 2 ≈ 1.040. Nothing was removed and no number
-        was changed. If reordering a sum cannot change it, then 0.693 = 1.040, and a line of algebra turns that
-        into 2 = 3.
+        Start with one list of ingredients: +1, −½, +⅓, −¼, +⅕, −⅙, and on forever.
+        Add them in that order and the total approaches <strong>ln 2 ≈ 0.693</strong>.
+        Now use <strong>exactly the same ingredients, each one once</strong>, but take
+        <strong>one plus, then two minuses</strong>: +1, −½, −¼, +⅓, −⅙, −⅛, +⅕, …
+        This time the total approaches <strong>½ ln 2 ≈ 0.347</strong>.
+        Nothing was added, removed, or changed — only the order changed.
       </p>
 
       <div class="plain">
         <span class="label-mini">In plain words</span>
         <p>
-          <strong>With a handful of numbers, order does not matter.</strong> 5 + 3 − 2 is 6 whatever order you write it
-          in. You can shuffle a shopping list of gains and losses and the total never changes. That habit is so deep
-          that we assume it always holds.
+          <strong>With finitely many numbers, order does not matter.</strong> Shuffle five gains and losses however
+          you like; the total is the same.
         </p>
         <p>
-          <strong>With infinitely many numbers, it can stop holding — and here it does.</strong> Look at the two sides
-          separately. The pluses on their own, 1 + ⅓ + ⅕ + ⋯, grow past every bound. The minuses on their own,
-          ½ + ¼ + ⅙ + ⋯, sink without bound too. When both sides are unlimited, an infinite tug of war has no fixed
-          ending: whoever chooses <em>when to switch</em> chooses where the rope stops. Alternating evenly, the rope
-          settles at ln 2 ≈ 0.693. Taking two pluses and then a minus pulls it up to 3⁄2 ln 2 ≈ 1.040.
-        </p>
-        <p>
-          So the order is not a detail — with infinitely many terms it is a lever. You are not adding up a number; you
-          are steering to one.
+          <strong>With infinitely many, it can matter.</strong> The pluses alone grow without bound, and the minuses
+          alone sink without bound. So the final total depends on how you pace the tug of war: evenly alternating
+          settles at ln 2, while taking two minuses for every plus pulls the answer down to half as much.
         </p>
       </div>
 
       <div class="riemann-visual" aria-labelledby="riemann-visual-title">
-        <h3 id="riemann-visual-title">Watch the adding happen</h3>
+        <h3 id="riemann-visual-title">One ingredient list, two ways to add it</h3>
         <p class="rv-intro">
-          Both rows draw from <strong>one original list</strong> — the series
-          <span class="math">1 − ½ + ⅓ − ¼ + ⋯</span>, where <span class="rv-idx">#1</span> is +1,
-          <span class="rv-idx">#2</span> is −½, <span class="rv-idx">#3</span> is +⅓, and so on. Every chip shows its
-          <strong>original term number</strong> <span class="rv-idx">#n</span>. The rearranged row adds the very same
-          terms — only the order changes: <em>two pluses, then one minus</em>. Part-way through, the two rows have not
-          yet used the same <em>finite</em> set (one row has reached some terms early and others not yet); but nothing
-          is added, dropped, or changed, and each <span class="rv-idx">#n</span> appears exactly once in each infinite
-          row. Click or hover a chip to find its twin <span class="rv-idx">#n</span> in the other row.
+          Watch the check marks in the ingredient box. A <strong style="color:#0b8f84">teal ✓</strong> means the
+          usual order has used that ingredient; an <strong style="color:#e85d04">orange ✓</strong> means the
+          rearranged order has used <em>the same</em> ingredient. Both rows eventually check every ingredient exactly
+          once — they just reach them in a different sequence.
         </p>
 
+        <div class="rv-pool" aria-label="Shared pool of terms">
+          <h4>🧺 The shared ingredients</h4>
+          <p>These are the only ingredients either row may use. The first 42 are shown; the pattern continues forever.</p>
+          <div class="rv-pool-row" id="rv-pool-pos"><span class="rv-pool-label">Pluses</span></div>
+          <div class="rv-pool-row" id="rv-pool-neg"><span class="rv-pool-label">Minuses</span></div>
+          <div class="rv-legend">
+            <span><span class="rv-dot" style="background:#0b8f84"></span>✓ = used by usual order</span>
+            <span><span class="rv-dot" style="background:#e85d04"></span>✓ = used by rearranged order</span>
+            <span>Crossed out = both rows have used it</span>
+          </div>
+        </div>
+
+        <div class="rv-arrow" aria-hidden="true">↓ &nbsp; both rows take from this same box &nbsp; ↓</div>
+
         <div class="rv-row usual">
-          <div class="rv-row-head"><span class="rv-row-title">Original order: + − + − + − …</span><span class="rv-total"><span id="rv-usual-total">0.000</span><small>running total → ln 2 ≈ 0.6931</small></span></div>
-          <div class="rv-terms" id="rv-usual-terms" aria-label="Terms added in the original order"></div>
-          <div class="rv-bar-wrap" aria-hidden="true"><div class="rv-bar" id="rv-usual-bar"></div></div>
-          <div class="rv-scale" aria-hidden="true"><span>0</span><span>running total</span><span>1.4</span></div>
+          <div class="rv-row-head"><span class="rv-row-title">A · Usual order: + − + − + − …</span><span class="rv-total"><span id="rv-usual-total">0.000</span><small>running total → ln 2 ≈ 0.693</small></span></div>
+          <div class="rv-terms" id="rv-usual-terms" aria-label="Terms added in the usual order"></div>
+          <div class="rv-bar-wrap" aria-hidden="true"><div class="rv-bar" id="rv-usual-bar"></div><div class="rv-limit-mark" style="left:69.3%"><span>ln 2</span></div></div>
+          <div class="rv-scale" aria-hidden="true"><span>0</span><span>running total</span><span>1.0</span></div>
         </div>
 
         <div class="rv-row reordered">
-          <div class="rv-row-head"><span class="rv-row-title">Rearranged: + + − , + + − , … (two pluses, then one minus)</span><span class="rv-total"><span id="rv-reordered-total">0.000</span><small>running total → 3/2 ln 2 ≈ 1.0397</small></span></div>
-          <div class="rv-terms" id="rv-reordered-terms" aria-label="Terms added in the rearranged order, grouped as two positives and one negative"></div>
-          <div class="rv-bar-wrap" aria-hidden="true"><div class="rv-bar" id="rv-reordered-bar"></div></div>
-          <div class="rv-scale" aria-hidden="true"><span>0</span><span>running total</span><span>1.4</span></div>
+          <div class="rv-row-head"><span class="rv-row-title">B · Rearranged: + − − , + − − , …</span><span class="rv-total"><span id="rv-reordered-total">0.000</span><small>running total → ½ ln 2 ≈ 0.347</small></span></div>
+          <div class="rv-terms" id="rv-reordered-terms" aria-label="Terms added in the rearranged order, grouped as one positive and two negatives"></div>
+          <div class="rv-bar-wrap" aria-hidden="true"><div class="rv-bar" id="rv-reordered-bar"></div><div class="rv-limit-mark" style="left:34.7%"><span>½ ln 2</span></div></div>
+          <div class="rv-scale" aria-hidden="true"><span>0</span><span>running total</span><span>1.0</span></div>
         </div>
 
         <div class="rv-controls">
-          <button class="rv-btn" type="button" id="rv-add1">+1 term</button>
-          <button class="rv-btn" type="button" id="rv-add12">+12 terms</button>
-          <button class="rv-btn" type="button" id="rv-add100">+100 terms</button>
-          <button class="rv-btn" type="button" id="rv-add1000">+1,000 terms</button>
+          <button class="rv-btn" type="button" id="rv-add1">Add next term</button>
+          <button class="rv-btn" type="button" id="rv-play" aria-pressed="false">▶ Play</button>
+          <button class="rv-btn" type="button" id="rv-jump12">Jump to 12 terms</button>
+          <button class="rv-btn" type="button" id="rv-jump30">Jump to 30 terms</button>
           <button class="rv-btn secondary" type="button" id="rv-reset">Reset</button>
-          <span class="rv-step" id="rv-step" aria-live="polite">No terms added yet.</span>
+          <span class="rv-step" id="rv-step" aria-live="polite">No terms added yet. Press “Add next term” or jump ahead.</span>
         </div>
-        <p class="rv-pair" id="rv-pair" aria-live="polite">Tap or hover any chip to pair it with the same original term #n in the other row.</p>
-        <p class="rv-note">At 12 terms the original order is at 0.653 and the rearranged order at 0.980 — neither has reached its limit yet. The chart below shows both running totals out to 10,000 terms: they settle at ln 2 ≈ 0.693 and 3⁄2 ln 2 ≈ 1.040.</p>
+        <p class="rv-note">
+          <strong>Honest fine print:</strong> after finitely many steps the two rows have usually checked different
+          subsets of the box — one row has reached some ingredients earlier than the other. The paradox is about the
+          completed infinite process: both orderings eventually use every ingredient exactly once, yet their limits differ.
+        </p>
+        <p class="rv-note">After 12 terms in each row, the usual order is at <strong>0.653</strong> and the rearranged order at <strong>0.317</strong>. After 30 terms: <strong>0.677</strong> versus <strong>0.334</strong> — closing in on 0.693 and 0.347.</p>
         <details class="math-details">
           <summary>Text version of the first 12 running totals</summary>
-          <div class="math-body"><p>Original order: 1.000, 0.500, 0.833, 0.583, 0.783, 0.617, 0.760, 0.635, 0.746, 0.646, 0.737, 0.653. Rearranged: 1.000, 1.333, 0.833, 1.033, 1.176, 0.926, 1.037, 1.128, 0.962, 1.039, 1.105, 0.980.</p></div>
+          <div class="math-body"><p>Usual order: 1.000, 0.500, 0.833, 0.583, 0.783, 0.617, 0.760, 0.635, 0.746, 0.646, 0.737, 0.653. Rearranged (+ − −): 1.000, 0.500, 0.250, 0.583, 0.417, 0.292, 0.492, 0.392, 0.308, 0.451, 0.380, 0.317.</p></div>
         </details>
       </div>
 
       <figure class="figure">
-        <svg id="rv-chart" class="rv-svg svg-wide" viewBox="0 0 720 330" role="img" aria-label="Convergence chart of the running totals against the number of terms, on a logarithmic scale from 1 to 10,000 terms. The original order (teal) oscillates around and approaches ln 2, about 0.693. The rearranged order, two pluses then one minus (orange), approaches three-halves of ln 2, about 1.040." xmlns="http://www.w3.org/2000/svg"><g font-family="Inter, Arial, sans-serif"><title>Same list, two orders — running totals</title><text x="64" y="28" font-family="Georgia, serif" font-size="22" font-weight="600" fill="#00274c">Same list, two orders — running totals</text><line x1="64" y1="53" x2="92" y2="53" stroke="#0b8f84" stroke-width="3" stroke-linecap="round"/><text x="98" y="57.5" font-size="13" fill="#42576a">Original order (+ − + − …)</text><line x1="330" y1="53" x2="358" y2="53" stroke="#e85d04" stroke-width="3" stroke-linecap="round"/><text x="364" y="57.5" font-size="13" fill="#42576a">Rearranged (two +, one −)</text><line x1="64" y1="247.1" x2="696" y2="247.1" stroke="#e3ecf1" stroke-width="1"/><text x="56" y="251.1" text-anchor="end" font-size="13" fill="#748699">0.6</text><line x1="64" y1="205.3" x2="696" y2="205.3" stroke="#e3ecf1" stroke-width="1"/><text x="56" y="209.3" text-anchor="end" font-size="13" fill="#748699">0.8</text><line x1="64" y1="163.6" x2="696" y2="163.6" stroke="#e3ecf1" stroke-width="1"/><text x="56" y="167.6" text-anchor="end" font-size="13" fill="#748699">1.0</text><line x1="64" y1="121.8" x2="696" y2="121.8" stroke="#e3ecf1" stroke-width="1"/><text x="56" y="125.8" text-anchor="end" font-size="13" fill="#748699">1.2</text><line x1="64" y1="80.0" x2="696" y2="80.0" stroke="#e3ecf1" stroke-width="1"/><text x="56" y="84.0" text-anchor="end" font-size="13" fill="#748699">1.4</text><line x1="64.0" y1="268" x2="64.0" y2="273" stroke="#00274c" stroke-width="1.4"/><text x="64.0" y="288" text-anchor="middle" font-size="13" fill="#748699">1</text><line x1="222.0" y1="268" x2="222.0" y2="273" stroke="#00274c" stroke-width="1.4"/><text x="222.0" y="288" text-anchor="middle" font-size="13" fill="#748699">10</text><line x1="380.0" y1="268" x2="380.0" y2="273" stroke="#00274c" stroke-width="1.4"/><text x="380.0" y="288" text-anchor="middle" font-size="13" fill="#748699">100</text><line x1="538.0" y1="268" x2="538.0" y2="273" stroke="#00274c" stroke-width="1.4"/><text x="538.0" y="288" text-anchor="middle" font-size="13" fill="#748699">1,000</text><line x1="696.0" y1="268" x2="696.0" y2="273" stroke="#00274c" stroke-width="1.4"/><text x="696.0" y="288" text-anchor="middle" font-size="13" fill="#748699">10,000</text><line x1="64" y1="268" x2="696" y2="268" stroke="#00274c" stroke-width="1.6"/><line x1="64" y1="80" x2="64" y2="268" stroke="#00274c" stroke-width="1.6"/><text x="380" y="311" text-anchor="middle" font-size="13" fill="#748699">number of terms N (log scale)</text><line x1="64" y1="227.7" x2="696" y2="227.7" stroke="#0b8f84" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.85"/><text x="690" y="220.7" text-anchor="end" font-size="14" font-weight="600" fill="#0b8f84" paint-order="stroke" stroke="#f7fbfa" stroke-width="4" stroke-linejoin="round">ln 2 ≈ 0.693</text><line x1="64" y1="155.3" x2="696" y2="155.3" stroke="#e85d04" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.85"/><text x="690" y="148.3" text-anchor="end" font-size="14" font-weight="600" fill="#e85d04" paint-order="stroke" stroke="#f7fbfa" stroke-width="4" stroke-linejoin="round">3/2 ln 2 ≈ 1.040</text><path d="M64.0 163.6 L111.6 268.0 L139.4 198.4 L159.1 250.6 L174.4 208.8 L186.9 243.6 L197.5 213.8 L206.7 239.9 L214.8 216.7 L222.0 237.6 L228.5 218.6 L234.5 236.0 L240.0 219.9 L245.1 234.8 L249.8 220.9 L254.3 234.0 L258.4 221.7 L262.3 233.3 L266.0 222.3 L269.6 232.7 L272.9 222.8 L276.1 232.3 L279.2 223.2 L282.1 231.9 L287.6 231.6 L292.7 231.3 L299.6 224.3 L306.0 230.7 L311.8 224.9 L317.1 230.2 L323.7 230.0 L329.6 229.8 L335.1 229.6 L341.4 225.8 L347.2 229.3 L353.5 229.2 L359.3 229.1 L365.5 226.4 L371.2 228.8 L377.2 228.7 L383.3 226.7 L389.0 228.6 L394.8 228.5 L400.6 226.9 L406.4 226.9 L412.3 228.3 L418.0 228.3 L424.0 228.2 L429.9 227.2 L435.9 228.1 L441.8 228.1 L447.6 228.0 L453.5 228.0 L459.4 228.0 L465.4 227.4 L471.2 227.9 L477.2 227.9 L483.1 227.4 L488.9 227.4 L494.8 227.5 L500.7 227.5 L506.6 227.5 L512.5 227.8 L518.4 227.8 L524.4 227.8 L530.3 227.8 L536.2 227.8 L542.1 227.8 L548.1 227.7 L554.0 227.7 L559.9 227.7 L565.8 227.7 L571.7 227.6 L577.6 227.7 L583.5 227.7 L589.5 227.6 L595.4 227.7 L601.3 227.7 L607.2 227.7 L613.1 227.6 L619.0 227.7 L625.0 227.6 L630.9 227.6 L636.8 227.6 L642.7 227.6 L648.6 227.6 L654.5 227.7 L660.4 227.7 L666.4 227.7 L672.3 227.7 L678.2 227.6 L684.1 227.6 L690.0 227.7 L695.9 227.6 L696.0 227.7 " fill="none" stroke="#0b8f84" stroke-width="1.7" opacity="0.30" stroke-linejoin="round" stroke-linecap="round"/><path d="M64.0 163.6 L111.6 93.9 L139.4 198.4 L159.1 156.6 L174.4 126.8 L186.9 179.0 L197.5 155.8 L206.7 136.8 L214.8 171.6 L222.0 155.5 L228.5 141.6 L234.5 167.7 L240.0 155.4 L245.1 144.4 L249.8 165.3 L254.3 155.4 L258.4 146.3 L262.3 163.7 L266.0 155.3 L269.6 147.6 L272.9 162.5 L276.1 155.3 L279.2 148.6 L282.1 161.6 L287.6 149.3 L292.7 155.3 L299.6 155.3 L306.0 155.3 L311.8 155.3 L317.1 155.3 L323.7 151.7 L329.6 158.5 L335.1 155.3 L341.4 158.0 L347.2 152.7 L353.5 153.0 L359.3 153.2 L365.5 157.2 L371.2 155.3 L377.2 156.9 L383.3 156.7 L389.0 156.6 L394.8 155.3 L400.6 156.4 L406.4 156.3 L412.3 155.3 L418.0 156.2 L424.0 155.3 L429.9 156.0 L435.9 155.3 L441.8 155.9 L447.6 155.3 L453.5 155.3 L459.4 155.8 L465.4 154.8 L471.2 155.7 L477.2 155.3 L483.1 154.9 L488.9 155.6 L494.8 155.0 L500.7 155.0 L506.6 155.5 L512.5 155.5 L518.4 155.1 L524.4 155.3 L530.3 155.4 L536.2 155.1 L542.1 155.4 L548.1 155.4 L554.0 155.1 L559.9 155.1 L565.8 155.4 L571.7 155.4 L577.6 155.3 L583.5 155.3 L589.5 155.2 L595.4 155.3 L601.3 155.2 L607.2 155.3 L613.1 155.3 L619.0 155.3 L625.0 155.2 L630.9 155.3 L636.8 155.3 L642.7 155.3 L648.6 155.3 L654.5 155.3 L660.4 155.3 L666.4 155.3 L672.3 155.2 L678.2 155.3 L684.1 155.3 L690.0 155.2 L695.9 155.2 L696.0 155.3 " fill="none" stroke="#e85d04" stroke-width="1.7" opacity="0.30" stroke-linejoin="round" stroke-linecap="round"/><text x="380" y="112" text-anchor="middle" font-size="14" fill="#748699">Press a step button above — the dots will mark the current N.</text></g></svg>
+        <svg id="rv-chart" class="rv-svg svg-wide" viewBox="0 0 720 330" role="img" aria-label="Chart of running totals against number of terms, logarithmic scale from 1 to 1000. The usual order approaches ln 2, about 0.693. The rearranged order, one plus then two minuses, approaches one half ln 2, about 0.347." xmlns="http://www.w3.org/2000/svg"></svg>
         <figcaption class="figcap">
-          <strong>Figure 5. One list of fractions, two orders.</strong> Each curve is the running total after N terms —
-          the original order (teal) and the rearranged order (orange), on the same axes for N from 1 to 10,000 (log
-          scale). The original order oscillates down towards ln 2 ≈ 0.693. The same terms arranged as two pluses and
-          one minus settle at 3⁄2 ln 2 ≈ 1.040. Both series converge; their limits disagree. The dot marks the
-          current N chosen above.
+          <strong>Figure 5. Same ingredients, two orders.</strong> Each curve is the running total after N terms.
+          The usual order (teal) settles at ln 2 ≈ 0.693; the same terms taken as one plus and two minuses (orange)
+          settle at ½ ln 2 ≈ 0.347. The dots mark the current N chosen above.
         </figcaption>
       </figure>
 
       <script>
       (function(){
-        var MAXN = 10000, WIN = 12;
-        var U = new Float64Array(MAXN + 1), R = new Float64Array(MAXN + 1);
-        var u = 0, r = 0, i;
-        function reIdx(n) {
-          var g = Math.floor((n - 1) / 3), j = (n - 1) % 3;
-          return j === 0 ? 4 * g + 1 : j === 1 ? 4 * g + 3 : 2 * g + 2;
+        var MAXN=1000, POOL=42, WIN=12, step=0, timer=null;
+        var U=new Float64Array(MAXN+1), R=new Float64Array(MAXN+1), u=0, r=0, i;
+        function term(m){return (m%2?1:-1)/m;}
+        function reIdx(n){var g=Math.floor((n-1)/3), j=(n-1)%3; return j===0?2*g+1:4*g+2*j;}
+        for(i=1;i<=MAXN;i++){u+=term(i);U[i]=u;r+=term(reIdx(i));R[i]=r;}
+        var poolPos=document.getElementById('rv-pool-pos'), poolNeg=document.getElementById('rv-pool-neg');
+        var usualBox=document.getElementById('rv-usual-terms'), rearBox=document.getElementById('rv-reordered-terms');
+        var totalU=document.getElementById('rv-usual-total'), totalR=document.getElementById('rv-reordered-total');
+        var barU=document.getElementById('rv-usual-bar'), barR=document.getElementById('rv-reordered-bar');
+        var stepEl=document.getElementById('rv-step'), svg=document.getElementById('rv-chart');
+        var playBtn=document.getElementById('rv-play');
+        if(!poolPos||!usualBox||!svg) return;
+        function frac(m){return (m%2?'+':'−')+(m===1?'1':'1/'+m);}
+        var poolChips={};
+        for(i=1;i<=POOL;i++){
+          var c=document.createElement('span'); c.className='rv-pool-chip '+(i%2?'pos':'neg');
+          c.setAttribute('aria-label','Ingredient '+frac(i));
+          c.innerHTML='<span class="rv-frac">'+frac(i)+'</span><span class="rv-marks"><span class="rv-mark u" title="Used by usual order">✓</span><span class="rv-mark r" title="Used by rearranged order">✓</span></span>';
+          (i%2?poolPos:poolNeg).appendChild(c); poolChips[i]=c;
         }
-        function term(m) { return (m % 2 ? 1 : -1) / m; }
-        for (i = 1; i <= MAXN; i++) { u += term(i); U[i] = u; r += term(reIdx(i)); R[i] = r; }
-        function rePos(m) {
-          if (m % 2 === 0) return 3 * (m / 2);
-          var g = Math.floor((m - 1) / 4);
-          return m % 4 === 1 ? 3 * g + 1 : 3 * g + 2;
+        function makeChip(m){
+          var s=document.createElement('span'); s.className='rv-chip '+(m%2?'pos':'neg');
+          s.innerHTML='<span class="rv-frac">'+frac(m)+'</span>';
+          return s;
         }
-        var step = 0, pinned = null, hovered = null;
-        var usualBox = document.getElementById('rv-usual-terms');
-        var rearBox = document.getElementById('rv-reordered-terms');
-        var svg = document.getElementById('rv-chart');
-        var pairEl = document.getElementById('rv-pair');
-        var stepEl = document.getElementById('rv-step');
-        var totalU = document.getElementById('rv-usual-total');
-        var totalR = document.getElementById('rv-reordered-total');
-        var barU = document.getElementById('rv-usual-bar');
-        var barR = document.getElementById('rv-reordered-bar');
-        if (!usualBox || !rearBox || !svg) return;
-
-        function frac(m) { return (m % 2 ? '+' : '−') + (m === 1 ? '1' : '1/' + m); }
-        function makeChip(m, row) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'rv-chip ' + (m % 2 ? 'pos' : 'neg');
-          b.setAttribute('data-idx', String(m));
-          b.setAttribute('data-row', row);
-          b.setAttribute('aria-label', 'Original term #' + m + ', ' + (m % 2 ? 'plus ' : 'minus ') + '1/' + m + '. Select to pair with the other row.');
-          var f = document.createElement('span'); f.className = 'rv-frac'; f.textContent = frac(m);
-          var x = document.createElement('span'); x.className = 'rv-idx'; x.textContent = '#' + m;
-          b.appendChild(f); b.appendChild(x);
-          return b;
-        }
-        function note(t) { var s = document.createElement('span'); s.className = 'rv-window'; s.textContent = t; return s; }
-        function renderUsual() {
-          usualBox.innerHTML = '';
-          if (step === 0) return;
-          var start = Math.max(1, step - WIN + 1);
-          if (start > 1) usualBox.appendChild(note('… #1–#' + (start - 1) + ' already added · showing #' + start + '–#' + step));
-          for (var m = start; m <= step; m++) usualBox.appendChild(makeChip(m, 'usual'));
-        }
-        function renderRearranged() {
-          rearBox.innerHTML = '';
-          if (step === 0) return;
-          var start = Math.max(1, step - WIN + 1);
-          start -= (start - 1) % 3;
-          if (start > 1) rearBox.appendChild(note('… terms 1–' + (start - 1) + ' already added · showing ' + start + '–' + step));
-          for (var g = start; g <= step; g += 3) {
-            var grp = document.createElement('span'); grp.className = 'rv-group';
-            for (var n = g; n < g + 3 && n <= step; n++) grp.appendChild(makeChip(reIdx(n), 'rearranged'));
+        function note(t){var s=document.createElement('span');s.className='rv-window';s.textContent=t;return s;}
+        function renderRows(){
+          usualBox.innerHTML=''; rearBox.innerHTML='';
+          if(step===0){
+            usualBox.innerHTML='<span class="rv-empty">Nothing added yet.</span>';
+            rearBox.innerHTML='<span class="rv-empty">Nothing added yet.</span>';
+            return;
+          }
+          var start=Math.max(1,step-WIN+1);
+          if(start>1) usualBox.appendChild(note('… first '+(start-1)+' terms already added · showing the latest '+WIN));
+          for(var m=start;m<=step;m++) usualBox.appendChild(makeChip(m));
+          var rstart=start-((start-1)%3);
+          if(rstart>1) rearBox.appendChild(note('… first '+(rstart-1)+' terms already added · showing the latest ones, grouped + − −'));
+          for(var g=rstart;g<=step;g+=3){
+            var grp=document.createElement('span'); grp.className='rv-group';
+            for(var n=g;n<g+3&&n<=step;n++) grp.appendChild(makeChip(reIdx(n)));
             rearBox.appendChild(grp);
           }
         }
-        function pairText(m) {
-          var t = frac(m), pos = rePos(m);
-          var inU = usualBox.querySelector('.rv-chip[data-idx="' + m + '"]');
-          var inR = rearBox.querySelector('.rv-chip[data-idx="' + m + '"]');
-          if (inU && inR) return 'Pair: ' + t + ' is original term #' + m + '. The same single fraction sits at position #' + m + ' in the original row and at step ' + pos + ' in the rearranged row — every term is used once in each row.';
-          if (inR) {
-            if (m > step) return 'Original term #' + m + ' (' + t + '): the original row has not reached it yet at N = ' + step + ' — it will use this same fraction at its #' + m + ' term. The rearranged row has used it at step ' + pos + '.';
-            return 'Original term #' + m + ' (' + t + ') is earlier in the original row\'s window. In the rearranged row it is step ' + pos + '.';
-          }
-          if (pos > step) return 'Original term #' + m + ' (' + t + '): the rearranged row has not used it yet at N = ' + step + ' — it will reach it at step ' + pos + '. The original row uses it at #' + m + '.';
-          return 'Original term #' + m + ' (' + t + ') is earlier in the rearranged row\'s window (step ' + pos + ').';
-        }
-        function paint() {
-          var chips = document.querySelectorAll('.riemann-visual .rv-chip');
-          var active = hovered !== null ? hovered : pinned;
-          for (var k = 0; k < chips.length; k++) chips[k].classList.remove('is-picked');
-          if (active !== null) {
-            var ms = document.querySelectorAll('.riemann-visual .rv-chip[data-idx="' + active + '"]');
-            for (var q = 0; q < ms.length; q++) ms[q].classList.add('is-picked');
-            pairEl.textContent = pairText(active);
-          } else {
-            pairEl.textContent = 'Tap or hover any chip to pair it with the same original term #n in the other row.';
+        function renderPool(){
+          var usedU={}, usedR={}, k;
+          for(k=1;k<=step;k++){usedU[k]=1; usedR[reIdx(k)]=1;}
+          for(k=1;k<=POOL;k++){
+            var chip=poolChips[k];
+            chip.querySelector('.rv-mark.u').classList.toggle('on',!!usedU[k]);
+            chip.querySelector('.rv-mark.r').classList.toggle('on',!!usedR[k]);
+            chip.classList.toggle('both',!!(usedU[k]&&usedR[k]));
           }
         }
-        function bind(box) {
-          box.addEventListener('click', function(ev){
-            var c = ev.target.closest ? ev.target.closest('.rv-chip') : null;
-            if (!c) return;
-            var idx = parseInt(c.getAttribute('data-idx'), 10);
-            pinned = (pinned === idx ? null : idx);
-            paint();
-          });
-          box.addEventListener('mouseover', function(ev){
-            var c = ev.target.closest ? ev.target.closest('.rv-chip') : null;
-            if (!c) return;
-            hovered = parseInt(c.getAttribute('data-idx'), 10);
-            paint();
-          });
-          box.addEventListener('mouseleave', function(){ hovered = null; paint(); });
-          box.addEventListener('focusin', function(ev){
-            var c = ev.target.closest ? ev.target.closest('.rv-chip') : null;
-            if (c) { hovered = parseInt(c.getAttribute('data-idx'), 10); paint(); }
-          });
-          box.addEventListener('focusout', function(){ hovered = null; paint(); });
-        }
-        bind(usualBox); bind(rearBox);
-
-        var X0 = 64, X1 = 696, Y0 = 80, Y1 = 268, YMIN = 0.5, YMAX = 1.4;
-        function cx(n) { return X0 + Math.log(Math.max(1, n)) / Math.log(MAXN) * (X1 - X0); }
-        function cy(v) { return Y1 - (v - YMIN) / (YMAX - YMIN) * (Y1 - Y0); }
-        var SAMPLE = (function(){
-          var arr = [], n = 1;
-          while (n < 24 && n <= MAXN) { arr.push(n); n++; }
-          while (n < MAXN) { arr.push(n); n = Math.max(n + 1, Math.round(n * 1.09)); }
-          arr.push(MAXN);
-          return arr;
-        })();
-        function fullPath(vals) {
-          var d = '', k;
-          for (k = 0; k < SAMPLE.length; k++) d += (k ? 'L' : 'M') + cx(SAMPLE[k]).toFixed(1) + ' ' + cy(vals[SAMPLE[k]]).toFixed(1) + ' ';
+        var X0=64,X1=696,Y0=80,Y1=268,YMIN=0,YMAX=1.1;
+        function cx(n){return X0+Math.log(Math.max(1,n))/Math.log(MAXN)*(X1-X0);}
+        function cy(v){return Y1-(v-YMIN)/(YMAX-YMIN)*(Y1-Y0);}
+        var SAMPLE=[]; (function(){var n=1;while(n<24){SAMPLE.push(n);n++;}while(n<MAXN){SAMPLE.push(n);n=Math.max(n+1,Math.round(n*1.12));}SAMPLE.push(MAXN);})();
+        function path(vals,upto){
+          var d='',k,n;
+          for(k=0;k<SAMPLE.length;k++){n=SAMPLE[k];if(n>upto)break;d+=(d?'L':'M')+cx(n).toFixed(1)+' '+cy(vals[n]).toFixed(1)+' ';}
+          if(upto>=1&&SAMPLE.indexOf(upto)<0&&upto<=MAXN)d+='L'+cx(upto).toFixed(1)+' '+cy(vals[upto]).toFixed(1)+' ';
           return d;
         }
-        function upTo(vals, N) {
-          var list = [], k;
-          for (k = 0; k < SAMPLE.length; k++) if (SAMPLE[k] <= N) list.push(SAMPLE[k]);
-          if (!list.length || list[list.length - 1] !== N) list.push(N);
-          var d = '';
-          for (k = 0; k < list.length; k++) d += (k ? 'L' : 'M') + cx(list[k]).toFixed(1) + ' ' + cy(vals[list[k]]).toFixed(1) + ' ';
-          return d;
-        }
-        function drawChart() {
-          var LIM_U = Math.LN2, LIM_R = 1.5 * Math.LN2;
-          var o = [];
-          o.push('<title>Same list, two orders — running totals</title>');
-          o.push('<text x="64" y="28" font-family="Georgia, serif" font-size="22" font-weight="600" fill="#00274c">Same list, two orders — running totals</text>');
-          o.push('<line x1="64" y1="53" x2="92" y2="53" stroke="#0b8f84" stroke-width="3" stroke-linecap="round"/>');
-          o.push('<text x="98" y="57.5" font-size="13" fill="#42576a">Original order (+ − + − …)</text>');
-          o.push('<line x1="330" y1="53" x2="358" y2="53" stroke="#e85d04" stroke-width="3" stroke-linecap="round"/>');
-          o.push('<text x="364" y="57.5" font-size="13" fill="#42576a">Rearranged (two +, one −)</text>');
-          var yt = [0.6, 0.8, 1.0, 1.2, 1.4], a;
-          for (a = 0; a < yt.length; a++) {
-            o.push('<line x1="64" y1="' + cy(yt[a]).toFixed(1) + '" x2="696" y2="' + cy(yt[a]).toFixed(1) + '" stroke="#e3ecf1" stroke-width="1"/>');
-            o.push('<text x="56" y="' + (cy(yt[a]) + 4).toFixed(1) + '" text-anchor="end" font-size="13" fill="#748699">' + yt[a].toFixed(1) + '</text>');
-          }
-          var xt = [1, 10, 100, 1000, 10000], xl = ['1', '10', '100', '1,000', '10,000'], b;
-          for (b = 0; b < xt.length; b++) {
-            var xx = cx(xt[b]).toFixed(1);
-            o.push('<line x1="' + xx + '" y1="268" x2="' + xx + '" y2="273" stroke="#00274c" stroke-width="1.4"/>');
-            o.push('<text x="' + xx + '" y="288" text-anchor="middle" font-size="13" fill="#748699">' + xl[b] + '</text>');
-          }
-          o.push('<line x1="64" y1="268" x2="696" y2="268" stroke="#00274c" stroke-width="1.6"/>');
-          o.push('<line x1="64" y1="80" x2="64" y2="268" stroke="#00274c" stroke-width="1.6"/>');
+        function drawChart(){
+          var o=[],a,b,yt=[0,0.2,0.4,0.6,0.8,1.0],xt=[1,10,100,1000];
+          o.push('<title>Same ingredients, two orders — running totals</title>');
+          o.push('<text x="64" y="28" font-family="Georgia, serif" font-size="22" font-weight="600" fill="#00274c">Same ingredients, two orders</text>');
+          o.push('<line x1="64" y1="53" x2="92" y2="53" stroke="#0b8f84" stroke-width="3" stroke-linecap="round"/><text x="98" y="57.5" font-size="13" fill="#42576a">Usual (+ − + − …)</text>');
+          o.push('<line x1="300" y1="53" x2="328" y2="53" stroke="#e85d04" stroke-width="3" stroke-linecap="round"/><text x="334" y="57.5" font-size="13" fill="#42576a">Rearranged (+ − − …)</text>');
+          for(a=0;a<yt.length;a++){o.push('<line x1="64" y1="'+cy(yt[a]).toFixed(1)+'" x2="696" y2="'+cy(yt[a]).toFixed(1)+'" stroke="#e3ecf1"/><text x="56" y="'+(cy(yt[a])+4).toFixed(1)+'" text-anchor="end" font-size="13" fill="#748699">'+yt[a].toFixed(1)+'</text>');}
+          for(b=0;b<xt.length;b++){var xx=cx(xt[b]).toFixed(1);o.push('<line x1="'+xx+'" y1="268" x2="'+xx+'" y2="273" stroke="#00274c"/><text x="'+xx+'" y="288" text-anchor="middle" font-size="13" fill="#748699">'+xt[b].toLocaleString('en-US')+'</text>');}
+          o.push('<line x1="64" y1="268" x2="696" y2="268" stroke="#00274c" stroke-width="1.6"/><line x1="64" y1="80" x2="64" y2="268" stroke="#00274c" stroke-width="1.6"/>');
           o.push('<text x="380" y="311" text-anchor="middle" font-size="13" fill="#748699">number of terms N (log scale)</text>');
-          o.push('<line x1="64" y1="' + cy(LIM_U).toFixed(1) + '" x2="696" y2="' + cy(LIM_U).toFixed(1) + '" stroke="#0b8f84" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.85"/>');
-          o.push('<text x="690" y="' + (cy(LIM_U) - 7).toFixed(1) + '" text-anchor="end" font-size="14" font-weight="600" fill="#0b8f84" paint-order="stroke" stroke="#f7fbfa" stroke-width="4" stroke-linejoin="round">ln 2 ≈ 0.693</text>');
-          o.push('<line x1="64" y1="' + cy(LIM_R).toFixed(1) + '" x2="696" y2="' + cy(LIM_R).toFixed(1) + '" stroke="#e85d04" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.85"/>');
-          o.push('<text x="690" y="' + (cy(LIM_R) - 7).toFixed(1) + '" text-anchor="end" font-size="14" font-weight="600" fill="#e85d04" paint-order="stroke" stroke="#f7fbfa" stroke-width="4" stroke-linejoin="round">3/2 ln 2 ≈ 1.040</text>');
-          o.push('<path d="' + fullPath(U) + '" fill="none" stroke="#0b8f84" stroke-width="1.7" opacity="0.30" stroke-linejoin="round" stroke-linecap="round"/>');
-          o.push('<path d="' + fullPath(R) + '" fill="none" stroke="#e85d04" stroke-width="1.7" opacity="0.30" stroke-linejoin="round" stroke-linecap="round"/>');
-          if (step > 0) {
-            o.push('<path d="' + upTo(U, step) + '" fill="none" stroke="#0b8f84" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>');
-            o.push('<path d="' + upTo(R, step) + '" fill="none" stroke="#e85d04" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>');
-            var xn = cx(step);
-            o.push('<line x1="' + xn.toFixed(1) + '" y1="80" x2="' + xn.toFixed(1) + '" y2="268" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 4"/>');
-            o.push('<circle cx="' + xn.toFixed(1) + '" cy="' + cy(U[step]).toFixed(1) + '" r="5.5" fill="#ffffff" stroke="#0b8f84" stroke-width="2.8"/>');
-            o.push('<circle cx="' + xn.toFixed(1) + '" cy="' + cy(R[step]).toFixed(1) + '" r="5.5" fill="#ffffff" stroke="#e85d04" stroke-width="2.8"/>');
-            var ta = xn < 120 ? 'start' : (xn > 600 ? 'end' : 'middle');
-            var tx = xn < 120 ? xn : (xn > 600 ? 696 : xn);
-            o.push('<text x="' + tx.toFixed(1) + '" y="72" text-anchor="' + ta + '" font-size="13" font-weight="600" fill="#00274c">N = ' + step.toLocaleString('en-US') + '</text>');
-          } else {
-            o.push('<text x="380" y="112" text-anchor="middle" font-size="14" fill="#748699">Press a step button above — the dots will mark the current N.</text>');
+          o.push('<line x1="64" y1="'+cy(Math.LN2).toFixed(1)+'" x2="696" y2="'+cy(Math.LN2).toFixed(1)+'" stroke="#0b8f84" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.85"/><text x="690" y="'+(cy(Math.LN2)-7).toFixed(1)+'" text-anchor="end" font-size="14" font-weight="700" fill="#0b8f84">ln 2 ≈ 0.693</text>');
+          o.push('<line x1="64" y1="'+cy(Math.LN2/2).toFixed(1)+'" x2="696" y2="'+cy(Math.LN2/2).toFixed(1)+'" stroke="#e85d04" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.85"/><text x="690" y="'+(cy(Math.LN2/2)-7).toFixed(1)+'" text-anchor="end" font-size="14" font-weight="700" fill="#e85d04">½ ln 2 ≈ 0.347</text>');
+          o.push('<path d="'+path(U,MAXN)+'" fill="none" stroke="#0b8f84" stroke-width="1.7" opacity="0.30"/>');
+          o.push('<path d="'+path(R,MAXN)+'" fill="none" stroke="#e85d04" stroke-width="1.7" opacity="0.30"/>');
+          if(step>0){
+            o.push('<path d="'+path(U,step)+'" fill="none" stroke="#0b8f84" stroke-width="2.8"/>');
+            o.push('<path d="'+path(R,step)+'" fill="none" stroke="#e85d04" stroke-width="2.8"/>');
+            var xn=cx(step);
+            o.push('<line x1="'+xn.toFixed(1)+'" y1="80" x2="'+xn.toFixed(1)+'" y2="268" stroke="#94a3b8" stroke-dasharray="3 4"/>');
+            o.push('<circle cx="'+xn.toFixed(1)+'" cy="'+cy(U[step]).toFixed(1)+'" r="5.5" fill="#fff" stroke="#0b8f84" stroke-width="2.8"/>');
+            o.push('<circle cx="'+xn.toFixed(1)+'" cy="'+cy(R[step]).toFixed(1)+'" r="5.5" fill="#fff" stroke="#e85d04" stroke-width="2.8"/>');
+            o.push('<text x="'+Math.min(690,Math.max(70,xn)).toFixed(1)+'" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#00274c">N = '+step+'</text>');
           }
-          svg.innerHTML = '<g font-family="Inter, Arial, sans-serif">' + o.join('') + '</g>';
+          svg.innerHTML='<g font-family="Inter, Arial, sans-serif">'+o.join('')+'</g>';
         }
-        function render() {
-          renderUsual();
-          renderRearranged();
-          totalU.textContent = U[step].toFixed(3);
-          totalR.textContent = R[step].toFixed(3);
-          barU.style.width = Math.max(0, Math.min(100, U[step] / 1.4 * 100)) + '%';
-          barR.style.width = Math.max(0, Math.min(100, R[step] / 1.4 * 100)) + '%';
-          stepEl.textContent = step === 0
-            ? 'No terms added yet.'
-            : 'N = ' + step.toLocaleString('en-US') + (step === 1 ? ' term' : ' terms') + ' in each row — original ' + U[step].toFixed(3) + ', rearranged ' + R[step].toFixed(3) + '.';
-          document.getElementById('rv-add1').disabled = step >= MAXN;
-          document.getElementById('rv-add12').disabled = step >= MAXN;
-          document.getElementById('rv-add100').disabled = step >= MAXN;
-          document.getElementById('rv-add1000').disabled = step >= MAXN;
-          paint();
+        function render(){
+          renderPool(); renderRows();
+          totalU.textContent=U[step].toFixed(3); totalR.textContent=R[step].toFixed(3);
+          barU.style.width=Math.max(0,Math.min(100,U[step]*100))+'%';
+          barR.style.width=Math.max(0,Math.min(100,R[step]*100))+'%';
+          stepEl.textContent=step===0?'No terms added yet. Press “Add next term” or jump ahead.':
+            'N = '+step+' terms in each row — usual '+U[step].toFixed(3)+', rearranged '+R[step].toFixed(3)+'.';
           drawChart();
         }
-        function setStep(n) {
-          step = Math.max(0, Math.min(MAXN, n));
-          pinned = null; hovered = null;
-          render();
-        }
-        document.getElementById('rv-add1').addEventListener('click', function(){ setStep(step + 1); });
-        document.getElementById('rv-add12').addEventListener('click', function(){ setStep(step + 12); });
-        document.getElementById('rv-add100').addEventListener('click', function(){ setStep(step + 100); });
-        document.getElementById('rv-add1000').addEventListener('click', function(){ setStep(step + 1000); });
-        document.getElementById('rv-reset').addEventListener('click', function(){ setStep(0); });
+        function stopPlay(){if(timer){clearInterval(timer);timer=null;}playBtn.textContent='▶ Play';playBtn.setAttribute('aria-pressed','false');}
+        function setStep(n){step=Math.max(0,Math.min(MAXN,n));render();}
+        document.getElementById('rv-add1').addEventListener('click',function(){stopPlay();setStep(step+1);});
+        document.getElementById('rv-jump12').addEventListener('click',function(){stopPlay();setStep(12);});
+        document.getElementById('rv-jump30').addEventListener('click',function(){stopPlay();setStep(30);});
+        document.getElementById('rv-reset').addEventListener('click',function(){stopPlay();setStep(0);});
+        playBtn.addEventListener('click',function(){
+          if(timer){stopPlay();return;}
+          if(step>=60) setStep(0);
+          playBtn.textContent='⏸ Pause'; playBtn.setAttribute('aria-pressed','true');
+          timer=setInterval(function(){ if(step>=60){stopPlay();return;} setStep(step+1); },650);
+        });
         render();
       })();
       </script>
@@ -1038,8 +979,8 @@
       <div class="claim-box">
         <span class="label-mini">The puzzle</span>
         <p>
-          Every term of the first sum appears exactly once in the second. If a sum is a sum, the answers should match.
-          They do not — and if we insist that they must, we are forced into 2 = 3.
+          Every ingredient in the first sum appears exactly once in the second. If a sum is a sum, the answers should
+          match. They do not — 0.693 is not 0.347.
         </p>
       </div>
 
@@ -1070,28 +1011,21 @@
           <span class="math-block">
             S = 1 − ½ + ⅓ − ¼ + ⅕ − ⅙ + ⋯ = ln 2 ≈ 0.6931.
           </span>
-          <p>Now the same terms in the order two positive, one negative:</p>
+          <p>Now the same terms in the order one positive, two negatives:</p>
           <span class="math-block">
-            T = 1 + ⅓ − ½ + ⅕ + ⅐ − ¼ + 1/9 + 1/11 − 1/6 + ⋯
-          </span>
-          <p>Group each triple (two odd denominators, then the next even one):</p>
-          <span class="math-block">
-            <span class="frac"><span class="num">1</span><span class="den">4k−3</span></span> +
-            <span class="frac"><span class="num">1</span><span class="den">4k−1</span></span> −
-            <span class="frac"><span class="num">1</span><span class="den">2k</span></span>, &nbsp; k = 1, 2, 3, …
+            T = 1 − ½ − ¼ + ⅓ − ⅙ − ⅛ + ⅕ − 1/10 − 1/12 + ⋯
           </span>
           <p>
-            After n triples (3n terms) the positive terms are the first 2n odd fractions and the negative terms are the
-            first n even fractions. Writing <span class="math">H<sub>m</sub></span> for the harmonic partial sum,
+            After 3n terms, T has used the first n positive terms and the first 2n negative terms. Writing
+            <span class="math">H<sub>m</sub></span> for the harmonic partial sum,
           </p>
           <span class="math-block">
-            T<sub>3n</sub> = (H<sub>4n</sub> − ½ H<sub>2n</sub>) − ½ H<sub>n</sub>
-            → ln 4n − ½ ln 2n − ½ ln n = ln(2√2) = 3/2 ln 2 ≈ 1.0397.
+            T<sub>3n</sub> = (H<sub>2n</sub> − ½ H<sub>n</sub>) − ½ H<sub>2n</sub>
+            = ½ (H<sub>2n</sub> − H<sub>n</sub>) → ½ ln 2 ≈ 0.3466.
           </span>
           <p>
-            So <span class="math">T = 3/2 ln 2 = 3/2 S</span>. If rearranging could not change the sum, then
-            <span class="math">S = T = 3/2 S</span>, so <span class="math">2S = 3S</span>, which forces
-            <span class="math">2 = 3</span>.
+            So <span class="math">T = ½ ln 2 = S/2</span>: the same ingredients, added in a different order, give
+            exactly half the answer.
           </p>
           <h3>Why the shuffle was not allowed</h3>
           <p>
