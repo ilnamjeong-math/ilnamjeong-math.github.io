@@ -361,8 +361,8 @@
     .rv-pool-chip.pos{color:#075e56;border-color:#0b8f84;background:#e7f7f2}
     .rv-pool-chip.neg{color:#9a3d00;border-color:#e85d04;background:#fff3ea}
     .rv-pool-chip .rv-marks{display:inline-flex;gap:.14rem}
-    .rv-mark{width:1.05rem;height:1.05rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.68rem;font-weight:900;color:#fff;background:#cbd5e1}
-    .rv-mark.u.on{background:#0b8f84}.rv-mark.r.on{background:#e85d04}
+    .rv-mark{width:1.05rem;height:1.05rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.68rem;font-weight:900;color:#fff;background:transparent;opacity:0;transition:opacity .25s}
+    .rv-mark.u.on{background:#0b8f84;opacity:1}.rv-mark.r.on{background:#e85d04;opacity:1}
     .rv-pool-chip.both{opacity:.58}
     .rv-pool-chip.both .rv-frac{text-decoration:line-through;text-decoration-thickness:2px}
     .rv-legend{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.88rem;color:var(--muted);margin-top:.55rem}
@@ -522,7 +522,7 @@
 
 
       <script>
-      (function(){
+      document.addEventListener('DOMContentLoaded',function(){
         var tray=document.getElementById('rv-tray'), stage=document.getElementById('rv-stage-row');
         var totalEl=document.getElementById('rv-stage-total'), capEl=document.getElementById('rv-stage-caption');
         var labelEl=document.getElementById('rv-stage-label'), noteEl=document.getElementById('rv-fly-note');
@@ -610,7 +610,7 @@
         btnR.addEventListener('click',goRearranged);
         btnB.addEventListener('click',goUsual);
         btnReset.addEventListener('click',reset);
-      })();
+      });
       </script>
 
       <div class="claim-box">
