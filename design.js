@@ -50,10 +50,22 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---- Section numbers ---- */
+  /* ---- Section numbers ----
+     Some pages number their own headings ("1 · ...", "2 · ..." on
+     paradoxes.html and research.html). Auto-numbering those on top printed a
+     second number in front (e.g. "05  3 · Riemann's Rearrangement"). If any
+     heading on the page already starts with a digit, leave the whole page to
+     its own numbering (and drop any data-num already present); otherwise
+     number the sections 01, 02, ... as before. */
   var heads = document.querySelectorAll('main section > h2');
+  var ownsNumber = function (h) { return /^\d/.test((h.textContent || '').trim()); };
+  var selfNumbered = Array.prototype.some.call(heads, ownsNumber);
   heads.forEach(function (h, i) {
-    if (i < 12) h.setAttribute('data-num', String(i + 1).padStart(2, '0'));
+    if (selfNumbered || i >= 12 || ownsNumber(h)) {
+      h.removeAttribute('data-num');
+      return;
+    }
+    h.setAttribute('data-num', String(i + 1).padStart(2, '0'));
   });
 
   /* ---- Scroll reveal ---- */
