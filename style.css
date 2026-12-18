@@ -1971,7 +1971,7 @@ button.hero-btn { cursor: pointer; font: inherit; }
 .hero-inner, .page-band .inner { position: relative; z-index: 1; }
 
 /* ---------- Gradient-italic accent word in H1 (design.js wraps) ---------- */
-h1 .accent-word {
+h1 .accent-word, .tagline .accent-word {
   font-style: italic;
   background: linear-gradient(92deg, #ffb25e 0%, var(--gold-bright) 55%, #ffd98a 100%);
   -webkit-background-clip: text; background-clip: text;
@@ -2102,7 +2102,7 @@ footer .foot-nav, footer .copy, footer p { position: relative; z-index: 1; }
   #scroll-progress, .graph-net { display: none !important; }
   footer::after { display: none; }
   .reveal { opacity: 1; transform: none; }
-  h1 .accent-word { -webkit-text-fill-color: currentColor; color: inherit; background: none; }
+  h1 .accent-word, .tagline .accent-word { -webkit-text-fill-color: currentColor; color: inherit; background: none; }
 }
 
 /* ---------- 2026-12-17 evening: since-2019 line, tutoring reply, AP note, games notice ---------- */

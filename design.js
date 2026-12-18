@@ -7,7 +7,6 @@
 
   /* ---- Gradient-italic accent word in the H1 ---- */
   var ACCENTS = {
-    'index.html': 'Jeong', '': 'Jeong',
     'hire.html': 'Lecturer',
     'tutoring.html': 'needs it',
     'teaching.html': 'Equity',
@@ -19,8 +18,11 @@
     'about.html': 'Jeong'
   };
   var page = location.pathname.split('/').pop();
-  var h1 = document.querySelector('.hero h1, .page-band h1, h1');
-  var word = ACCENTS[page];
+  var isHome = (page === 'index.html' || page === '');
+  /* Home: keep the name uniform white; accent "Mathematics" in the tagline instead. */
+  var h1 = isHome ? document.querySelector('.hero .tagline')
+                  : document.querySelector('.hero h1, .page-band h1, h1');
+  var word = isHome ? 'Mathematics' : ACCENTS[page];
   if (h1 && word && h1.textContent.indexOf(word) !== -1 && !h1.querySelector('.accent-word')) {
     var walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
     var node;
