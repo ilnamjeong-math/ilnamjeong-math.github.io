@@ -79,13 +79,23 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
     targets.forEach(function (t) {
-      if (t.getBoundingClientRect().top > innerHeight * 0.92) {
+      var r = t.getBoundingClientRect();
+      /* Never hide a section taller than the viewport: a long section
+         (e.g. resources #study-guides) can never reach a visibility
+         threshold, so it would stay invisible. Content first. */
+      if (r.top > innerHeight * 0.92 && r.height < innerHeight * 1.2) {
         t.classList.add('reveal');
         io.observe(t);
       }
     });
+    /* Safety net: nothing may stay hidden if the observer never fires. */
+    setTimeout(function () {
+      document.querySelectorAll('.reveal:not(.in)').forEach(function (t) {
+        t.classList.add('in');
+      });
+    }, 4000);
   }
 
   /* ---- Animated graph-theory network in heroes ---- */
