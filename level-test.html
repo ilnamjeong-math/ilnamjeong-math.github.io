@@ -487,6 +487,10 @@ var PASS_TOPICS = 3;   /* topics to clear to move up a level */
 var MAX_MISSES = 3;    /* misses at one level -> stop there */
 var TIME_LIMIT_SEC = 15 * 60;  /* total time limit: 15 minutes */
 var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform";
+var SRC = (function(){
+  var s = new URLSearchParams(location.search).get("src") || "";
+  return /^[a-z0-9_-]{1,30}$/i.test(s) ? s : "";
+})();
 var BEYOND = { en:["Integration techniques (parts, substitution)","Series and convergence tests","Intro differential equations"] };
 
 var T = {
@@ -879,6 +883,7 @@ function buildSummary(levelName, correctCount, weak, steps){
     : t().none));
   lines.push(t().sNext + ": " + steps.join(" → "));
   lines.push(t().sTime + ": " + fmtTime(elapsedSec) + (timedOut ? " (" + t().timeUp + ")" : ""));
+  if (SRC) lines.push("Source: " + (SRC === "threads" ? "Threads" : SRC));
   return lines.join("\n");
 }
 

@@ -365,6 +365,11 @@
   (function(){
     var src=new URLSearchParams(location.search).get("src");
     if(src==="threads"){var el=document.getElementById("threads-context"); if(el) el.hidden=false;}
+    if(src && /^[a-z0-9_-]{1,30}$/i.test(src)){
+      document.querySelectorAll('a[href^="level-test.html"]').forEach(function(a){
+        a.href="level-test.html?src="+encodeURIComponent(src);
+      });
+    }
     document.querySelectorAll('a[href*="docs.google.com/forms"]').forEach(function(a){ if(!a.dataset.goatcounterClick) a.dataset.goatcounterClick="consultation-click"; });
     document.querySelectorAll('a[href^="level-test.html"]').forEach(function(a){ if(!a.dataset.goatcounterClick) a.dataset.goatcounterClick="level-test-click"; });
   })();
