@@ -111,7 +111,6 @@
     <nav aria-label="Site">
       <a href="/" id="navHome">← Home</a>
       <a href="/resources.html" id="navResources">Free Resources</a>
-      <a href="/tutoring.html" id="navTutoring">Tutoring</a>
     </nav>
     <div class="topRight"><button type="button" id="soundBtn" class="soundBtn" aria-pressed="true"></button>
     <div class="lang" role="group" aria-label="Language / 언어">
@@ -177,7 +176,7 @@
   <footer>
     <span id="footerText"></span><br>
     <span id="footerTutor"></span>
-    <a href="mailto:ijeong@fullerton.edu">ijeong@fullerton.edu</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform" target="_blank" rel="noopener">Google Form</a>
   </footer>
 </main>
 
@@ -267,7 +266,7 @@ const STR = {
     streak: n => "Streak ×" + n,
     finishTitle: "Quest complete!",
     finishText: (s, stars, max) => "Total score " + s + " · " + stars + " of " + max + " stars. Nice work!",
-    finishLinks: 'Keep going with the free study guides on the <a href="/resources.html">Resources page</a>, or ask about one-on-one tutoring: <a href="mailto:ijeong@fullerton.edu">ijeong@fullerton.edu</a>',
+    finishLinks: 'Keep going with the free study guides on the <a href="/resources.html">Resources page</a>, or ask about one-on-one tutoring through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform" target="_blank" rel="noopener">Google Form</a>.',
     playAgain: "Play again ↻",
 
     docTitle: "Graph Coloring Game · Interactive Math",
@@ -307,7 +306,7 @@ const STR = {
       "<p>The same idea colors maps so that neighboring regions differ (the famous four color theorem says four colors always suffice for a flat map), schedules exams so that no student has two at once, and assigns radio frequencies so that nearby stations never interfere. In each case, \"conflicts\" become edges, and a proper coloring is a conflict-free plan.</p>" +
       "<p><b>A common trap:</b> a dot joined to five others does not need five colors. Only dots joined by a line must differ — the five neighbors need not differ from <i>each other</i> unless they are also joined. In the final level, the center dot is joined to five inner dots, but those inner dots are not joined to one another, so they can reuse colors: the center takes the fourth color while its five neighbors share the other three. What truly forces many colors is a set of dots that are <i>all</i> joined to one another.</p>",
     footerText: "Want more? Browse the free study guides on the <a href=\"/resources.html\">Resources page</a>.",
-    footerTutor: "Questions about one-on-one math tutoring? Email"
+    footerTutor: "Questions about one-on-one math tutoring?"
   },
   ko: {
     htmlLang: "ko",
@@ -315,7 +314,7 @@ const STR = {
     streak: n => "연속 정답 ×" + n,
     finishTitle: "모험 완료!",
     finishText: (s, stars, max) => "총점 " + s + "점 · 별 " + stars + " / " + max + "개. 잘했어요!",
-    finishLinks: '<a href="/resources.html">무료 자료 페이지</a>의 학습 가이드로 이어서 공부하거나, 일대일 튜터링을 문의해 보세요: <a href="mailto:ijeong@fullerton.edu">ijeong@fullerton.edu</a>',
+    finishLinks: '<a href="/resources.html">무료 자료 페이지</a>의 학습 가이드로 이어서 공부하거나, 일대일 튜터링은 <a href="https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform" target="_blank" rel="noopener">Google Form</a>으로 문의해 보세요.',
     playAgain: "다시 하기 ↻",
 
     docTitle: "그래프 색칠 게임 · 인터랙티브 수학",

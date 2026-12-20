@@ -118,7 +118,7 @@
 <body>
 <main>
   <nav>
-    <span><a href="/" id="navHome">← Home</a> &nbsp;·&nbsp; <a href="/resources.html" id="navResources">Free Resources</a> &nbsp;·&nbsp; <a href="/tutoring.html" id="navTutoring">Tutoring</a></span>
+    <span><a href="/" id="navHome">← Home</a> &nbsp;·&nbsp; <a href="/resources.html" id="navResources">Free Resources</a></span>
     <span class="lang" role="group" aria-label="Language">
       <button type="button" id="langEn" aria-pressed="true">English</button>
       <button type="button" id="langKo" aria-pressed="false">한국어</button>
@@ -187,7 +187,7 @@ const STR={
   score:s=>"Score "+s,level:(n,name)=>"Level "+n+" · "+name,combo:n=>"Combo ×"+n+"!",
   ready:"Press Start when you're ready.",gameOver:s=>"Game over! Final score: "+s+". Press Restart to play again.",
   levelUp:(n,name)=>"Level "+n+" — "+name+"! The blocks fall faster now.",hintLanded:"Hint block landed!",
-  footer:"Want the formulas behind the game? Browse the <a href=\"/resources.html\">free study guides</a>.<br>Tutoring inquiries: <a href=\"mailto:ijeong@fullerton.edu?subject=Tutoring%20inquiry\">ijeong@fullerton.edu</a>"},
+  footer:"Want the formulas behind the game? Browse the <a href=\"/resources.html\">free study guides</a>.<br>Tutoring inquiries: <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform\" target=\"_blank\" rel=\"noopener\">Google Form</a>"},
  ko:{docTitle:"공식 블록 · Interactive Math",navHome:"← 홈",navResources:"무료 자료",title:"공식 블록 파괴",
   intro:"칸마다 식이 적힌 모양 조각이 하늘에서 떨어집니다. <b>같은 값을 나타내는 식</b>끼리 닿게 놓으면 폭발해요 — x² − 4와 (x − 2)(x + 2), sin²x + cos²x와 1처럼요. 콤보를 이어 가고, 힌트 블록을 잡고, 탑이 천장에 닿지 않게 하세요!",
   howTitle:"게임 방법",
@@ -196,7 +196,7 @@ const STR={
   score:s=>"점수 "+s,level:(n,name)=>"레벨 "+n+" · "+name,combo:n=>"콤보 ×"+n+"!",
   ready:"준비되면 시작 버튼을 누르세요.",gameOver:s=>"게임 오버! 최종 점수: "+s+". 다시 시작 버튼을 눌러 보세요.",
   levelUp:(n,name)=>"레벨 "+n+" — "+name+"! 블록이 더 빨리 떨어집니다.",hintLanded:"힌트 블록 착지!",
-  footer:"게임 속 공식이 궁금하신가요? <a href=\"/resources.html\">무료 학습 자료</a>를 보세요.<br>튜터링 문의: <a href=\"mailto:ijeong@fullerton.edu?subject=Tutoring%20inquiry\">ijeong@fullerton.edu</a>"}
+  footer:"게임 속 공식이 궁금하신가요? <a href=\"/resources.html\">무료 학습 자료</a>를 보세요.<br>튜터링 문의: <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform\" target=\"_blank\" rel=\"noopener\">Google Form</a>"}
 };
 const COLS=6,ROWS=12,CELLX=70,CELLY=770/12;
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
