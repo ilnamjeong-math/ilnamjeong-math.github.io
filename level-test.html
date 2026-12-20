@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="data:," />
+<title>수학 레벨 테스트 · Math Level Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef4f4; --surface:#ffffff; --surface2:#e3eeee;
+    --ink:#12312f; --muted:#55706d; --line:#cfe0de;
+    --teal:#0b5e57; --teal-bright:#0e7c72; --coral:#e85a3c; --coral-soft:#fdeee9;
+    --good:#177245; --good-soft:#e4f3ea; --bad:#c0392b; --bad-soft:#fbeae7;
+    --shadow:0 10px 30px rgba(11,60,56,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1a19; --surface:#132625; --surface2:#1a3331;
+      --ink:#e8f2f1; --muted:#9db8b4; --line:#274744;
+      --teal:#2bb3a3; --teal-bright:#35c4b2; --coral:#ff7a5c; --coral-soft:#3a241e;
+      --good:#4cc38a; --good-soft:#173528; --bad:#ff8a7a; --bad-soft:#3a211d;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans KR",-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit; cursor:pointer; min-height:2.75rem}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+  .topbar{display:flex;justify-content:flex-end;margin-bottom:6px}
+  .lang-toggle{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang-toggle button{border:0;background:transparent;color:var(--muted);padding:6px 16px;font-weight:700;font-size:.9rem;min-height:2.5rem}
+  .lang-toggle button.on{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.lang-toggle button.on{color:#06231f}}
+
+  .hero{padding:18px 4px 8px}
+  .hero h1{margin:0 0 8px;font-size:clamp(1.7rem,5.5vw,2.5rem);font-weight:900;letter-spacing:-.02em;line-height:1.2}
+  .hero h1 .accent{color:var(--coral)}
+  .hero p{margin:0;color:var(--muted);max-width:36em}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:500}
+  .chip b{color:var(--teal)}
+
+  /* ladder */
+  .ladder{display:flex;align-items:stretch;gap:0;margin:22px 0 6px}
+  .rung{flex:1;text-align:center;position:relative;padding-top:16px;font-size:.8rem;font-weight:700;color:var(--muted);line-height:1.3}
+  .rung::before{content:"";position:absolute;top:5px;left:0;right:0;height:4px;background:var(--line)}
+  .rung:first-child::before{left:50%}
+  .rung:last-child::before{right:50%}
+  .rung .dot{position:absolute;top:0;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--line);z-index:1}
+  .rung.passed{color:var(--good)}
+  .rung.passed .dot{background:var(--good);border-color:var(--good)}
+  .rung.passed::before{background:var(--good)}
+  .rung.current{color:var(--coral)}
+  .rung.current .dot{background:var(--coral);border-color:var(--coral);width:18px;height:18px;top:-2px}
+  .rung .sub{display:block;font-weight:500;font-size:.72rem}
+
+  h2.section{font-size:1.05rem;font-weight:900;margin:30px 0 12px}
+  .starts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:620px){.starts{grid-template-columns:1fr}}
+  .start-card{
+    text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;
+    padding:20px;color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;
+    transition:border-color .15s, transform .15s;
+  }
+  .start-card:hover{border-color:var(--teal-bright);transform:translateY(-2px)}
+  .start-card.recommended{border-color:var(--coral)}
+  .start-card .tag{align-self:flex-start;background:var(--coral-soft);color:var(--coral);font-weight:700;font-size:.78rem;border-radius:999px;padding:3px 10px}
+  .start-card h3{margin:0;font-size:1.2rem;font-weight:900}
+  .start-card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+  .start-card .go{font-weight:900;color:var(--coral)}
+  .start-card .go::after{content:" →"}
+
+  .grade-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .grade-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 15px;font-weight:500;min-height:2.5rem}
+  .grade-btn.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+  @media (prefers-color-scheme: dark){.grade-btn.on{color:#06231f}}
+  .note{color:var(--muted);font-size:.88rem;margin-top:22px}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+  @media (max-width:620px){.how{grid-template-columns:1fr}}
+  .how .step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .how .step .n{font-weight:900;color:var(--coral);font-size:1.1rem}
+  .how .step p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+
+  /* test */
+  .test-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .test-head .level-name{font-weight:900;font-size:1.15rem}
+  .test-head .spacer{flex:1}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+  .quit{background:none;border:0;color:var(--muted);text-decoration:underline;padding:6px 4px}
+  .pips-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 16px;color:var(--muted);font-size:.9rem}
+  .pips{display:flex;gap:6px}
+  .pip{width:26px;height:10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+  .pip.on{background:var(--good);border-color:var(--good)}
+  .qcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 24px;box-shadow:var(--shadow)}
+  .unit-tag{display:inline-block;background:var(--coral-soft);color:var(--coral);font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  .prompt{font-size:1.22rem;font-weight:700;line-height:1.6;margin:0 0 22px;word-break:keep-all}
+  .math{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;white-space:nowrap}
+  sup{font-size:.68em}
+  .options{display:grid;gap:10px}
+  @media (min-width:640px){.options.two{grid-template-columns:1fr 1fr}}
+  .option{
+    display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+    background:var(--bg);border:2px solid var(--line);border-radius:14px;
+    padding:14px 16px;color:var(--ink);font-size:1.05rem;min-height:3.4rem;
+    transition:border-color .12s, background .12s;
+  }
+  .option:hover{border-color:var(--teal-bright)}
+  .option .letter{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--teal);font-weight:900;font-size:.9rem}
+  .option.sel{border-color:var(--teal);background:var(--surface2)}
+  .option.sel .letter{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.option.sel .letter{color:#06231f}}
+  .nav-row{display:flex;gap:10px;margin-top:18px}
+  .btn{border-radius:14px;padding:13px 22px;font-weight:900;font-size:1rem;border:2px solid transparent;min-height:3.2rem}
+  .btn.primary{background:var(--coral);color:#fff;flex:1}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn:disabled{opacity:.45;cursor:default}
+
+  /* result */
+  .score-hero{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px 24px}
+  .score-hero .level-label{color:var(--coral);font-weight:900;font-size:.85rem;letter-spacing:.04em}
+  .score-hero h2{margin:4px 0 8px;font-size:clamp(1.6rem,5vw,2.2rem);font-weight:900;line-height:1.25}
+  .score-hero p{margin:0;color:var(--muted);max-width:38em}
+  .score-hero .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .weak-box{margin-top:18px;background:var(--coral-soft);border-radius:16px;padding:18px 20px}
+  .weak-box h3{margin:0 0 6px;font-size:1rem;font-weight:900;color:var(--coral)}
+  .weak-box p{margin:0}
+  .weak-box ul{margin:8px 0 0;padding-left:1.2em}
+  .next-box{margin-top:14px;background:var(--good-soft);border-radius:16px;padding:18px 20px}
+  .next-box h3{margin:0 0 6px;font-size:1rem;font-weight:900;color:var(--good)}
+  .next-box ol{margin:8px 0 0;padding-left:1.3em}
+  details.review{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+  details.review summary{padding:14px 16px;font-weight:700;cursor:pointer;min-height:3rem;display:flex;align-items:center;gap:10px;list-style:none}
+  details.review summary::-webkit-details-marker{display:none}
+  details.review summary .mark{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:900}
+  details.review.ok summary .mark{background:var(--good-soft);color:var(--good)}
+  details.review.no summary .mark{background:var(--bad-soft);color:var(--bad)}
+  details.review summary .lv{color:var(--muted);font-weight:500;font-size:.85rem}
+  details.review .body{padding:0 16px 16px 50px;color:var(--muted)}
+  details.review .body .q{color:var(--ink);font-weight:700;margin:0 0 8px}
+  details.review .body p{margin:4px 0}
+  details.review .ans b{color:var(--good)}
+  details.review .yours b{color:var(--bad)}
+  .cta-box{margin-top:26px;background:var(--teal);border-radius:20px;padding:26px 24px;color:#eafaf7}
+  @media (prefers-color-scheme: dark){.cta-box{background:#0e4a44}}
+  .cta-box h3{margin:0 0 8px;font-size:1.3rem;font-weight:900}
+  .cta-box p{margin:0 0 18px;opacity:.92}
+  .cta-row{display:flex;gap:10px;flex-wrap:wrap}
+  .cta-row .btn{flex:1;min-width:200px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+  .btn.coral{background:var(--coral);color:#fff}
+  .btn.outline-light{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+  .copied-msg{margin-top:12px;font-size:.92rem;font-weight:700;min-height:1.4em}
+  .result-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .result-actions .btn{flex:1;min-width:180px}
+  .hidden{display:none !important}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="lang-ko" class="on" type="button">한국어</button>
+      <button id="lang-en" type="button">English</button>
+    </div>
+  </div>
+  <main id="app"></main>
+</div>
+
+<script>
+"use strict";
+/* Question format: u=unit[ko,en], p=prompt[ko,en], m=math html, o=options (correct first, shuffled when served), e=explanation[ko,en] */
+function Q(u,p,m,o,e){ return {u:u,p:p,m:m,o:o,e:e}; }
+
+var LEVELS = [
+{ name:"Pre-Algebra", topics:[
+  [ Q(["정수 연산","Integer Operations"],["다음 식의 값을 구하세요.","Evaluate."],"−5 + 8 − 3",
+      ["0","6","−6","10"],
+      ["왼쪽부터 차례로: −5 + 8 = 3, 3 − 3 = 0입니다.","Left to right: −5 + 8 = 3, then 3 − 3 = 0."]),
+    Q(["정수 연산","Integer Operations"],["다음 식의 값을 구하세요.","Evaluate."],"4 − (−6) − 2",
+      ["8","−4","12","0"],
+      ["음수를 빼면 더하기가 됩니다: 4 + 6 − 2 = 8입니다.","Subtracting a negative is adding: 4 + 6 − 2 = 8."]) ],
+  [ Q(["분수 연산","Fractions"],["다음 식의 값을 구하세요.","Evaluate."],"2/3 + 1/4",
+      ["11/12","3/7","3/12","5/12"],
+      ["통분하면 8/12 + 3/12 = 11/12입니다.","Common denominator: 8/12 + 3/12 = 11/12."]),
+    Q(["분수 연산","Fractions"],["다음 식의 값을 구하세요.","Evaluate."],"(3/5) × (10/9)",
+      ["2/3","13/14","27/50","5/6"],
+      ["약분하면 (1/1) × (2/3) = 2/3입니다.","Cancel first: (3/5)(10/9) = 2/3."]) ],
+  [ Q(["퍼센트","Percent"],["150의 20%는 얼마입니까?","What is 20% of 150?"],"",
+      ["30","20","35","130"],
+      ["150 × 0.20 = 30입니다.","150 × 0.20 = 30."]),
+    Q(["퍼센트","Percent"],["80달러짜리 물건을 25% 할인하면 얼마입니까?","An $80 item is 25% off. What is the sale price?"],"",
+      [{ko:"60달러",en:"$60"},{ko:"55달러",en:"$55"},{ko:"20달러",en:"$20"},{ko:"65달러",en:"$65"}],
+      ["할인액은 80 × 0.25 = 20달러, 따라서 가격은 80 − 20 = 60달러입니다.","The discount is $20, so the price is $60."]) ],
+  [ Q(["문자식","Expressions"],["간단히 하세요.","Simplify."],"3x + 5x − 2",
+      ["8x − 2","6x","8x + 2","15x − 2"],
+      ["동류항끼리 모으면 3x + 5x = 8x, 따라서 8x − 2입니다.","Combine like terms: 3x + 5x = 8x, giving 8x − 2."]),
+    Q(["문자식","Expressions"],["a = 4일 때 식의 값을 구하세요.","Evaluate when a = 4."],"2a<sup>2</sup> − 3",
+      ["29","13","61","5"],
+      ["2(4²) − 3 = 2·16 − 3 = 29입니다. 제곱을 먼저 합니다.","2(4²) − 3 = 32 − 3 = 29. Square first."]) ],
+  [ Q(["절댓값","Absolute Value"],["다음 식의 값을 구하세요.","Evaluate."],"|−7| + 3",
+      ["10","−4","4","−10"],
+      ["|−7| = 7이므로 7 + 3 = 10입니다.","|−7| = 7, so 7 + 3 = 10."]),
+    Q(["절댓값","Absolute Value"],["수직선에서 −3과 2 사이의 거리를 구하세요.","Find the distance between −3 and 2 on the number line."],"",
+      ["5","1","−5","6"],
+      ["거리 = |2 − (−3)| = 5입니다.","Distance = |2 − (−3)| = 5."]) ]
+]},
+{ name:"Algebra 1", topics:[
+  [ Q(["일차방정식","Linear Equations"],["방정식을 푸세요.","Solve."],"2x + 6 = 14",
+      ["x = 4","x = 10","x = 3","x = 7"],
+      ["2x = 8이므로 x = 4입니다.","2x = 8, so x = 4."]),
+    Q(["일차방정식","Linear Equations"],["방정식을 푸세요.","Solve."],"3(x − 2) = 2x + 7",
+      ["x = 13","x = 1","x = 5","x = −13"],
+      ["3x − 6 = 2x + 7에서 x = 13입니다.","Expand: 3x − 6 = 2x + 7, so x = 13."]) ],
+  [ Q(["기울기와 일차함수","Slope & Linear Functions"],["두 점 (0, 1)과 (2, 5)를 지나는 직선의 기울기를 구하세요.","Find the slope through (0, 1) and (2, 5)."],"",
+      ["2","1/2","4","−2"],
+      ["기울기 = (5 − 1)/(2 − 0) = 2입니다.","Slope = (5 − 1)/(2 − 0) = 2."]),
+    Q(["기울기와 일차함수","Slope & Linear Functions"],["두 점 (1, 4)와 (4, −2)를 지나는 직선의 기울기를 구하세요.","Find the slope through (1, 4) and (4, −2)."],"",
+      ["−2","2","−1/2","−6"],
+      ["기울기 = (−2 − 4)/(4 − 1) = −6/3 = −2입니다.","Slope = (−2 − 4)/(4 − 1) = −2."]) ],
+  [ Q(["연립방정식","Systems of Equations"],["연립방정식의 해를 구하세요.","Solve the system."],"x + y = 10,   x − y = 4",
+      ["x = 7, y = 3","x = 6, y = 4","x = 3, y = 7","x = 8, y = 2"],
+      ["두 식을 더하면 2x = 14, x = 7이고 y = 3입니다.","Add: 2x = 14, so x = 7 and y = 3."]),
+    Q(["연립방정식","Systems of Equations"],["연립방정식의 해를 구하세요.","Solve the system."],"2x + y = 11,   x − y = 1",
+      ["x = 4, y = 3","x = 3, y = 5","x = 5, y = 1","x = 4, y = 5"],
+      ["두 식을 더하면 3x = 12, x = 4이고 y = 3입니다.","Add: 3x = 12, so x = 4 and y = 3."]) ],
+  [ Q(["인수분해","Factoring"],["인수분해하세요.","Factor completely."],"x<sup>2</sup> − 5x + 6",
+      ["(x − 2)(x − 3)","(x + 2)(x + 3)","(x − 1)(x − 6)","(x + 1)(x − 6)"],
+      ["곱해서 6, 더해서 −5인 두 수는 −2와 −3입니다.","Numbers multiplying to 6 and adding to −5: −2 and −3."]),
+    Q(["인수분해","Factoring"],["방정식의 해를 모두 구하세요.","Find all solutions."],"x<sup>2</sup> − 4x − 12 = 0",
+      ["x = 6, x = −2","x = −6, x = 2","x = 4, x = −3","x = 12, x = −1"],
+      ["(x − 6)(x + 2) = 0이므로 x = 6 또는 x = −2입니다.","(x − 6)(x + 2) = 0, so x = 6 or x = −2."]) ],
+  [ Q(["지수 법칙","Exponent Rules"],["간단히 하세요.","Simplify."],"(3x<sup>2</sup>)<sup>2</sup>",
+      ["9x<sup>4</sup>","6x<sup>4</sup>","9x<sup>2</sup>","6x<sup>2</sup>"],
+      ["계수와 변수 모두 제곱: 3² = 9, (x²)² = x⁴입니다.","Square both parts: 3² = 9 and (x²)² = x⁴."]),
+    Q(["지수 법칙","Exponent Rules"],["현재 500마리인 개체군이 매년 10%씩 증가합니다. t년 후 개체수를 나타내는 식은?","A population of 500 grows 10% per year. Which expression gives the population after t years?"],"",
+      ["500(1.10)<sup>t</sup>","500(0.10)<sup>t</sup>","500 + 10t","500(10)<sup>t</sup>"],
+      ["10% 증가는 매년 1.10을 곱한다는 뜻입니다.","Growing 10% means multiplying by 1.10 each year."]) ]
+]},
+{ name:"Algebra 2", topics:[
+  [ Q(["이차함수의 꼭짓점","Vertex of a Quadratic"],["포물선 y = 2(x − 1)² + 3의 꼭짓점을 구하세요.","Find the vertex of y = 2(x − 1)² + 3."],"",
+      ["(1, 3)","(−1, 3)","(1, −3)","(2, 3)"],
+      ["꼭짓점형 y = a(x − h)² + k에서 꼭짓점은 (h, k) = (1, 3)입니다.","In vertex form y = a(x − h)² + k, the vertex is (1, 3)."]),
+    Q(["이차함수의 꼭짓점","Vertex of a Quadratic"],["포물선의 꼭짓점을 구하세요.","Find the vertex of the parabola."],"y = x<sup>2</sup> − 6x + 5",
+      ["(3, −4)","(−3, 32)","(3, 4)","(6, 5)"],
+      ["x = 6/2 = 3, 대입하면 y = 9 − 18 + 5 = −4입니다.","x = 3 and y = 9 − 18 + 5 = −4."]) ],
+  [ Q(["복소수","Complex Numbers"],["다음 식의 값을 구하세요.","Evaluate."],"(2 + 3i) + (4 − i)",
+      ["6 + 2i","6 + 4i","−2 + 2i","6 − 2i"],
+      ["실수부끼리, 허수부끼리 더하면 6 + 2i입니다.","Add real and imaginary parts separately: 6 + 2i."]),
+    Q(["복소수","Complex Numbers"],["다음 식의 값을 구하세요. (i² = −1)","Evaluate. (i² = −1)"],"(3 + 2i)(3 − 2i)",
+      ["13","5","9 − 4i","13i"],
+      ["켤레복소수의 곱은 3² + 2² = 13입니다.","A conjugate pair multiplies to 3² + 2² = 13."]) ],
+  [ Q(["지수방정식","Exponential Equations"],["방정식을 푸세요.","Solve."],"5<sup>x−1</sup> = 125",
+      ["x = 4","x = 3","x = 2","x = 25"],
+      ["125 = 5³이므로 x − 1 = 3, x = 4입니다.","125 = 5³, so x − 1 = 3 and x = 4."]),
+    Q(["지수방정식","Exponential Equations"],["다음 식의 값을 구하세요.","Evaluate."],"log<sub>3</sub>27 − log<sub>3</sub>3",
+      ["2","3","1","log<sub>3</sub>24"],
+      ["log₃27 = 3, log₃3 = 1이므로 답은 2입니다.","log₃27 = 3 and log₃3 = 1, so the value is 2."]) ],
+  [ Q(["유리함수와 점근선","Rational Functions & Asymptotes"],["함수 f(x) = (x + 1)/(x − 3)의 수직 점근선을 구하세요.","Find the vertical asymptote of f(x) = (x + 1)/(x − 3)."],"",
+      ["x = 3","x = −1","y = 1","x = −3"],
+      ["분모가 0이 되는 x = 3이 수직 점근선입니다.","The denominator is zero at x = 3."]),
+    Q(["유리함수와 점근선","Rational Functions & Asymptotes"],["방정식의 해를 모두 구하세요.","Find all solutions."],"√(x + 3) = x − 3",
+      [{ko:"x = 6만",en:"x = 6 only"},{ko:"x = 1과 x = 6",en:"x = 1 and x = 6"},
+       {ko:"x = 1만",en:"x = 1 only"},{ko:"해 없음",en:"No solution"}],
+      ["제곱하면 (x − 1)(x − 6) = 0이지만 x = 1은 원래 식을 만족하지 않는 무연근입니다. 해는 x = 6뿐입니다.",
+       "Squaring gives (x − 1)(x − 6) = 0, but x = 1 is extraneous. Only x = 6 works."]) ],
+  [ Q(["등비수열","Geometric Sequences"],["수열 3, 6, 12, 24, …의 8번째 항을 구하세요.","Find the 8th term of 3, 6, 12, 24, …"],"",
+      ["384","192","768","96"],
+      ["공비가 2이므로 3 × 2⁷ = 384입니다.","Ratio 2, so the 8th term is 3 × 2⁷ = 384."]),
+    Q(["등비수열","Geometric Sequences"],["f(x) = 2x − 5의 역함수를 구하세요.","Find the inverse of f(x) = 2x − 5."],"",
+      ["f<sup>−1</sup>(x) = (x + 5)/2","f<sup>−1</sup>(x) = (x − 5)/2",
+       "f<sup>−1</sup>(x) = 2x + 5","f<sup>−1</sup>(x) = 5 − 2x"],
+      ["x와 y를 바꾸고 정리하면 y = (x + 5)/2입니다.","Swap x and y, then solve: y = (x + 5)/2."]) ]
+]},
+{ name:"Precalculus", topics:[
+  [ Q(["삼각함수의 정확한 값","Exact Trig Values"],["다음 식의 값을 구하세요.","Evaluate."],"sin(5π/6)",
+      ["1/2","√3/2","−1/2","−√3/2"],
+      ["기준각 π/6, 제2사분면에서 sin은 양수이므로 1/2입니다.","Reference angle π/6; sine is positive in Quadrant II: 1/2."]),
+    Q(["삼각함수의 정확한 값","Exact Trig Values"],["sin θ = 3/5이고 θ가 제2사분면의 각일 때 cos θ를 구하세요.","If sin θ = 3/5 and θ is in Quadrant II, find cos θ."],"",
+      ["−4/5","4/5","−3/4","3/4"],
+      ["3-4-5 삼각형에서 |cos θ| = 4/5, 제2사분면에서 음수이므로 −4/5입니다.",
+       "From the 3-4-5 triangle |cos θ| = 4/5, negative in Quadrant II."]) ],
+  [ Q(["삼각방정식","Trig Equations"],["0 ≤ x < 2π에서 해를 모두 구하세요.","Solve on 0 ≤ x < 2π."],"2 sin x − 1 = 0",
+      ["x = π/6, 5π/6","x = π/6","x = π/3, 2π/3","x = π/6, 7π/6"],
+      ["sin x = 1/2인 각은 π/6과 5π/6 두 개입니다.","sin x = 1/2 at π/6 and 5π/6."]),
+    Q(["삼각방정식","Trig Equations"],["0 ≤ x < 2π에서 해를 모두 구하세요.","Solve on 0 ≤ x < 2π."],"cos x = 0",
+      ["x = π/2, 3π/2","x = 0, π","x = π/2","x = π, 2π"],
+      ["단위원에서 x좌표가 0인 점은 π/2와 3π/2입니다.","On the unit circle, cos x = 0 at π/2 and 3π/2."]) ],
+  [ Q(["함수의 정의역","Domain of a Function"],["함수 f(x) = √(x − 2)의 정의역을 구하세요.","Find the domain of f(x) = √(x − 2)."],"",
+      ["x ≥ 2","x > 2","x ≤ 2",{ko:"모든 실수",en:"All real numbers"}],
+      ["근호 안은 0 이상이어야 하므로 x ≥ 2입니다.","The radicand must be nonnegative: x ≥ 2."]),
+    Q(["함수의 정의역","Domain of a Function"],["함수 f(x) = (3x² + 1)/(x² − 4)의 수평 점근선을 구하세요.","Find the horizontal asymptote of f(x) = (3x² + 1)/(x² − 4)."],"",
+      ["y = 3","y = 1","y = −1/4",{ko:"없음",en:"None"}],
+      ["차수가 같으면 최고차 계수의 비인 y = 3입니다.","Equal degrees: ratio of leading coefficients, y = 3."]) ],
+  [ Q(["벡터","Vectors"],["벡터 ⟨3, −4⟩의 크기를 구하세요.","Find the magnitude of ⟨3, −4⟩."],"",
+      ["5","7","√7","25"],
+      ["√(3² + (−4)²) = √25 = 5입니다.","√(3² + (−4)²) = 5."]),
+    Q(["벡터","Vectors"],["극좌표 (r, θ) = (2, π/3)를 직교좌표로 바꾸세요.","Convert (r, θ) = (2, π/3) to rectangular coordinates."],"",
+      ["(1, √3)","(√3, 1)","(2, 2√3)","(1/2, √3/2)"],
+      ["x = 2cos(π/3) = 1, y = 2sin(π/3) = √3입니다.","x = 2cos(π/3) = 1, y = 2sin(π/3) = √3."]) ],
+  [ Q(["원뿔곡선 (원)","Conics (Circles)"],["원 (x − 2)² + (y + 3)² = 25의 중심을 구하세요.","Find the center of (x − 2)² + (y + 3)² = 25."],"",
+      ["(2, −3)","(−2, 3)","(2, 3)","(5, 5)"],
+      ["중심은 (2, −3), 반지름은 5입니다. y + 3의 부호에 주의하세요.","Center (2, −3), radius 5. Watch the sign in y + 3."]),
+    Q(["원뿔곡선 (원)","Conics (Circles)"],["무한급수의 합을 구하세요.","Find the sum."],"8 + 4 + 2 + 1 + ⋯",
+      ["16","15","20",{ko:"발산 (합 없음)",en:"Diverges (no sum)"}],
+      ["합 = 8 / (1 − 1/2) = 16입니다.","Sum = 8 / (1 − 1/2) = 16."]) ]
+]},
+{ name:"Calculus", topics:[
+  [ Q(["극한","Limits"],["극한값을 구하세요.","Evaluate the limit."],"lim<sub>x→2</sub> (x<sup>2</sup> − 4)/(x − 2)",
+      ["4","0",{ko:"존재하지 않음",en:"Does not exist"},"2"],
+      ["인수분해하면 (x − 2)(x + 2)/(x − 2) = x + 2이므로 극한은 4입니다.",
+       "Factor and cancel: x + 2, so the limit is 4."]),
+    Q(["극한","Limits"],["극한값을 구하세요.","Evaluate the limit."],"lim<sub>x→∞</sub> (3x + 1)/(x − 2)",
+      ["3","1","0",{ko:"무한대",en:"Infinity"}],
+      ["차수가 같으므로 최고차 계수의 비인 3입니다.","Equal degrees: ratio of leading coefficients is 3."]) ],
+  [ Q(["도함수 기초","Basic Derivatives"],["미분하세요.","Differentiate."],"d/dx [x<sup>3</sup>]",
+      ["3x<sup>2</sup>","x<sup>2</sup>","3x","x<sup>4</sup>/4"],
+      ["거듭제곱 미분: 지수를 앞으로 내리고 1을 뺍니다.","Power rule: bring the exponent down, subtract 1."]),
+    Q(["도함수 기초","Basic Derivatives"],["미분하세요.","Differentiate."],"d/dx [2x<sup>2</sup> − 5x + 1]",
+      ["4x − 5","2x − 5","4x − 4","x<sup>2</sup> − 5"],
+      ["항별로 미분하면 4x − 5입니다.","Differentiate term by term: 4x − 5."]) ],
+  [ Q(["합성함수 미분","Chain Rule"],["미분하세요.","Differentiate."],"d/dx [sin(3x)]",
+      ["3cos(3x)","cos(3x)","−3cos(3x)","3sin(3x)"],
+      ["바깥 함수 cos(3x)에 안쪽 함수 3x의 도함수 3을 곱합니다.",
+       "Outer derivative cos(3x) times inner derivative 3."]),
+    Q(["합성함수 미분","Chain Rule"],["미분하세요.","Differentiate."],"d/dx [x<sup>2</sup>e<sup>x</sup>]",
+      ["e<sup>x</sup>(x<sup>2</sup> + 2x)","2xe<sup>x</sup>","x<sup>2</sup>e<sup>x</sup>","e<sup>x</sup>(x<sup>2</sup> − 2x)"],
+      ["곱의 미분: 2x·eˣ + x²·eˣ = eˣ(x² + 2x)입니다.","Product rule: 2x·eˣ + x²·eˣ = eˣ(x² + 2x)."]) ],
+  [ Q(["적분 기초","Basic Integrals"],["부정적분을 구하세요.","Find the indefinite integral."],"∫ 3x<sup>2</sup> dx",
+      ["x<sup>3</sup> + C","3x<sup>3</sup> + C","6x + C","x<sup>3</sup>/3 + C"],
+      ["지수를 1 올리고 나눕니다: 3x³/3 = x³입니다.","Raise the exponent and divide: 3x³/3 = x³."]),
+    Q(["적분 기초","Basic Integrals"],["정적분을 구하세요.","Evaluate."],"∫<sub>0</sub><sup>2</sup> x dx",
+      ["2","4","1","8"],
+      ["[x²/2]₀² = 4/2 = 2입니다. 삼각형 넓이로도 확인할 수 있습니다.","[x²/2]₀² = 2."]) ],
+  [ Q(["미분 응용 (극값)","Applications (Extrema)"],["f(x) = x² − 4x의 임계점(도함수가 0인 x)을 구하세요.","Find where f(x) = x² − 4x has derivative zero."],"",
+      ["x = 2","x = −2","x = 4","x = 0"],
+      ["f′(x) = 2x − 4 = 0에서 x = 2입니다.","f′(x) = 2x − 4 = 0 gives x = 2."]),
+    Q(["미분 응용 (극값)","Applications (Extrema)"],["위치가 s(t) = t³일 때 t = 2에서의 속도를 구하세요.","Position is s(t) = t³. Find the velocity at t = 2."],"",
+      ["12","8","6","4"],
+      ["속도 v(t) = 3t²이므로 v(2) = 12입니다.","v(t) = 3t², so v(2) = 12."]) ]
+]}
+];
+
+var PASS_TOPICS = 3;   /* topics to clear to move up a level */
+var MAX_MISSES = 3;    /* misses at one level -> stop there */
+var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform";
+var BEYOND = { ko:["적분 기법 (부분적분·치환)","급수와 수렴 판정","미분방정식 기초"],
+               en:["Integration techniques (parts, substitution)","Series and convergence tests","Intro differential equations"] };
+
+var T = {
+  ko:{
+    title1:"우리 아이 수학,", title2:"어디까지 와 있을까요?",
+    intro:"쉬운 문제부터 시작해, 맞히면 한 단계씩 올라가는 적응형 레벨 테스트입니다. 한 단계에서 세 번 막히면 그 단계가 현재 레벨로 판정되고, 어떤 단원이 약한지 알려 드립니다.",
+    chip1:"적응형 4지선다", chip2:"약 5~15분", chip3:"5단계 레벨 판정", chip4:"해설 포함",
+    howTitle:"이렇게 진행됩니다",
+    how:[["1","쉬운 문제부터","Pre-Algebra 수준의 문제로 시작합니다."],
+         ["2","맞히면 위로, 틀리면 비슷한 문제","맞히면 더 어려운 문제로 올라가고, 틀리면 같은 단원의 비슷한 문제로 다시 확인합니다."],
+         ["3","막히는 단계가 현재 레벨","한 단계에서 세 번 틀리면 거기서 멈추고, 현재 레벨과 보완할 단원을 알려 드립니다."]],
+    gradeLabel:"학년 (선택)", grades:["7학년 이하","8학년","9학년","10학년","11학년","12학년","기타"],
+    startTitle:"어디서부터 시작할까요?",
+    starts:[
+      {lvl:0, tag:"추천", name:"처음부터 시작", desc:"Pre-Algebra부터 차근차근 올라갑니다. 기초의 빈틈까지 가장 정확하게 찾을 수 있습니다."},
+      {lvl:1, tag:"", name:"Algebra 1부터", desc:"Algebra 1을 배우고 있거나 마친 학생에게 맞습니다."},
+      {lvl:2, tag:"", name:"Algebra 2부터", desc:"Algebra 2를 배우고 있거나 마친 학생에게 맞습니다."},
+      {lvl:3, tag:"", name:"Precalculus부터", desc:"Precalculus를 배우고 있거나 Calculus를 앞둔 학생에게 맞습니다."}
+    ],
+    start:"테스트 시작",
+    note:"계산기 없이 종이와 연필로 푸는 것을 권합니다. 모르는 문제는 찍지 말고 '모르겠어요'를 눌러 주세요. 진단이 더 정확해집니다. 시작 지점보다 아래 단계는 확인하지 않으므로, 기초가 걱정되면 처음부터 시작해 주세요.",
+    question:"문제", cleared:"이 단계에서 통과한 단원", quit:"그만하기",
+    confirm:"답 확정하고 다음", dontKnow:"모르겠어요",
+    resultLabel:"현재 레벨", passedLabel:"통과한 단계", none:"없음",
+    statsQ:"푼 문제", statsCorrect:"맞힌 문제", statsTime:"소요 시간",
+    descStopped:function(lv){ return lv + " 단계의 문제에서 막혔습니다. 이 단계의 약한 단원을 보완하는 것이 지금 가장 효과적인 공부 방향입니다."; },
+    descStoppedStart:function(lv){ return "시작 단계인 " + lv + "에서 막혔습니다. 아래 단계의 기초에 빈틈이 있을 수도 있으니, 상담에서 함께 확인하면 좋습니다."; },
+    descBase:"수학의 기초 단계인 Pre-Algebra에서 막혔습니다. 정수·분수·퍼센트 같은 기초 연산을 먼저 단단히 다지는 것이 가장 중요합니다.",
+    descPassedAll:"Calculus 단계까지 모두 통과했습니다. 미적분 핵심 개념을 잘 갖추고 있어, 다음 심화 주제로 넘어갈 준비가 됐습니다.",
+    weakTitle:"보완이 필요한 단원", weakNone:"틀린 단원이 없습니다. 전 단원을 고르게 이해하고 있어요.",
+    weakIntro:"아래 단원에서 막혔습니다. 이 순서로 복습하면 가장 빠르게 실력이 오릅니다.",
+    nextTitle:"다음 단계로 가기 위한 학습 순서",
+    reviewTitle:"문제별 해설", yourAnswer:"내 답", correctAnswer:"정답", noAnswer:"(모르겠어요)",
+    ctaTitle:"결과를 들고, 무료 15분 상담을 받아 보세요",
+    ctaBody:"결과 요약을 복사해 상담 신청 폼에 붙여넣어 주세요. 현재 레벨에서 어떤 순서로 공부하면 좋을지 맞춤 학습 방향을 안내해 드립니다.",
+    ctaForm:"무료 15분 상담 신청하기", ctaCopy:"결과 요약 복사하기",
+    copied:"복사됐습니다. 상담 신청 폼에 붙여넣어 주세요.",
+    copyFail:"복사에 실패했습니다. 아래 요약을 직접 선택해 복사해 주세요.",
+    retake:"다시 테스트하기",
+    summaryHead:"[수학 레벨 테스트 결과]", sLevel:"현재 레벨", sStart:"시작 단계", sGrade:"학년",
+    sScore:"맞힌 문제", sWeak:"보완 단원", sNext:"다음 학습 순서", sTime:"소요 시간"
+  },
+  en:{
+    title1:"Where does your child's", title2:"math stand right now?",
+    intro:"An adaptive level test that starts easy and climbs as answers are correct. Miss three questions at one level and that level is reported as the current level, along with the weak topics to work on.",
+    chip1:"Adaptive multiple choice", chip2:"About 5–15 minutes", chip3:"5-level placement", chip4:"Explanations included",
+    howTitle:"How it works",
+    how:[["1","Start easy","Questions begin at the Pre-Algebra level."],
+         ["2","Correct goes up, a miss retries","Correct answers move to harder questions; a miss brings a similar question on the same topic."],
+         ["3","Where you stop is the level","Three misses at one level ends the test and reports that level plus the topics to strengthen."]],
+    gradeLabel:"Grade (optional)", grades:["Grade 7 or below","Grade 8","Grade 9","Grade 10","Grade 11","Grade 12","Other"],
+    startTitle:"Where should the test start?",
+    starts:[
+      {lvl:0, tag:"Recommended", name:"Start from the beginning", desc:"Climb from Pre-Algebra. Finds gaps in the foundations most accurately."},
+      {lvl:1, tag:"", name:"Start at Algebra 1", desc:"For students taking or finishing Algebra 1."},
+      {lvl:2, tag:"", name:"Start at Algebra 2", desc:"For students taking or finishing Algebra 2."},
+      {lvl:3, tag:"", name:"Start at Precalculus", desc:"For students taking Precalculus or heading into Calculus."}
+    ],
+    start:"Start the test",
+    note:"Use pencil and paper, no calculator. If you don't know, tap “I don't know” instead of guessing — the diagnosis will be more honest. Levels below the starting point aren't checked, so start from the beginning if foundations are a concern.",
+    question:"Question", cleared:"Topics cleared at this level", quit:"Quit",
+    confirm:"Confirm answer", dontKnow:"I don't know",
+    resultLabel:"Current level", passedLabel:"Levels passed", none:"None",
+    statsQ:"Questions answered", statsCorrect:"Correct", statsTime:"Time taken",
+    descStopped:function(lv){ return "The test stopped at the " + lv + " level. Strengthening the weak topics below is the most effective next step."; },
+    descStoppedStart:function(lv){ return "The test stopped at the starting level, " + lv + ". There may also be gaps below this level — worth checking together in a consultation."; },
+    descBase:"The test stopped at Pre-Algebra, the foundation level. Strengthening basic computation — integers, fractions, percent — matters most right now.",
+    descPassedAll:"Every level passed, including Calculus. The core calculus concepts are in place and the next advanced topics are within reach.",
+    weakTitle:"Topics to strengthen", weakNone:"No missed topics — an even grasp across the board.",
+    weakIntro:"These are the topics where answers missed. Reviewing them in this order raises the level fastest.",
+    nextTitle:"Study order toward the next level",
+    reviewTitle:"Question-by-question explanations", yourAnswer:"Your answer", correctAnswer:"Correct answer", noAnswer:"(I don't know)",
+    ctaTitle:"Bring this result to a free 15-minute consultation",
+    ctaBody:"Copy the result summary and paste it into the consultation form. We'll map out what to study first, and in what order, from the current level.",
+    ctaForm:"Book a free 15-min consultation", ctaCopy:"Copy result summary",
+    copied:"Copied. Paste it into the consultation form.",
+    copyFail:"Copy failed. Please select and copy the summary below manually.",
+    retake:"Retake the test",
+    summaryHead:"[Math Level Test Result]", sLevel:"Current level", sStart:"Started at", sGrade:"Grade",
+    sScore:"Correct", sWeak:"Topics to strengthen", sNext:"Next study order", sTime:"Time taken"
+  }
+};
+
+/* ---------- state ---------- */
+var lang = "ko";
+var view = "home";
+var gradeIdx = -1;
+var startLevel = 0, levelIdx = 0, topicIdx = 0, attempt = 0;
+var cleared = 0, misses = 0, selected = -1;
+var answerLog = [];        /* {level, topic(unit pair), q, options(shuffled), chosen, correct} */
+var passedLevels = [];
+var currentQ = null, currentOptions = [], currentAnswer = 0;
+var finished = false, passedAll = false, finalLevel = 0;
+var startTime = 0, elapsedSec = 0, timerId = null;
+var app = document.getElementById("app");
+
+function t(){ return T[lang]; }
+function li(){ return lang === "ko" ? 0 : 1; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function optText(o){ return (typeof o === "string") ? o : o[lang]; }
+function fmtTime(sec){ var m = Math.floor(sec/60), s = sec % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+
+function ladderHTML(current, passed){
+  var html = '<div class="ladder" aria-hidden="true">';
+  LEVELS.forEach(function(lv, i){
+    var cls = passed.indexOf(i) >= 0 ? "passed" : (i === current ? "current" : "");
+    html += '<div class="rung ' + cls + '"><span class="dot"></span>' + esc(lv.name) + '</div>';
+  });
+  return html + '</div>';
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  view = "home";
+  if (timerId) clearInterval(timerId);
+  var html = "";
+  html += '<section class="hero"><h1>' + esc(t().title1) + '<br><span class="accent">' + esc(t().title2) + '</span></h1>';
+  html += '<p>' + esc(t().intro) + '</p>';
+  html += '<div class="meta"><span class="chip"><b>' + esc(t().chip1) + '</b></span><span class="chip">' + esc(t().chip2) +
+          '</span><span class="chip">' + esc(t().chip3) + '</span><span class="chip">' + esc(t().chip4) + '</span></div>';
+  html += ladderHTML(-1, []) + '</section>';
+
+  html += '<h2 class="section">' + esc(t().howTitle) + '</h2><div class="how">';
+  t().how.forEach(function(s){
+    html += '<div class="step"><span class="n">' + s[0] + '</span><p><b>' + esc(s[1]) + '</b><br>' + esc(s[2]) + '</p></div>';
+  });
+  html += '</div>';
+
+  html += '<h2 class="section">' + esc(t().gradeLabel) + '</h2><div class="grade-row">';
+  t().grades.forEach(function(g, i){
+    html += '<button type="button" class="grade-btn' + (gradeIdx === i ? " on" : "") + '" data-grade="' + i + '">' + esc(g) + '</button>';
+  });
+  html += '</div>';
+
+  html += '<h2 class="section">' + esc(t().startTitle) + '</h2><div class="starts">';
+  t().starts.forEach(function(s){
+    html += '<button type="button" class="start-card' + (s.tag ? " recommended" : "") + '" data-start="' + s.lvl + '">' +
+      (s.tag ? '<span class="tag">' + esc(s.tag) + '</span>' : '') +
+      '<h3>' + esc(s.name) + '</h3><p>' + esc(s.desc) + '</p>' +
+      '<span class="go">' + esc(t().start) + '</span></button>';
+  });
+  html += '</div>';
+  html += '<p class="note">' + esc(t().note) + '</p>';
+  app.innerHTML = html;
+
+  app.querySelectorAll("[data-grade]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var i = Number(btn.getAttribute("data-grade"));
+      gradeIdx = (gradeIdx === i) ? -1 : i;
+      renderHome();
+    });
+  });
+  app.querySelectorAll("[data-start]").forEach(function(btn){
+    btn.addEventListener("click", function(){ startTest(Number(btn.getAttribute("data-start"))); });
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- adaptive engine ---------- */
+function startTest(lvl){
+  startLevel = lvl;
+  levelIdx = lvl; topicIdx = 0; attempt = 0;
+  cleared = 0; misses = 0;
+  answerLog = []; passedLevels = [];
+  finished = false; passedAll = false;
+  startTime = Date.now(); elapsedSec = 0;
+  if (timerId) clearInterval(timerId);
+  timerId = setInterval(function(){
+    elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+    var el = document.getElementById("timer");
+    if (el) el.textContent = fmtTime(elapsedSec);
+  }, 500);
+  serveQuestion();
+}
+
+function serveQuestion(){
+  currentQ = LEVELS[levelIdx].topics[topicIdx][attempt];
+  var order = currentQ.o.map(function(_, i){ return i; });
+  for (var i = order.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+  }
+  currentOptions = order.map(function(i){ return currentQ.o[i]; });
+  currentAnswer = order.indexOf(0);
+  selected = -1;
+  renderQuestion();
+}
+
+function answerQuestion(chosen){
+  var correct = chosen === currentAnswer;
+  answerLog.push({ level: levelIdx, q: currentQ, options: currentOptions.slice(),
+                 chosen: chosen, answer: currentAnswer, correct: correct });
+  if (correct){
+    cleared++;
+    topicIdx++; attempt = 0;
+    if (cleared >= PASS_TOPICS){
+      passedLevels.push(levelIdx);
+      if (levelIdx === LEVELS.length - 1){ finish(true); return; }
+      levelIdx++; topicIdx = 0; cleared = 0; misses = 0;
+    }
+  } else {
+    misses++;
+    if (misses >= MAX_MISSES){ finish(false); return; }
+    if (attempt === 0){ attempt = 1; }          /* similar problem, same topic */
+    else { topicIdx++; attempt = 0; }           /* topic failed twice, move on */
+  }
+  if (topicIdx >= LEVELS[levelIdx].topics.length){ finish(false); return; }
+  serveQuestion();
+}
+
+function finish(all){
+  finished = true;
+  passedAll = all;
+  finalLevel = all ? LEVELS.length - 1 : levelIdx;
+  if (timerId) clearInterval(timerId);
+  elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+  renderResult();
+}
+
+/* ---------- question view ---------- */
+function renderQuestion(){
+  view = "test";
+  var q = currentQ;
+  var letters = ["A","B","C","D"];
+  var html = "";
+  html += '<div class="test-head"><span class="level-name">' + esc(LEVELS[levelIdx].name) + '</span>' +
+          '<span class="spacer"></span><span class="timer" id="timer">' + fmtTime(elapsedSec) + '</span>' +
+          '<button type="button" class="quit" id="quit">' + esc(t().quit) + '</button></div>';
+  html += ladderHTML(levelIdx, passedLevels);
+  html += '<div class="pips-row"><span>' + esc(t().question) + ' ' + (answerLog.length + 1) + '</span>' +
+          '<span>' + esc(t().cleared) + '</span><span class="pips">';
+  for (var i = 0; i < PASS_TOPICS; i++) html += '<span class="pip' + (i < cleared ? ' on' : '') + '"></span>';
+  html += '</span></div>';
+
+  html += '<div class="qcard"><span class="unit-tag">' + esc(q.u[li()]) +
+          (lang === "ko" ? ' · ' + esc(q.u[1]) : '') + '</span>';
+  html += '<p class="prompt">' + esc(q.p[li()]) +
+          (q.m ? '<br><span class="math">' + q.m + '</span>' : '') + '</p>';
+  html += '<div class="options two">';
+  currentOptions.forEach(function(o, i){
+    html += '<button type="button" class="option' + (selected === i ? ' sel' : '') + '" data-opt="' + i + '">' +
+            '<span class="letter">' + letters[i] + '</span><span class="math">' + optText(o) + '</span></button>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="nav-row">' +
+          '<button type="button" class="btn ghost" id="dontknow">' + esc(t().dontKnow) + '</button>' +
+          '<button type="button" class="btn primary" id="confirm"' + (selected < 0 ? ' disabled' : '') + '>' + esc(t().confirm) + '</button></div>';
+  app.innerHTML = html;
+
+  app.querySelectorAll("[data-opt]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      selected = Number(btn.getAttribute("data-opt"));
+      renderQuestion();
+    });
+  });
+  document.getElementById("confirm").addEventListener("click", function(){
+    if (selected >= 0) answerQuestion(selected);
+  });
+  document.getElementById("dontknow").addEventListener("click", function(){ answerQuestion(-1); });
+  document.getElementById("quit").addEventListener("click", renderHome);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- result ---------- */
+function weakTopics(){
+  var seen = {}, list = [];
+  answerLog.forEach(function(h){
+    if (!h.correct){
+      var key = h.level + "|" + h.q.u[0];
+      if (!seen[key]){ seen[key] = true; list.push({ level: h.level, unit: h.q.u }); }
+    }
+  });
+  return list;
+}
+function nextSteps(){
+  if (passedAll) return BEYOND[lang].slice();
+  var steps = [];
+  var weakHere = weakTopics().filter(function(w){ return w.level === finalLevel; });
+  weakHere.forEach(function(w){ steps.push(w.unit[li()] + (lang === "ko" ? " (" + w.unit[1] + ")" : "")); });
+  /* topics at the final level that were never reached */
+  var reached = {};
+  answerLog.forEach(function(h){ if (h.level === finalLevel) reached[h.q.u[0]] = true; });
+  LEVELS[finalLevel].topics.forEach(function(pair){
+    var unit = pair[0].u;
+    var label = unit[li()] + (lang === "ko" ? " (" + unit[1] + ")" : "");
+    if (!reached[unit[0]] && steps.indexOf(label) < 0) steps.push(label);
+  });
+  if (finalLevel < LEVELS.length - 1){
+    steps.push("→ " + LEVELS[finalLevel + 1].name + (lang === "ko" ? " 단계로 이동" : " level"));
+  }
+  return steps;
+}
+
+function renderResult(){
+  view = "result";
+  var correctCount = answerLog.filter(function(h){ return h.correct; }).length;
+  var weak = weakTopics();
+  var steps = nextSteps();
+  var levelName = LEVELS[finalLevel].name;
+  var desc = passedAll ? t().descPassedAll
+           : (finalLevel === 0 ? t().descBase
+           : (finalLevel === startLevel && passedLevels.length === 0 ? t().descStoppedStart(levelName)
+                                                                     : t().descStopped(levelName)));
+
+  var html = "";
+  html += '<div class="score-hero"><div class="level-label">' + esc(t().resultLabel) + '</div>' +
+    '<h2>' + esc(levelName) + (passedAll ? (lang === "ko" ? " (완성 단계)" : " (completed)") : "") + '</h2>' +
+    '<p>' + esc(desc) + '</p>' + ladderHTML(passedAll ? -1 : finalLevel, passedLevels) +
+    '<div class="stats">' +
+    '<span class="chip">' + esc(t().passedLabel) + ': <b>' +
+      (passedLevels.length ? passedLevels.map(function(i){ return LEVELS[i].name; }).join(", ") : esc(t().none)) + '</b></span>' +
+    '<span class="chip">' + esc(t().statsQ) + ': <b>' + answerLog.length + '</b></span>' +
+    '<span class="chip">' + esc(t().statsCorrect) + ': <b>' + correctCount + '</b></span>' +
+    '<span class="chip">' + esc(t().statsTime) + ': <b>' + fmtTime(elapsedSec) + '</b></span>' +
+    (gradeIdx >= 0 ? '<span class="chip">' + esc(t().grades[gradeIdx]) + '</span>' : '') +
+    '</div></div>';
+
+  html += '<div class="weak-box"><h3>' + esc(t().weakTitle) + '</h3>';
+  if (weak.length === 0){
+    html += '<p>' + esc(t().weakNone) + '</p>';
+  } else {
+    html += '<p>' + esc(t().weakIntro) + '</p><ul>' +
+      weak.map(function(w){
+        return '<li><b>' + esc(w.unit[li()]) + '</b>' + (lang === "ko" ? ' (' + esc(w.unit[1]) + ')' : '') +
+               ' — ' + esc(LEVELS[w.level].name) + '</li>';
+      }).join("") + '</ul>';
+  }
+  html += '</div>';
+
+  html += '<div class="next-box"><h3>' + esc(t().nextTitle) + '</h3><ol>' +
+    steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("") + '</ol></div>';
+
+  html += '<h2 class="section">' + esc(t().reviewTitle) + '</h2>';
+  answerLog.forEach(function(h, i){
+    html += '<details class="review ' + (h.correct ? 'ok' : 'no') + '"' + (h.correct ? '' : ' open') + '>' +
+      '<summary><span class="mark">' + (h.correct ? '✓' : '✕') + '</span>' +
+      (i + 1) + '. ' + esc(h.q.u[li()]) + ' <span class="lv">' + esc(LEVELS[h.level].name) + '</span></summary>' +
+      '<div class="body"><p class="q">' + esc(h.q.p[li()]) +
+      (h.q.m ? ' <span class="math">' + h.q.m + '</span>' : '') + '</p>' +
+      (h.correct ? '' : '<p class="yours">' + esc(t().yourAnswer) + ': <b>' +
+        (h.chosen < 0 ? esc(t().noAnswer) : '<span class="math">' + optText(h.options[h.chosen]) + '</span>') + '</b></p>') +
+      '<p class="ans">' + esc(t().correctAnswer) + ': <b><span class="math">' + optText(h.options[h.answer]) + '</span></b></p>' +
+      '<p>' + esc(h.q.e[li()]) + '</p></div></details>';
+  });
+
+  html += '<div class="cta-box"><h3>' + esc(t().ctaTitle) + '</h3><p>' + esc(t().ctaBody) + '</p>' +
+    '<div class="cta-row">' +
+    '<button type="button" class="btn outline-light" id="copy">' + esc(t().ctaCopy) + '</button>' +
+    '<a class="btn coral" href="' + FORM_URL + '" target="_blank" rel="noopener">' + esc(t().ctaForm) + '</a>' +
+    '</div><div class="copied-msg" id="copied-msg" aria-live="polite"></div>' +
+    '<textarea id="summary-box" class="hidden" rows="8" readonly style="width:100%;margin-top:8px;border-radius:10px;padding:10px;font:inherit"></textarea></div>';
+
+  html += '<div class="result-actions"><button type="button" class="btn ghost" id="retake">' + esc(t().retake) + '</button></div>';
+  app.innerHTML = html;
+  window.scrollTo(0, 0);
+
+  var summary = buildSummary(levelName, correctCount, weak, steps);
+  document.getElementById("copy").addEventListener("click", function(){
+    var msg = document.getElementById("copied-msg");
+    function done(ok){
+      msg.textContent = ok ? t().copied : t().copyFail;
+      if (!ok){
+        var box = document.getElementById("summary-box");
+        box.value = summary;
+        box.classList.remove("hidden");
+        box.select();
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(summary).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = summary;
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      done(ok);
+    }
+  });
+  document.getElementById("retake").addEventListener("click", renderHome);
+}
+
+function buildSummary(levelName, correctCount, weak, steps){
+  var lines = [t().summaryHead];
+  lines.push(t().sLevel + ": " + levelName + (passedAll ? (lang === "ko" ? " (완성 단계)" : " (completed)") : ""));
+  lines.push(t().sStart + ": " + LEVELS[startLevel].name);
+  if (gradeIdx >= 0) lines.push(t().sGrade + ": " + t().grades[gradeIdx]);
+  lines.push(t().sScore + ": " + correctCount + " / " + answerLog.length);
+  lines.push(t().sWeak + ": " + (weak.length
+    ? weak.map(function(w){ return w.unit[li()] + " (" + LEVELS[w.level].name + ")"; }).join(", ")
+    : t().none));
+  lines.push(t().sNext + ": " + steps.join(" → "));
+  lines.push(t().sTime + ": " + fmtTime(elapsedSec));
+  return lines.join("\n");
+}
+
+/* ---------- language ---------- */
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.getElementById("lang-ko").classList.toggle("on", l === "ko");
+  document.getElementById("lang-en").classList.toggle("on", l === "en");
+  if (view === "home") renderHome();
+  else if (view === "test") renderQuestion();
+  else if (view === "result") renderResult();
+}
+document.getElementById("lang-ko").addEventListener("click", function(){ setLang("ko"); });
+document.getElementById("lang-en").addEventListener("click", function(){ setLang("en"); });
+
+renderHome();
+</script>
+<script data-goatcounter="https://ilnamjeong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
