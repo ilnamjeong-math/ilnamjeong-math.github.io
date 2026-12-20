@@ -2182,3 +2182,86 @@ footer .foot-nav, footer .copy, footer p { position: relative; z-index: 1; }
   color: #173a3a; font-size: 0.95rem;
 }
 .apply-steps + p { margin-top: 1.1rem; }
+
+/* ============================================================
+   2026-12-19d: home "Prepared materials" strip, tutoring hero
+   Korean box + #materials page-1 previews
+   ============================================================ */
+.scale-strip { margin: 0 0 1.45rem; }
+.scale-strip .scale-heading {
+  font-family: var(--serif); font-size: 1.14rem; font-weight: 600; color: var(--navy);
+  letter-spacing: -0.005em; line-height: 1.3; margin: 0 0 0.6rem;
+  padding: 0; border: 0; position: static;
+}
+.scale-strip .scale-heading::after { display: none; }
+.scale-strip .scale-heading span {
+  font-family: var(--sans); font-size: 0.83rem; font-weight: 500;
+  color: var(--muted); margin-left: 0.45rem;
+}
+.scale-grid {
+  list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem; margin: 0; padding: 0;
+}
+.scale-grid li { min-width: 0; display: flex; }
+main li a.scale-item, .scale-item {
+  flex: 1; display: flex; flex-direction: column; gap: 0.18rem;
+  padding: 0.85rem 0.95rem 0.9rem; border: 1px solid var(--border); border-radius: 14px;
+  border-top: 3px solid var(--navy);
+  background: var(--surface); box-shadow: var(--shadow-sm);
+  text-decoration: none; color: var(--text);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.scale-grid li:nth-child(2) .scale-item { border-top-color: var(--orange); }
+.scale-grid li:nth-child(3) .scale-item { border-top-color: var(--teal); }
+.scale-grid li:nth-child(4) .scale-item { border-top-color: var(--gold); }
+main li a.scale-item:hover, main li a.scale-item:focus-visible, .scale-item:hover {
+  transform: translateY(-3px); box-shadow: var(--shadow-md);
+  border-color: var(--border-strong); color: var(--text); text-decoration: none;
+}
+.scale-num {
+  font-family: var(--serif); font-size: 1.9rem; font-weight: 600; line-height: 1.05;
+  color: var(--navy); letter-spacing: -0.01em;
+}
+.scale-grid li:nth-child(2) .scale-num { color: var(--orange-dark); }
+.scale-grid li:nth-child(3) .scale-num { color: var(--teal-dark); }
+.scale-grid li:nth-child(4) .scale-num { color: var(--navy-soft); }
+.scale-label { display: block; font-size: 0.9rem; font-weight: 700; color: var(--navy); line-height: 1.3; margin-top: 0.2rem; }
+.scale-detail { display: block; font-size: 0.79rem; color: var(--muted); line-height: 1.42; margin-top: 0.1rem; }
+
+/* tutoring hero: Korean facts line inside the banner box */
+.tutoring-banner .tutoring-banner-kofacts { color: #eaf3fb; font-weight: 500; }
+
+/* tutoring #materials: study-guides card spans the row, with 4 page-1 previews */
+.materials-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.materials-grid .card { min-width: 0; }
+.materials-grid .mat-guides { grid-column: 1 / -1; }
+.card .mat-previews-note { font-size: 0.9rem; color: var(--muted); margin-top: 0.55rem; }
+.mat-previews {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem; margin: 0.65rem 0 0.35rem;
+}
+.card a.mat-preview {
+  display: flex; flex-direction: column; min-width: 0;
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  background: #ffffff; text-decoration: none; color: var(--navy);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.card a.mat-preview:hover, .card a.mat-preview:focus-visible {
+  transform: translateY(-3px); box-shadow: var(--shadow-md);
+  border-color: var(--border-strong); color: var(--navy); text-decoration: none;
+}
+.mat-preview img { display: block; width: 100%; height: auto; background: #ffffff; }
+.mat-preview-cap {
+  display: block; padding: 0.4rem 0.55rem 0.45rem; border-top: 1px solid var(--border);
+  background: #fcfbf7; font-size: 0.76rem; font-weight: 700; color: var(--navy); line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .scale-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .materials-grid { grid-template-columns: 1fr; gap: 0.9rem; }
+  .mat-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+  .scale-strip .scale-heading span { display: block; margin-left: 0; margin-top: 0.15rem; }
+}
