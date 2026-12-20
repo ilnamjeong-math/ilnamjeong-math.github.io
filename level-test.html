@@ -97,6 +97,12 @@
   .test-head .level-name{font-weight:900;font-size:1.15rem}
   .test-head .spacer{flex:1}
   .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+  .timer b{color:var(--teal);font-size:1.05rem}
+  .timer.warn{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+  .timer.warn b{color:var(--bad)}
+  .time-warning{display:none;background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad);border-radius:12px;padding:10px 14px;font-weight:700;margin:8px 0}
+  .time-warning.show{display:block}
+  .timeup-note{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:10px 14px;font-weight:700;margin:0 0 14px}
   .quit{background:none;border:0;color:var(--muted);text-decoration:underline;padding:6px 4px}
   .pips-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 16px;color:var(--muted);font-size:.9rem}
   .pips{display:flex;gap:6px}
@@ -422,6 +428,7 @@ LEVELS.forEach(function(lv,li2){ lv.topics.forEach(function(tp,ti){ tp.forEach(f
 
 var PASS_TOPICS = 3;   /* topics to clear to move up a level */
 var MAX_MISSES = 3;    /* misses at one level -> stop there */
+var TIME_LIMIT_SEC = 15 * 60;  /* total time limit: 15 minutes */
 var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform";
 var BEYOND = { ko:["적분 기법 (부분적분·치환)","급수와 수렴 판정","미분방정식 기초"],
                en:["Integration techniques (parts, substitution)","Series and convergence tests","Intro differential equations"] };
@@ -430,7 +437,7 @@ var T = {
   ko:{
     title1:"우리 아이 수학,", title2:"어디까지 와 있을까요?",
     intro:"쉬운 문제부터 시작해, 맞히면 한 단계씩 올라가는 적응형 레벨 테스트입니다. 한 단계에서 세 번 막히면 그 단계가 현재 레벨로 판정되고, 어떤 단원이 약한지 알려 드립니다.",
-    chip1:"적응형 4지선다", chip2:"약 5~15분", chip3:"5단계 레벨 판정", chip4:"해설 포함",
+    chip1:"적응형 4지선다", chip2:"제한 시간 15분", chip3:"5단계 레벨 판정", chip4:"해설 포함",
     howTitle:"이렇게 진행됩니다",
     how:[["1","쉬운 문제부터","Pre-Algebra 수준의 문제로 시작합니다."],
          ["2","맞히면 위로, 틀리면 비슷한 문제","맞히면 더 어려운 문제로 올라가고, 틀리면 같은 단원의 비슷한 문제로 다시 확인합니다."],
@@ -444,9 +451,11 @@ var T = {
       {lvl:3, tag:"", name:"Precalculus부터", desc:"Precalculus를 배우고 있거나 Calculus를 앞둔 학생에게 맞습니다."}
     ],
     start:"테스트 시작",
-    note:"계산기 없이 종이와 연필로 푸는 것을 권합니다. 모르는 문제는 찍지 말고 '모르겠어요'를 눌러 주세요. 진단이 더 정확해집니다. 시작 지점보다 아래 단계는 확인하지 않으므로, 기초가 걱정되면 처음부터 시작해 주세요.",
+    note:"제한 시간은 15분입니다. 화면 위 타이머로 남은 시간을 확인할 수 있고, 시간이 끝나면 지금까지 푼 문제로 결과가 나옵니다. 계산기 없이 종이와 연필로 푸는 것을 권합니다. 모르는 문제는 찍지 말고 '모르겠어요'를 눌러 주세요. 진단이 더 정확해집니다. 시작 지점보다 아래 단계는 확인하지 않으므로, 기초가 걱정되면 처음부터 시작해 주세요.",
     question:"문제", cleared:"이 단계에서 통과한 단원", quit:"그만하기",
     confirm:"답 확정하고 다음", dontKnow:"모르겠어요",
+    timeLeft:"남은 시간", elapsedLabel:"경과", warn1min:"⚠ 남은 시간이 1분 미만입니다. 곧 자동으로 결과가 나옵니다.",
+    timeUp:"⏰ 제한 시간 15분이 끝나, 지금까지 푼 문제로 결과를 냈습니다.", weakTimeUp:"시간 안에 틀린 단원은 없지만, 테스트를 끝까지 마치지 못했습니다.",
     resultLabel:"현재 레벨", passedLabel:"통과한 단계", none:"없음",
     statsQ:"푼 문제", statsCorrect:"맞힌 문제", statsTime:"소요 시간",
     descStopped:function(lv){ return lv + " 단계의 문제에서 막혔습니다. 이 단계의 약한 단원을 보완하는 것이 지금 가장 효과적인 공부 방향입니다."; },
@@ -469,7 +478,7 @@ var T = {
   en:{
     title1:"Where does your child's", title2:"math stand right now?",
     intro:"An adaptive level test that starts easy and climbs as answers are correct. Miss three questions at one level and that level is reported as the current level, along with the weak topics to work on.",
-    chip1:"Adaptive multiple choice", chip2:"About 5–15 minutes", chip3:"5-level placement", chip4:"Explanations included",
+    chip1:"Adaptive multiple choice", chip2:"15-minute time limit", chip3:"5-level placement", chip4:"Explanations included",
     howTitle:"How it works",
     how:[["1","Start easy","Questions begin at the Pre-Algebra level."],
          ["2","Correct goes up, a miss retries","Correct answers move to harder questions; a miss brings a similar question on the same topic."],
@@ -483,9 +492,11 @@ var T = {
       {lvl:3, tag:"", name:"Start at Precalculus", desc:"For students taking Precalculus or heading into Calculus."}
     ],
     start:"Start the test",
-    note:"Use pencil and paper, no calculator. If you don't know, tap “I don't know” instead of guessing — the diagnosis will be more honest. Levels below the starting point aren't checked, so start from the beginning if foundations are a concern.",
+    note:"The time limit is 15 minutes. Watch the countdown at the top; when time runs out, the result is based on the questions answered so far. Use pencil and paper, no calculator. If you don't know, tap “I don't know” instead of guessing — the diagnosis will be more honest. Levels below the starting point aren't checked, so start from the beginning if foundations are a concern.",
     question:"Question", cleared:"Topics cleared at this level", quit:"Quit",
     confirm:"Confirm answer", dontKnow:"I don't know",
+    timeLeft:"Time left", elapsedLabel:"Elapsed", warn1min:"⚠ Less than 1 minute left. The result will appear automatically.",
+    timeUp:"⏰ The 15-minute limit ended, so this result is based on the questions answered so far.", weakTimeUp:"No topics were missed in time, but the test was not finished.",
     resultLabel:"Current level", passedLabel:"Levels passed", none:"None",
     statsQ:"Questions answered", statsCorrect:"Correct", statsTime:"Time taken",
     descStopped:function(lv){ return "The test stopped at the " + lv + " level. Strengthening the weak topics below is the most effective next step."; },
@@ -516,7 +527,7 @@ var cleared = 0, misses = 0, selected = -1;
 var answerLog = [];        /* {level, topic(unit pair), q, options(shuffled), chosen, correct} */
 var passedLevels = [];
 var currentQ = null, currentOptions = [], currentAnswer = 0;
-var finished = false, passedAll = false, finalLevel = 0;
+var finished = false, passedAll = false, finalLevel = 0, timedOut = false;
 var startTime = 0, elapsedSec = 0, timerId = null;
 var usedIds = {}, lastSeenIds = {};
 var app = document.getElementById("app");
@@ -591,17 +602,28 @@ function startTest(lvl){
   answerLog = []; passedLevels = []; usedIds = {};
   lastSeenIds = {};
   try { (JSON.parse(localStorage.getItem("levelTestLastSeen") || "[]")).forEach(function(id){ lastSeenIds[id] = 1; }); } catch(e) {}
-  finished = false; passedAll = false;
+  finished = false; passedAll = false; timedOut = false;
   startTime = Date.now(); elapsedSec = 0;
   if (timerId) clearInterval(timerId);
-  timerId = setInterval(function(){
-    elapsedSec = Math.floor((Date.now() - startTime) / 1000);
-    var el = document.getElementById("timer");
-    if (el) el.textContent = fmtTime(elapsedSec);
-  }, 500);
+  timerId = setInterval(updateTimer, 250);
+  updateTimer();
   serveQuestion();
 }
 
+function remainingSec(){ return Math.max(0, TIME_LIMIT_SEC - elapsedSec); }
+function timerHTML(){
+  var rem = remainingSec();
+  return esc(t().timeLeft) + ' <b>' + fmtTime(rem) + '</b> · ' + esc(t().elapsedLabel) + ' ' + fmtTime(elapsedSec);
+}
+function updateTimer(){
+  if (finished || !startTime) return;
+  elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+  if (elapsedSec >= TIME_LIMIT_SEC){ elapsedSec = TIME_LIMIT_SEC; finish(false, true); return; }
+  var el = document.getElementById("timer");
+  if (el){ el.innerHTML = timerHTML(); el.classList.toggle("warn", remainingSec() <= 60); }
+  var w = document.getElementById("time-warning");
+  if (w) w.classList.toggle("show", remainingSec() <= 60);
+}
 function serveQuestion(){
   var pool = LEVELS[levelIdx].topics[topicIdx].filter(function(q){ return !usedIds[q.id]; });
   if (!pool.length) pool = LEVELS[levelIdx].topics[topicIdx].slice();
@@ -621,6 +643,8 @@ function serveQuestion(){
 }
 
 function answerQuestion(chosen){
+  if (finished) return;
+  if (Math.floor((Date.now() - startTime) / 1000) >= TIME_LIMIT_SEC){ elapsedSec = TIME_LIMIT_SEC; finish(false, true); return; }
   var correct = chosen === currentAnswer;
   answerLog.push({ level: levelIdx, q: currentQ, options: currentOptions.slice(),
                  chosen: chosen, answer: currentAnswer, correct: correct });
@@ -643,12 +667,14 @@ function answerQuestion(chosen){
   serveQuestion();
 }
 
-function finish(all){
+function finish(all, byTimeout){
+  if (finished) return;
   finished = true;
-  passedAll = all;
+  timedOut = !!byTimeout;
+  passedAll = all && !timedOut;
   finalLevel = all ? LEVELS.length - 1 : levelIdx;
   if (timerId) clearInterval(timerId);
-  elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+  elapsedSec = timedOut ? TIME_LIMIT_SEC : Math.min(TIME_LIMIT_SEC, Math.floor((Date.now() - startTime) / 1000));
   try { localStorage.setItem("levelTestLastSeen", JSON.stringify(Object.keys(usedIds))); } catch(e) {}
   renderResult();
 }
@@ -660,9 +686,10 @@ function renderQuestion(){
   var letters = ["A","B","C","D"];
   var html = "";
   html += '<div class="test-head"><span class="level-name">' + esc(LEVELS[levelIdx].name) + '</span>' +
-          '<span class="spacer"></span><span class="timer" id="timer">' + fmtTime(elapsedSec) + '</span>' +
+          '<span class="spacer"></span><span class="timer' + (remainingSec() <= 60 ? ' warn' : '') + '" id="timer" role="timer" aria-label="' + esc(t().timeLeft) + '">' + timerHTML() + '</span>' +
           '<button type="button" class="quit" id="quit">' + esc(t().quit) + '</button></div>';
   html += ladderHTML(levelIdx, passedLevels);
+  html += '<div class="time-warning' + (remainingSec() <= 60 ? ' show' : '') + '" id="time-warning" aria-live="polite">' + esc(t().warn1min) + '</div>';
   html += '<div class="pips-row"><span>' + esc(t().question) + ' ' + (answerLog.length + 1) + '</span>' +
           '<span>' + esc(t().cleared) + '</span><span class="pips">';
   for (var i = 0; i < PASS_TOPICS; i++) html += '<span class="pip' + (i < cleared ? ' on' : '') + '"></span>';
@@ -740,6 +767,7 @@ function renderResult(){
                                                                      : t().descStopped(levelName)));
 
   var html = "";
+  if (timedOut) html += '<p class="timeup-note">' + esc(t().timeUp) + '</p>';
   html += '<div class="score-hero"><div class="level-label">' + esc(t().resultLabel) + '</div>' +
     '<h2>' + esc(levelName) + (passedAll ? (lang === "ko" ? " (완성 단계)" : " (completed)") : "") + '</h2>' +
     '<p>' + esc(desc) + '</p>' + ladderHTML(passedAll ? -1 : finalLevel, passedLevels) +
@@ -754,7 +782,7 @@ function renderResult(){
 
   html += '<div class="weak-box"><h3>' + esc(t().weakTitle) + '</h3>';
   if (weak.length === 0){
-    html += '<p>' + esc(t().weakNone) + '</p>';
+    html += '<p>' + esc(timedOut ? t().weakTimeUp : t().weakNone) + '</p>';
   } else {
     html += '<p>' + esc(t().weakIntro) + '</p><ul>' +
       weak.map(function(w){
@@ -829,7 +857,7 @@ function buildSummary(levelName, correctCount, weak, steps){
     ? weak.map(function(w){ return w.unit[li()] + " (" + LEVELS[w.level].name + ")"; }).join(", ")
     : t().none));
   lines.push(t().sNext + ": " + steps.join(" → "));
-  lines.push(t().sTime + ": " + fmtTime(elapsedSec));
+  lines.push(t().sTime + ": " + fmtTime(elapsedSec) + (timedOut ? " (" + t().timeUp + ")" : ""));
   return lines.join("\n");
 }
 
