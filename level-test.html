@@ -190,9 +190,9 @@ var LEVELS = [
   [ Q(["Integer Operations","Integer Operations"],["Evaluate.","Evaluate."],"−5 + 8 − 3",
       ["0","6","−6","10"],
       ["Left to right: −5 + 8 = 3, then 3 − 3 = 0.","Left to right: −5 + 8 = 3, then 3 − 3 = 0."]),
-    Q(["Integer Operations","Integer Operations"],["Evaluate.","Evaluate."],"4 − (−6) − 2",
-      ["8","−4","12","0"],
-      ["Subtracting a negative is adding: 4 + 6 − 2 = 8.","Subtracting a negative is adding: 4 + 6 − 2 = 8."]) ],
+    Q(["Order of Operations (PEMDAS)","Order of Operations (PEMDAS)"],["Evaluate.","Evaluate."],"18 ÷ 3 × (5 − 2) − 4<sup>2</sup>",
+      ["2","−14","10","34"],
+      ["Parentheses and exponent first: 18 ÷ 3 × 3 − 16. Division and multiplication have equal priority, so go left to right: 6 × 3 − 16 = 2. Multiplying before dividing is the common mistake.","Parentheses and exponent first: 18 ÷ 3 × 3 − 16. Division and multiplication have equal priority, so go left to right: 6 × 3 − 16 = 2. Multiplying before dividing is the common mistake."]) ],
   [ Q(["Fractions","Fractions"],["Evaluate.","Evaluate."],"2/3 + 1/4",
       ["11/12","3/7","3/12","5/12"],
       ["Common denominator: 8/12 + 3/12 = 11/12.","Common denominator: 8/12 + 3/12 = 11/12."]),
@@ -249,6 +249,68 @@ var LEVELS = [
     Q(["Exponent Rules","Exponent Rules"],["A population of 500 grows 10% per year. Which expression gives the population after t years?","A population of 500 grows 10% per year. Which expression gives the population after t years?"],"",
       ["500(1.10)<sup>t</sup>","500(0.10)<sup>t</sup>","500 + 10t","500(10)<sup>t</sup>"],
       ["Growing 10% means multiplying by 1.10 each year.","Growing 10% means multiplying by 1.10 each year."]) ]
+]},
+{ name:"Geometry", topics:[
+  [ Q(["Angles & Parallel Lines","Angles & Parallel Lines"],["Two angles are supplementary. One measures 65°. What is the measure of the other?","Two angles are supplementary. One measures 65°. What is the measure of the other?"],"",
+      ["115°","25°","90°","125°"],
+      ["Supplementary angles add to 180°: 180° − 65° = 115°. Complementary would add to 90°.","Supplementary angles add to 180°: 180° − 65° = 115°. Complementary would add to 90°."]),
+    Q(["Angles & Parallel Lines","Angles & Parallel Lines"],["Two parallel lines are cut by a transversal. One alternate interior angle measures 48°. What is the measure of the other alternate interior angle?","Two parallel lines are cut by a transversal. One alternate interior angle measures 48°. What is the measure of the other alternate interior angle?"],"",
+      ["48°","132°","42°","90°"],
+      ["Alternate interior angles formed by parallel lines are congruent: 48°.","Alternate interior angles formed by parallel lines are congruent: 48°."]),
+    Q(["Angles & Parallel Lines","Angles & Parallel Lines"],["Two angles are complementary. One measures 37°. What is the measure of the other?","Two angles are complementary. One measures 37°. What is the measure of the other?"],"",
+      ["53°","143°","63°","37°"],
+      ["Complementary angles add to 90°: 90° − 37° = 53°.","Complementary angles add to 90°: 90° − 37° = 53°."]),
+    Q(["Angles & Parallel Lines","Angles & Parallel Lines"],["Angles of 3x° and 30° form a straight line. Find x.","Angles of 3x° and 30° form a straight line. Find x."],"",
+      ["x = 50","x = 20","x = 60","x = 150"],
+      ["A straight line is 180°: 3x + 30 = 180, so 3x = 150 and x = 50.","A straight line is 180°: 3x + 30 = 180, so 3x = 150 and x = 50."]) ],
+  [ Q(["Triangles","Triangles"],["In an isosceles triangle, the vertex angle is 40°. What is each base angle?","In an isosceles triangle, the vertex angle is 40°. What is each base angle?"],"",
+      ["70°","40°","140°","90°"],
+      ["The base angles are equal: (180° − 40°) ÷ 2 = 70°.","The base angles are equal: (180° − 40°) ÷ 2 = 70°."]),
+    Q(["Triangles","Triangles"],["An exterior angle of a triangle is 95°. One remote interior angle is 40°. What is the other remote interior angle?","An exterior angle of a triangle is 95°. One remote interior angle is 40°. What is the other remote interior angle?"],"",
+      ["55°","85°","45°","135°"],
+      ["An exterior angle equals the sum of the remote interior angles: 95° − 40° = 55°.","An exterior angle equals the sum of the remote interior angles: 95° − 40° = 55°."]),
+    Q(["Triangles","Triangles"],["A segment joins the midpoints of two sides of a triangle. The third side is 12. How long is the segment?","A segment joins the midpoints of two sides of a triangle. The third side is 12. How long is the segment?"],"",
+      ["6","12","24","4"],
+      ["A midsegment is half the third side: 12 ÷ 2 = 6.","A midsegment is half the third side: 12 ÷ 2 = 6."]),
+    Q(["Triangles","Triangles"],["In a 30°-60°-90° triangle, the hypotenuse is 10. What is the shorter leg?","In a 30°-60°-90° triangle, the hypotenuse is 10. What is the shorter leg?"],"",
+      ["5","5√3","10√3","√10"],
+      ["The shorter leg is half the hypotenuse: 10 ÷ 2 = 5.","The shorter leg is half the hypotenuse: 10 ÷ 2 = 5."]) ],
+  [ Q(["Pythagorean Theorem, Distance & Midpoint","Pythagorean Theorem, Distance & Midpoint"],["A right triangle has legs 6 and 8. Find the hypotenuse.","A right triangle has legs 6 and 8. Find the hypotenuse."],"",
+      ["10","14","√14","48"],
+      ["c² = 6² + 8² = 100, so c = 10.","c² = 6² + 8² = 100, so c = 10."]),
+    Q(["Pythagorean Theorem, Distance & Midpoint","Pythagorean Theorem, Distance & Midpoint"],["Find the distance between (1, 2) and (4, 6).","Find the distance between (1, 2) and (4, 6)."],"",
+      ["5","7","√7","25"],
+      ["Distance = √(3² + 4²) = 5.","Distance = √(3² + 4²) = 5."]),
+    Q(["Pythagorean Theorem, Distance & Midpoint","Pythagorean Theorem, Distance & Midpoint"],["A right triangle has hypotenuse 13 and one leg 5. Find the other leg.","A right triangle has hypotenuse 13 and one leg 5. Find the other leg."],"",
+      ["12","8","√194","18"],
+      ["b² = 13² − 5² = 144, so b = 12. Subtract, do not add.","b² = 13² − 5² = 144, so b = 12. Subtract, do not add."]),
+    Q(["Pythagorean Theorem, Distance & Midpoint","Pythagorean Theorem, Distance & Midpoint"],["Find the midpoint of (2, 4) and (6, 10).","Find the midpoint of (2, 4) and (6, 10)."],"",
+      ["(4, 7)","(8, 14)","(2, 3)","(4, 14)"],
+      ["Average each coordinate: ((2 + 6)/2, (4 + 10)/2) = (4, 7).","Average each coordinate: ((2 + 6)/2, (4 + 10)/2) = (4, 7)."]) ],
+  [ Q(["Circles","Circles"],["Find the circumference of a circle with radius 7.","Find the circumference of a circle with radius 7."],"",
+      ["14π","49π","7π","28π"],
+      ["C = 2πr = 2π(7) = 14π.","C = 2πr = 2π(7) = 14π."]),
+    Q(["Circles","Circles"],["Find the area of a circle with radius 3.","Find the area of a circle with radius 3."],"",
+      ["9π","6π","3π","18π"],
+      ["A = πr² = π(3²) = 9π.","A = πr² = π(3²) = 9π."]),
+    Q(["Circles","Circles"],["A circle has radius 8. Find the length of a 90° arc.","A circle has radius 8. Find the length of a 90° arc."],"",
+      ["4π","16π","8π","2π"],
+      ["90° is one quarter of the circle: (1/4)(2π·8) = 4π.","90° is one quarter of the circle: (1/4)(2π·8) = 4π."]),
+    Q(["Circles","Circles"],["An inscribed angle intercepts an arc of 100°. What is the measure of the angle?","An inscribed angle intercepts an arc of 100°. What is the measure of the angle?"],"",
+      ["50°","100°","200°","80°"],
+      ["An inscribed angle is half its intercepted arc: 100° ÷ 2 = 50°.","An inscribed angle is half its intercepted arc: 100° ÷ 2 = 50°."]) ],
+  [ Q(["Area, Volume & Similarity","Area, Volume & Similarity"],["A triangle has base 10 and height 6. Find its area.","A triangle has base 10 and height 6. Find its area."],"",
+      ["30","60","16","15"],
+      ["A = (1/2)(10)(6) = 30. Do not forget the one half.","A = (1/2)(10)(6) = 30. Do not forget the one half."]),
+    Q(["Area, Volume & Similarity","Area, Volume & Similarity"],["A trapezoid has bases 6 and 10 and height 4. Find its area.","A trapezoid has bases 6 and 10 and height 4. Find its area."],"",
+      ["32","64","40","24"],
+      ["A = (1/2)(6 + 10)(4) = 32.","A = (1/2)(6 + 10)(4) = 32."]),
+    Q(["Area, Volume & Similarity","Area, Volume & Similarity"],["A cylinder has radius 3 and height 5. Find its volume.","A cylinder has radius 3 and height 5. Find its volume."],"",
+      ["45π","15π","30π","90π"],
+      ["V = πr²h = π(9)(5) = 45π.","V = πr²h = π(9)(5) = 45π."]),
+    Q(["Area, Volume & Similarity","Area, Volume & Similarity"],["Two similar figures have side ratio 2:3. The smaller has area 20. What is the area of the larger?","Two similar figures have side ratio 2:3. The smaller has area 20. What is the area of the larger?"],"",
+      ["45","30","60","40"],
+      ["Areas scale by the square of the ratio, 4:9, so 20 × 9/4 = 45.","Areas scale by the square of the ratio, 4:9, so 20 × 9/4 = 45."]) ]
 ]},
 { name:"Algebra 2", topics:[
   [ Q(["Vertex of a Quadratic","Vertex of a Quadratic"],["Find the vertex of y = 2(x − 1)² + 3.","Find the vertex of y = 2(x − 1)² + 3."],"",
@@ -351,11 +413,11 @@ var LEVELS = [
 ];
 
 
-/* Extra variants: 2 more per topic (100 questions total) so retakes differ */
+/* Extra variants: 2 more per topic so retakes differ (120 questions total, Geometry included) */
 var EXTRA=[
 [ /* Pre-Algebra */
  [Q(["Integer Operations","Integer Operations"],["Evaluate.","Evaluate."],"−9 + 4 − 2",["−7","−3","3","−11"],["−9 + 4 = −5, then −5 − 2 = −7.","−9 + 4 = −5, then −5 − 2 = −7."]),
-  Q(["Integer Operations","Integer Operations"],["Evaluate.","Evaluate."],"7 − (−3) + (−5)",["5","15","−1","9"],["7 + 3 − 5 = 5.","7 + 3 − 5 = 5."])],
+  Q(["Order of Operations (PEMDAS)","Order of Operations (PEMDAS)"],["Evaluate.","Evaluate."],"6 + 2 × (3<sup>2</sup> − 5)",["14","32","20","10"],["Inside parentheses, exponent first: 3² − 5 = 4. Then multiply before adding: 6 + 2 × 4 = 14.","Inside parentheses, exponent first: 3² − 5 = 4. Then multiply before adding: 6 + 2 × 4 = 14."])],
  [Q(["Fractions","Fractions"],["Evaluate.","Evaluate."],"5/6 − 1/3",["1/2","4/3","2/3","1/3"],["5/6 − 2/6 = 1/2.","5/6 − 2/6 = 1/2."]),
   Q(["Fractions","Fractions"],["Evaluate.","Evaluate."],"(4/7) ÷ (2/7)",["2","8/49","1/2","14/8"],["Multiply by the reciprocal: (4/7)(7/2) = 2.","Multiply by the reciprocal: (4/7)(7/2) = 2."])],
  [Q(["Percent","Percent"],["What is 25% of 240?","What is 25% of 240?"],"",["60","25","80","215"],["240 × 0.25 = 60.","240 × 0.25 = 60."]),
@@ -376,6 +438,9 @@ var EXTRA=[
   Q(["Factoring","Factoring"],["Find all solutions.","Find all solutions."],"x<sup>2</sup> − 9 = 0",["x = 3, x = −3","x = 3 only","x = 9, x = −9","No solution"],["x² = 9, so x = ±3.","x² = 9, so x = ±3."])],
  [Q(["Exponent Rules","Exponent Rules"],["Simplify.","Simplify."],"(2x<sup>3</sup>)<sup>2</sup>",["4x<sup>6</sup>","2x<sup>6</sup>","4x<sup>5</sup>","2x<sup>5</sup>"],["2² = 4 and (x³)² = x⁶.","2² = 4 and (x³)² = x⁶."]),
   Q(["Exponent Rules","Exponent Rules"],["A population of 800 grows 5% per year. Population after t years?","A population of 800 grows 5% per year. Population after t years?"],"",["800(1.05)<sup>t</sup>","800(0.05)<sup>t</sup>","800 + 5t","800(5)<sup>t</sup>"],["Multiply by 1.05 each year.","Multiply by 1.05 each year."])]
+],
+[ /* Geometry: 4 per topic already in LEVELS */
+ [],[],[],[],[]
 ],
 [ /* Algebra 2 */
  [Q(["Vertex of a Quadratic","Vertex of a Quadratic"],["Find the vertex of y = (x + 2)² − 4.","Find the vertex of y = (x + 2)² − 4."],"",[ "(−2, −4)","(2, −4)","(−2, 4)","(2, 4)"],["The vertex is (−2, −4).","The vertex is (−2, −4)."]),
@@ -427,8 +492,8 @@ var BEYOND = { en:["Integration techniques (parts, substitution)","Series and co
 var T = {
   en:{
     title1:"Where does your child's", title2:"math stand right now?",
-    intro:"Algebra 1 and Algebra 2 questions are original SAT-style problems (SAT format and difficulty, not College Board questions). An adaptive level test that starts easy and climbs as answers are correct. Miss three questions at one level and that level is reported as the current level, along with the weak topics to work on.",
-    chip1:"Adaptive multiple choice · SAT-style at Algebra levels", chip2:"15-minute time limit", chip3:"5-level placement", chip4:"Explanations included",
+    intro:"Levels run Pre-Algebra, Algebra 1, Geometry, Algebra 2, Precalculus, and Calculus. Algebra 1 and Algebra 2 questions are original SAT-style problems (SAT format and difficulty, not College Board questions). An adaptive level test that starts easy and climbs as answers are correct. Miss three questions at one level and that level is reported as the current level, along with the weak topics to work on.",
+    chip1:"Adaptive multiple choice · SAT-style at Algebra levels", chip2:"15-minute time limit", chip3:"6-level placement", chip4:"Explanations included",
     howTitle:"How it works",
     how:[["1","Start easy","Questions begin at the Pre-Algebra level."],
          ["2","Correct goes up, a miss retries","Correct answers move to harder questions; a miss brings a similar question on the same topic."],
@@ -438,8 +503,9 @@ var T = {
     starts:[
       {lvl:0, tag:"Recommended", name:"Start from the beginning", desc:"Climb from Pre-Algebra. Finds gaps in the foundations most accurately."},
       {lvl:1, tag:"", name:"Start at Algebra 1", desc:"For students taking or finishing Algebra 1."},
-      {lvl:2, tag:"", name:"Start at Algebra 2", desc:"For students taking or finishing Algebra 2."},
-      {lvl:3, tag:"", name:"Start at Precalculus", desc:"For students taking Precalculus or heading into Calculus."}
+      {lvl:2, tag:"", name:"Start at Geometry", desc:"For students taking or finishing Geometry, between Algebra 1 and Algebra 2."},
+      {lvl:3, tag:"", name:"Start at Algebra 2", desc:"For students taking or finishing Algebra 2."},
+      {lvl:4, tag:"", name:"Start at Precalculus", desc:"For students taking Precalculus or heading into Calculus."}
     ],
     start:"Start the test",
     note:"The time limit is 15 minutes. Watch the countdown at the top; when time runs out, the result is based on the questions answered so far. Use pencil and paper, no calculator. If you don't know, tap “I don't know” instead of guessing — the diagnosis will be more honest. Levels below the starting point aren't checked, so start from the beginning if foundations are a concern.",
