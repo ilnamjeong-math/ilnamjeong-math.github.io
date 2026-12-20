@@ -524,7 +524,7 @@ var T = {
     nextTitle:"Study order toward the next level",
     reviewTitle:"Question-by-question explanations", yourAnswer:"Your answer", correctAnswer:"Correct answer", noAnswer:"(I don't know)",
     ctaTitle:"Bring this result to a free 15-minute consultation",
-    ctaBody:"Copy the result summary and paste it into the consultation form. We'll map out what to study first, and in what order, from the current level.",
+    ctaBody:"Clicking the consultation button copies your result summary — paste it into the Questions field of the form. We'll map out what to study first, and in what order, from the current level.",
     ctaForm:"Book a free 15-min consultation", ctaCopy:"Copy result summary",
     copied:"Copied. Paste it into the consultation form.",
     copyFail:"Copy failed. Please select and copy the summary below manually.",
@@ -827,7 +827,7 @@ function renderResult(){
   html += '<div class="cta-box"><h3>' + esc(t().ctaTitle) + '</h3><p>' + esc(t().ctaBody) + '</p>' +
     '<div class="cta-row">' +
     '<button type="button" class="btn outline-light" id="copy">' + esc(t().ctaCopy) + '</button>' +
-    '<a class="btn coral" href="' + FORM_URL + '" target="_blank" rel="noopener">' + esc(t().ctaForm) + '</a>' +
+    '<a class="btn coral" id="cta-form" data-goatcounter-click="consultation-click-from-level-test" href="' + FORM_URL + '" target="_blank" rel="noopener">' + esc(t().ctaForm) + '</a>' +
     '</div><div class="copied-msg" id="copied-msg" aria-live="polite"></div>' +
     '<textarea id="summary-box" class="hidden" rows="8" readonly style="width:100%;margin-top:8px;border-radius:10px;padding:10px;font:inherit"></textarea></div>';
 
@@ -859,6 +859,11 @@ function renderResult(){
       ta.remove();
       done(ok);
     }
+  });
+  var ctaForm=document.getElementById("cta-form");
+  if(ctaForm) ctaForm.addEventListener("click", function(){
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(summary).catch(function(){}); }
+    var msg=document.getElementById("copied-msg"); if(msg) msg.textContent=t().copied;
   });
   document.getElementById("retake").addEventListener("click", renderHome);
 }

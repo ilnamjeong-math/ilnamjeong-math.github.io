@@ -57,10 +57,13 @@
         <p class="tutoring-banner-sub" lang="en">1:1 or small-group math tutoring with a university mathematics lecturer · Online or in LA Koreatown · English &amp; 한국어 · Free 15-minute consultation</p>
         <p class="tutoring-ko-jump"><a href="#korean" lang="ko">한국어 안내 보기 ↓</a></p>
       </div>
+      <p id="threads-context" hidden lang="ko" style="margin:0.9rem 0 0;font-weight:600;">Threads에서 보신 문제처럼, 자주 틀리는 지점을 짚어 드립니다. 궁금한 점만 남기셔도 됩니다.</p>
       <div class="hero-actions tutoring-top-actions">
-        <a class="hero-btn cta-test" href="level-test.html">Take Free Level Test</a>
-        <a class="hero-btn cta-book" href="https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform" target="_blank" rel="noopener">Book Free 15-Min Consultation</a>
+        <a class="hero-btn primary cta-book" data-goatcounter-click="consultation-click" href="https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform" target="_blank" rel="noopener">무료 15분 상담 신청 / Request free 15-min consultation</a>
+        <a class="hero-btn cta-test" data-goatcounter-click="level-test-click" href="level-test.html">무료 레벨 테스트 / Take free level test</a>
       </div>
+      <p lang="ko" style="margin:0.6rem 0 0;">상담 후 결정 · 맞지 않으면 신청하지 않으셔도 됩니다.</p>
+      <p style="margin:0.2rem 0 0;">Decide after the consultation — no obligation if it isn&rsquo;t a fit.</p>
       <p class="tutoring-top-links"><a href="#apply">How to apply</a> <span aria-hidden="true">·</span> <a href="resources.html#study-guides">Free study guides</a></p>
       <p class="tutoring-reply"><strong>Quick questions welcome — I usually reply within 24 hours.</strong><br /><span lang="ko">간단한 질문도 환영합니다 — 보통 24시간 안에 답장드립니다.</span></p>
     </div>
@@ -101,6 +104,19 @@
           <p>Every week, parents receive a short update on what we covered, how the student is progressing, and what to practice next.</p>
         </li>
       </ol>
+    </section>
+
+    <section id="progress-sample" aria-labelledby="progress-sample-heading">
+      <h2 id="progress-sample-heading">Weekly progress report — sample · 주간 진도 보고 예시</h2>
+      <div class="card" style="max-width:640px;">
+        <p><strong>예시 / Sample</strong> — 실제 학생 기록이 아닙니다. This is an example, not a real student record.</p>
+        <ul>
+          <li><strong>이번 주 배운 것 / Covered:</strong> Vertex form of a quadratic; why the sign of <em>h</em> flips.</li>
+          <li><strong>잘된 점 / Progress:</strong> Finds the vertex correctly in 4 of 5 practice problems.</li>
+          <li><strong>다음 연습 / Next practice:</strong> Completing the square, 10 problems from the free Algebra 2 guide.</li>
+          <li><strong>다음 수업 목표 / Next lesson goal:</strong> Maximum/minimum word problems.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="materials" aria-labelledby="materials-heading">
@@ -345,6 +361,14 @@
   </footer>
 
   <!-- GoatCounter analytics (privacy-friendly, no cookies) -->
+  <script>
+  (function(){
+    var src=new URLSearchParams(location.search).get("src");
+    if(src==="threads"){var el=document.getElementById("threads-context"); if(el) el.hidden=false;}
+    document.querySelectorAll('a[href*="docs.google.com/forms"]').forEach(function(a){ if(!a.dataset.goatcounterClick) a.dataset.goatcounterClick="consultation-click"; });
+    document.querySelectorAll('a[href^="level-test.html"]').forEach(function(a){ if(!a.dataset.goatcounterClick) a.dataset.goatcounterClick="level-test-click"; });
+  })();
+  </script>
   <script data-goatcounter="https://ilnamjeong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="design.js" defer></script>
 </body>
