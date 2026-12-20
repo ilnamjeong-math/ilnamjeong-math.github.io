@@ -352,6 +352,74 @@ var LEVELS = [
 ]}
 ];
 
+
+/* Extra variants: 2 more per topic (100 questions total) so retakes differ */
+var EXTRA=[
+[ /* Pre-Algebra */
+ [Q(["정수 연산","Integer Operations"],["다음 식의 값을 구하세요.","Evaluate."],"−9 + 4 − 2",["−7","−3","3","−11"],["−9 + 4 = −5, −5 − 2 = −7입니다.","−9 + 4 = −5, then −5 − 2 = −7."]),
+  Q(["정수 연산","Integer Operations"],["다음 식의 값을 구하세요.","Evaluate."],"7 − (−3) + (−5)",["5","15","−1","9"],["7 + 3 − 5 = 5입니다.","7 + 3 − 5 = 5."])],
+ [Q(["분수 연산","Fractions"],["다음 식의 값을 구하세요.","Evaluate."],"5/6 − 1/3",["1/2","4/3","2/3","1/3"],["5/6 − 2/6 = 3/6 = 1/2입니다.","5/6 − 2/6 = 1/2."]),
+  Q(["분수 연산","Fractions"],["다음 식의 값을 구하세요.","Evaluate."],"(4/7) ÷ (2/7)",["2","8/49","1/2","14/8"],["역수를 곱하면 (4/7)(7/2) = 2입니다.","Multiply by the reciprocal: (4/7)(7/2) = 2."])],
+ [Q(["퍼센트","Percent"],["240의 25%는 얼마입니까?","What is 25% of 240?"],"",["60","25","80","215"],["240 × 0.25 = 60입니다.","240 × 0.25 = 60."]),
+  Q(["퍼센트","Percent"],["50달러짜리 물건을 10% 할인하면 얼마입니까?","A $50 item is 10% off. What is the sale price?"],"",[{ko:"45달러",en:"$45"},{ko:"40달러",en:"$40"},{ko:"5달러",en:"$5"},{ko:"49달러",en:"$49"}],["할인액은 5달러이므로 가격은 45달러입니다.","Discount $5, so the price is $45."])],
+ [Q(["문자식","Expressions"],["간단히 하세요.","Simplify."],"5x − 2x + 7",["3x + 7","10x","3x − 7","7x + 7"],["동류항을 모으면 3x + 7입니다.","Combine like terms: 3x + 7."]),
+  Q(["문자식","Expressions"],["x = 3일 때 식의 값을 구하세요.","Evaluate when x = 3."],"x<sup>2</sup> + 2x",["15","12","9","21"],["9 + 6 = 15입니다.","9 + 6 = 15."])],
+ [Q(["절댓값","Absolute Value"],["다음 식의 값을 구하세요.","Evaluate."],"|−4| + |−6|",["10","−10","2","−2"],["4 + 6 = 10입니다.","4 + 6 = 10."]),
+  Q(["절댓값","Absolute Value"],["수직선에서 −5와 3 사이의 거리를 구하세요.","Find the distance between −5 and 3."],"",["8","2","−8","15"],["거리 = |3 − (−5)| = 8입니다.","Distance = |3 − (−5)| = 8."])]
+],
+[ /* Algebra 1 */
+ [Q(["일차방정식","Linear Equations"],["방정식을 푸세요.","Solve."],"5x − 10 = 20",["x = 6","x = 2","x = 10","x = 3"],["5x = 30이므로 x = 6입니다.","5x = 30, so x = 6."]),
+  Q(["일차방정식","Linear Equations"],["방정식을 푸세요.","Solve."],"x/3 + 2 = 6",["x = 12","x = 4","x = 24","x = 8"],["x/3 = 4이므로 x = 12입니다.","x/3 = 4, so x = 12."])],
+ [Q(["기울기와 일차함수","Slope & Linear Functions"],["두 점 (0, −2)와 (3, 7)을 지나는 직선의 기울기를 구하세요.","Find the slope through (0, −2) and (3, 7)."],"",["3","1/3","9","−3"],["기울기 = (7 − (−2))/3 = 3입니다.","Slope = 9/3 = 3."]),
+  Q(["기울기와 일차함수","Slope & Linear Functions"],["두 점 (−1, 5)와 (2, −4)를 지나는 직선의 기울기를 구하세요.","Find the slope through (−1, 5) and (2, −4)."],"",["−3","3","−1/3","−9"],["기울기 = (−4 − 5)/(2 − (−1)) = −3입니다.","Slope = −9/3 = −3."])],
+ [Q(["연립방정식","Systems of Equations"],["연립방정식의 해를 구하세요.","Solve the system."],"x + y = 12,   x − y = 2",["x = 7, y = 5","x = 5, y = 7","x = 6, y = 6","x = 10, y = 2"],["더하면 2x = 14, x = 7, y = 5입니다.","Add: x = 7, y = 5."]),
+  Q(["연립방정식","Systems of Equations"],["연립방정식의 해를 구하세요.","Solve the system."],"3x + y = 14,   x + y = 6",["x = 4, y = 2","x = 2, y = 4","x = 5, y = 1","x = 3, y = 3"],["빼면 2x = 8, x = 4, y = 2입니다.","Subtract: x = 4, y = 2."])],
+ [Q(["인수분해","Factoring"],["인수분해하세요.","Factor completely."],"x<sup>2</sup> + 7x + 10",["(x + 2)(x + 5)","(x − 2)(x − 5)","(x + 1)(x + 10)","(x + 7)(x + 10)"],["곱해서 10, 더해서 7인 수는 2와 5입니다.","2 and 5 multiply to 10 and add to 7."]),
+  Q(["인수분해","Factoring"],["방정식의 해를 모두 구하세요.","Find all solutions."],"x<sup>2</sup> − 9 = 0",["x = 3, x = −3","x = 3만","x = 9, x = −9","해 없음"],["x² = 9이므로 x = ±3입니다.","x² = 9, so x = ±3."])],
+ [Q(["지수 법칙","Exponent Rules"],["간단히 하세요.","Simplify."],"(2x<sup>3</sup>)<sup>2</sup>",["4x<sup>6</sup>","2x<sup>6</sup>","4x<sup>5</sup>","2x<sup>5</sup>"],["2² = 4, (x³)² = x⁶입니다.","2² = 4 and (x³)² = x⁶."]),
+  Q(["지수 법칙","Exponent Rules"],["현재 800마리인 개체군이 매년 5%씩 증가합니다. t년 후 개체수는?","A population of 800 grows 5% per year. Population after t years?"],"",["800(1.05)<sup>t</sup>","800(0.05)<sup>t</sup>","800 + 5t","800(5)<sup>t</sup>"],["5% 증가는 매년 1.05를 곱합니다.","Multiply by 1.05 each year."])]
+],
+[ /* Algebra 2 */
+ [Q(["이차함수의 꼭짓점","Vertex of a Quadratic"],["포물선 y = (x + 2)² − 4의 꼭짓점을 구하세요.","Find the vertex of y = (x + 2)² − 4."],"",[ "(−2, −4)","(2, −4)","(−2, 4)","(2, 4)"],["꼭짓점은 (−2, −4)입니다.","The vertex is (−2, −4)."]),
+  Q(["이차함수의 꼭짓점","Vertex of a Quadratic"],["포물선의 꼭짓점을 구하세요.","Find the vertex."],"y = x<sup>2</sup> + 4x + 1",[ "(−2, −3)","(2, 13)","(−2, 3)","(4, 1)"],["x = −2, y = 4 − 8 + 1 = −3입니다.","x = −2 and y = −3."])],
+ [Q(["복소수","Complex Numbers"],["다음 식의 값을 구하세요.","Evaluate."],"(5 − 2i) + (1 + 6i)",["6 + 4i","6 − 4i","4 + 4i","6 + 8i"],["실수부 6, 허수부 4i입니다.","6 + 4i."]),
+  Q(["복소수","Complex Numbers"],["다음 식의 값을 구하세요. (i² = −1)","Evaluate. (i² = −1)"],"(1 + i)(1 − i)",["2","0","1 − i","2i"],["1² + 1² = 2입니다.","1² + 1² = 2."])],
+ [Q(["지수방정식","Exponential Equations"],["방정식을 푸세요.","Solve."],"2<sup>x+1</sup> = 32",["x = 4","x = 5","x = 3","x = 16"],["32 = 2⁵이므로 x + 1 = 5, x = 4입니다.","x + 1 = 5, so x = 4."]),
+  Q(["지수방정식","Exponential Equations"],["다음 식의 값을 구하세요.","Evaluate."],"log<sub>2</sub>32 − log<sub>2</sub>4",["3","5","2","log<sub>2</sub>28"],["5 − 2 = 3입니다.","5 − 2 = 3."])],
+ [Q(["유리함수와 점근선","Rational Functions & Asymptotes"],["함수 f(x) = x/(x + 5)의 수직 점근선을 구하세요.","Find the vertical asymptote of f(x) = x/(x + 5)."],"",["x = −5","x = 5","x = 0","y = 1"],["분모가 0인 x = −5입니다.","Denominator zero at x = −5."]),
+  Q(["유리함수와 점근선","Rational Functions & Asymptotes"],["방정식을 푸세요.","Solve."],"√(x + 1) = 3",["x = 8","x = 2","x = 10","x = 4"],["x + 1 = 9이므로 x = 8입니다.","x + 1 = 9, so x = 8."])],
+ [Q(["등비수열","Geometric Sequences"],["수열 2, 6, 18, …의 6번째 항을 구하세요.","Find the 6th term of 2, 6, 18, …"],"",["486","162","729","54"],["공비 3, 2 × 3⁵ = 486입니다.","2 × 3⁵ = 486."]),
+  Q(["등비수열","Geometric Sequences"],["f(x) = 3x + 6의 역함수를 구하세요.","Find the inverse of f(x) = 3x + 6."],"",["f<sup>−1</sup>(x) = (x − 6)/3","f<sup>−1</sup>(x) = (x + 6)/3","f<sup>−1</sup>(x) = 3x − 6","f<sup>−1</sup>(x) = 6 − 3x"],["x와 y를 바꾸면 y = (x − 6)/3입니다.","Swap and solve: y = (x − 6)/3."])]
+],
+[ /* Precalculus */
+ [Q(["삼각함수의 정확한 값","Exact Trig Values"],["다음 식의 값을 구하세요.","Evaluate."],"cos(π/3)",["1/2","√3/2","−1/2","1"],["cos 60° = 1/2입니다.","cos 60° = 1/2."]),
+  Q(["삼각함수의 정확한 값","Exact Trig Values"],["다음 식의 값을 구하세요.","Evaluate."],"tan(π/4)",["1","√3","1/√3","0"],["tan 45° = 1입니다.","tan 45° = 1."])],
+ [Q(["삼각방정식","Trig Equations"],["0 ≤ x < 2π에서 해를 모두 구하세요.","Solve on 0 ≤ x < 2π."],"sin x = 0",["x = 0, π","x = π/2, 3π/2","x = 0","x = π, 2π"],["sin x = 0인 각은 0과 π입니다.","sin x = 0 at 0 and π."]),
+  Q(["삼각방정식","Trig Equations"],["0 ≤ x < 2π에서 해를 모두 구하세요.","Solve on 0 ≤ x < 2π."],"cos x = 1/2",["x = π/3, 5π/3","x = π/3","x = π/6, 11π/6","x = 2π/3, 4π/3"],["cos x = 1/2인 각은 π/3과 5π/3입니다.","cos x = 1/2 at π/3 and 5π/3."])],
+ [Q(["함수의 정의역","Domain of a Function"],["함수 f(x) = √(3 − x)의 정의역을 구하세요.","Find the domain of f(x) = √(3 − x)."],"",["x ≤ 3","x ≥ 3","x < 3","모든 실수"],["3 − x ≥ 0이므로 x ≤ 3입니다.","3 − x ≥ 0, so x ≤ 3."]),
+  Q(["함수의 정의역","Domain of a Function"],["함수 f(x) = (2x²)/(x² + 1)의 수평 점근선을 구하세요.","Find the horizontal asymptote of f(x) = (2x²)/(x² + 1)."],"",["y = 2","y = 0","y = 1","없음"],["최고차 계수의 비는 2입니다.","Ratio of leading coefficients is 2."])],
+ [Q(["벡터","Vectors"],["벡터 ⟨6, 8⟩의 크기를 구하세요.","Find the magnitude of ⟨6, 8⟩."],"",["10","14","√14","100"],["√(36 + 64) = 10입니다.","√100 = 10."]),
+  Q(["벡터","Vectors"],["극좌표 (4, π/2)를 직교좌표로 바꾸세요.","Convert (4, π/2) to rectangular coordinates."],"",[ "(0, 4)","(4, 0)","(0, −4)","(2, 2)"],["x = 0, y = 4입니다.","x = 0, y = 4."])],
+ [Q(["원뿔곡선 (원)","Conics (Circles)"],["원 (x + 1)² + (y − 4)² = 9의 중심을 구하세요.","Find the center of (x + 1)² + (y − 4)² = 9."],"",[ "(−1, 4)","(1, −4)","(−1, −4)","(3, 3)"],["중심은 (−1, 4)입니다.","Center (−1, 4)."]),
+  Q(["원뿔곡선 (원)","Conics (Circles)"],["무한급수의 합을 구하세요.","Find the sum."],"9 + 3 + 1 + ⋯",["27/2","12","13","발산"],["합 = 9 / (1 − 1/3) = 27/2입니다.","Sum = 9 / (2/3) = 27/2."])]
+],
+[ /* Calculus */
+ [Q(["극한","Limits"],["극한값을 구하세요.","Evaluate the limit."],"lim<sub>x→3</sub> (x<sup>2</sup> − 9)/(x − 3)",["6","0","3","존재하지 않음"],["x + 3으로 약분되어 극한은 6입니다.","Cancels to x + 3, limit 6."]),
+  Q(["극한","Limits"],["극한값을 구하세요.","Evaluate the limit."],"lim<sub>x→∞</sub> (5x)/(2x + 1)",["5/2","5","0","무한대"],["최고차 계수의 비 5/2입니다.","Ratio 5/2."])],
+ [Q(["도함수 기초","Basic Derivatives"],["미분하세요.","Differentiate."],"d/dx [x<sup>4</sup>]",["4x<sup>3</sup>","x<sup>3</sup>","4x","x<sup>5</sup>/5"],["거듭제곱 미분입니다.","Power rule."]),
+  Q(["도함수 기초","Basic Derivatives"],["미분하세요.","Differentiate."],"d/dx [3x<sup>2</sup> + 2x − 7]",["6x + 2","3x + 2","6x − 7","6x"],["항별로 미분하면 6x + 2입니다.","6x + 2."])],
+ [Q(["합성함수 미분","Chain Rule"],["미분하세요.","Differentiate."],"d/dx [cos(2x)]",["−2sin(2x)","−sin(2x)","2sin(2x)","2cos(2x)"],["−sin(2x)에 안쪽 도함수 2를 곱합니다.","−sin(2x) times 2."]),
+  Q(["합성함수 미분","Chain Rule"],["미분하세요.","Differentiate."],"d/dx [xe<sup>x</sup>]",["e<sup>x</sup>(x + 1)","e<sup>x</sup>","xe<sup>x</sup>","e<sup>x</sup>(x − 1)"],["곱의 미분: eˣ + xeˣ입니다.","eˣ + xeˣ."])],
+ [Q(["적분 기초","Basic Integrals"],["부정적분을 구하세요.","Find the indefinite integral."],"∫ 2x dx",["x<sup>2</sup> + C","2x<sup>2</sup> + C","2 + C","x<sup>2</sup>/2 + C"],["2x²/2 = x²입니다.","x² + C."]),
+  Q(["적분 기초","Basic Integrals"],["정적분을 구하세요.","Evaluate."],"∫<sub>0</sub><sup>3</sup> x<sup>2</sup> dx",["9","27","3","6"],["[x³/3]₀³ = 9입니다.","[x³/3]₀³ = 9."])],
+ [Q(["미분 응용 (극값)","Applications (Extrema)"],["f(x) = x² − 6x의 도함수가 0인 x를 구하세요.","Find where f(x) = x² − 6x has derivative zero."],"",["x = 3","x = −3","x = 6","x = 0"],["2x − 6 = 0에서 x = 3입니다.","x = 3."]),
+  Q(["미분 응용 (극값)","Applications (Extrema)"],["위치가 s(t) = t²일 때 t = 3에서의 속도를 구하세요.","Position is s(t) = t². Velocity at t = 3?"],"",["6","9","3","12"],["v(t) = 2t이므로 v(3) = 6입니다.","v(3) = 6."])]
+]
+];
+EXTRA.forEach(function(lv,li2){ lv.forEach(function(tp,ti){ tp.forEach(function(q){ LEVELS[li2].topics[ti].push(q); }); }); });
+/* stable ids for repeat avoidance */
+LEVELS.forEach(function(lv,li2){ lv.topics.forEach(function(tp,ti){ tp.forEach(function(q,qi){ q.id = li2+"-"+ti+"-"+qi; }); }); });
+
 var PASS_TOPICS = 3;   /* topics to clear to move up a level */
 var MAX_MISSES = 3;    /* misses at one level -> stop there */
 var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform";
@@ -450,6 +518,7 @@ var passedLevels = [];
 var currentQ = null, currentOptions = [], currentAnswer = 0;
 var finished = false, passedAll = false, finalLevel = 0;
 var startTime = 0, elapsedSec = 0, timerId = null;
+var usedIds = {}, lastSeenIds = {};
 var app = document.getElementById("app");
 
 function t(){ return T[lang]; }
@@ -519,7 +588,9 @@ function startTest(lvl){
   startLevel = lvl;
   levelIdx = lvl; topicIdx = 0; attempt = 0;
   cleared = 0; misses = 0;
-  answerLog = []; passedLevels = [];
+  answerLog = []; passedLevels = []; usedIds = {};
+  lastSeenIds = {};
+  try { (JSON.parse(localStorage.getItem("levelTestLastSeen") || "[]")).forEach(function(id){ lastSeenIds[id] = 1; }); } catch(e) {}
   finished = false; passedAll = false;
   startTime = Date.now(); elapsedSec = 0;
   if (timerId) clearInterval(timerId);
@@ -532,7 +603,12 @@ function startTest(lvl){
 }
 
 function serveQuestion(){
-  currentQ = LEVELS[levelIdx].topics[topicIdx][attempt];
+  var pool = LEVELS[levelIdx].topics[topicIdx].filter(function(q){ return !usedIds[q.id]; });
+  if (!pool.length) pool = LEVELS[levelIdx].topics[topicIdx].slice();
+  var fresh = pool.filter(function(q){ return !lastSeenIds[q.id]; });
+  if (fresh.length) pool = fresh;
+  currentQ = pool[Math.floor(Math.random() * pool.length)];
+  usedIds[currentQ.id] = 1;
   var order = currentQ.o.map(function(_, i){ return i; });
   for (var i = order.length - 1; i > 0; i--){
     var j = Math.floor(Math.random() * (i + 1));
@@ -559,8 +635,9 @@ function answerQuestion(chosen){
   } else {
     misses++;
     if (misses >= MAX_MISSES){ finish(false); return; }
-    if (attempt === 0){ attempt = 1; }          /* similar problem, same topic */
-    else { topicIdx++; attempt = 0; }           /* topic failed twice, move on */
+    var hasMore = LEVELS[levelIdx].topics[topicIdx].some(function(q){ return !usedIds[q.id]; });
+    if (attempt === 0 && hasMore){ attempt = 1; }  /* similar problem, same topic, different variant */
+    else { topicIdx++; attempt = 0; }              /* move on */
   }
   if (topicIdx >= LEVELS[levelIdx].topics.length){ finish(false); return; }
   serveQuestion();
@@ -572,6 +649,7 @@ function finish(all){
   finalLevel = all ? LEVELS.length - 1 : levelIdx;
   if (timerId) clearInterval(timerId);
   elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+  try { localStorage.setItem("levelTestLastSeen", JSON.stringify(Object.keys(usedIds))); } catch(e) {}
   renderResult();
 }
 
