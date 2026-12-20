@@ -2265,3 +2265,42 @@ main li a.scale-item:hover, main li a.scale-item:focus-visible, .scale-item:hove
   .mat-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
   .scale-strip .scale-heading span { display: block; margin-left: 0; margin-top: 0.15rem; }
 }
+
+/* ============================================================
+   2026-12-20: tutoring "Sample concept videos" section
+   ============================================================ */
+.video-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem; margin: 1.1rem 0 0; align-items: stretch;
+}
+.video-card {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.video-card:hover {
+  transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--border-strong);
+}
+.video-frame { position: relative; background: #0f172a; aspect-ratio: 16 / 9; width: 100%; }
+.video-frame video {
+  display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9;
+  background: #0f172a; object-fit: contain;
+}
+.video-body { padding: 0.8rem 0.95rem 0.95rem; display: flex; flex-direction: column; gap: 0.22rem; }
+.video-kicker {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--orange-dark); line-height: 1.35;
+}
+.video-body h3 {
+  font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--navy);
+  line-height: 1.3; margin: 0; letter-spacing: -0.005em;
+}
+.video-ko { font-size: 0.89rem; color: var(--muted); line-height: 1.5; margin: 0; }
+.video-note { font-size: 0.88rem; color: var(--muted); margin-top: 0.85rem; }
+
+@media (max-width: 900px) {
+  .video-grid { grid-template-columns: 1fr; gap: 0.9rem; }
+  .video-body h3 { font-size: 1.14rem; }
+  .video-ko { font-size: 0.93rem; }
+}
