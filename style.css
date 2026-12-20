@@ -1,7 +1,7 @@
 /* ============================================================
-   Ilnam Jeong — Mathematics Lecturer, Cal State Fullerton
+   Ilnam Jeong — Mathematics, Graph Theory & Teaching
    Shared stylesheet for the multi-page site
-   Palette: CSUF navy + warm orange + teal, warm paper background
+   Palette: navy + warm orange + teal, warm paper background
    ============================================================ */
 
 :root {
@@ -1642,6 +1642,30 @@ main > *, .grid-2 > *, .grid-3 > *, .entry-grid > *, .course-card-grid > *,
 }
 .foot-note a { color: #ffc98f; }
 .foot-note a:hover { color: #ffffff; }
+
+/* Footer: quiet private-tutoring link (2026-12-19) */
+.foot-quiet {
+  margin: 0.65rem auto 0;
+  font-size: 0.8rem;
+}
+.foot-quiet a {
+  color: #aebfd2;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(174, 191, 210, 0.55);
+}
+.foot-quiet a:hover,
+.foot-quiet a:focus-visible { color: #ffc98f; border-bottom-color: #ffc98f; }
+
+/* About page: quiet tutoring note at the bottom (2026-12-19) */
+.about-tutoring-note {
+  margin-top: 1.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-align: center;
+}
+.about-tutoring-note a { font-weight: 600; }
 
 /* Mobile navigation: eight links in a compact two-row wrap, so every section
    stays visible on a phone without a sideways swipe nobody discovers. */
