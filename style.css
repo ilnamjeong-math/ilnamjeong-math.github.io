@@ -2163,6 +2163,12 @@ footer .foot-nav, footer .copy, footer p { position: relative; z-index: 1; }
 .hero-btn.cta-test:hover { background: #e9f0f7; border-color: #e9f0f7; color: #00274c; }
 .hero-btn.cta-book { background: #c24b00; border-color: #c24b00; color: #ffffff; }
 .hero-btn.cta-book:hover { background: #a83c00; border-color: #a83c00; color: #ffffff; }
+/* SAT diagnostic button: plain .hero-btn is white text for dark heroes and was
+   invisible on light sections. Deep teal fill + white text reads on both. */
+.hero-btn.cta-sat { background: #0f4c4c; border-color: #0f4c4c; color: #ffffff;
+  font-weight: 700; box-shadow: 0 10px 22px -12px rgba(15, 76, 76, 0.65); }
+.hero-btn.cta-sat:hover { background: #0b3838; border-color: #0b3838; color: #ffffff; }
+.hero-btn.cta-sat:focus-visible { outline: 3px solid #e86a4e; outline-offset: 3px; }
 
 .tutoring-top-links { margin-top: 0.75rem; font-size: 0.92rem; color: #d7e3ee; }
 .tutoring-top-links a { color: #d7e3ee; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
