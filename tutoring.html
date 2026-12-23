@@ -76,7 +76,9 @@
       <p lang="ko">어디서부터 시작해야 할지 모르겠다면, Pre-Algebra부터 Geometry를 거쳐 Calculus까지 올라가는 무료 적응형 레벨 테스트를 해 보세요. 현재 레벨과 먼저 보완할 단원을 알려 드립니다. <strong>온라인 레벨 테스트 문제는 영어로 출제되며</strong>(Algebra 1·Algebra 2는 SAT 형식), <strong>과외 설명과 15분 상담은 한국어와 영어 모두 가능합니다.</strong></p>
       <div class="hero-actions" style="margin-top:1.1rem; flex-wrap:wrap; gap:0.6rem;">
         <a class="hero-btn primary" href="level-test.html">Start the free level test / 레벨 테스트 시작하기</a>
+        <a class="hero-btn" data-goatcounter-click="sat-diagnostic-click" href="sat-math-diagnostic.html">SAT Math diagnostic (20 questions) / SAT Math 진단</a>
       </div>
+      <p style="margin-top:0.8rem;">Preparing for the SAT? The <strong>SAT Math diagnostic</strong> is 20 original SAT-style questions in 25 minutes. It reports an unofficial estimated score range, scores by domain, repeated mistake patterns, and a study order. Starting again gives different questions. <span lang="ko">3월 SAT를 준비한다면 SAT Math 진단으로 예상 점수대와 자주 틀리는 패턴을 확인해 보세요.</span></p>
     </section>
 
     <section id="how-it-works" aria-labelledby="flow-heading">
@@ -408,6 +410,9 @@
     if(src && /^[a-z0-9_-]{1,30}$/i.test(src)){
       document.querySelectorAll('a[href^="level-test.html"]').forEach(function(a){
         a.href="level-test.html?src="+encodeURIComponent(src);
+      });
+      document.querySelectorAll('a[href^="sat-math-diagnostic.html"]').forEach(function(a){
+        a.href="sat-math-diagnostic.html?src="+encodeURIComponent(src);
       });
     }
     document.querySelectorAll('a[href*="docs.google.com/forms"]').forEach(function(a){ if(!a.dataset.goatcounterClick) a.dataset.goatcounterClick="consultation-click"; });
