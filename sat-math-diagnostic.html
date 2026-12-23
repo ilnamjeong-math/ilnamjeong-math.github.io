@@ -6,84 +6,103 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="robots" content="noindex" />
 <link rel="icon" href="data:," />
-<title>SAT Math Diagnostic — 20 Questions</title>
-<meta name="description" content="Free 20-question SAT Math diagnostic with domain scores, mistake patterns, and a study order. Original SAT-style questions." />
+<title>Math Up Close · SAT Math Diagnostic — 20 Questions, Score-Band Diagnosis</title>
+<meta name="description" content="Free SAT Math diagnostic module: 20 original SAT-style questions in 25 minutes, with an unofficial estimated score, score-band diagnosis, domain scores, and mistake patterns." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#eef4f4;--surface:#ffffff;--surface2:#e3eeee;--ink:#12312f;--muted:#55706d;--line:#cfe0de;
-    --teal:#0b5e57;--teal-bright:#0e7c72;--coral:#e85a3c;--coral-soft:#fdeee9;
-    --good:#177245;--good-soft:#e4f3ea;--bad:#c0392b;--bad-soft:#fbeae7;--shadow:0 10px 30px rgba(11,60,56,.10)}
-  @media (prefers-color-scheme:dark){:root{--bg:#0c1a19;--surface:#132625;--surface2:#1a3331;--ink:#e8f2f1;
-    --muted:#9db8b4;--line:#274744;--teal:#2bb3a3;--teal-bright:#35c4b2;--coral:#ff7a5c;--coral-soft:#3a241e;
-    --good:#4cc38a;--good-soft:#173528;--bad:#ff8a7a;--bad-soft:#3a211d;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+  :root{--bg:#e9edf5;--surface:#ffffff;--surface2:#dde6f2;--ink:#16233c;--muted:#54657f;--line:#c3cfe0;
+    --navy:#1b2a4a;--navy2:#24365e;--accent:#b7791f;--accent-soft:#faf0da;
+    --good:#177245;--good-soft:#e4f3ea;--bad:#b3261e;--bad-soft:#fbeae7;--shadow:0 10px 30px rgba(20,35,70,.12)}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d1424;--surface:#16203a;--surface2:#1e2c4e;--ink:#e8edf7;
+    --muted:#a3b1cc;--line:#2c3d63;--navy:#0a1122;--navy2:#101c38;--accent:#e0aa3e;--accent-soft:#33270f;
+    --good:#4cc38a;--good-soft:#173528;--bad:#ff8a7a;--bad-soft:#3a211d;--shadow:0 10px 30px rgba(0,0,0,.4)}}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Segoe UI",sans-serif;line-height:1.55}
   button{font:inherit;cursor:pointer;min-height:2.75rem}
-  .wrap{max-width:820px;margin:0 auto;padding:20px 16px 64px}
-  .hero{padding:18px 4px 8px}
-  .eyebrow{font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase;font-size:.8rem}
-  .hero h1{margin:6px 0 8px;font-size:clamp(1.7rem,5.5vw,2.5rem);font-weight:900;letter-spacing:-.02em;line-height:1.2}
-  .hero h1 .accent{color:var(--coral)}
-  .hero p{margin:0;color:var(--muted);max-width:38em}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+  /* exam module header bar — distinct from the general level test */
+  .modulebar{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;margin:0 -16px;
+    padding:26px 20px 22px;border-bottom:4px solid var(--accent)}
+  .modulebar .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#c9d6f2}
+  .modulebar h1{margin:6px 0 6px;font-size:clamp(1.6rem,5.5vw,2.4rem);font-weight:900;letter-spacing:-.02em;line-height:1.2}
+  .modulebar p{margin:0;color:#dbe4f5;max-width:42em}
   .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:500}
-  .chip b{color:var(--teal)}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin-top:20px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;
+    padding:6px 14px;font-size:.88rem;font-weight:500;color:#fff}
+  .chip b{color:#ffd98a}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:22px;margin-top:20px}
   .card h2{margin:0 0 10px;font-size:1.25rem}
   .muted{color:var(--muted)} .small{font-size:.9rem}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1.5px solid var(--teal);
-    background:var(--teal);color:#fff;font-weight:700;padding:12px 26px;text-decoration:none;font-size:1rem}
-  @media (prefers-color-scheme:dark){.btn{color:#06231f}}
-  .btn.secondary{background:transparent;color:var(--teal)}
-  .btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;border:1.5px solid var(--navy2);
+    background:var(--navy2);color:#fff;font-weight:700;padding:12px 24px;text-decoration:none;font-size:1rem}
+  .btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.gold{background:var(--accent);border-color:var(--accent);color:#1c1405}
   .btn:disabled{opacity:.45;cursor:not-allowed}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  ul.tight{margin:8px 0;padding-left:1.2em} ul.tight li{margin:4px 0}
+  ul.tight,ol.tight{margin:8px 0;padding-left:1.2em} ul.tight li,ol.tight li{margin:4px 0}
+  .rulebox{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:14px 16px;margin-top:16px}
   /* test screen */
-  .testbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
-  .testbar-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
-  .timer{font-variant-numeric:tabular-nums;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px}
-  .timer.warn{color:var(--bad);border-color:var(--bad)}
-  .progress{height:8px;background:var(--surface2);border-radius:999px;margin-top:8px;overflow:hidden}
-  .progress>div{height:100%;background:var(--teal-bright);border-radius:999px;transition:width .25s}
+  .testbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;margin:0 -16px;padding:12px 20px 10px;
+    border-bottom:3px solid var(--accent)}
+  .testbar-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;flex-wrap:wrap}
+  .testbar .module-name{letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:#c9d6f2}
+  .timer{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);
+    border-radius:999px;padding:4px 14px}
+  .timer.warn{background:var(--bad);border-color:var(--bad);color:#fff}
+  .progress{height:8px;background:rgba(255,255,255,.22);border-radius:999px;margin-top:8px;overflow:hidden}
+  .progress>div{height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
   .qmeta{color:var(--muted);font-size:.88rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
-  .qtext{font-size:1.15rem;margin:10px 0 18px;line-height:1.6}
+  .qtext{font-size:1.15rem;margin:10px 0 18px;line-height:1.65}
   .choices{display:grid;gap:10px}
   .choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--bg);
-    border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font-size:1.02rem}
+    border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);font-size:1.02rem}
   .choice .letter{flex:0 0 auto;width:1.7em;height:1.7em;border-radius:50%;border:1.5px solid var(--line);
     display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9em;background:var(--surface)}
-  .choice.selected{border-color:var(--teal);background:var(--surface2)}
-  .choice.selected .letter{background:var(--teal);color:#fff;border-color:var(--teal)}
-  @media (prefers-color-scheme:dark){.choice.selected .letter{color:#06231f}}
+  .choice.selected{border-color:var(--navy2);background:var(--surface2)}
+  .choice.selected .letter{background:var(--navy2);color:#fff;border-color:var(--navy2)}
   .numinput{width:100%;max-width:320px;font:inherit;font-size:1.15rem;padding:12px 16px;border:1.5px solid var(--line);
-    border-radius:14px;background:var(--bg);color:var(--ink)}
+    border-radius:10px;background:var(--bg);color:var(--ink)}
   .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
-  .dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-  .dot{width:2rem;height:2rem;min-height:2rem;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);
-    color:var(--muted);font-size:.82rem;font-weight:700;padding:0}
-  .dot.answered{background:var(--surface2);color:var(--teal);border-color:var(--teal)}
-  .dot.current{outline:2px solid var(--coral);outline-offset:1px}
+  .markbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+  .navigator{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+  .navgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:8px}
+  .navcell{position:relative;min-height:2.6rem;border-radius:8px;border:1.5px solid var(--line);
+    background:var(--surface);color:var(--muted);font-weight:700;padding:0;font-size:.95rem}
+  .navcell.answered{background:var(--surface2);color:var(--ink);border-color:var(--navy2)}
+  .navcell.current{outline:3px solid var(--accent);outline-offset:1px}
+  .navcell .flag{position:absolute;top:1px;right:4px;font-size:.7rem;color:var(--accent)}
+  @media (max-width:520px){.navgrid{grid-template-columns:repeat(5,1fr)}}
+  /* submit confirmation modal */
+  .modal-back{position:fixed;inset:0;background:rgba(10,17,34,.55);display:flex;align-items:center;
+    justify-content:center;padding:20px;z-index:20}
+  .modal{background:var(--surface);color:var(--ink);border-radius:14px;max-width:440px;width:100%;padding:24px;box-shadow:var(--shadow)}
   /* results */
-  .scorebig{font-size:2.6rem;font-weight:900;line-height:1.1}
-  .range{font-size:1.2rem;font-weight:800;color:var(--teal)}
+  .scorebig{font-size:3rem;font-weight:900;line-height:1.1}
+  .range{font-size:1.2rem;font-weight:800;color:var(--accent)}
+  .bandcard{border:2px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:18px;margin-top:16px}
+  .bandcard h3{margin:0 0 8px;font-size:1.2rem}
+  table.bands{width:100%;border-collapse:collapse;margin-top:12px;font-size:.95rem}
+  table.bands th,table.bands td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  table.bands th{background:var(--surface2)}
+  table.bands tr.mine{background:var(--accent-soft);font-weight:700}
   .bar-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:14px 0}
   .bar-track{grid-column:1/-1;height:12px;background:var(--surface2);border-radius:999px;overflow:hidden}
-  .bar-fill{height:100%;background:var(--teal-bright);border-radius:999px}
-  .bar-fill.low{background:var(--coral)}
-  .tagchip{display:inline-block;background:var(--coral-soft);color:var(--bad);border-radius:999px;
+  .bar-fill{height:100%;background:var(--navy2);border-radius:999px}
+  @media (prefers-color-scheme:dark){.bar-fill{background:#7d9bdb}}
+  .bar-fill.low{background:var(--bad)}
+  .tagchip{display:inline-block;background:var(--bad-soft);color:var(--bad);border-radius:999px;
     padding:4px 12px;margin:3px 4px 3px 0;font-size:.9rem;font-weight:700}
-  .review{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;background:var(--bg)}
+  .review{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px;background:var(--bg)}
   .review .verdict{font-weight:800}
   .review .verdict.bad{color:var(--bad)} .review .verdict.good{color:var(--good)}
   .rad{border-top:2px solid currentColor;padding:0 .12em}
   .hidden{display:none!important}
   .foot{margin-top:28px;color:var(--muted);font-size:.9rem}
-  .foot a{color:var(--teal);font-weight:700}
-  @media (max-width:480px){.card{padding:18px 16px}.qtext{font-size:1.08rem}.btn{padding:12px 20px}}
+  .foot a{color:var(--ink);font-weight:700}
+  @media (max-width:480px){.card{padding:18px 16px}.qtext{font-size:1.08rem}.btn{padding:12px 18px}}
 </style>
 </head>
 <body>
@@ -91,41 +110,47 @@
 
   <!-- INTRO -->
   <section id="intro">
-    <div class="hero">
-      <span class="eyebrow">Free diagnostic · 무료 진단</span>
-      <h1>SAT Math <span class="accent">Diagnostic</span></h1>
-      <p>20 questions in 25 minutes. Find your estimated score range, your weakest domains,
-         and the mistake patterns that cost you points — then get a study order for the March SAT.</p>
+    <div class="modulebar">
+      <span class="kicker">Math Up Close · SAT Math Diagnostic</span>
+      <h1>SAT Math Diagnostic</h1>
+      <p>One module, run like the real test: 20 questions in 25 minutes, then a diagnosis by score band.</p>
       <div class="meta">
         <span class="chip"><b>20</b> questions</span>
         <span class="chip"><b>25</b> minutes</span>
         <span class="chip">Calculator <b>allowed</b></span>
-        <span class="chip">All questions in <b>English</b></span>
+        <span class="chip">Questions in <b>English</b></span>
         <span class="chip">Restart = <b>different questions</b></span>
       </div>
     </div>
     <div class="card">
-      <h2>How it works</h2>
+      <h2>Module directions</h2>
       <ul class="tight">
-        <li>5 questions each from Algebra, Advanced Math, Problem Solving &amp; Data Analysis, and Geometry &amp; Trigonometry.</li>
-        <li>16 multiple-choice and 4 numeric-entry questions, from easier problems up to late Module 2 difficulty.</li>
-        <li>Every question is an original SAT-style problem written for this diagnostic — not copied from the College Board.</li>
-        <li>Starting again draws a new set: a restart never repeats the 20 questions you just saw.</li>
-        <li>At the end you can copy your result summary and paste it into the free consultation form.</li>
+        <li><b>Answer all 20 questions.</b> A wrong answer never stops the module — there is no early exit and no feedback until you submit.</li>
+        <li>You may skip a question, mark it for review, and come back to it using the question navigator.</li>
+        <li>The module mixes Algebra (7), Advanced Math (7), Problem Solving &amp; Data Analysis (3), and Geometry &amp; Trigonometry (3) — close to the real Digital SAT Math mix — from easier problems up to late Module 2 difficulty.</li>
+        <li>16 multiple-choice and 4 numeric-entry questions.</li>
+        <li>When time runs out, the module submits automatically.</li>
       </ul>
+      <div class="rulebox">
+        <b>틀려도 멈추지 않습니다.</b> 실제 시험처럼 20문제를 끝까지 풀고, 제출한 뒤에야 점수대별 진단 결과를 보여드립니다.
+        건너뛰거나 표시해 둔 문제는 문제 번호판으로 돌아가 다시 풀 수 있습니다.
+      </div>
       <div class="actions">
-        <button class="btn coral" id="startBtn" data-goatcounter-click="sat-diagnostic-start">Start the diagnostic</button>
+        <button class="btn gold" id="startBtn" data-goatcounter-click="sat-diagnostic-start">Begin the module</button>
         <a class="btn secondary" href="tutoring.html">Back to tutoring page</a>
       </div>
-      <p class="muted small" style="margin-top:14px">The estimated score range is a rough reference from these 20 questions only.
-      It is not an official College Board score and does not predict a guaranteed result.</p>
+      <p class="muted small" style="margin-top:14px">Every question is an original SAT-style problem written for this diagnostic.
+      These are <b>not</b> College Board questions. For official practice tests, use the College Board's free
+      <a href="https://satsuite.collegeboard.org/practice/practice-tests/bluebook" target="_blank" rel="noopener">Bluebook practice tests</a>.
+      The estimated score is an unofficial reference from these 20 questions only, not a College Board score.</p>
     </div>
   </section>
 
   <!-- TEST -->
-  <section id="test" class="hidden" aria-label="Diagnostic test">
+  <section id="test" class="hidden" aria-label="SAT Math diagnostic module">
     <div class="testbar">
       <div class="testbar-row">
+        <span class="module-name">Math Up Close · SAT Math</span>
         <span id="qCount">Question 1 of 20</span>
         <span class="timer" id="timer" aria-label="Time remaining">25:00</span>
       </div>
@@ -141,26 +166,53 @@
       </div>
       <div class="navrow">
         <button class="btn secondary" id="prevBtn">← Back</button>
+        <button class="btn secondary markbtn" id="markBtn" aria-pressed="false">⚑ Mark for review</button>
         <button class="btn" id="nextBtn">Next →</button>
-        <button class="btn coral hidden" id="submitBtn">Submit diagnostic</button>
       </div>
-      <div class="dots" id="dots" aria-label="Question navigator"></div>
-      <p class="muted small" id="answeredNote"></p>
+      <div class="navigator">
+        <div class="testbar-row" style="color:var(--ink)">
+          <b>Question navigator</b>
+          <span class="muted small" id="answeredNote"></span>
+        </div>
+        <div class="navgrid" id="navGrid" aria-label="Question navigator"></div>
+        <div class="actions">
+          <button class="btn gold" id="reviewSubmitBtn">Review &amp; submit module</button>
+        </div>
+        <p class="muted small">Wrong answers do not stop the module. Nothing is graded until you submit.</p>
+      </div>
     </div>
   </section>
 
+  <!-- SUBMIT CONFIRMATION -->
+  <div id="submitModal" class="modal-back hidden" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+    <div class="modal">
+      <h2 id="submitTitle" style="margin-top:0">Submit the module?</h2>
+      <p id="submitSummary"></p>
+      <div class="actions">
+        <button class="btn gold" id="confirmSubmitBtn">Submit and see my diagnosis</button>
+        <button class="btn secondary" id="cancelSubmitBtn">Keep working</button>
+      </div>
+    </div>
+  </div>
+
   <!-- RESULTS -->
   <section id="results" class="hidden" aria-label="Diagnostic results">
-    <div class="hero">
-      <span class="eyebrow">Your result</span>
-      <h1>SAT Math <span class="accent">Diagnostic</span> Result</h1>
+    <div class="modulebar">
+      <span class="kicker">Math Up Close · SAT Math Diagnostic Result</span>
+      <h1>Your Score-Band Diagnosis</h1>
+      <p>점수대별 진단 결과입니다. 예상 점수는 20문제 기준의 비공식 참고값입니다.</p>
     </div>
     <div class="card">
       <div class="scorebig" id="scoreBig"></div>
       <p class="range" id="scoreRange"></p>
-      <p class="muted small">Unofficial estimate from these 20 questions only — a rough reference, not a College Board score.
+      <p class="muted small">Unofficial estimate from these 20 questions only — not a College Board score and not a guaranteed prediction.
       <span id="timeNote"></span></p>
-      <h2 style="margin-top:22px">Score by domain</h2>
+      <div class="bandcard" id="bandCard"></div>
+      <h2 style="margin-top:24px">Where this band sits</h2>
+      <div style="overflow-x:auto">
+      <table class="bands" id="bandTable" aria-label="SAT Math score bands"></table>
+      </div>
+      <h2 style="margin-top:24px">Score by domain</h2>
       <div id="domainBars"></div>
       <h2 style="margin-top:22px">Mistake patterns to fix first</h2>
       <div id="patterns"></div>
@@ -168,11 +220,13 @@
       <ol class="tight" id="studyOrder"></ol>
       <div class="actions">
         <button class="btn" id="copyBtn">Copy result summary</button>
-        <a class="btn coral" id="consultBtn" data-goatcounter-click="consultation-click-from-sat-diagnostic"
-           href="https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform" target="_blank" rel="noopener">Free 15-min consultation</a>
+        <a class="btn gold" id="consultBtn" data-goatcounter-click="consultation-click-from-sat-diagnostic"
+           href="https://docs.google.com/forms/d/e/1FAIpQLSeudnwhEk1bLsb4_puqpOd5c4yJWjgPZVC-vupFig5D0eH6yg/viewform" target="_blank" rel="noopener">Free 15-min consultation · 무료 상담</a>
         <button class="btn secondary" id="restartBtn" data-goatcounter-click="sat-diagnostic-restart">Start again — different questions</button>
       </div>
-      <p class="muted small" id="copyNote">Paste the copied summary into the consultation form so the conversation can start from your result.</p>
+      <p class="muted small" id="copyNote">Paste the copied summary into the consultation form so the conversation can start from your result.
+      For official full-length practice, use the College Board's free
+      <a href="https://satsuite.collegeboard.org/practice/practice-tests/bluebook" target="_blank" rel="noopener">Bluebook practice tests</a>.</p>
     </div>
     <div class="card">
       <h2>Review: questions you missed</h2>
@@ -180,37 +234,83 @@
     </div>
   </section>
 
-  <p class="foot">Original SAT-style questions for practice and diagnosis. SAT is a trademark of the College Board, which was not involved in producing this page.
+  <p class="foot">Math Up Close · Original SAT-style questions for practice and diagnosis — not College Board questions.
+  SAT is a trademark of the College Board, which was not involved in producing this page.
   · <a href="level-test.html">General math level test</a> · <a href="tutoring.html">Tutoring &amp; free consultation</a></p>
 </div>
 
 <script>
 "use strict";
-const BANK = [{"id": "A01", "domain": "Algebra", "diff": 1, "skill": "Linear equation", "tags": ["sign"], "q": "If 3<i>x</i> + 7 = 25, what is the value of <i>x</i>?", "choices": ["4", "5", "6", "8"], "answer": 2, "why": "Subtract 7 from both sides: 3<i>x</i> = 18, so <i>x</i> = 6."}, {"id": "A02", "domain": "Algebra", "diff": 1, "skill": "Slope", "tags": ["function-interpretation"], "q": "A line passes through (2, 3) and (6, 11). What is the slope of the line?", "choices": ["1/2", "2", "4", "8"], "answer": 1, "why": "Slope = (11 − 3)/(6 − 2) = 8/4 = 2."}, {"id": "A03", "domain": "Algebra", "diff": 2, "skill": "System of equations", "tags": ["equation-setup"], "q": "If <i>x</i> + <i>y</i> = 14 and <i>x</i> − <i>y</i> = 4, what is the value of <i>x</i>?", "numeric": "9", "why": "Add the equations: 2<i>x</i> = 18, so <i>x</i> = 9."}, {"id": "A04", "domain": "Algebra", "diff": 2, "skill": "Inequality", "tags": ["sign"], "q": "Which inequality is equivalent to −2<i>x</i> + 5 &gt; 11?", "choices": ["<i>x</i> &gt; −3", "<i>x</i> &lt; −3", "<i>x</i> &gt; 3", "<i>x</i> &lt; 3"], "answer": 1, "why": "−2<i>x</i> &gt; 6. Dividing by −2 flips the inequality: <i>x</i> &lt; −3."}, {"id": "A05", "domain": "Algebra", "diff": 2, "skill": "Function notation", "tags": ["function-interpretation"], "q": "The function <i>f</i> is defined by <i>f</i>(<i>x</i>) = 3<i>x</i> + <i>k</i>, where <i>k</i> is a constant. If <i>f</i>(2) = 11, what is the value of <i>k</i>?", "numeric": "5", "why": "<i>f</i>(2) = 6 + <i>k</i> = 11, so <i>k</i> = 5."}, {"id": "A06", "domain": "Algebra", "diff": 3, "skill": "Linear model", "tags": ["equation-setup"], "q": "A repair service charges a flat fee of $80 plus $45 per hour of work. If a customer was charged $305, for how many hours did the service work?", "choices": ["4", "5", "6", "7"], "answer": 1, "why": "80 + 45<i>h</i> = 305 gives 45<i>h</i> = 225, so <i>h</i> = 5."}, {"id": "A07", "domain": "Algebra", "diff": 3, "skill": "Absolute value", "tags": ["sign"], "q": "What is the sum of all solutions to |<i>x</i> − 4| = 9?", "choices": ["−5", "5", "8", "13"], "answer": 2, "why": "<i>x</i> − 4 = 9 or <i>x</i> − 4 = −9, so <i>x</i> = 13 or <i>x</i> = −5. The sum is 8."}, {"id": "A08", "domain": "Algebra", "diff": 3, "skill": "Perpendicular lines", "tags": ["sign", "fractions"], "q": "Line <i>ℓ</i> has equation 2<i>x</i> − 3<i>y</i> = 6. What is the slope of a line perpendicular to <i>ℓ</i>?", "choices": ["2/3", "−2/3", "3/2", "−3/2"], "answer": 3, "why": "Line <i>ℓ</i> has slope 2/3. A perpendicular slope is the negative reciprocal, −3/2."}, {"id": "A09", "domain": "Algebra", "diff": 4, "skill": "System with no solution", "tags": ["equation-setup"], "q": "2<i>x</i> + 3<i>y</i> = 7<br>4<i>x</i> + <i>k</i><i>y</i> = 10<br>For what value of the constant <i>k</i> does the system above have no solution?", "choices": ["3", "6", "12", "3/2"], "answer": 1, "why": "No solution means the lines are parallel: the left sides must be proportional (4/2 = <i>k</i>/3), so <i>k</i> = 6, while the constants 7 and 10 are not in the same ratio."}, {"id": "A10", "domain": "Algebra", "diff": 4, "skill": "Interpreting a linear model", "tags": ["function-interpretation"], "q": "The amount of water <i>W</i>, in gallons, remaining in a tank <i>t</i> hours after draining begins is modeled by <i>W</i> = 120 − 8<i>t</i>. What does the number 8 represent?", "choices": ["The tank initially held 8 gallons.", "The tank drains at a rate of 8 gallons per hour.", "The tank empties after 8 hours.", "The tank drains 120 gallons every 8 hours."], "answer": 1, "why": "The coefficient of <i>t</i> is the rate of change: the water decreases by 8 gallons each hour."}, {"id": "A11", "domain": "Algebra", "diff": 5, "skill": "System with fractions", "tags": ["fractions", "equation-setup"], "q": "If <i>x</i>/2 + <i>y</i>/3 = 5 and <i>x</i> − <i>y</i> = 2, what is the value of <i>x</i>? Enter your answer as a fraction or decimal.", "numeric": "34/5", "why": "Multiply the first equation by 6: 3<i>x</i> + 2<i>y</i> = 30. With <i>y</i> = <i>x</i> − 2, this gives 5<i>x</i> = 34, so <i>x</i> = 34/5."}, {"id": "A12", "domain": "Algebra", "diff": 5, "skill": "Linear equation with parameter", "tags": ["equation-setup", "sign"], "q": "If (<i>a</i> + 2)<i>x</i> = <i>a</i><sup>2</sup> − 4 and <i>a</i> ≠ −2, what is <i>x</i> in terms of <i>a</i>?", "choices": ["<i>a</i> − 2", "<i>a</i> + 2", "<i>a</i><sup>2</sup> − 2", "2 − <i>a</i>"], "answer": 0, "why": "<i>a</i><sup>2</sup> − 4 = (<i>a</i> − 2)(<i>a</i> + 2). Dividing both sides by (<i>a</i> + 2) gives <i>x</i> = <i>a</i> − 2."}, {"id": "A13", "domain": "Algebra", "diff": 1, "skill": "Evaluating an expression", "tags": ["order-of-operations"], "q": "If <i>x</i> = −3, what is the value of 2<i>x</i><sup>2</sup> − 5<i>x</i>?", "choices": ["3", "18", "33", "−33"], "answer": 2, "why": "2(−3)<sup>2</sup> − 5(−3) = 2(9) + 15 = 33. Note (−3)<sup>2</sup> = 9, not −9."}, {"id": "A14", "domain": "Algebra", "diff": 4, "skill": "Inequality in context", "tags": ["equation-setup"], "q": "A club must raise at least $500. It has already raised $140 and sells tickets for $12 each. What is the minimum number of tickets it must still sell?", "choices": ["28", "29", "30", "31"], "answer": 2, "why": "140 + 12<i>t</i> ≥ 500 gives 12<i>t</i> ≥ 360, so <i>t</i> ≥ 30."}, {"id": "A15", "domain": "Algebra", "diff": 3, "skill": "Intercepts", "tags": ["function-interpretation"], "q": "What is the <i>y</i>-intercept of the graph of 4<i>x</i> + 2<i>y</i> = 10 in the <i>xy</i>-plane?", "choices": ["(0, 2)", "(0, 5)", "(0, 10)", "(5/2, 0)"], "answer": 1, "why": "Set <i>x</i> = 0: 2<i>y</i> = 10, so <i>y</i> = 5. The intercept is (0, 5)."}, {"id": "B01", "domain": "Advanced Math", "diff": 1, "skill": "Factoring", "tags": ["sign"], "q": "Which of the following is equivalent to <i>x</i><sup>2</sup> − 5<i>x</i> + 6?", "choices": ["(<i>x</i> − 1)(<i>x</i> − 6)", "(<i>x</i> − 2)(<i>x</i> − 3)", "(<i>x</i> + 2)(<i>x</i> + 3)", "(<i>x</i> − 2)(<i>x</i> + 3)"], "answer": 1, "why": "Two numbers with product 6 and sum −5 are −2 and −3, so the factorization is (<i>x</i> − 2)(<i>x</i> − 3)."}, {"id": "B02", "domain": "Advanced Math", "diff": 2, "skill": "Vertex form", "tags": ["vertex", "sign"], "q": "The function <i>f</i> is defined by <i>f</i>(<i>x</i>) = 2(<i>x</i> + 3)<sup>2</sup> − 5. What is the vertex of the graph of <i>y</i> = <i>f</i>(<i>x</i>)?", "choices": ["(3, −5)", "(−3, −5)", "(−3, 5)", "(3, 5)"], "answer": 1, "why": "In vertex form <i>a</i>(<i>x</i> − <i>h</i>)<sup>2</sup> + <i>k</i>, here <i>x</i> + 3 = <i>x</i> − (−3), so <i>h</i> = −3 and <i>k</i> = −5."}, {"id": "B03", "domain": "Advanced Math", "diff": 2, "skill": "Exponents", "tags": ["order-of-operations"], "q": "If 2<sup><i>x</i></sup> = 32, what is the value of <i>x</i>?", "numeric": "5", "why": "32 = 2<sup>5</sup>, so <i>x</i> = 5."}, {"id": "B04", "domain": "Advanced Math", "diff": 3, "skill": "Quadratic formula / discriminant", "tags": ["sign"], "q": "How many distinct real solutions does the equation <i>x</i><sup>2</sup> − 4<i>x</i> + 7 = 0 have?", "choices": ["Zero", "One", "Two", "Infinitely many"], "answer": 0, "why": "The discriminant is (−4)<sup>2</sup> − 4(1)(7) = 16 − 28 = −12 &lt; 0, so there are no real solutions."}, {"id": "B05", "domain": "Advanced Math", "diff": 3, "skill": "Exponential growth", "tags": ["function-interpretation", "percent"], "q": "A bacteria population starts at 500 and doubles every 3 hours. Which function gives the population <i>P</i>(<i>t</i>) after <i>t</i> hours?", "choices": ["<i>P</i>(<i>t</i>) = 500 · 2<sup><i>t</i></sup>", "<i>P</i>(<i>t</i>) = 500 · 2<sup><i>t</i>/3</sup>", "<i>P</i>(<i>t</i>) = 500 · 3<sup><i>t</i>/2</sup>", "<i>P</i>(<i>t</i>) = 500 + 2<sup><i>t</i>/3</sup>"], "answer": 1, "why": "The population doubles once every 3 hours, so the exponent counts periods of 3 hours: <i>t</i>/3."}, {"id": "B06", "domain": "Advanced Math", "diff": 3, "skill": "Radical equation", "tags": ["sign"], "q": "What is the solution to √<span class=\"rad\">2<i>x</i> + 3</span> = 5?", "choices": ["1", "11", "14", "28"], "answer": 1, "why": "Square both sides: 2<i>x</i> + 3 = 25, so 2<i>x</i> = 22 and <i>x</i> = 11."}, {"id": "B07", "domain": "Advanced Math", "diff": 4, "skill": "Completing the square", "tags": ["vertex", "sign"], "q": "Which equation is equivalent to <i>x</i><sup>2</sup> + 6<i>x</i> + 4 = 0?", "choices": ["(<i>x</i> + 3)<sup>2</sup> = 5", "(<i>x</i> + 3)<sup>2</sup> = 13", "(<i>x</i> − 3)<sup>2</sup> = 5", "(<i>x</i> + 6)<sup>2</sup> = 32"], "answer": 0, "why": "<i>x</i><sup>2</sup> + 6<i>x</i> = −4. Add 9 to both sides: (<i>x</i> + 3)<sup>2</sup> = 5."}, {"id": "B08", "domain": "Advanced Math", "diff": 4, "skill": "Polynomial zeros", "tags": ["function-interpretation"], "q": "The polynomial <i>p</i>(<i>x</i>) = (<i>x</i> − 2)(<i>x</i> + 1)(<i>x</i> − 5) has zeros at which values of <i>x</i>?", "choices": ["−5, −2, 1", "−1, 2, 5", "1, −2, −5", "−1, −2, 5"], "answer": 1, "why": "Each factor equals zero when <i>x</i> = 2, <i>x</i> = −1, or <i>x</i> = 5."}, {"id": "B09", "domain": "Advanced Math", "diff": 5, "skill": "Quadratic with parameter", "tags": ["vertex", "sign"], "q": "The equation <i>x</i><sup>2</sup> − 8<i>x</i> + <i>c</i> = 0 has exactly one real solution. What is the value of <i>c</i>?", "numeric": "16", "why": "Exactly one solution means the discriminant is 0: 64 − 4<i>c</i> = 0, so <i>c</i> = 16."}, {"id": "B10", "domain": "Advanced Math", "diff": 5, "skill": "Rational equation", "tags": ["fractions", "equation-setup"], "q": "If 1/<i>x</i> + 1/3 = 1/2 and <i>x</i> ≠ 0, what is the value of <i>x</i>?", "numeric": "6", "why": "1/<i>x</i> = 1/2 − 1/3 = 1/6, so <i>x</i> = 6."}, {"id": "B11", "domain": "Advanced Math", "diff": 1, "skill": "Function evaluation", "tags": ["function-interpretation"], "q": "If <i>g</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 2<i>x</i>, what is <i>g</i>(−2)?", "choices": ["0", "4", "8", "−8"], "answer": 2, "why": "<i>g</i>(−2) = (−2)<sup>2</sup> − 2(−2) = 4 + 4 = 8."}, {"id": "B12", "domain": "Advanced Math", "diff": 2, "skill": "Exponent rules", "tags": ["fractions"], "q": "Which expression is equivalent to (<i>x</i><sup>3</sup>)<sup>2</sup> · <i>x</i><sup>−4</sup> for <i>x</i> ≠ 0?", "choices": ["<i>x</i>", "<i>x</i><sup>2</sup>", "<i>x</i><sup>10</sup>", "<i>x</i><sup>−10</sup>"], "answer": 1, "why": "(<i>x</i><sup>3</sup>)<sup>2</sup> = <i>x</i><sup>6</sup>, and <i>x</i><sup>6</sup> · <i>x</i><sup>−4</sup> = <i>x</i><sup>2</sup>."}, {"id": "B13", "domain": "Advanced Math", "diff": 4, "skill": "Function transformation", "tags": ["vertex", "sign"], "q": "The graph of <i>y</i> = <i>f</i>(<i>x</i>) is shifted 4 units to the right and 2 units up. Which equation represents the new graph?", "choices": ["<i>y</i> = <i>f</i>(<i>x</i> − 4) + 2", "<i>y</i> = <i>f</i>(<i>x</i> + 4) + 2", "<i>y</i> = <i>f</i>(<i>x</i> − 4) − 2", "<i>y</i> = <i>f</i>(<i>x</i> + 4) − 2"], "answer": 0, "why": "Right 4 replaces <i>x</i> with <i>x</i> − 4; up 2 adds 2 outside the function."}, {"id": "B14", "domain": "Advanced Math", "diff": 5, "skill": "Quadratic model maximum", "tags": ["vertex"], "q": "A ball's height in feet <i>t</i> seconds after being thrown is <i>h</i>(<i>t</i>) = −16<i>t</i><sup>2</sup> + 64<i>t</i> + 5. What is the maximum height of the ball, in feet?", "choices": ["64", "69", "80", "133"], "answer": 1, "why": "The vertex is at <i>t</i> = −64/(2 · −16) = 2. Then <i>h</i>(2) = −64 + 128 + 5 = 69 feet."}, {"id": "B15", "domain": "Advanced Math", "diff": 3, "skill": "Difference of squares", "tags": ["sign"], "q": "If <i>x</i><sup>2</sup> − <i>y</i><sup>2</sup> = 40 and <i>x</i> − <i>y</i> = 4, what is the value of <i>x</i> + <i>y</i>?", "choices": ["10", "16", "36", "44"], "answer": 0, "why": "<i>x</i><sup>2</sup> − <i>y</i><sup>2</sup> = (<i>x</i> − <i>y</i>)(<i>x</i> + <i>y</i>), so 4(<i>x</i> + <i>y</i>) = 40 and <i>x</i> + <i>y</i> = 10."}, {"id": "C01", "domain": "Problem Solving & Data", "diff": 1, "skill": "Percent of a number", "tags": ["percent"], "q": "What is 15% of 240?", "choices": ["24", "30", "36", "48"], "answer": 2, "why": "0.15 × 240 = 36."}, {"id": "C02", "domain": "Problem Solving & Data", "diff": 1, "skill": "Mean", "tags": ["equation-setup"], "q": "The mean of 4, 7, 9, and 12 is equal to which of the following?", "choices": ["7", "8", "9", "32"], "answer": 1, "why": "(4 + 7 + 9 + 12)/4 = 32/4 = 8."}, {"id": "C03", "domain": "Problem Solving & Data", "diff": 2, "skill": "Percent increase", "tags": ["percent"], "q": "A price increases from $80 to $92. By what percent did the price increase?", "numeric": "15", "why": "The increase is $12, and 12/80 = 0.15 = 15%. Enter 15."}, {"id": "C04", "domain": "Problem Solving & Data", "diff": 2, "skill": "Ratio", "tags": ["fractions", "equation-setup"], "q": "In a class, the ratio of girls to boys is 3 to 2. If there are 30 students in the class, how many are girls?", "choices": ["12", "15", "18", "20"], "answer": 2, "why": "There are 5 equal parts; each part is 30/5 = 6 students. Girls are 3 parts, so 18."}, {"id": "C05", "domain": "Problem Solving & Data", "diff": 3, "skill": "Probability", "tags": ["fractions"], "q": "A bag contains 4 red marbles and 6 blue marbles. If one marble is chosen at random, what is the probability that it is red?", "choices": ["2/5", "3/5", "2/3", "4/6"], "answer": 0, "why": "4 of the 10 marbles are red: 4/10 = 2/5."}, {"id": "C06", "domain": "Problem Solving & Data", "diff": 3, "skill": "Median", "tags": ["order-of-operations"], "q": "What is the median of the data set 3, 8, 5, 12, 7, 5, 10?", "choices": ["5", "7", "8", "50/7"], "answer": 1, "why": "In order: 3, 5, 5, 7, 8, 10, 12. The middle value is 7."}, {"id": "C07", "domain": "Problem Solving & Data", "diff": 3, "skill": "Unit conversion", "tags": ["equation-setup"], "q": "A car travels at 45 miles per hour. How many feet does it travel in 20 seconds? (1 mile = 5,280 feet)", "choices": ["660", "1,320", "2,640", "4,400"], "answer": 1, "why": "45 miles/hour = 45 × 5,280 feet per 3,600 seconds = 66 feet per second. In 20 seconds: 1,320 feet."}, {"id": "C08", "domain": "Problem Solving & Data", "diff": 4, "skill": "Percent decrease then increase", "tags": ["percent"], "q": "A jacket priced at $120 is discounted by 25%, and then the discounted price is increased by 10%. What is the final price?", "choices": ["$99", "$102", "$108", "$110"], "answer": 0, "why": "After 25% off: 120 × 0.75 = 90. After a 10% increase: 90 × 1.10 = 99 dollars."}, {"id": "C09", "domain": "Problem Solving & Data", "diff": 4, "skill": "Weighted mean", "tags": ["equation-setup"], "q": "A student scored 80, 90, and 100 on three tests. What score on a fourth test would make the mean of all four tests exactly 90?", "numeric": "90", "why": "Four tests averaging 90 must total 360. The first three total 270, so the fourth score is 90."}, {"id": "C10", "domain": "Problem Solving & Data", "diff": 5, "skill": "Two-way table probability", "tags": ["fractions"], "q": "In a survey of 200 students, 120 play a sport, and 45 of those who play a sport also play an instrument. If a student who plays a sport is chosen at random, what is the probability the student also plays an instrument?", "choices": ["45/200", "45/120", "120/200", "75/120"], "answer": 1, "why": "The sample space is restricted to the 120 students who play a sport, of whom 45 also play an instrument: 45/120."}, {"id": "C11", "domain": "Problem Solving & Data", "diff": 2, "skill": "Scatterplot interpretation", "tags": ["function-interpretation"], "q": "A scatterplot shows study hours on the <i>x</i>-axis and test scores on the <i>y</i>-axis. The points trend upward from left to right. Which statement best describes the association?", "choices": ["As study hours increase, scores tend to increase.", "As study hours increase, scores tend to decrease.", "There is no association.", "Study hours cause scores to increase."], "answer": 0, "why": "An upward trend means higher <i>x</i> values go with higher <i>y</i> values. A scatterplot alone does not prove causation."}, {"id": "C12", "domain": "Problem Solving & Data", "diff": 4, "skill": "Line of best fit", "tags": ["function-interpretation"], "q": "A line of best fit for predicting a plant's height <i>h</i>, in centimeters, after <i>d</i> days is <i>h</i> = 2.5<i>d</i> + 4. What is the predicted height after 12 days?", "choices": ["30 cm", "34 cm", "40 cm", "44 cm"], "answer": 1, "why": "<i>h</i> = 2.5(12) + 4 = 30 + 4 = 34 cm."}, {"id": "C13", "domain": "Problem Solving & Data", "diff": 5, "skill": "Percent with unknown base", "tags": ["percent", "equation-setup"], "q": "After a 20% discount, a shirt costs $64. What was the original price of the shirt?", "numeric": "80", "why": "The sale price is 80% of the original: 0.8<i>p</i> = 64, so <i>p</i> = 80 dollars."}, {"id": "C14", "domain": "Problem Solving & Data", "diff": 1, "skill": "Proportion", "tags": ["fractions"], "q": "If 5 notebooks cost $12.50, how much do 8 notebooks cost at the same rate?", "choices": ["$16.00", "$18.50", "$20.00", "$25.00"], "answer": 2, "why": "Each notebook costs 12.50/5 = $2.50, so 8 notebooks cost $20.00."}, {"id": "C15", "domain": "Problem Solving & Data", "diff": 3, "skill": "Standard deviation concept", "tags": ["function-interpretation"], "q": "Data set A: 10, 10, 10, 10. Data set B: 4, 8, 12, 16. Both sets have mean 10. Which statement is true?", "choices": ["Set A has the larger standard deviation.", "Set B has the larger standard deviation.", "Both sets have the same standard deviation.", "Standard deviation cannot be compared."], "answer": 1, "why": "Set B's values are spread farther from the mean, so its standard deviation is larger."}, {"id": "D01", "domain": "Geometry & Trig", "diff": 1, "skill": "Triangle angles", "tags": ["equation-setup"], "q": "Two angles of a triangle measure 50° and 65°. What is the measure of the third angle?", "choices": ["55°", "65°", "75°", "115°"], "answer": 1, "why": "180 − 50 − 65 = 65 degrees."}, {"id": "D02", "domain": "Geometry & Trig", "diff": 1, "skill": "Area", "tags": ["order-of-operations"], "q": "A rectangle has length 9 and width 4. What is its area?", "choices": ["13", "26", "36", "40"], "answer": 2, "why": "Area = length × width = 9 × 4 = 36."}, {"id": "D03", "domain": "Geometry & Trig", "diff": 2, "skill": "Pythagorean theorem", "tags": ["sign"], "q": "A right triangle has legs of length 6 and 8. What is the length of the hypotenuse?", "numeric": "10", "why": "√<span class=\"rad\">6<sup>2</sup> + 8<sup>2</sup></span> = √<span class=\"rad\">100</span> = 10."}, {"id": "D04", "domain": "Geometry & Trig", "diff": 2, "skill": "Parallel lines", "tags": ["sign"], "q": "Two parallel lines are cut by a transversal. One angle measures 115°. What is the measure of its supplementary angle on the same side of the transversal?", "choices": ["25°", "65°", "115°", "245°"], "answer": 1, "why": "Same-side interior angles are supplementary: 180 − 115 = 65 degrees."}, {"id": "D05", "domain": "Geometry & Trig", "diff": 3, "skill": "Circle equation", "tags": ["vertex", "sign"], "q": "What is the center of the circle with equation (<i>x</i> − 3)<sup>2</sup> + (<i>y</i> + 2)<sup>2</sup> = 25?", "choices": ["(3, 2)", "(3, −2)", "(−3, 2)", "(−3, −2)"], "answer": 1, "why": "The standard form is (<i>x</i> − <i>h</i>)<sup>2</sup> + (<i>y</i> − <i>k</i>)<sup>2</sup> = <i>r</i><sup>2</sup>. Here <i>h</i> = 3 and <i>k</i> = −2."}, {"id": "D06", "domain": "Geometry & Trig", "diff": 3, "skill": "Similar triangles", "tags": ["fractions", "equation-setup"], "q": "Two similar triangles have corresponding side lengths in the ratio 2 to 5. If a side of the smaller triangle is 6, what is the length of the corresponding side of the larger triangle?", "choices": ["9", "12", "15", "30"], "answer": 2, "why": "6 × (5/2) = 15."}, {"id": "D07", "domain": "Geometry & Trig", "diff": 3, "skill": "Trig ratio", "tags": ["fractions"], "q": "In a right triangle, the side opposite angle <i>θ</i> has length 5 and the hypotenuse has length 13. What is sin <i>θ</i>?", "choices": ["5/13", "12/13", "5/12", "13/5"], "answer": 0, "why": "sin <i>θ</i> = opposite/hypotenuse = 5/13."}, {"id": "D08", "domain": "Geometry & Trig", "diff": 4, "skill": "Arc length", "tags": ["fractions"], "q": "A circle has radius 6. What is the length of an arc of the circle cut off by a central angle of 60°?", "choices": ["π", "2π", "3π", "6π"], "answer": 1, "why": "60° is 1/6 of the circle, so the arc is (1/6)(2π · 6) = 2π."}, {"id": "D09", "domain": "Geometry & Trig", "diff": 4, "skill": "Distance", "tags": ["sign"], "q": "What is the distance between the points (1, 2) and (4, 6) in the <i>xy</i>-plane?", "numeric": "5", "why": "The differences are 3 and 4, so the distance is √<span class=\"rad\">3<sup>2</sup> + 4<sup>2</sup></span> = 5."}, {"id": "D10", "domain": "Geometry & Trig", "diff": 5, "skill": "Trig identity", "tags": ["fractions"], "q": "If sin <i>θ</i> = 3/5 and <i>θ</i> is an acute angle, what is cos <i>θ</i>?", "numeric": "4/5", "why": "cos<sup>2</sup> <i>θ</i> = 1 − 9/25 = 16/25. Since <i>θ</i> is acute, cos <i>θ</i> = 4/5. Enter 4/5 or 0.8."}, {"id": "D11", "domain": "Geometry & Trig", "diff": 2, "skill": "Volume", "tags": ["order-of-operations"], "q": "A rectangular box has dimensions 2 by 3 by 5. What is its volume?", "choices": ["10", "30", "31", "60"], "answer": 1, "why": "Volume = 2 × 3 × 5 = 30."}, {"id": "D12", "domain": "Geometry & Trig", "diff": 4, "skill": "Radians", "tags": ["fractions"], "q": "An angle measures 3π/4 radians. What is its measure in degrees?", "choices": ["75°", "120°", "135°", "150°"], "answer": 2, "why": "(3π/4) × (180/π) = 135 degrees."}, {"id": "D13", "domain": "Geometry & Trig", "diff": 5, "skill": "Circle area from equation", "tags": ["order-of-operations"], "q": "What is the area of the circle with equation <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> − 6<i>x</i> + 8<i>y</i> = 0?", "choices": ["9π", "16π", "25π", "100π"], "answer": 2, "why": "Complete the square: (<i>x</i> − 3)<sup>2</sup> + (<i>y</i> + 4)<sup>2</sup> = 9 + 16 = 25. The radius is 5, so the area is 25π."}, {"id": "D14", "domain": "Geometry & Trig", "diff": 3, "skill": "Exterior angle / isosceles", "tags": ["equation-setup"], "q": "In an isosceles triangle, the vertex angle measures 40°. What is the measure of each base angle?", "choices": ["40°", "70°", "100°", "140°"], "answer": 1, "why": "The base angles are equal and sum to 180 − 40 = 140, so each is 70 degrees."}, {"id": "D15", "domain": "Geometry & Trig", "diff": 5, "skill": "Complementary trig", "tags": ["function-interpretation"], "q": "If <i>A</i> and <i>B</i> are the acute angles of a right triangle, which of the following must be true?", "choices": ["sin <i>A</i> = sin <i>B</i>", "sin <i>A</i> = cos <i>B</i>", "tan <i>A</i> = tan <i>B</i>", "cos <i>A</i> = cos <i>B</i>"], "answer": 1, "why": "<i>A</i> + <i>B</i> = 90°, and sin <i>A</i> = cos(90° − <i>A</i>) = cos <i>B</i>."}];
+const BANK = [{"id": "ALG-E1", "domain": "Algebra", "diff": 1, "skill": "Linear model in context", "tags": ["equation-setup"], "q": "A gym charges a one-time sign-up fee of $35 plus $28 per month. A member has paid a total of $203 so far. For how many months has the member paid?", "choices": ["5", "6", "7", "8"], "answer": 1, "why": "35 + 28<i>m</i> = 203 gives 28<i>m</i> = 168, so <i>m</i> = 6. Dividing the whole $203 by $28 forgets the sign-up fee."}, {"id": "ALG-E2", "domain": "Algebra", "diff": 1, "skill": "Function notation", "tags": ["function-interpretation"], "q": "The function <i>g</i> is defined by <i>g</i>(<i>x</i>) = 2<i>x</i> + 7. If <i>g</i>(<i>k</i>) = <i>g</i>(3) + 10, what is the value of <i>k</i>?", "choices": ["6", "8", "13", "23"], "answer": 1, "why": "<i>g</i>(3) = 13, so <i>g</i>(<i>k</i>) = 23. Then 2<i>k</i> + 7 = 23 gives <i>k</i> = 8. The value 23 is <i>g</i>(<i>k</i>), not <i>k</i>."}, {"id": "ALG-E3", "domain": "Algebra", "diff": 1, "skill": "Inequality in context", "tags": ["equation-setup"], "q": "An elevator can carry at most 900 pounds. A worker weighing 180 pounds loads boxes that weigh 45 pounds each. What is the maximum number of boxes the worker can load on one trip?", "choices": ["14", "15", "16", "20"], "answer": 2, "why": "180 + 45<i>b</i> ≤ 900 gives 45<i>b</i> ≤ 720, so <i>b</i> ≤ 16. The answer 20 ignores the worker's weight."}, {"id": "ALG-M1", "domain": "Algebra", "diff": 2, "skill": "Setting up a system", "tags": ["equation-setup"], "q": "A theater sells adult tickets for $14 and child tickets for $9. A group bought 11 tickets for a total of $129. If <i>a</i> is the number of adult tickets and <i>c</i> is the number of child tickets, which system represents this situation?", "choices": ["<i>a</i> + <i>c</i> = 129 and 14<i>a</i> + 9<i>c</i> = 11", "<i>a</i> + <i>c</i> = 11 and 14<i>a</i> + 9<i>c</i> = 129", "<i>a</i> + <i>c</i> = 11 and 9<i>a</i> + 14<i>c</i> = 129", "14<i>a</i> + 9<i>c</i> = 11 and <i>a</i> − <i>c</i> = 129"], "answer": 1, "why": "The ticket count gives <i>a</i> + <i>c</i> = 11, and the money gives 14<i>a</i> + 9<i>c</i> = 129. Keep the prices attached to the right ticket type."}, {"id": "ALG-M2", "domain": "Algebra", "diff": 2, "skill": "Interpreting slope", "tags": ["function-interpretation"], "q": "The amount of water <i>W</i>, in liters, in a tank <i>t</i> minutes after a valve is opened is modeled by <i>W</i> = 140 − 6<i>t</i>. What does the number −6 represent in this model?", "choices": ["The tank starts with 6 liters of water.", "The tank loses 6 liters of water per minute.", "The tank empties after 6 minutes.", "The tank loses 140 liters every 6 minutes."], "answer": 1, "why": "The coefficient of <i>t</i> is the rate of change. The negative sign means the amount decreases by 6 liters each minute."}, {"id": "ALG-M3", "domain": "Algebra", "diff": 2, "skill": "Absolute value equation", "tags": ["sign"], "q": "What is the sum of all solutions to |2<i>x</i> − 5| = 11?", "choices": ["−3", "5", "8", "11"], "answer": 1, "why": "2<i>x</i> − 5 = 11 gives <i>x</i> = 8, and 2<i>x</i> − 5 = −11 gives <i>x</i> = −3. The sum is 5. Using only the positive case misses a solution."}, {"id": "ALG-M4", "domain": "Algebra", "diff": 2, "skill": "Perpendicular lines", "tags": ["sign", "fractions"], "q": "Line <i>ℓ</i> has equation 3<i>x</i> + 4<i>y</i> = 12. What is the slope of a line perpendicular to <i>ℓ</i>?", "choices": ["−3/4", "3/4", "4/3", "−4/3"], "answer": 2, "why": "Solving for <i>y</i> gives <i>y</i> = −(3/4)<i>x</i> + 3, so <i>ℓ</i> has slope −3/4. A perpendicular slope is the negative reciprocal: 4/3."}, {"id": "ALG-M5", "domain": "Algebra", "diff": 2, "skill": "Linear function from a table", "tags": ["function-interpretation"], "q": "A linear function <i>f</i> satisfies <i>f</i>(0) = 5, <i>f</i>(2) = 11, <i>f</i>(4) = 17, and <i>f</i>(6) = 23. What is the value of <i>f</i>(10)?", "numeric": "35", "why": "Every increase of 2 in <i>x</i> raises <i>f</i>(<i>x</i>) by 6, so the slope is 3 and <i>f</i>(<i>x</i>) = 3<i>x</i> + 5. Then <i>f</i>(10) = 35."}, {"id": "ALG-M6", "domain": "Algebra", "diff": 2, "skill": "System with no solution", "tags": ["equation-setup", "sign"], "q": "4<i>x</i> − 6<i>y</i> = 9<br>2<i>x</i> + <i>k</i><i>y</i> = 5<br>For what value of the constant <i>k</i> does the system above have no solution?", "choices": ["−3", "3", "−6", "6"], "answer": 0, "why": "No solution means parallel lines, so the left sides must be proportional: 4/2 = −6/<i>k</i>, giving <i>k</i> = −3. The constants 9 and 5 are not in that ratio, so the lines are distinct."}, {"id": "ALG-M7", "domain": "Algebra", "diff": 2, "skill": "Inequality sign flip", "tags": ["sign"], "q": "Which inequality is equivalent to −3<i>x</i> + 8 &lt; 2?", "choices": ["<i>x</i> &lt; 2", "<i>x</i> &gt; 2", "<i>x</i> &lt; −2", "<i>x</i> &gt; −2"], "answer": 1, "why": "Subtracting 8 gives −3<i>x</i> &lt; −6. Dividing by −3 flips the inequality sign: <i>x</i> &gt; 2."}, {"id": "ALG-M8", "domain": "Algebra", "diff": 2, "skill": "Comparing linear plans", "tags": ["equation-setup"], "q": "Plan A costs $20 per month plus $0.10 per minute of calls. Plan B costs $35 per month plus $0.05 per minute. For how many minutes of calls in a month do the two plans cost the same?", "choices": ["150", "250", "300", "350"], "answer": 2, "why": "20 + 0.10<i>m</i> = 35 + 0.05<i>m</i> gives 0.05<i>m</i> = 15, so <i>m</i> = 300 minutes."}, {"id": "ALG-M9", "domain": "Algebra", "diff": 2, "skill": "Function notation", "tags": ["function-interpretation", "fractions"], "q": "The function <i>f</i> is defined by <i>f</i>(<i>x</i>) = (<i>x</i> − 3)/2. If <i>f</i>(<i>a</i>) = 7, what is the value of <i>a</i>?", "choices": ["11", "14", "17", "20"], "answer": 2, "why": "(<i>a</i> − 3)/2 = 7 gives <i>a</i> − 3 = 14, so <i>a</i> = 17. Undo the division before undoing the subtraction."}, {"id": "ALG-H1", "domain": "Algebra", "diff": 3, "skill": "System with infinitely many solutions", "tags": ["equation-setup"], "q": "<i>a</i><i>x</i> + 4<i>y</i> = 12<br>3<i>x</i> + 2<i>y</i> = 6<br>For what value of the constant <i>a</i> does the system above have infinitely many solutions?", "choices": ["3", "4", "6", "12"], "answer": 2, "why": "Infinitely many solutions means the equations describe the same line. The second equation doubled is 6<i>x</i> + 4<i>y</i> = 12, so <i>a</i> = 6."}, {"id": "ALG-H2", "domain": "Algebra", "diff": 3, "skill": "Linear equation with a parameter", "tags": ["equation-setup", "sign"], "q": "If (<i>k</i> − 3)<i>x</i> = <i>k</i><sup>2</sup> − 9 and <i>k</i> ≠ 3, what is <i>x</i> in terms of <i>k</i>?", "choices": ["<i>k</i> − 3", "<i>k</i> + 3", "<i>k</i><sup>2</sup> − 3", "3 − <i>k</i>"], "answer": 1, "why": "<i>k</i><sup>2</sup> − 9 = (<i>k</i> − 3)(<i>k</i> + 3). Dividing both sides by (<i>k</i> − 3) leaves <i>x</i> = <i>k</i> + 3."}, {"id": "ALG-H3", "domain": "Algebra", "diff": 3, "skill": "Absolute value inequality", "tags": ["sign", "equation-setup"], "q": "A machine fills bottles so that the volume <i>x</i>, in milliliters, satisfies |<i>x</i> − 500| ≤ 8. Which statement describes all acceptable volumes?", "choices": ["492 ≤ <i>x</i> ≤ 508", "−508 ≤ <i>x</i> ≤ −492", "<i>x</i> ≤ 492 or <i>x</i> ≥ 508", "500 ≤ <i>x</i> ≤ 508"], "answer": 0, "why": "The volume must be within 8 milliliters of 500, so it ranges from 500 − 8 = 492 to 500 + 8 = 508."}, {"id": "ALG-H4", "domain": "Algebra", "diff": 3, "skill": "System with fractions", "tags": ["fractions", "equation-setup"], "q": "If <i>x</i>/3 + <i>y</i>/4 = 4 and <i>x</i> − <i>y</i> = 2, what is the value of <i>x</i>? Enter your answer as a fraction or decimal.", "numeric": "54/7", "why": "Multiplying the first equation by 12 gives 4<i>x</i> + 3<i>y</i> = 48. Substituting <i>y</i> = <i>x</i> − 2 gives 7<i>x</i> = 54, so <i>x</i> = 54/7."}, {"id": "ALG-H5", "domain": "Algebra", "diff": 3, "skill": "Piecewise cost model", "tags": ["equation-setup", "fractions"], "q": "A taxi charges $4.50 for the first mile and $0.80 for each additional quarter mile. What is the total charge, in dollars, for a trip of 7 miles?", "choices": ["18.90", "23.70", "24.50", "26.90"], "answer": 1, "why": "After the first mile, 6 miles remain, which is 24 quarter miles. The charge is 4.50 + 24(0.80) = 4.50 + 19.20 = $23.70."}, {"id": "ALG-H6", "domain": "Algebra", "diff": 3, "skill": "Slope with a parameter", "tags": ["sign", "equation-setup"], "q": "A line with slope −2 passes through the points (<i>a</i>, 5) and (3, −1). What is the value of <i>a</i>?", "numeric": "0", "why": "Slope = (−1 − 5)/(3 − <i>a</i>) = −6/(3 − <i>a</i>) = −2, so 3 − <i>a</i> = 3 and <i>a</i> = 0."}, {"id": "ALG-H7", "domain": "Algebra", "diff": 3, "skill": "Age system", "tags": ["equation-setup"], "q": "Maya is 4 years older than her brother. In 6 years, the sum of their ages will be 40. How old is Maya now?", "choices": ["10", "12", "14", "16"], "answer": 3, "why": "If her brother is <i>b</i>, Maya is <i>b</i> + 4. In 6 years: (<i>b</i> + 6) + (<i>b</i> + 10) = 40, so <i>b</i> = 12 and Maya is 12 + 4 = 16."}, {"id": "ALG-H8", "domain": "Algebra", "diff": 3, "skill": "System of inequalities", "tags": ["equation-setup", "sign"], "q": "Which point (<i>x</i>, <i>y</i>) satisfies both <i>y</i> &gt; 2<i>x</i> − 1 and <i>x</i> + <i>y</i> ≤ 6?", "choices": ["(0, 0)", "(1, 4)", "(3, 4)", "(2, 1)"], "answer": 1, "why": "Test (1, 4): 4 &gt; 2(1) − 1 = 1 is true, and 1 + 4 = 5 ≤ 6 is true. Each other point fails at least one inequality."}, {"id": "ALG-H9", "domain": "Algebra", "diff": 3, "skill": "Linear function change", "tags": ["function-interpretation", "fractions"], "q": "The function <i>f</i> is defined by <i>f</i>(<i>x</i>) = (5<i>x</i> − 10)/3. If <i>f</i>(<i>a</i>) = <i>f</i>(4) + 5, what is the value of <i>a</i>?", "choices": ["5", "6", "7", "9"], "answer": 2, "why": "The slope of <i>f</i> is 5/3, so an output increase of 5 needs an input increase of 5 ÷ (5/3) = 3. Thus <i>a</i> = 4 + 3 = 7."}, {"id": "ADV-E1", "domain": "Advanced Math", "diff": 1, "skill": "Quadratic roots", "tags": ["sign"], "q": "What is the sum of the solutions to (<i>x</i> − 4)(<i>x</i> + 7) = 0?", "choices": ["−11", "−3", "3", "11"], "answer": 1, "why": "The solutions are <i>x</i> = 4 and <i>x</i> = −7. Their sum is −3. Watch the sign of each root."}, {"id": "ADV-E2", "domain": "Advanced Math", "diff": 1, "skill": "Exponential model meaning", "tags": ["function-interpretation", "percent"], "q": "The population of a town <i>t</i> years from now is modeled by <i>P</i>(<i>t</i>) = 500(1.04)<sup><i>t</i></sup>. What does the number 1.04 represent?", "choices": ["The population grows by 104 people each year.", "The population grows by 4% each year.", "The population grows by 1.04% each year.", "The population doubles every 1.04 years."], "answer": 1, "why": "In an exponential model, a base of 1.04 means each year the population is multiplied by 1.04, an increase of 4%."}, {"id": "ADV-E3", "domain": "Advanced Math", "diff": 1, "skill": "Vertex and minimum value", "tags": ["vertex", "sign"], "q": "The function <i>f</i> is defined by <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 6<i>x</i> + 5. What is the minimum value of <i>f</i>?", "choices": ["−4", "3", "5", "14"], "answer": 0, "why": "The vertex is at <i>x</i> = 6/2 = 3, and <i>f</i>(3) = 9 − 18 + 5 = −4. The value 3 is where the minimum occurs, not the minimum value."}, {"id": "ADV-M1", "domain": "Advanced Math", "diff": 2, "skill": "Vertex form sign", "tags": ["vertex", "sign"], "q": "The function <i>f</i> is defined by <i>f</i>(<i>x</i>) = 2(<i>x</i> + 3)<sup>2</sup> − 5. What are the coordinates of the vertex of the graph of <i>y</i> = <i>f</i>(<i>x</i>)?", "choices": ["(3, −5)", "(−3, −5)", "(−3, 5)", "(3, 5)"], "answer": 1, "why": "Vertex form is <i>a</i>(<i>x</i> − <i>h</i>)<sup>2</sup> + <i>k</i>. Here <i>x</i> + 3 = <i>x</i> − (−3), so <i>h</i> = −3 and <i>k</i> = −5. The vertex is (−3, −5)."}, {"id": "ADV-M2", "domain": "Advanced Math", "diff": 2, "skill": "Discriminant", "tags": ["equation-setup"], "q": "For what value of the constant <i>k</i> does the equation <i>x</i><sup>2</sup> + 4<i>x</i> + <i>k</i> = 0 have exactly one real solution?", "choices": ["−4", "0", "2", "4"], "answer": 3, "why": "Exactly one real solution means the discriminant is 0: 4<sup>2</sup> − 4<i>k</i> = 0, so <i>k</i> = 4."}, {"id": "ADV-M3", "domain": "Advanced Math", "diff": 2, "skill": "Equivalent expression with exponents", "tags": ["fractions"], "q": "Which expression is equivalent to (2<i>x</i><sup>3</sup><i>y</i>)<sup>2</sup> / (4<i>x</i><sup>4</sup>) for <i>x</i> ≠ 0?", "choices": ["<i>x</i><sup>2</sup><i>y</i><sup>2</sup>", "<i>x</i><sup>2</sup><i>y</i>", "2<i>x</i><sup>2</sup><i>y</i><sup>2</sup>", "<i>x</i><sup>6</sup><i>y</i><sup>2</sup>"], "answer": 0, "why": "Squaring gives 4<i>x</i><sup>6</sup><i>y</i><sup>2</sup>. Dividing by 4<i>x</i><sup>4</sup> leaves <i>x</i><sup>2</sup><i>y</i><sup>2</sup>."}, {"id": "ADV-M4", "domain": "Advanced Math", "diff": 2, "skill": "Exponential equation", "tags": ["equation-setup"], "q": "If 3<sup><i>x</i> − 1</sup> = 27, what is the value of <i>x</i>?", "numeric": "4", "why": "27 = 3<sup>3</sup>, so <i>x</i> − 1 = 3 and <i>x</i> = 4."}, {"id": "ADV-M5", "domain": "Advanced Math", "diff": 2, "skill": "Quadratic maximum in context", "tags": ["vertex", "function-interpretation"], "q": "The height <i>h</i>, in meters, of a ball <i>t</i> seconds after it is thrown is modeled by <i>h</i>(<i>t</i>) = −5<i>t</i><sup>2</sup> + 30<i>t</i> + 2. What is the maximum height, in meters, of the ball?", "choices": ["32", "45", "47", "52"], "answer": 2, "why": "The vertex is at <i>t</i> = 30/(2·5) = 3 seconds. The maximum height is <i>h</i>(3) = −45 + 90 + 2 = 47 meters."}, {"id": "ADV-M6", "domain": "Advanced Math", "diff": 2, "skill": "Factoring a quadratic", "tags": ["sign"], "q": "Which expression is equivalent to <i>x</i><sup>2</sup> − 5<i>x</i> − 14?", "choices": ["(<i>x</i> − 7)(<i>x</i> + 2)", "(<i>x</i> + 7)(<i>x</i> − 2)", "(<i>x</i> − 7)(<i>x</i> − 2)", "(<i>x</i> + 14)(<i>x</i> − 1)"], "answer": 0, "why": "Two numbers with product −14 and sum −5 are −7 and 2, so <i>x</i><sup>2</sup> − 5<i>x</i> − 14 = (<i>x</i> − 7)(<i>x</i> + 2)."}, {"id": "ADV-M7", "domain": "Advanced Math", "diff": 2, "skill": "Function transformation", "tags": ["function-interpretation", "sign"], "q": "The graph of <i>y</i> = <i>g</i>(<i>x</i>) is obtained from the graph of <i>y</i> = <i>f</i>(<i>x</i>) by a translation. If <i>g</i>(<i>x</i>) = <i>f</i>(<i>x</i> − 3) + 2, how is the graph of <i>f</i> translated?", "choices": ["Left 3 units and up 2 units", "Right 3 units and up 2 units", "Right 3 units and down 2 units", "Left 3 units and down 2 units"], "answer": 1, "why": "Replacing <i>x</i> with <i>x</i> − 3 shifts the graph right 3 units, and adding 2 outside shifts it up 2 units."}, {"id": "ADV-M8", "domain": "Advanced Math", "diff": 2, "skill": "Rational equation", "tags": ["fractions", "equation-setup"], "q": "If 6/(<i>x</i> − 2) = 3 and <i>x</i> ≠ 2, what is the value of <i>x</i>?", "choices": ["0", "2", "4", "6"], "answer": 2, "why": "Multiply both sides by (<i>x</i> − 2): 6 = 3(<i>x</i> − 2), so <i>x</i> − 2 = 2 and <i>x</i> = 4."}, {"id": "ADV-M9", "domain": "Advanced Math", "diff": 2, "skill": "Radical equation, extraneous root", "tags": ["sign", "equation-setup"], "q": "What is the solution to √<span class=\"rad\"><i>x</i> + 7</span> = <i>x</i> − 5?", "choices": ["2 only", "9 only", "2 and 9", "No solution"], "answer": 1, "why": "Squaring gives <i>x</i> + 7 = <i>x</i><sup>2</sup> − 10<i>x</i> + 25, so <i>x</i><sup>2</sup> − 11<i>x</i> + 18 = 0 and <i>x</i> = 2 or <i>x</i> = 9. Checking in the original equation, <i>x</i> = 2 gives 3 = −3, which is false, so only <i>x</i> = 9 works."}, {"id": "ADV-H1", "domain": "Advanced Math", "diff": 3, "skill": "Roots with a given difference", "tags": ["equation-setup", "vertex"], "q": "The two solutions to <i>x</i><sup>2</sup> − 6<i>x</i> + <i>k</i> = 0 differ by 4. What is the value of the constant <i>k</i>?", "choices": ["−7", "5", "8", "13"], "answer": 1, "why": "The solutions are symmetric about <i>x</i> = 3, so they are 3 − 2 = 1 and 3 + 2 = 5. Their product is <i>k</i>, so <i>k</i> = 5."}, {"id": "ADV-H2", "domain": "Advanced Math", "diff": 3, "skill": "Nonlinear system", "tags": ["equation-setup", "sign"], "q": "The graphs of <i>y</i> = <i>x</i><sup>2</sup> − 4 and <i>y</i> = 2<i>x</i> − 1 intersect at two points. What is the sum of the <i>x</i>-coordinates of the points of intersection?", "numeric": "2", "why": "Setting <i>x</i><sup>2</sup> − 4 = 2<i>x</i> − 1 gives <i>x</i><sup>2</sup> − 2<i>x</i> − 3 = 0, so (<i>x</i> − 3)(<i>x</i> + 1) = 0. The <i>x</i>-coordinates are 3 and −1, with sum 2."}, {"id": "ADV-H3", "domain": "Advanced Math", "diff": 3, "skill": "Exponential model, solving for time", "tags": ["function-interpretation", "equation-setup"], "q": "A bacteria culture starts with 1,200 cells and doubles every 5 hours. The number of cells <i>t</i> hours after the start is modeled by <i>N</i>(<i>t</i>) = 1,200 · 2<sup><i>t</i>/5</sup>. After how many hours will the culture have 9,600 cells?", "choices": ["10", "15", "20", "40"], "answer": 1, "why": "9,600/1,200 = 8 = 2<sup>3</sup>, so the culture doubles 3 times. At 5 hours per doubling, that takes 15 hours."}, {"id": "ADV-H4", "domain": "Advanced Math", "diff": 3, "skill": "Factor theorem", "tags": ["equation-setup", "sign"], "q": "The polynomial <i>p</i> is defined by <i>p</i>(<i>x</i>) = <i>x</i><sup>3</sup> − 4<i>x</i><sup>2</sup> + <i>a</i><i>x</i> + 6, where <i>a</i> is a constant. If (<i>x</i> − 2) is a factor of <i>p</i>(<i>x</i>), what is the value of <i>a</i>?", "choices": ["−1", "1", "3", "7"], "answer": 1, "why": "If (<i>x</i> − 2) is a factor, then <i>p</i>(2) = 0: 8 − 16 + 2<i>a</i> + 6 = 0 gives 2<i>a</i> = 2, so <i>a</i> = 1."}, {"id": "ADV-H5", "domain": "Advanced Math", "diff": 3, "skill": "Vertex with a parameter", "tags": ["vertex", "sign"], "q": "The function <i>f</i> is defined by <i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> + <i>b</i><i>x</i> + 12, where <i>b</i> is a constant. The minimum of <i>f</i> occurs at <i>x</i> = −2. What is the minimum value of <i>f</i>?", "choices": ["−4", "4", "8", "12"], "answer": 2, "why": "The vertex <i>x</i>-coordinate is −<i>b</i>/2 = −2, so <i>b</i> = 4. The minimum value is <i>f</i>(−2) = 4 − 8 + 12 = 8."}, {"id": "ADV-H6", "domain": "Advanced Math", "diff": 3, "skill": "Rational expression equivalence", "tags": ["fractions", "sign"], "q": "Which expression is equivalent to (<i>x</i><sup>2</sup> − 9)/(<i>x</i> − 3) for <i>x</i> ≠ 3?", "choices": ["<i>x</i> − 3", "<i>x</i> + 3", "<i>x</i><sup>2</sup> − 3", "(<i>x</i> + 3)/(<i>x</i> − 3)"], "answer": 1, "why": "<i>x</i><sup>2</sup> − 9 = (<i>x</i> − 3)(<i>x</i> + 3). Canceling (<i>x</i> − 3) leaves <i>x</i> + 3."}, {"id": "ADV-H7", "domain": "Advanced Math", "diff": 3, "skill": "Exponential decay model", "tags": ["function-interpretation", "percent"], "q": "A medicine in the bloodstream decreases by 20% each hour. A patient starts with 250 milligrams. Which function gives the amount <i>A</i>(<i>t</i>), in milligrams, remaining <i>t</i> hours later?", "choices": ["<i>A</i>(<i>t</i>) = 250(0.20)<sup><i>t</i></sup>", "<i>A</i>(<i>t</i>) = 250(0.80)<sup><i>t</i></sup>", "<i>A</i>(<i>t</i>) = 250 − 20<i>t</i>", "<i>A</i>(<i>t</i>) = 250(1.20)<sup><i>t</i></sup>"], "answer": 1, "why": "Losing 20% each hour means keeping 80%, so each hour the amount is multiplied by 0.80: <i>A</i>(<i>t</i>) = 250(0.80)<sup><i>t</i></sup>."}, {"id": "ADV-H8", "domain": "Advanced Math", "diff": 3, "skill": "Quadratic inequality", "tags": ["sign", "vertex"], "q": "Which inequality describes all values of <i>x</i> that satisfy <i>x</i><sup>2</sup> − 7<i>x</i> + 10 &lt; 0?", "choices": ["<i>x</i> &lt; 2 or <i>x</i> &gt; 5", "2 &lt; <i>x</i> &lt; 5", "−5 &lt; <i>x</i> &lt; −2", "<i>x</i> &lt; −5 or <i>x</i> &gt; −2"], "answer": 1, "why": "<i>x</i><sup>2</sup> − 7<i>x</i> + 10 = (<i>x</i> − 2)(<i>x</i> − 5). The upward parabola is below zero between its roots, so 2 &lt; <i>x</i> &lt; 5."}, {"id": "ADV-H9", "domain": "Advanced Math", "diff": 3, "skill": "Function composition with a parameter", "tags": ["function-interpretation", "equation-setup"], "q": "The functions <i>f</i> and <i>g</i> are defined by <i>f</i>(<i>x</i>) = 2<i>x</i> + 1 and <i>g</i>(<i>x</i>) = <i>x</i><sup>2</sup> + <i>c</i>, where <i>c</i> is a constant. If <i>f</i>(<i>g</i>(2)) = 17, what is the value of <i>c</i>?", "numeric": "4", "why": "<i>g</i>(2) = 4 + <i>c</i>, so <i>f</i>(<i>g</i>(2)) = 2(4 + <i>c</i>) + 1 = 9 + 2<i>c</i> = 17. Thus 2<i>c</i> = 8 and <i>c</i> = 4."}, {"id": "DAT-E1", "domain": "Problem Solving & Data", "diff": 1, "skill": "Percent from a survey", "tags": ["percent"], "q": "In a survey of 120 students, 45 chose robotics as their favorite club. What percent of the surveyed students chose robotics? Enter your answer as a number without the percent sign.", "numeric": "37.5", "why": "45/120 = 0.375, which is 37.5%."}, {"id": "DAT-E2", "domain": "Problem Solving & Data", "diff": 1, "skill": "Mean with a missing value", "tags": ["equation-setup"], "q": "The mean of five numbers is 14. Four of the numbers are 9, 12, 15, and 18. What is the fifth number?", "choices": ["14", "16", "18", "70"], "answer": 1, "why": "The five numbers sum to 5 · 14 = 70. The known four sum to 54, so the fifth number is 70 − 54 = 16."}, {"id": "DAT-E3", "domain": "Problem Solving & Data", "diff": 1, "skill": "Ratio in context", "tags": ["fractions", "equation-setup"], "q": "A recipe uses flour and sugar in the ratio 5 to 2. If a baker uses 15 cups of flour, how many cups of sugar should the baker use to keep the same ratio?", "choices": ["4", "6", "7.5", "37.5"], "answer": 1, "why": "15 cups of flour is 3 times the 5 in the ratio, so the sugar is 3 · 2 = 6 cups."}, {"id": "DAT-M1", "domain": "Problem Solving & Data", "diff": 2, "skill": "Successive percent change", "tags": ["percent"], "q": "The price of a jacket is first increased by 10% and then decreased by 10%. Compared with the original price, the final price is", "choices": ["the same", "1% lower", "1% higher", "10% lower"], "answer": 1, "why": "Start with 100: after a 10% increase it is 110, and a 10% decrease from 110 gives 99. The final price is 1% lower, because the two percents have different bases."}, {"id": "DAT-M2", "domain": "Problem Solving & Data", "diff": 2, "skill": "Conditional percent from a table", "tags": ["percent", "fractions"], "q": "A school surveyed its students about taking the bus. Of the 80 girls surveyed, 52 take the bus. Of the 70 boys surveyed, 35 take the bus. What percent of the girls surveyed take the bus? Enter your answer as a number without the percent sign.", "numeric": "65", "why": "Only the girls count here: 52/80 = 0.65, which is 65%. Using all 150 students as the base is the trap."}, {"id": "DAT-M3", "domain": "Problem Solving & Data", "diff": 2, "skill": "Interpreting a line of best fit", "tags": ["function-interpretation"], "q": "For a set of data, <i>x</i> is the number of hours a student studied and <i>y</i> is the student's quiz score. The line of best fit is <i>y</i> = 2.3<i>x</i> + 15. What does the number 2.3 represent?", "choices": ["The predicted score for a student who studied 0 hours", "The predicted increase in score for each additional hour studied", "The number of hours needed to raise a score by 15 points", "The average number of hours students studied"], "answer": 1, "why": "The slope 2.3 is the predicted change in score for each additional hour of studying. The intercept 15 is the predicted score at 0 hours."}, {"id": "DAT-H1", "domain": "Problem Solving & Data", "diff": 3, "skill": "Weighted mean", "tags": ["equation-setup", "fractions"], "q": "Class A has 20 students with a mean test score of 80. Class B has 30 students with a mean test score of 90. What is the mean test score of all 50 students combined?", "choices": ["84", "85", "86", "88"], "answer": 2, "why": "Total points are 20 · 80 + 30 · 90 = 1,600 + 2,700 = 4,300. Dividing by 50 students gives 86. Averaging 80 and 90 directly ignores the different class sizes."}, {"id": "DAT-H2", "domain": "Problem Solving & Data", "diff": 3, "skill": "Percent base reversal", "tags": ["percent"], "q": "Quantity A is 25% greater than quantity B. Quantity B is what percent less than quantity A? Enter your answer as a number without the percent sign.", "numeric": "20", "why": "If B = 100, then A = 125. The difference is 25, measured against A's base of 125: 25/125 = 20%."}, {"id": "DAT-H3", "domain": "Problem Solving & Data", "diff": 3, "skill": "Sample inference and margin of error", "tags": ["function-interpretation"], "q": "A random sample of 400 voters from a city found that 62% support a new library, with a margin of error of 5 percentage points. Which conclusion is best supported by this result?", "choices": ["Exactly 62% of all voters in the city support the library.", "It is plausible that between 57% and 67% of all voters in the city support the library.", "At least 67% of all voters in the city support the library.", "The sample proves that a majority of voters will vote for the library."], "answer": 1, "why": "A margin of error of 5 points around 62% gives a plausible range of 57% to 67% for the whole city. A sample cannot give an exact population percent."}, {"id": "GEO-E1", "domain": "Geometry & Trig", "diff": 1, "skill": "Parallel lines and angles", "tags": ["equation-setup"], "q": "Two parallel lines are cut by a transversal. Two same-side interior angles measure (3<i>x</i> + 10)° and (5<i>x</i> − 30)°. What is the value of <i>x</i>?", "choices": ["10", "20", "25", "40"], "answer": 2, "why": "Same-side interior angles are supplementary: (3<i>x</i> + 10) + (5<i>x</i> − 30) = 180 gives 8<i>x</i> = 200, so <i>x</i> = 25."}, {"id": "GEO-E2", "domain": "Geometry & Trig", "diff": 1, "skill": "Circle area", "tags": ["equation-setup"], "q": "A circle has a diameter of 12. What is the area of the circle?", "choices": ["12π", "24π", "36π", "144π"], "answer": 2, "why": "The radius is 6, so the area is π · 6<sup>2</sup> = 36π. Using the diameter as the radius gives the trap answer 144π."}, {"id": "GEO-E3", "domain": "Geometry & Trig", "diff": 1, "skill": "Similar triangles", "tags": ["fractions"], "q": "Triangle ABC is similar to triangle DEF. Side AB has length 6 and the corresponding side DE has length 9. If side BC has length 10, what is the length of the corresponding side EF?", "numeric": "15", "why": "The scale factor from ABC to DEF is 9/6 = 1.5, so EF = 10 · 1.5 = 15."}, {"id": "GEO-M1", "domain": "Geometry & Trig", "diff": 2, "skill": "Complementary angle trig", "tags": ["function-interpretation"], "q": "In a right triangle, the two acute angles are A and B. If sin A = 3/5, what is the value of cos B?", "choices": ["3/5", "4/5", "5/3", "5/4"], "answer": 0, "why": "Angles A and B are complementary, so cos B = sin A = 3/5."}, {"id": "GEO-M2", "domain": "Geometry & Trig", "diff": 2, "skill": "Circle equation center and radius", "tags": ["vertex", "sign"], "q": "A circle in the <i>xy</i>-plane has equation (<i>x</i> − 2)<sup>2</sup> + (<i>y</i> + 5)<sup>2</sup> = 49. What are the center and radius of the circle?", "choices": ["Center (−2, 5), radius 7", "Center (2, −5), radius 7", "Center (2, −5), radius 49", "Center (−2, 5), radius 49"], "answer": 1, "why": "The standard form is (<i>x</i> − <i>h</i>)<sup>2</sup> + (<i>y</i> − <i>k</i>)<sup>2</sup> = <i>r</i><sup>2</sup>. Here <i>h</i> = 2, <i>k</i> = −5, and <i>r</i> = √<span class=\"rad\">49</span> = 7."}, {"id": "GEO-M3", "domain": "Geometry & Trig", "diff": 2, "skill": "Cylinder volume in context", "tags": ["equation-setup"], "q": "A cylindrical tank has a radius of 3 feet and a height of 10 feet. Using π ≈ 3.14, what is the volume of the tank, in cubic feet? Enter your answer as a number.", "numeric": "282.6", "why": "Volume = π<i>r</i><sup>2</sup><i>h</i> ≈ 3.14 · 9 · 10 = 282.6 cubic feet."}, {"id": "GEO-H1", "domain": "Geometry & Trig", "diff": 3, "skill": "Arc length", "tags": ["fractions", "equation-setup"], "q": "A circle has radius 9. An arc of the circle is cut off by a central angle of 80°. What is the length of the arc?", "choices": ["2π", "4π", "8π", "12π"], "answer": 1, "why": "The arc is 80/360 = 2/9 of the circumference 2π · 9 = 18π. So the arc length is (2/9)(18π) = 4π."}, {"id": "GEO-H2", "domain": "Geometry & Trig", "diff": 3, "skill": "Inscribed angle", "tags": ["equation-setup"], "q": "Points A, B, and C lie on a circle with center O. The measure of arc ABC (the major arc from A to C passing through B) is 250°. What is the measure of angle ABC?", "choices": ["55°", "110°", "125°", "250°"], "answer": 0, "why": "Angle ABC is an inscribed angle intercepting the minor arc AC, which measures 360° − 250° = 110°. The angle is half of that: 55°."}, {"id": "GEO-H3", "domain": "Geometry & Trig", "diff": 3, "skill": "Distance with a parameter", "tags": ["equation-setup", "sign"], "q": "The distance between the points (2, 3) and (<i>k</i>, 7) is 5, and <i>k</i> &gt; 2. What is the value of <i>k</i>?", "numeric": "5", "why": "By the distance formula, (<i>k</i> − 2)<sup>2</sup> + (7 − 3)<sup>2</sup> = 25, so (<i>k</i> − 2)<sup>2</sup> = 9 and <i>k</i> − 2 = 3 (since <i>k</i> &gt; 2). Thus <i>k</i> = 5."}];
 const DOMAINS = ["Algebra","Advanced Math","Problem Solving & Data","Geometry & Trig"];
 const DOMAIN_LABEL = {"Algebra":"Algebra","Advanced Math":"Advanced Math",
   "Problem Solving & Data":"Problem Solving & Data Analysis","Geometry & Trig":"Geometry & Trigonometry"};
+/* Per-run draw quotas by domain and difficulty [easier, medium, hard].
+   Total 20 = 4 easier + 8 medium + 8 hard, 16 multiple-choice + 4 numeric. */
+const QUOTAS = {"Algebra":[1,3,3],"Advanced Math":[1,3,3],
+  "Problem Solving & Data":[1,1,1],"Geometry & Trig":[1,1,1]};
 const TAG_LABEL = {"equation-setup":"Setting up the equation","sign":"Sign errors",
   "fractions":"Fraction arithmetic","order-of-operations":"Order of operations",
   "vertex":"Vertex / center sign (h, k)","percent":"Percent base confusion",
   "function-interpretation":"Interpreting functions & graphs","time":"Running out of time"};
 const TOTAL_SECONDS = 25*60;
 const LETTERS = ["A","B","C","D"];
+const DIFF_WEIGHT = {1:1, 2:1.6, 3:2.4};
+
+const BANDS = [
+ {lo:200, hi:390, name:"Foundation building", ko:"기초 다지기 구간",
+  meaning:"Core algebra skills are still forming. Many questions are being lost before the real problem even starts — setting up equations, fractions, and sign handling.",
+  meaningKo:"핵심 대수 기초가 아직 자리 잡는 단계입니다. 식 세우기·분수·부호 같은 기본 단계에서 점수가 먼저 빠져나갑니다.",
+  bottleneck:"Missing foundations in linear equations and fractions, not test strategy.",
+  first:"Rebuild linear equations, systems, fractions, and percent basics until they are automatic.",
+  target:"400–490",
+  march:"Weeks 1–3: linear equations, systems, fractions, percent. Weeks 4–6: function basics and easy quadratic forms. Then timed mixed sets of easier and medium questions only."},
+ {lo:400, hi:490, name:"Building consistency", ko:"안정화 구간",
+  meaning:"Easier questions are mostly within reach, but medium questions break down — usually at the setup step or a repeated sign/percent mistake.",
+  meaningKo:"쉬운 문제는 풀리지만 중간 난이도에서 식 세우기나 부호·퍼센트 실수로 무너지는 단계입니다.",
+  bottleneck:"Translating word problems into equations and avoiding repeat careless errors.",
+  first:"Equation setup from context, systems, slope/rate interpretation, and percent base.",
+  target:"500–590",
+  march:"Weeks 1–2: linear models and systems in context. Weeks 3–5: quadratics in factored/vertex form and exponential meaning. Weeks 6+: timed medium sets with an error log."},
+ {lo:500, hi:590, name:"Middle band — the setup band", ko:"중간 구간 — 식 세우기가 관건",
+  meaning:"You can handle standard forms. Points are lost on multi-step setups, function interpretation, and the first hard questions in each domain.",
+  meaningKo:"표준 형태는 처리하지만, 여러 단계 식 세우기와 함수 해석, 영역별 첫 고난도 문제에서 점수가 빠지는 단계입니다.",
+  bottleneck:"Multi-step modeling and interpreting what functions and graphs are really saying.",
+  first:"Function interpretation, vertex/discriminant fluency, and data inference (conditional percent, weighted mean).",
+  target:"600–690",
+  march:"Weeks 1–3: advanced math core (vertex, discriminant, exponentials). Weeks 4–6: data and geometry hard types. Weekly: one timed module with full error review."},
+ {lo:600, hi:690, name:"Strong — hard-question band", ko:"상위 구간 — 고난도 문제 구간",
+  meaning:"Medium questions are solid. The score is now decided by hard questions: parameters, nonlinear systems, and careful reading under time pressure.",
+  meaningKo:"중간 난이도는 안정적입니다. 이제 점수는 매개변수·비선형 연립·시간 압박 속 정확한 독해 같은 고난도 문제에서 갈립니다.",
+  bottleneck:"Hard-question techniques and time allocation — knowing which questions to skip and return to.",
+  first:"Parameter problems (no/infinite solutions, discriminant conditions), nonlinear systems, and skip-and-return timing drills.",
+  target:"700–800",
+  march:"Weeks 1–4: hard types by domain, especially parameters and nonlinear systems. Weeks 5+: full timed modules, strict skip rules, and review of every missed hard question."},
+ {lo:700, hi:800, name:"Top band — precision band", ko:"최상위 구간 — 정확도 구간",
+  meaning:"Content is not the limit anymore. Remaining losses are precision: one sign, one misread condition, one rushed final step.",
+  meaningKo:"내용이 한계가 아닙니다. 남은 손실은 부호 하나, 조건 하나를 놓치는 정확도 문제입니다.",
+  bottleneck:"Precision under time pressure, not knowledge.",
+  first:"Error-log discipline: classify every miss, re-solve missed types after a delay, and protect the last minutes for marked questions.",
+  target:"Hold 700–800 and push toward the top of the band",
+  march:"Weekly full timed modules. Between modules, drill only your personal error patterns. In the final two weeks, taper new content and rehearse test-day timing."}
+];
 
 let run = [];        // selected questions with shuffled choices
 let answers = [];    // chosen choice index or numeric string, null if blank
+let marked = [];     // mark-for-review flags
 let current = 0;
 let secondsLeft = TOTAL_SECONDS;
 let timerId = null;
 let timedOut = false;
-let startedAt = null;
+let finishedFlag = false;
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function loadHistory(){try{return JSON.parse(localStorage.getItem("satDiagHistory")||"[]");}catch(e){return[];}}
-function saveHistory(h){try{localStorage.setItem("satDiagHistory",JSON.stringify(h.slice(-4)));}catch(e){}}
+function loadHistory(){try{return JSON.parse(localStorage.getItem("satDiagHistoryV2")||"[]");}catch(e){return[];}}
+function saveHistory(h){try{localStorage.setItem("satDiagHistoryV2",JSON.stringify(h.slice(-4)));}catch(e){}}
 
-/* Draw 5 per domain (4 MC + 1 numeric).
-   Hard rule: no overlap with the immediately previous run.
+/* Draw one module: domain quotas 7/7/3/3, difficulty 4/8/8, exactly one
+   numeric-entry question per domain (16 MC + 4 numeric total).
+   Hard rule: zero overlap with the immediately previous run.
    Also avoid the run before that whenever the bank allows it. */
 function drawSet(){
   const history = loadHistory();
@@ -218,29 +318,28 @@ function drawSet(){
   const prev2 = new Set(history.length > 1 ? history[history.length-2] : []);
   const picked = [];
   for(const domain of DOMAINS){
+    const quota = QUOTAS[domain].slice(); // [easier, medium, hard] still needed
     const pool = BANK.filter(q=>q.domain===domain && !prev.has(q.id));
+    // 1) choose the single numeric-entry question for this domain
     let numericPool = pool.filter(q=>q.numeric!==undefined);
-    let mcPool = pool.filter(q=>q.choices!==undefined);
-    // If the bank allows it, also exclude the run before last entirely.
     const freshNumeric = numericPool.filter(q=>!prev2.has(q.id));
-    const freshMc = mcPool.filter(q=>!prev2.has(q.id));
-    if(freshNumeric.length>=1 && freshMc.length>=4){ numericPool=freshNumeric; mcPool=freshMc; }
-    let best=null, bestScore=-1;
-    for(let attempt=0; attempt<300; attempt++){
-      const cand = [shuffle(numericPool)[0]].concat(shuffle(mcPool).slice(0,4));
-      const diffs = new Set(cand.map(q=>q.diff)).size;              // difficulty spread
-      const fresh = cand.filter(q=>!prev2.has(q.id)).length;        // avoid run before last
-      const score = fresh*10 + diffs;
-      if(score>bestScore){bestScore=score;best=cand;}
-      if(diffs===5 && fresh===5) break;
+    if(freshNumeric.length) numericPool = freshNumeric;
+    const numericQ = shuffle(numericPool)[0];
+    picked.push(numericQ);
+    quota[numericQ.diff-1]--;
+    // 2) fill the remaining difficulty quotas from multiple-choice pool
+    for(let d=1; d<=3; d++){
+      if(quota[d-1]<=0) continue;
+      let mcPool = pool.filter(q=>q.choices!==undefined && q.diff===d);
+      const freshMc = mcPool.filter(q=>!prev2.has(q.id));
+      if(freshMc.length>=quota[d-1]) mcPool = freshMc;
+      picked.push.apply(picked, shuffle(mcPool).slice(0, quota[d-1]));
     }
-    picked.push.apply(picked,best);
   }
-  // Ramp difficulty: sort by difficulty, shuffle within the same difficulty.
-  const byDiff = {};
-  picked.forEach(q=>{(byDiff[q.diff]=byDiff[q.diff]||[]).push(q);});
-  const ordered = [];
-  [1,2,3,4,5].forEach(d=>{ if(byDiff[d]) ordered.push.apply(ordered, shuffle(byDiff[d])); });
+  // Module ramp: easier first, then medium, then hard; shuffle within a level.
+  const byDiff = {1:[],2:[],3:[]};
+  picked.forEach(q=>byDiff[q.diff].push(q));
+  const ordered = shuffle(byDiff[1]).concat(shuffle(byDiff[2]), shuffle(byDiff[3]));
   return ordered.map(q=>{
     if(q.choices){
       const order = shuffle(q.choices.map((_,i)=>i));
@@ -253,11 +352,13 @@ function drawSet(){
 function startTest(){
   run = drawSet();
   answers = new Array(run.length).fill(null);
-  current = 0; secondsLeft = TOTAL_SECONDS; timedOut = false; startedAt = Date.now();
+  marked = new Array(run.length).fill(false);
+  current = 0; secondsLeft = TOTAL_SECONDS; timedOut = false; finishedFlag = false;
   document.getElementById("intro").classList.add("hidden");
   document.getElementById("results").classList.add("hidden");
+  document.getElementById("submitModal").classList.add("hidden");
   document.getElementById("test").classList.remove("hidden");
-  buildDots(); renderQuestion(); updateTimer();
+  buildNavigator(); renderQuestion(); updateTimer();
   clearInterval(timerId);
   timerId = setInterval(tick, 1000);
   window.scrollTo({top:0});
@@ -273,13 +374,15 @@ function updateTimer(){
   el.textContent = m + ":" + String(s).padStart(2,"0");
   el.classList.toggle("warn", secondsLeft<=60);
 }
-function buildDots(){
-  const dots = document.getElementById("dots"); dots.innerHTML="";
+function buildNavigator(){
+  const grid = document.getElementById("navGrid"); grid.innerHTML="";
   run.forEach((q,i)=>{
     const b=document.createElement("button");
-    b.className="dot"; b.textContent=i+1; b.setAttribute("aria-label","Go to question "+(i+1));
+    b.className="navcell"; b.id="navcell-"+i;
+    b.innerHTML=(i+1)+'<span class="flag hidden">⚑</span>';
+    b.setAttribute("aria-label","Go to question "+(i+1));
     b.addEventListener("click",()=>{saveNumeric();current=i;renderQuestion();});
-    dots.appendChild(b);
+    grid.appendChild(b);
   });
 }
 function renderQuestion(){
@@ -306,15 +409,21 @@ function renderQuestion(){
     input.value = answers[current]===null ? "" : answers[current];
   }
   document.getElementById("prevBtn").disabled = current===0;
-  document.getElementById("nextBtn").classList.toggle("hidden", current===run.length-1);
-  document.getElementById("submitBtn").classList.toggle("hidden", current!==run.length-1);
-  const dots=document.getElementById("dots").children;
-  for(let i=0;i<dots.length;i++){
-    dots[i].classList.toggle("answered", answers[i]!==null && answers[i]!=="");
-    dots[i].classList.toggle("current", i===current);
+  document.getElementById("nextBtn").disabled = current===run.length-1;
+  const markBtn=document.getElementById("markBtn");
+  markBtn.setAttribute("aria-pressed", marked[current] ? "true" : "false");
+  markBtn.textContent = marked[current] ? "⚑ Marked for review" : "⚑ Mark for review";
+  for(let i=0;i<run.length;i++){
+    const cell=document.getElementById("navcell-"+i);
+    cell.classList.toggle("answered", answers[i]!==null && answers[i]!=="");
+    cell.classList.toggle("current", i===current);
+    cell.querySelector(".flag").classList.toggle("hidden", !marked[i]);
   }
   const done = answers.filter(a=>a!==null && a!=="").length;
-  document.getElementById("answeredNote").textContent = done+" of "+run.length+" answered. You can go back and change answers before submitting.";
+  const blank = run.length - done;
+  const flagged = marked.filter(Boolean).length;
+  document.getElementById("answeredNote").textContent =
+    done+" answered · "+blank+" unanswered"+(flagged?(" · "+flagged+" marked"):"");
 }
 function saveNumeric(){
   const q=run[current];
@@ -340,33 +449,57 @@ function isCorrect(q, a){
   const got=parseNumeric(a), want=parseNumeric(q.numeric);
   return isFinite(got)&&isFinite(want)&&Math.abs(got-want)<0.001;
 }
-function scoreRange(correct){
-  if(correct<=4) return "Estimated range: 200–350";
-  if(correct<=7) return "Estimated range: 350–450";
-  if(correct<=10) return "Estimated range: 450–540";
-  if(correct<=13) return "Estimated range: 540–620";
-  if(correct<=16) return "Estimated range: 620–690";
-  if(correct<=18) return "Estimated range: 690–750";
-  return "Estimated range: 750–800";
+/* Difficulty-weighted estimate on the 200–800 scale. */
+function estimateScore(graded){
+  let earned=0, max=0;
+  graded.forEach(g=>{ const w=DIFF_WEIGHT[g.q.diff]; max+=w; if(g.ok) earned+=w; });
+  const raw = 200 + 600*(max?earned/max:0);
+  const est = Math.min(800, Math.max(200, Math.round(raw/10)*10));
+  const lo = Math.max(200, est-40), hi = Math.min(800, est+40);
+  return {est:est, lo:lo, hi:hi};
+}
+function bandFor(est){
+  for(const b of BANDS){ if(est>=b.lo && est<=b.hi) return b; }
+  return est<200 ? BANDS[0] : BANDS[BANDS.length-1];
 }
 let lastSummary="";
 function finish(){
+  if(finishedFlag) return;
+  finishedFlag = true;
   saveNumeric();
   clearInterval(timerId);
+  document.getElementById("submitModal").classList.add("hidden");
   const history=loadHistory();
   history.push(run.map(q=>q.id)); saveHistory(history);
   const graded = run.map((q,i)=>({q:q, a:answers[i], ok:isCorrect(q,answers[i])}));
   const correct = graded.filter(g=>g.ok).length;
   const unanswered = graded.filter(g=>g.a===null||g.a==="").length;
   const minutesUsed = Math.round((TOTAL_SECONDS-Math.max(0,secondsLeft))/60);
+  const score = estimateScore(graded);
+  const band = bandFor(score.est);
 
   document.getElementById("test").classList.add("hidden");
   document.getElementById("results").classList.remove("hidden");
-  document.getElementById("scoreBig").textContent = correct+" / "+run.length+" correct";
-  document.getElementById("scoreRange").textContent = scoreRange(correct);
+  document.getElementById("scoreBig").textContent = "≈ "+score.est;
+  document.getElementById("scoreRange").textContent =
+    "Estimated SAT Math score "+score.lo+"–"+score.hi+" · "+correct+"/"+run.length+" correct · Band "+band.lo+"–"+band.hi;
   document.getElementById("timeNote").textContent =
-    (timedOut ? "Time ran out. " : "") + "Time used: about "+minutesUsed+" min." +
-    (unanswered ? " Unanswered: "+unanswered+"." : "");
+    (timedOut ? "Time ran out and the module submitted automatically. " : "") +
+    "Time used: about "+minutesUsed+" min." + (unanswered ? " Unanswered: "+unanswered+"." : "");
+
+  document.getElementById("bandCard").innerHTML =
+    "<h3>Your band: "+band.lo+"–"+band.hi+" — "+band.name+"</h3>"+
+    '<p lang="ko"><b>'+band.ko+"</b> · "+band.meaningKo+"</p>"+
+    "<p>"+band.meaning+"</p>"+
+    "<p><b>Main bottleneck:</b> "+band.bottleneck+"</p>"+
+    "<p><b>Study first:</b> "+band.first+"</p>"+
+    "<p><b>Realistic next target:</b> "+band.target+"</p>"+
+    "<p><b>March SAT study order for this band:</b> "+band.march+"</p>";
+
+  const table=document.getElementById("bandTable");
+  table.innerHTML="<tr><th>Score band</th><th>What it usually means</th><th>Next target</th></tr>"+
+    BANDS.map(b=>'<tr class="'+(b===band?"mine":"")+'"><td>'+b.lo+"–"+b.hi+(b===band?" ← you":"")+
+      "</td><td><b>"+b.name+"</b> — "+b.bottleneck+"</td><td>"+b.target+"</td></tr>").join("");
 
   const bars=document.getElementById("domainBars"); bars.innerHTML="";
   const domainStats=DOMAINS.map(d=>{
@@ -375,7 +508,7 @@ function finish(){
     return {domain:d, ok:ok, total:items.length, missed:items.filter(g=>!g.ok)};
   });
   domainStats.forEach(s=>{
-    const pct=Math.round(s.ok/s.total*100);
+    const pct=s.total?Math.round(s.ok/s.total*100):0;
     const row=document.createElement("div"); row.className="bar-row";
     row.innerHTML="<span><b>"+DOMAIN_LABEL[s.domain]+"</b></span><span>"+s.ok+"/"+s.total+" ("+pct+"%)</span>"+
       '<div class="bar-track"><div class="bar-fill'+(pct<60?" low":"")+'" style="width:'+pct+'%"></div></div>';
@@ -427,8 +560,9 @@ function finish(){
 
   const src=new URLSearchParams(location.search).get("src");
   lastSummary=[
-    "SAT Math Diagnostic result (20 questions, unofficial estimate)",
-    "Score: "+correct+"/"+run.length+" — "+scoreRange(correct).replace("Estimated range: ","estimated "),
+    "Math Up Close — SAT Math Diagnostic result (20 questions, unofficial estimate)",
+    "Estimated score: ≈"+score.est+" (range "+score.lo+"–"+score.hi+"), band "+band.lo+"–"+band.hi+" ("+band.name+")",
+    "Correct: "+correct+"/"+run.length,
     domainStats.map(s=>DOMAIN_LABEL[s.domain]+": "+s.ok+"/"+s.total).join(" · "),
     "Mistake patterns: "+(topTags.length?topTags.map(t=>TAG_LABEL[t]).join(", "):"none"),
     "Study order: "+order.map(s=>DOMAIN_LABEL[s.domain]).join(" → "),
@@ -441,12 +575,21 @@ document.getElementById("startBtn").addEventListener("click",startTest);
 document.getElementById("restartBtn").addEventListener("click",startTest);
 document.getElementById("prevBtn").addEventListener("click",()=>{saveNumeric();if(current>0){current--;renderQuestion();}});
 document.getElementById("nextBtn").addEventListener("click",()=>{saveNumeric();if(current<run.length-1){current++;renderQuestion();}});
-document.getElementById("submitBtn").addEventListener("click",()=>{
-  saveNumeric();
+document.getElementById("markBtn").addEventListener("click",()=>{marked[current]=!marked[current];renderQuestion();});
+document.getElementById("reviewSubmitBtn").addEventListener("click",()=>{
+  saveNumeric(); renderQuestion();
   const blank=answers.filter(a=>a===null||a==="").length;
-  if(blank>0 && !confirm(blank+" question(s) are still unanswered. Submit anyway?")) return;
-  finish();
+  const flagged=marked.filter(Boolean).length;
+  document.getElementById("submitSummary").textContent =
+    (blank>0 ? blank+" question(s) are still unanswered. " : "All 20 questions are answered. ") +
+    (flagged>0 ? flagged+" question(s) are marked for review. " : "") +
+    "Once you submit, you will see your estimated score and score-band diagnosis.";
+  document.getElementById("submitModal").classList.remove("hidden");
 });
+document.getElementById("cancelSubmitBtn").addEventListener("click",()=>{
+  document.getElementById("submitModal").classList.add("hidden");
+});
+document.getElementById("confirmSubmitBtn").addEventListener("click",finish);
 document.getElementById("copyBtn").addEventListener("click",async()=>{
   const note=document.getElementById("copyNote");
   try{ await navigator.clipboard.writeText(lastSummary); note.textContent="Copied. Paste it into the consultation form or a message."; }
