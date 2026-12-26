@@ -1656,8 +1656,20 @@
           <span class="gg-tb time">~3 min</span>
         </span>
       </button>
+      <button type="button" class="gg-tab" id="tab-prime" role="tab" aria-selected="false" aria-controls="panel-prime" data-panel="panel-prime" tabindex="-1">
+        <span class="gg-tab-k">Game 9</span><span class="gg-tab-t">Prime Hunter</span>
+        <span class="gg-tab-badges"><span class="gg-tb topic">Prime or not?</span></span>
+      </button>
+      <button type="button" class="gg-tab" id="tab-times" role="tab" aria-selected="false" aria-controls="panel-times" data-panel="panel-times" tabindex="-1">
+        <span class="gg-tab-k">Game 10</span><span class="gg-tab-t">Times Table Sprint</span>
+        <span class="gg-tab-badges"><span class="gg-tb topic">Fast multiplication</span></span>
+      </button>
+      <button type="button" class="gg-tab" id="tab-angle" role="tab" aria-selected="false" aria-controls="panel-angle" data-panel="panel-angle" tabindex="-1">
+        <span class="gg-tab-k">Game 11</span><span class="gg-tab-t">Angle Guess</span>
+        <span class="gg-tab-badges"><span class="gg-tb topic">Estimate degrees</span></span>
+      </button>
       <button type="button" class="gg-tab" id="tab-cubes" role="tab" aria-selected="false" aria-controls="panel-cubes" data-panel="panel-cubes" tabindex="-1">
-        <span class="gg-tab-k">Game 9</span>
+        <span class="gg-tab-k">Game 12</span>
         <span class="gg-tab-t">Cube Counter</span>
         <span class="gg-tab-badges">
           <span class="gg-tb age">Ages 7+</span>
@@ -2075,7 +2087,61 @@
       </div>
     </section>
 
-    <!-- ===================== GAME 9: CUBE COUNTER ===================== -->
+    <section class="gg-panel" id="panel-prime" role="tabpanel" aria-labelledby="tab-prime" tabindex="0" hidden>
+      <div class="gg-board">
+        <div class="gg-board-head"><div>
+          <p class="gg-kicker">Game 9</p><h2 class="gg-title">Prime Hunter</h2>
+          <p class="gg-desc">Is the number prime? Tap Prime or Not prime — fast!</p></div>
+          <div class="gg-hud"><span class="gg-stat"><strong id="prime-score">0</strong><span>score</span></span>
+          <span class="gg-stat"><strong id="prime-streak">0</strong><span>streak</span></span>
+          <span class="gg-stat"><strong id="prime-time">60</strong><span>seconds</span></span></div>
+        </div>
+        
+        <p id="prime-q" style="font-size:2.2rem;font-weight:800;text-align:center;margin:1rem 0;"></p>
+        <div class="cc-choices" id="prime-choices" style="max-width:520px;margin:0 auto;"></div>
+        <div class="gg-actions" style="justify-content:center;margin-top:.8rem;">
+          <button type="button" class="gg-btn" id="prime-start">Start 60-second sprint</button></div>
+        <p class="gg-feedback" id="prime-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="gg-panel" id="panel-times" role="tabpanel" aria-labelledby="tab-times" tabindex="0" hidden>
+      <div class="gg-board">
+        <div class="gg-board-head"><div>
+          <p class="gg-kicker">Game 10</p><h2 class="gg-title">Times Table Sprint</h2>
+          <p class="gg-desc">Multiply in your head and tap the answer. Speed counts!</p></div>
+          <div class="gg-hud"><span class="gg-stat"><strong id="times-score">0</strong><span>score</span></span>
+          <span class="gg-stat"><strong id="times-streak">0</strong><span>streak</span></span>
+          <span class="gg-stat"><strong id="times-time">60</strong><span>seconds</span></span></div>
+        </div>
+        
+        <p id="times-q" style="font-size:2.2rem;font-weight:800;text-align:center;margin:1rem 0;"></p>
+        <div class="cc-choices" id="times-choices" style="max-width:520px;margin:0 auto;"></div>
+        <div class="gg-actions" style="justify-content:center;margin-top:.8rem;">
+          <button type="button" class="gg-btn" id="times-start">Start 60-second sprint</button></div>
+        <p class="gg-feedback" id="times-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="gg-panel" id="panel-angle" role="tabpanel" aria-labelledby="tab-angle" tabindex="0" hidden>
+      <div class="gg-board">
+        <div class="gg-board-head"><div>
+          <p class="gg-kicker">Game 11</p><h2 class="gg-title">Angle Guess</h2>
+          <p class="gg-desc">How big is the angle? Estimate the degrees!</p></div>
+          <div class="gg-hud"><span class="gg-stat"><strong id="angle-score">0</strong><span>score</span></span>
+          <span class="gg-stat"><strong id="angle-streak">0</strong><span>streak</span></span>
+          <span class="gg-stat"><strong id="angle-time">60</strong><span>seconds</span></span></div>
+        </div>
+        <canvas id="angle-cv" width="520" height="300" style="display:block;margin:0 auto;max-width:100%;background:#fdfaf2;border:1.5px solid #d8e2df;border-radius:16px;"></canvas>
+        <p id="angle-q" style="font-size:2.2rem;font-weight:800;text-align:center;margin:1rem 0;"></p>
+        <div class="cc-choices" id="angle-choices" style="max-width:520px;margin:0 auto;"></div>
+        <div class="gg-actions" style="justify-content:center;margin-top:.8rem;">
+          <button type="button" class="gg-btn" id="angle-start">Start 60-second sprint</button></div>
+        <p class="gg-feedback" id="angle-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ===================== GAME 12: CUBE COUNTER ===================== -->
     <section class="gg-panel" id="panel-cubes" role="tabpanel" aria-labelledby="tab-cubes" tabindex="0" hidden>
       <style>
         .cc-stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:1rem;align-items:start}
@@ -2093,7 +2159,7 @@
       <div class="gg-board">
         <div class="gg-board-head">
           <div>
-            <p class="gg-kicker">Game 9 · Spatial counting</p>
+            <p class="gg-kicker">Game 12 · Spatial counting</p>
             <h2 class="gg-title">Cube Counter</h2>
             <p class="gg-desc">How many cubes are in the stack — including the ones you cannot see? Count fast: you have 60 seconds. 숨은 블록까지 모두 세어 보세요!</p>
           </div>
@@ -6269,6 +6335,21 @@ requestAnimationFrame(loop);
                 ko: '마지막 지도 조각이 수정 동굴에 묻혀 있어요. 같은 값을 나타내는 식끼리 부딪혀 폭발시켜 파내 보세요!' },
         mission: { en: 'Mission: score 300 points in the cave to recover the map piece.',
                    ko: '미션: 동굴에서 300점을 얻어 지도 조각을 찾아요.' } },
+      { panel: 'panel-prime', tab: 'tab-prime', fb: 'prime-msg', goal: 3, icon: '🔍', symbol: 'p',
+        name: { en: 'Prime Hunter', ko: '소수 사냥꾼' }, place: { en: 'Prime Forest', ko: '소수 숲' },
+        line: { en: 'Only prime numbers grow in this forest. Spot them to find the path!',
+                ko: '이 숲에는 소수만 자라요. 소수를 찾아 길을 여세요!' },
+        mission: { en: 'Mission: judge 3 numbers correctly.', ko: '미션: 숫자 3개를 정확히 판단해요.' } },
+      { panel: 'panel-times', tab: 'tab-times', fb: 'times-msg', goal: 3, icon: '⚡', symbol: '×',
+        name: { en: 'Times Table Sprint', ko: '구구단 스프린트' }, place: { en: 'Lightning Field', ko: '번개 들판' },
+        line: { en: 'Lightning strikes fast here — multiply faster!',
+                ko: '여기서는 번개가 빨리 쳐요. 더 빨리 곱하세요!' },
+        mission: { en: 'Mission: answer 3 multiplications correctly.', ko: '미션: 곱셈 3개를 맞혀요.' } },
+      { panel: 'panel-angle', tab: 'tab-angle', fb: 'angle-msg', goal: 3, icon: '📐', symbol: '∠',
+        name: { en: 'Angle Guess', ko: '각도 맞히기' }, place: { en: 'Angle Arch', ko: '각도 아치' },
+        line: { en: 'The arch opens only for those who can feel an angle. Guess the degrees!',
+                ko: '각도를 느낄 수 있는 사람에게만 아치가 열려요. 각도를 맞혀 보세요!' },
+        mission: { en: 'Mission: guess 3 angles correctly.', ko: '미션: 각도 3개를 맞혀요.' } },
       { panel: 'panel-cubes', tab: 'tab-cubes', fb: 'cc-msg', goal: 3, icon: '🧊', symbol: '▦',
         name: { en: 'Cube Counter', ko: '블록 세기' }, place: { en: 'Cube Castle (final)', ko: '큐브 성 (마지막 장)' },
         line: { en: 'The last map piece sits on top of Cube Castle. Count every cube in the stack — even the hidden ones — to climb up!',
@@ -6278,14 +6359,14 @@ requestAnimationFrame(loop);
     ];
     var UI = {
       en: { kicker: 'Story mode', title: 'The Lost Map of Graphia',
-        sub: 'The kingdom map was torn into nine pieces. Travel chapter by chapter, finish each mission, and earn a badge to unlock the next road.',
+        sub: 'The kingdom map was torn into twelve pieces. Travel chapter by chapter, finish each mission, and earn a badge to unlock the next road.',
         guide: 'Pi, the map keeper', chapter: 'Chapter', locked: 'Locked — finish the chapter before this one first.',
         start: 'Start this chapter ▶', skip: 'Skip story — free play below',
         free: 'Free play is always open: every game below can be played any time, story or not.',
         done: 'Badge earned! The next road is open.', allDone: 'The map of Graphia is whole again. You are a true map keeper!',
         progress: function (d, t) { return d + ' of ' + t + ' map pieces restored'; } },
       ko: { kicker: '스토리 모드', title: '그래피아 왕국의 잃어버린 지도',
-        sub: '왕국의 지도가 아홉 조각으로 찢어졌어요. 장을 하나씩 여행하며 미션을 끝내고 배지를 모아 다음 길을 여세요.',
+        sub: '왕국의 지도가 열두 조각으로 찢어졌어요. 장을 하나씩 여행하며 미션을 끝내고 배지를 모아 다음 길을 여세요.',
         guide: '지도지기 파이', chapter: '제', chapterSuffix: '장', locked: '잠겨 있어요. 앞 장을 먼저 끝내 주세요.',
         start: '이 장 시작하기 ▶', skip: '스토리 건너뛰기 — 아래에서 자유 플레이',
         free: '자유 플레이는 항상 열려 있어요. 아래 게임은 스토리와 상관없이 언제든 할 수 있습니다.',
@@ -6715,6 +6796,69 @@ lang = l; musicLabel();if (cel && !cel.hidden && celIndex >= 0) celebrate(celInd
   gen(); draw(); choices();
   elChoices.querySelectorAll('button').forEach(function(b){b.disabled=true;});
   elMsg.textContent='Pick a level, then press start.';
+})();
+</script>
+
+<script>
+(function(){
+  function sprint(key, make){
+    var score=0,streak=0,time=60,timer=null,playing=false,locked=false,answer=null;
+    var q=document.getElementById(key+'-q'), ch=document.getElementById(key+'-choices'),
+        msg=document.getElementById(key+'-msg'), start=document.getElementById(key+'-start');
+    function next(){ var item=make(); q.textContent=item.q; answer=item.a; locked=false;
+      ch.innerHTML='';
+      item.opts.forEach(function(v){ var b=document.createElement('button');
+        b.type='button'; b.className='cc-choice'; b.textContent=v;
+        b.onclick=function(){ if(!playing||locked)return; locked=true;
+          ch.querySelectorAll('button').forEach(function(x){x.disabled=true;
+            if(String(x.textContent)===String(answer))x.classList.add('right');});
+          if(String(v)===String(answer)){ streak++; score+=10+Math.min(streak,10)*2;
+            msg.textContent='Correct! 🎉'; }
+          else { streak=0; b.classList.add('wrong'); msg.textContent='Answer: '+answer; }
+          document.getElementById(key+'-score').textContent=score;
+          document.getElementById(key+'-streak').textContent=streak;
+          setTimeout(function(){ if(playing)next(); },900); };
+        ch.appendChild(b); }); }
+    start.onclick=function(){ score=0;streak=0;time=60;playing=true;
+      document.getElementById(key+'-score').textContent=0;
+      document.getElementById(key+'-streak').textContent=0;
+      document.getElementById(key+'-time').textContent=60;
+      msg.textContent='Go!'; start.textContent='Restart';
+      clearInterval(timer);
+      timer=setInterval(function(){ time--;
+        document.getElementById(key+'-time').textContent=Math.max(time,0);
+        if(time<=0){ playing=false; clearInterval(timer);
+          msg.textContent='Time! Final score: '+score;
+          ch.querySelectorAll('button').forEach(function(b){b.disabled=true;}); } },1000);
+      next(); };
+    var item=make(); q.textContent=item.q;
+    msg.textContent='Press start when you are ready.';
+  }
+  function shuffle(a){ return a.sort(function(){return Math.random()-.5;}); }
+  function isPrime(n){ if(n<2)return false; for(var i=2;i*i<=n;i++) if(n%i===0)return false; return true; }
+  sprint('prime',function(){ var n=2+Math.floor(Math.random()*98);
+    return {q:n, a:isPrime(n)?'Prime':'Not prime', opts:['Prime','Not prime']}; });
+  sprint('times',function(){ var a=3+Math.floor(Math.random()*10), b=3+Math.floor(Math.random()*10);
+    var ans=a*b, opts=[ans];
+    while(opts.length<4){ var v=ans+[-a,-b,-1,1,b,a,10,-10][Math.floor(Math.random()*8)];
+      if(v>0&&opts.indexOf(v)<0)opts.push(v); }
+    return {q:a+' × '+b+' = ?', a:ans, opts:shuffle(opts)}; });
+  sprint('angle',function(){ var deg=15+Math.floor(Math.random()*31)*5;
+    var cv=document.getElementById('angle-cv'), ctx=cv.getContext('2d');
+    ctx.clearRect(0,0,520,300);
+    var ox=110,oy=240,len=300,rad=deg*Math.PI/180;
+    ctx.lineWidth=7; ctx.lineCap='round'; ctx.strokeStyle='#0f4c4c';
+    ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ox+len,oy); ctx.stroke();
+    ctx.strokeStyle='#e86a4e';
+    ctx.beginPath(); ctx.moveTo(ox,oy);
+    ctx.lineTo(ox+len*Math.cos(rad),oy-len*Math.sin(rad)); ctx.stroke();
+    ctx.lineWidth=4; ctx.strokeStyle='#f2b134';
+    ctx.beginPath(); ctx.arc(ox,oy,70,-rad,0); ctx.stroke();
+    ctx.fillStyle='#0f4c4c'; ctx.beginPath(); ctx.arc(ox,oy,8,0,7); ctx.fill();
+    var opts=[deg];
+    while(opts.length<4){ var v=deg+[-30,-20,-15,-10,10,15,20,30][Math.floor(Math.random()*8)];
+      if(v>0&&v<180&&opts.indexOf(v)<0)opts.push(v); }
+    return {q:'How many degrees?', a:deg+'°', opts:shuffle(opts).map(function(v){return v+'°';})}; });
 })();
 </script>
 </body>
