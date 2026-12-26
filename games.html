@@ -2117,6 +2117,7 @@
         </div>
         <div class="cc-stage">
           <div>
+            <p style="text-align:center;font-weight:700;margin:0 0 .4rem;">⟲ Drag the picture to turn it and see the other sides ⟳<br>그림을 마우스로 끌어서 돌려 보세요 — 다른 쪽도 볼 수 있어요</p>
             <canvas class="cc-canvas" id="cc-cv" width="720" height="520" role="img" aria-label="A stack of cubes to count"></canvas>
             <div class="gg-actions" style="margin-top:.6rem;justify-content:center;">
               <button type="button" class="gg-btn ghost" id="cc-rot-l">⟲ Turn left</button>
@@ -6543,7 +6544,7 @@ lang = l; musicLabel();if (cel && !cel.hidden && celIndex >= 0) celebrate(celInd
   var cv=document.getElementById('cc-cv'); if(!cv) return;
   var ctx=cv.getContext('2d');
   var LEVELS={easy:{n:3,maxH:3,fill:.65},medium:{n:5,maxH:4,fill:.6},hard:{n:7,maxH:5,fill:.55},expert:{n:10,maxH:6,fill:.5},mega:{n:12,maxH:7,fill:.45}};
-  var level='easy', heights=[], view=0, total=0, score=0, streak=0, timeLeft=60, timer=null, playing=false, locked=false;
+  var level='easy', heights=[], theta=Math.PI/4, total=0, score=0, streak=0, timeLeft=60, timer=null, playing=false, locked=false;
   var elScore=document.getElementById('cc-score'), elStreak=document.getElementById('cc-streak'),
       elTime=document.getElementById('cc-time'), elBar=document.getElementById('cc-bar'),
       elMsg=document.getElementById('cc-msg'), elChoices=document.getElementById('cc-choices'),
@@ -6574,30 +6575,42 @@ lang = l; musicLabel();if (cel && !cel.hidden && celIndex >= 0) celebrate(celInd
   function draw(){
     var L=LEVELS[level], n=L.n;
     ctx.clearRect(0,0,cv.width,cv.height);
-    var w=Math.min(64, 620/(n*1.55)), h=w/2, d=w*0.92;
-    var boardH=(2*n)*h+L.maxH*d; var oy=(cv.height-boardH)/2+L.maxH*d; var ox=cv.width/2;
-    function pt(x,y,z){ return [ox+(x-y)*w, oy+(x+y)*h - z*d]; }
-    function poly(pts,fill){ ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+    var S=Math.min(56, 600/(n*1.75));
+    var ox=cv.width/2, oy=cv.height/2 + n*S*0.22;
+    var cos=Math.cos(theta), sin=Math.sin(theta);
+    function proj(x,y,z){
+      var cx=x-n/2, cy=y-n/2;
+      var xr=cx*cos-cy*sin, yr=cx*sin+cy*cos;
+      return [ox+xr*S*1.35, oy+yr*S*0.68 - z*S*0.95, yr];
+    }
+    function poly(pts,fill){
+      ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
       for(var i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]);
       ctx.closePath(); ctx.fillStyle=fill; ctx.fill();
-      ctx.strokeStyle='rgba(15,76,76,.55)'; ctx.lineWidth=1.6; ctx.stroke(); }
-    var cells=[];
-    for(var y=0;y<n;y++) for(var x=0;x<n;x++) cells.push([x,y]);
-    cells.sort(function(a,b){ return (a[0]+a[1])-(b[0]+b[1]) || a[1]-b[1]; });
-    var disp=heights;
-    for(var v=0;v<view;v++){ var nd=[];
-      for(var yy=0;yy<n;yy++){ nd.push([]); for(var xx=0;xx<n;xx++) nd[yy].push(disp[n-1-xx][yy]); }
-      disp=nd; }
-    cells.forEach(function(c){
-      var x=c[0], y=c[1], H=disp[y][x];
-      if(!H){ var p=[pt(x,y,0),pt(x+1,y,0),pt(x+1,y+1,0),pt(x,y+1,0)]; poly(p,'rgba(15,76,76,.07)'); return; }
+      ctx.strokeStyle='rgba(15,76,76,.5)'; ctx.lineWidth=1.4; ctx.stroke();
+    }
+    var faces=[];
+    var FACES=[
+      {n:[0,0,1], c:'#f2b134', pts:function(x,y,z){return [[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]];}},
+      {n:[0,1,0], c:'#35998c', pts:function(x,y,z){return [[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]];}},
+      {n:[0,-1,0],c:'#2a7f76', pts:function(x,y,z){return [[x+1,y,z],[x,y,z],[x,y,z+1],[x+1,y,z+1]];}},
+      {n:[1,0,0], c:'#1f7268', pts:function(x,y,z){return [[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]];}},
+      {n:[-1,0,0],c:'#175e57', pts:function(x,y,z){return [[x,y+1,z],[x,y,z],[x,y,z+1],[x,y+1,z+1]];}}
+    ];
+    for(var y=0;y<n;y++) for(var x=0;x<n;x++){
+      var H=heights[y][x];
       for(var z=0;z<H;z++){
-        var shade=z===H-1?0:1;
-        poly([pt(x,y+1,z),pt(x+1,y+1,z),pt(x+1,y+1,z+1),pt(x,y+1,z+1)], shade?'#2a7f76':'#35998c'); // left/front
-        poly([pt(x+1,y,z),pt(x+1,y+1,z),pt(x+1,y+1,z+1),pt(x+1,y,z+1)], shade?'#175e57':'#1f7268'); // right
-        poly([pt(x,y,z+1),pt(x+1,y,z+1),pt(x+1,y+1,z+1),pt(x,y+1,z+1)], '#f2b134'); // top
+        FACES.forEach(function(f){
+          var nd=f.n[0]*sin+f.n[1]*cos; /* depth of normal; camera looks along +yr */
+          if(f.n[2]===0 && nd>=-0.001) return;
+          var pts=f.pts(x,y,z).map(function(q){ return proj(q[0],q[1],q[2]); });
+          var depth=0; pts.forEach(function(q){depth+=q[2];});
+          faces.push({pts:pts, c:f.c, d:depth/4 - z*0.001});
+        });
       }
-    });
+    }
+    faces.sort(function(a,b){ return a.d-b.d; });
+    faces.forEach(function(f){ poly(f.pts,f.c); });
   }
   function choices(){
     var set={}, opts=[total]; set[total]=1;
@@ -6652,14 +6665,24 @@ lang = l; musicLabel();if (cel && !cel.hidden && celIndex >= 0) celebrate(celInd
         elMsg.textContent='Press start when you are ready.'; }
     });
   });
-  function rotate(dir){ view=(view+dir+4)%4; draw(); }
+  var anim=null;
+  function rotate(dir){
+    var target=Math.round(theta/(Math.PI/2))*Math.PI/2 + dir*Math.PI/2;
+    var start=theta, t0=null;
+    cancelAnimationFrame(anim);
+    function step(ts){ if(!t0)t0=ts; var k=Math.min((ts-t0)/450,1);
+      var e=1-Math.pow(1-k,3); theta=start+(target-start)*e; draw();
+      if(k<1) anim=requestAnimationFrame(step); }
+    anim=requestAnimationFrame(step);
+  }
   document.getElementById('cc-rot-l').addEventListener('click',function(){rotate(-1);});
   document.getElementById('cc-rot-r').addEventListener('click',function(){rotate(1);});
-  var dragX=null;
-  cv.addEventListener('pointerdown',function(e){ dragX=e.clientX; });
-  cv.addEventListener('pointerup',function(e){ if(dragX===null)return;
-    var dx=e.clientX-dragX; dragX=null;
-    if(dx>40) rotate(1); else if(dx<-40) rotate(-1); });
+  var dragX=null, dragTheta=0;
+  cv.addEventListener('pointerdown',function(e){ dragX=e.clientX; dragTheta=theta; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove',function(e){ if(dragX===null)return;
+    theta=dragTheta+(e.clientX-dragX)*0.012; draw(); });
+  cv.addEventListener('pointerup',function(){ dragX=null; });
+  cv.addEventListener('pointercancel',function(){ dragX=null; });
   gen(); draw(); choices();
   elChoices.querySelectorAll('button').forEach(function(b){b.disabled=true;});
   elMsg.textContent='Pick a level, then press start.';
