@@ -1648,6 +1648,16 @@
           <span class="gg-tb time">~3 min</span>
         </span>
       </button>
+      <button type="button" class="gg-tab" id="tab-cubes" role="tab" aria-selected="false" aria-controls="panel-cubes" data-panel="panel-cubes" tabindex="-1">
+        <span class="gg-tab-k">Game 9</span>
+        <span class="gg-tab-t">Cube Counter</span>
+        <span class="gg-tab-badges">
+          <span class="gg-tb age">Ages 7+</span>
+          <span class="gg-tb topic">Count hidden cubes</span>
+          <span class="gg-tb diff">Easy–Hard</span>
+          <span class="gg-tb time">~1 min</span>
+        </span>
+      </button>
     </div>
 
     <!-- ===================== GAME 1 ===================== -->
@@ -2052,6 +2062,62 @@
               <button type="button" class="gg-btn ghost" id="fb-pause"></button>
             </div>
             <p class="gg-feedback" id="fb-msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GAME 9: CUBE COUNTER ===================== -->
+    <section class="gg-panel" id="panel-cubes" role="tabpanel" aria-labelledby="tab-cubes" tabindex="0" hidden>
+      <style>
+        .cc-stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:1rem;align-items:start}
+        .cc-canvas{width:100%;height:auto;display:block;background:linear-gradient(#fdfaf2,#f3ead8);border:1.5px solid #d8e2df;border-radius:16px}
+        .cc-choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}
+        .cc-choice{min-height:56px;font-size:1.35rem;font-weight:800;border-radius:14px;border:2px solid #0f4c4c;background:#fff;color:#0f4c4c;cursor:pointer}
+        .cc-choice:hover{background:#eef6f4}
+        .cc-choice.right{background:#0f4c4c;color:#fff}
+        .cc-choice.wrong{background:#e86a4e;border-color:#e86a4e;color:#fff}
+        .cc-choice:disabled{opacity:.85;cursor:default}
+        .cc-timer{height:12px;background:#e7ded0;border-radius:999px;overflow:hidden;margin-top:.7rem}
+        .cc-timer i{display:block;height:100%;background:#e86a4e;width:100%;transition:width .2s linear}
+        @media(max-width:820px){.cc-stage{grid-template-columns:1fr}}
+      </style>
+      <div class="gg-board">
+        <div class="gg-board-head">
+          <div>
+            <p class="gg-kicker">Game 9 · Spatial counting</p>
+            <h2 class="gg-title">Cube Counter</h2>
+            <p class="gg-desc">How many cubes are in the stack — including the ones you cannot see? Count fast: you have 60 seconds. 숨은 블록까지 모두 세어 보세요!</p>
+          </div>
+          <div class="gg-hud" aria-label="Your score">
+            <span class="gg-stat"><strong id="cc-score">0</strong><span>score</span></span>
+            <span class="gg-stat"><strong id="cc-streak">0</strong><span>streak</span></span>
+            <span class="gg-stat"><strong id="cc-time">60</strong><span>seconds</span></span>
+          </div>
+        </div>
+        <div class="gg-sl-top">
+          <div class="gg-group">
+            <span class="gg-group-label">Level</span>
+            <div class="gg-seg" role="group" aria-label="Level">
+              <button type="button" class="gg-seg-btn is-on" data-cc-level="easy" aria-pressed="true">Easy</button>
+              <button type="button" class="gg-seg-btn" data-cc-level="medium" aria-pressed="false">Medium</button>
+              <button type="button" class="gg-seg-btn" data-cc-level="hard" aria-pressed="false">Hard</button>
+            </div>
+          </div>
+        </div>
+        <div class="cc-stage">
+          <div>
+            <canvas class="cc-canvas" id="cc-cv" width="720" height="520" role="img" aria-label="A stack of cubes to count"></canvas>
+            <div class="cc-timer" aria-hidden="true"><i id="cc-bar"></i></div>
+          </div>
+          <div>
+            <h3>How many cubes?</h3>
+            <p>Every column is solid — if you see a cube floating, the cubes under it are there too, even when hidden.</p>
+            <div class="cc-choices" id="cc-choices"></div>
+            <div class="gg-actions" style="margin-top:.8rem;">
+              <button type="button" class="gg-btn" id="cc-start">Start 60-second sprint</button>
+            </div>
+            <p class="gg-feedback" id="cc-msg" role="status" aria-live="polite"></p>
           </div>
         </div>
       </div>
@@ -6450,5 +6516,109 @@ lang = l; musicLabel();if (cel && !cel.hidden && celIndex >= 0) celebrate(celInd
   </script>
 
   <script src="design.js" defer></script>
+
+<script>
+(function(){
+  var cv=document.getElementById('cc-cv'); if(!cv) return;
+  var ctx=cv.getContext('2d');
+  var LEVELS={easy:{n:3,maxH:3,fill:.65},medium:{n:4,maxH:4,fill:.6},hard:{n:5,maxH:5,fill:.55}};
+  var level='easy', heights=[], total=0, score=0, streak=0, timeLeft=60, timer=null, playing=false, locked=false;
+  var elScore=document.getElementById('cc-score'), elStreak=document.getElementById('cc-streak'),
+      elTime=document.getElementById('cc-time'), elBar=document.getElementById('cc-bar'),
+      elMsg=document.getElementById('cc-msg'), elChoices=document.getElementById('cc-choices'),
+      elStart=document.getElementById('cc-start');
+  function gen(){
+    var L=LEVELS[level]; heights=[]; total=0;
+    for(var y=0;y<L.n;y++){ heights.push([]);
+      for(var x=0;x<L.n;x++){
+        var h=0;
+        if(Math.random()<L.fill){ h=1+Math.floor(Math.pow(Math.random(),1.4)*L.maxH); }
+        heights[y].push(h); total+=h;
+      }
+    }
+    if(total<4) return gen();
+  }
+  function draw(){
+    var L=LEVELS[level], n=L.n;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var w=Math.min(64, 560/(n*1.9)), h=w/2, d=w*0.92;
+    var ox=cv.width/2, oy=110+ (5-L.maxH)*14;
+    function pt(x,y,z){ return [ox+(x-y)*w, oy+(x+y)*h - z*d]; }
+    function poly(pts,fill){ ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+      for(var i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]);
+      ctx.closePath(); ctx.fillStyle=fill; ctx.fill();
+      ctx.strokeStyle='rgba(15,76,76,.55)'; ctx.lineWidth=1.6; ctx.stroke(); }
+    var cells=[];
+    for(var y=0;y<n;y++) for(var x=0;x<n;x++) cells.push([x,y]);
+    cells.sort(function(a,b){ return (a[0]+a[1])-(b[0]+b[1]) || a[1]-b[1]; });
+    cells.forEach(function(c){
+      var x=c[0], y=c[1], H=heights[y][x];
+      if(!H){ var p=[pt(x,y,0),pt(x+1,y,0),pt(x+1,y+1,0),pt(x,y+1,0)]; poly(p,'rgba(15,76,76,.07)'); return; }
+      for(var z=0;z<H;z++){
+        var shade=z===H-1?0:1;
+        poly([pt(x,y+1,z),pt(x+1,y+1,z),pt(x+1,y+1,z+1),pt(x,y+1,z+1)], shade?'#2a7f76':'#35998c'); // left/front
+        poly([pt(x+1,y,z),pt(x+1,y+1,z),pt(x+1,y+1,z+1),pt(x+1,y,z+1)], shade?'#175e57':'#1f7268'); // right
+        poly([pt(x,y,z+1),pt(x+1,y,z+1),pt(x+1,y+1,z+1),pt(x,y+1,z+1)], '#f2b134'); // top
+      }
+    });
+  }
+  function choices(){
+    var set={}, opts=[total]; set[total]=1;
+    var deltas=[-3,-2,-1,1,2,3,4,-4,5];
+    while(opts.length<4){
+      var v=total+deltas[Math.floor(Math.random()*deltas.length)];
+      if(v>0 && !set[v]){ set[v]=1; opts.push(v); }
+    }
+    opts.sort(function(){return Math.random()-.5;});
+    elChoices.innerHTML='';
+    opts.forEach(function(v){
+      var b=document.createElement('button'); b.type='button'; b.className='cc-choice'; b.textContent=v;
+      b.addEventListener('click',function(){ answer(v,b); });
+      elChoices.appendChild(b);
+    });
+  }
+  function next(){ gen(); draw(); choices(); locked=false; }
+  function answer(v,btn){
+    if(!playing||locked) return; locked=true;
+    var btns=elChoices.querySelectorAll('button');
+    btns.forEach(function(b){ b.disabled=true; if(+b.textContent===total) b.classList.add('right'); });
+    if(v===total){ streak++; var pts=10+Math.min(streak,10)*2; score+=pts;
+      elMsg.textContent='Correct! '+total+' cubes. +'+pts+' points 🎉';
+    } else { streak=0; btn.classList.add('wrong');
+      elMsg.textContent='Not quite — there are '+total+' cubes. Hidden ones count too!';
+    }
+    elScore.textContent=score; elStreak.textContent=streak;
+    setTimeout(function(){ if(playing) next(); }, 1100);
+  }
+  function tick(){
+    timeLeft--; elTime.textContent=Math.max(timeLeft,0);
+    elBar.style.width=Math.max(timeLeft/60*100,0)+'%';
+    if(timeLeft<=0){ stop(); elMsg.textContent='Time! Final score: '+score+'. Press start to play again.';
+      elChoices.querySelectorAll('button').forEach(function(b){b.disabled=true;}); }
+  }
+  function stop(){ playing=false; clearInterval(timer); timer=null; elStart.textContent='Start 60-second sprint'; }
+  elStart.addEventListener('click',function(){
+    score=0; streak=0; timeLeft=60;
+    elScore.textContent=0; elStreak.textContent=0; elTime.textContent=60; elBar.style.width='100%';
+    elMsg.textContent='Go! Count every cube, hidden ones too.';
+    playing=true; elStart.textContent='Restart';
+    clearInterval(timer); timer=setInterval(tick,1000);
+    next();
+  });
+  document.querySelectorAll('[data-cc-level]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-cc-level]').forEach(function(x){x.classList.remove('is-on');x.setAttribute('aria-pressed','false');});
+      b.classList.add('is-on'); b.setAttribute('aria-pressed','true');
+      level=b.getAttribute('data-cc-level');
+      if(!playing){ gen(); draw(); choices();
+        elChoices.querySelectorAll('button').forEach(function(x){x.disabled=true;});
+        elMsg.textContent='Press start when you are ready.'; }
+    });
+  });
+  gen(); draw(); choices();
+  elChoices.querySelectorAll('button').forEach(function(b){b.disabled=true;});
+  elMsg.textContent='Pick a level, then press start.';
+})();
+</script>
 </body>
 </html>
