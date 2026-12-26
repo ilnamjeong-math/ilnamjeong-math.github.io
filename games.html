@@ -2102,6 +2102,8 @@
               <button type="button" class="gg-seg-btn is-on" data-cc-level="easy" aria-pressed="true">Easy</button>
               <button type="button" class="gg-seg-btn" data-cc-level="medium" aria-pressed="false">Medium</button>
               <button type="button" class="gg-seg-btn" data-cc-level="hard" aria-pressed="false">Hard</button>
+              <button type="button" class="gg-seg-btn" data-cc-level="expert" aria-pressed="false">Expert 10×10</button>
+              <button type="button" class="gg-seg-btn" data-cc-level="mega" aria-pressed="false">Mega 12×12</button>
             </div>
           </div>
         </div>
@@ -6521,19 +6523,31 @@ lang = l; musicLabel();if (cel && !cel.hidden && celIndex >= 0) celebrate(celInd
 (function(){
   var cv=document.getElementById('cc-cv'); if(!cv) return;
   var ctx=cv.getContext('2d');
-  var LEVELS={easy:{n:3,maxH:3,fill:.65},medium:{n:4,maxH:4,fill:.6},hard:{n:5,maxH:5,fill:.55}};
+  var LEVELS={easy:{n:3,maxH:3,fill:.65},medium:{n:5,maxH:4,fill:.6},hard:{n:7,maxH:5,fill:.55},expert:{n:10,maxH:6,fill:.5},mega:{n:12,maxH:7,fill:.45}};
   var level='easy', heights=[], total=0, score=0, streak=0, timeLeft=60, timer=null, playing=false, locked=false;
   var elScore=document.getElementById('cc-score'), elStreak=document.getElementById('cc-streak'),
       elTime=document.getElementById('cc-time'), elBar=document.getElementById('cc-bar'),
       elMsg=document.getElementById('cc-msg'), elChoices=document.getElementById('cc-choices'),
       elStart=document.getElementById('cc-start');
   function gen(){
-    var L=LEVELS[level]; heights=[]; total=0;
-    for(var y=0;y<L.n;y++){ heights.push([]);
-      for(var x=0;x<L.n;x++){
-        var h=0;
-        if(Math.random()<L.fill){ h=1+Math.floor(Math.pow(Math.random(),1.4)*L.maxH); }
-        heights[y].push(h); total+=h;
+    var L=LEVELS[level], n=L.n; heights=[]; total=0;
+    var shape=['random','pyramid','wall','towers','stairs','checker'][Math.floor(Math.random()*6)];
+    var cx=(n-1)/2, cy=(n-1)/2;
+    var towers=[]; for(var t=0;t<Math.max(2,n/2);t++) towers.push([Math.random()*n,Math.random()*n]);
+    for(var y=0;y<n;y++){ heights.push([]);
+      for(var x=0;x<n;x++){
+        var h=0, r=Math.random();
+        if(shape==='random'){ if(r<L.fill) h=1+Math.floor(Math.pow(Math.random(),1.4)*L.maxH); }
+        else if(shape==='pyramid'){ var dist=Math.max(Math.abs(x-cx),Math.abs(y-cy));
+          h=Math.max(0, Math.round(L.maxH-dist*(L.maxH/Math.max(cx,1))) + (r<.25?1:0)); if(r<.08)h=0; }
+        else if(shape==='wall'){ if(y===Math.floor(cy)||x===Math.floor(cx)||r<.18)
+          h=1+Math.floor(Math.random()*L.maxH); }
+        else if(shape==='towers'){ var best=99;
+          towers.forEach(function(tw){ best=Math.min(best,Math.abs(x-tw[0])+Math.abs(y-tw[1])); });
+          h=Math.max(0, L.maxH-Math.floor(best)) ; if(r<.15)h=Math.max(0,h-1); }
+        else if(shape==='stairs'){ h=Math.max(0, Math.round((x+y)/(2*(n-1))*L.maxH) + (r<.3?1:0)); if(r<.12)h=0; }
+        else { if((x+y)%2===0 && r<.9) h=1+Math.floor(Math.random()*L.maxH); else if(r<.2) h=1; }
+        h=Math.min(h,L.maxH); heights[y].push(h); total+=h;
       }
     }
     if(total<4) return gen();
@@ -6541,8 +6555,8 @@ lang = l; musicLabel();if (cel && !cel.hidden && celIndex >= 0) celebrate(celInd
   function draw(){
     var L=LEVELS[level], n=L.n;
     ctx.clearRect(0,0,cv.width,cv.height);
-    var w=Math.min(64, 560/(n*1.9)), h=w/2, d=w*0.92;
-    var ox=cv.width/2, oy=110+ (5-L.maxH)*14;
+    var w=Math.min(64, 620/(n*1.55)), h=w/2, d=w*0.92;
+    var oy=Math.max(46, 250-(n*h)-L.maxH*d/2); var ox=cv.width/2;
     function pt(x,y,z){ return [ox+(x-y)*w, oy+(x+y)*h - z*d]; }
     function poly(pts,fill){ ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
       for(var i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]);
@@ -6564,7 +6578,7 @@ lang = l; musicLabel();if (cel && !cel.hidden && celIndex >= 0) celebrate(celInd
   }
   function choices(){
     var set={}, opts=[total]; set[total]=1;
-    var deltas=[-3,-2,-1,1,2,3,4,-4,5];
+    var step=Math.max(1,Math.round(total*0.06)); var deltas=[-3,-2,-1,1,2,3,4,-4,5].map(function(k){return k*step;});
     while(opts.length<4){
       var v=total+deltas[Math.floor(Math.random()*deltas.length)];
       if(v>0 && !set[v]){ set[v]=1; opts.push(v); }
