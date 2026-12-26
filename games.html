@@ -6611,7 +6611,7 @@ lang = l; musicLabel();if (cel && !cel.hidden && celIndex >= 0) celebrate(celInd
       var H=heights[y][x]; if(!H) continue;
       SIDES.forEach(function(f){
         var nd=f.n[0]*sin+f.n[1]*cos;
-        if(nd>=-0.001) return;
+        if(nd<=0.001) return;
         var pts=f.pts(x,y,H).map(function(q){ return proj(q[0],q[1],q[2]); });
         var depth=0; pts.forEach(function(q){depth+=q[2];});
         faces.push({pts:pts,c:f.c,d:depth/4,H:H,side:true});
