@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Math Games — Flash Abacus, Unit Circle Sprint, Make the Number, Match the Graph, Graph Sliders, Match the Tangent, Graph Coloring, Formula Blocks | Ilnam Jeong</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="Eight short practice games from Ilnam Jeong's mathematics classroom: flash mental arithmetic, an exact-value unit circle sprint, Make the Number with fractions, matching a graph to its equation, sliding a line, parabola, or sine curve onto a target graph, tilting a line until it is the tangent, coloring a graph with the fewest colors, and blasting falling formula blocks by matching equal expressions. Scores stay in your browser." />
   <link rel="canonical" href="https://ilnamjeong-math.github.io/games.html" />
   <meta name="theme-color" content="#00274c" />
@@ -2071,7 +2072,7 @@
     <section class="gg-panel" id="panel-cubes" role="tabpanel" aria-labelledby="tab-cubes" tabindex="0" hidden>
       <style>
         .cc-stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:1rem;align-items:start}
-        .cc-canvas{width:100%;height:auto;display:block;background:linear-gradient(#fdfaf2,#f3ead8);border:1.5px solid #d8e2df;border-radius:16px}
+        .cc-canvas{touch-action:none;cursor:grab;width:100%;height:auto;display:block;background:linear-gradient(#fdfaf2,#f3ead8);border:1.5px solid #d8e2df;border-radius:16px}
         .cc-choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}
         .cc-choice{min-height:56px;font-size:1.35rem;font-weight:800;border-radius:14px;border:2px solid #0f4c4c;background:#fff;color:#0f4c4c;cursor:pointer}
         .cc-choice:hover{background:#eef6f4}
@@ -6561,7 +6562,7 @@ lang = l; musicLabel();if (cel && !cel.hidden && celIndex >= 0) celebrate(celInd
     var L=LEVELS[level], n=L.n;
     ctx.clearRect(0,0,cv.width,cv.height);
     var w=Math.min(64, 620/(n*1.55)), h=w/2, d=w*0.92;
-    var oy=Math.max(46, 250-(n*h)-L.maxH*d/2); var ox=cv.width/2;
+    var boardH=(2*n)*h+L.maxH*d; var oy=(cv.height-boardH)/2+L.maxH*d; var ox=cv.width/2;
     function pt(x,y,z){ return [ox+(x-y)*w, oy+(x+y)*h - z*d]; }
     function poly(pts,fill){ ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
       for(var i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]);
