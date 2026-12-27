@@ -1704,7 +1704,10 @@
             <span class="gg-group-label" id="f-digits-label">Numbers</span>
             <div class="gg-seg" role="group" aria-labelledby="f-digits-label">
               <button type="button" class="gg-seg-btn is-on" data-set="digit" data-val="1" aria-pressed="true">1-digit</button>
+              <button type="button" class="gg-seg-btn" data-set="digit" data-val="12" aria-pressed="false">1–2 mix</button>
               <button type="button" class="gg-seg-btn" data-set="digit" data-val="2" aria-pressed="false">2-digit</button>
+              <button type="button" class="gg-seg-btn" data-set="digit" data-val="23" aria-pressed="false">2–3 mix</button>
+              <button type="button" class="gg-seg-btn" data-set="digit" data-val="3" aria-pressed="false">3-digit</button>
             </div>
           </div>
           <div class="gg-group">
@@ -1713,6 +1716,7 @@
               <button type="button" class="gg-seg-btn is-on" data-set="terms" data-val="3" aria-pressed="true">3</button>
               <button type="button" class="gg-seg-btn" data-set="terms" data-val="5" aria-pressed="false">5</button>
               <button type="button" class="gg-seg-btn" data-set="terms" data-val="7" aria-pressed="false">7</button>
+              <button type="button" class="gg-seg-btn" data-set="terms" data-val="10" aria-pressed="false">10</button>
             </div>
           </div>
           <div class="gg-group">
@@ -1721,6 +1725,13 @@
               <button type="button" class="gg-seg-btn" data-set="speed" data-val="1300" aria-pressed="false">Slow 1.3s</button>
               <button type="button" class="gg-seg-btn is-on" data-set="speed" data-val="900" aria-pressed="true">Medium 0.9s</button>
               <button type="button" class="gg-seg-btn" data-set="speed" data-val="550" aria-pressed="false">Fast 0.55s</button>
+            </div>
+          </div>
+          <div class="gg-group">
+            <span class="gg-group-label">Voice (English)</span>
+            <div class="gg-seg" role="group" aria-label="Voice">
+              <button type="button" class="gg-seg-btn is-on" id="f-voice-on" aria-pressed="true">🔊 On</button>
+              <button type="button" class="gg-seg-btn" id="f-voice-off" aria-pressed="false">Off</button>
             </div>
           </div>
           <button type="button" class="gg-btn" id="f-start">Start</button>
@@ -2466,7 +2477,7 @@
     /* =========================================================
        4. Game 1 — Flash Abacus
        ========================================================= */
-    var FL = { digit: 1, terms: 3, speed: 900, token: 0, busy: false, answer: null, seq: [] };
+    var FL = { digit: 1, terms: 3, speed: 900, voice: true, token: 0, busy: false, answer: null, seq: [] };
     var fNumber = document.getElementById('f-number');
     var fDots = document.getElementById('f-dots');
     var fForm = document.getElementById('f-form');
@@ -2517,11 +2528,15 @@
       fForm.hidden = true;
       FL.answer = null;
 
-      var lo = FL.digit === 1 ? 1 : 10;
-      var hi = FL.digit === 1 ? 9 : 99;
+      var ranges = { 1: [1, 9], 12: [1, 99], 2: [10, 99], 23: [10, 999], 3: [100, 999] };
+      var lo = ranges[FL.digit][0], hi = ranges[FL.digit][1];
       var seq = [], sum = 0, i;
       for (i = 0; i < FL.terms; i++) {
         var v = lo + rand(hi - lo + 1);
+        if (FL.digit === 12 && i % 2 === 1) v = 10 + rand(90);
+        if (FL.digit === 23 && i % 2 === 1) v = 100 + rand(900);
+        if (i > 0 && Math.random() < 0.35) v = -v;
+        if (sum + v < 0) v = Math.abs(v);
         seq.push(v);
         sum += v;
       }
@@ -2539,7 +2554,8 @@
 
       for (i = 0; i < seq.length; i++) {
         drawDots(seq.length, i);
-        fNumber.textContent = String(seq[i]);
+        fNumber.textContent = seq[i] < 0 ? '−' + (-seq[i]) : String(seq[i]);
+        speakNumber(seq[i], i);
         fNumber.className = 'gg-number flash';
         if (!(await wait(FL.speed, token))) return;
         fNumber.textContent = '·';
@@ -2569,7 +2585,7 @@
       }
       var got = parseInt(raw, 10);
       var ok = got === FL.answer;
-      var expr = FL.seq.join(' + ');
+      var expr = FL.seq.map(function (v, i) { return i === 0 ? String(v) : (v < 0 ? '− ' + (-v) : '+ ' + v); }).join(' ');
       record('flash', ok);
       if (ok) {
         fFeedback.className = 'gg-feedback ok';
@@ -2584,6 +2600,26 @@
       FL.answer = null;
     });
 
+    function speakNumber(v, i) {
+      if (!FL.voice || !window.speechSynthesis) return;
+      var words = i === 0 ? String(v) : (v < 0 ? 'minus ' + (-v) : 'plus ' + v);
+      var u = new SpeechSynthesisUtterance(words);
+      u.lang = 'en-US';
+      u.rate = FL.speed <= 550 ? 1.6 : (FL.speed <= 900 ? 1.25 : 1.0);
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }
+    document.getElementById('f-voice-on').addEventListener('click', function () {
+      FL.voice = true; this.classList.add('is-on'); this.setAttribute('aria-pressed', 'true');
+      var off = document.getElementById('f-voice-off');
+      off.classList.remove('is-on'); off.setAttribute('aria-pressed', 'false');
+    });
+    document.getElementById('f-voice-off').addEventListener('click', function () {
+      FL.voice = false; this.classList.add('is-on'); this.setAttribute('aria-pressed', 'true');
+      var on = document.getElementById('f-voice-on');
+      on.classList.remove('is-on'); on.setAttribute('aria-pressed', 'false');
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    });
     bindSeg('digit', function (v) { FL.digit = v; });
     bindSeg('terms', function (v) { FL.terms = v; });
     bindSeg('speed', function (v) { FL.speed = v; });
