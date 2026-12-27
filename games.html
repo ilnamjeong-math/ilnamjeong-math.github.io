@@ -1701,6 +1701,14 @@
 
         <div class="gg-controls">
           <div class="gg-group">
+            <span class="gg-group-label">Operation</span>
+            <div class="gg-seg" role="group" aria-label="Operation">
+              <button type="button" class="gg-seg-btn is-on" data-set="op" data-val="add" aria-pressed="true">+ −</button>
+              <button type="button" class="gg-seg-btn" data-set="op" data-val="mul" aria-pressed="false">×</button>
+              <button type="button" class="gg-seg-btn" data-set="op" data-val="div" aria-pressed="false">÷</button>
+            </div>
+          </div>
+          <div class="gg-group">
             <span class="gg-group-label" id="f-digits-label">Numbers</span>
             <div class="gg-seg" role="group" aria-labelledby="f-digits-label">
               <button type="button" class="gg-seg-btn is-on" data-set="digit" data-val="1" aria-pressed="true">1-digit</button>
@@ -2477,7 +2485,7 @@
     /* =========================================================
        4. Game 1 — Flash Abacus
        ========================================================= */
-    var FL = { digit: 1, terms: 3, speed: 900, voice: true, token: 0, busy: false, answer: null, seq: [] };
+    var FL = { digit: 1, terms: 3, speed: 900, voice: true, op: 'add', token: 0, busy: false, answer: null, seq: [] };
     var fNumber = document.getElementById('f-number');
     var fDots = document.getElementById('f-dots');
     var fForm = document.getElementById('f-form');
@@ -2528,6 +2536,41 @@
       fForm.hidden = true;
       FL.answer = null;
 
+      if (FL.op !== 'add') {
+        var a, b2;
+        if (FL.op === 'mul') {
+          var mr = { 1: [2, 9, 2, 9], 12: [11, 99, 2, 9], 2: [11, 99, 11, 99], 23: [101, 999, 2, 9], 3: [101, 999, 11, 99] }[FL.digit];
+          a = mr[0] + rand(mr[1] - mr[0] + 1);
+          b2 = mr[2] + rand(mr[3] - mr[2] + 1);
+          FL.seq = [a, b2]; FL.answer = a * b2;
+        } else {
+          var dr = { 1: [2, 9, 2, 9], 12: [11, 99, 2, 9], 2: [11, 99, 11, 99], 23: [101, 999, 2, 9], 3: [101, 999, 11, 99] }[FL.digit];
+          b2 = dr[0] + rand(dr[1] - dr[0] + 1);
+          var q = dr[2] + rand(dr[3] - dr[2] + 1);
+          a = b2 * q;
+          FL.seq = [a, b2]; FL.answer = q;
+        }
+        drawDots(1, 0);
+        fNumber.textContent = '3'; fNumber.className = 'gg-number count';
+        if (!(await wait(520, token))) return;
+        fNumber.textContent = '2';
+        if (!(await wait(520, token))) return;
+        fNumber.textContent = '1';
+        if (!(await wait(460, token))) return;
+        fNumber.textContent = FL.seq[0] + (FL.op === 'mul' ? ' × ' : ' ÷ ') + FL.seq[1];
+        fNumber.className = 'gg-number flash';
+        if (FL.voice && window.speechSynthesis) {
+          var u2 = new SpeechSynthesisUtterance(FL.seq[0] + (FL.op === 'mul' ? ' times ' : ' divided by ') + FL.seq[1]);
+          u2.lang = 'en-US'; u2.rate = 1.1;
+          window.speechSynthesis.cancel(); window.speechSynthesis.speak(u2);
+        }
+        if (!(await wait(Math.max(FL.speed * 2, 1400), token))) return;
+        drawDots(1, 1);
+        fNumber.textContent = '= ?'; fNumber.className = 'gg-number ask';
+        fForm.hidden = false; fAnswer.value = ''; fAnswer.focus();
+        FL.busy = false; flashSetDisabled(false); fStart.textContent = 'Play again';
+        return;
+      }
       var ranges = { 1: [1, 9], 12: [1, 99], 2: [10, 99], 23: [10, 999], 3: [100, 999] };
       var lo = ranges[FL.digit][0], hi = ranges[FL.digit][1];
       var seq = [], sum = 0, i;
@@ -2585,7 +2628,7 @@
       }
       var got = parseInt(raw, 10);
       var ok = got === FL.answer;
-      var expr = FL.seq.map(function (v, i) { return i === 0 ? String(v) : (v < 0 ? '− ' + (-v) : '+ ' + v); }).join(' ');
+      var expr = FL.op === 'add' ? FL.seq.map(function (v, i) { return i === 0 ? String(v) : (v < 0 ? '− ' + (-v) : '+ ' + v); }).join(' ') : FL.seq[0] + (FL.op === 'mul' ? ' × ' : ' ÷ ') + FL.seq[1];
       record('flash', ok);
       if (ok) {
         fFeedback.className = 'gg-feedback ok';
@@ -2621,6 +2664,15 @@
       if (window.speechSynthesis) window.speechSynthesis.cancel();
     });
     bindSeg('digit', function (v) { FL.digit = v; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-set="op"]'), function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-set="op"]'), function (x) {
+          x.classList.remove('is-on'); x.setAttribute('aria-pressed', 'false');
+        });
+        b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true');
+        FL.op = b.getAttribute('data-val');
+      });
+    });
     bindSeg('terms', function (v) { FL.terms = v; });
     bindSeg('speed', function (v) { FL.speed = v; });
     fStart.addEventListener('click', function () { flashPlay(); });
