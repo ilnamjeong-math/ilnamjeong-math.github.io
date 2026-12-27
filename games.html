@@ -2576,8 +2576,8 @@
       var seq = [], sum = 0, i;
       for (i = 0; i < FL.terms; i++) {
         var v = lo + rand(hi - lo + 1);
-        if (FL.digit === 12 && i % 2 === 1) v = 10 + rand(90);
-        if (FL.digit === 23 && i % 2 === 1) v = 100 + rand(900);
+        if (FL.digit === 12) v = i % 2 === 1 ? 10 + rand(90) : 1 + rand(9);
+        if (FL.digit === 23) v = i % 2 === 1 ? 100 + rand(900) : 10 + rand(90);
         if (i > 0 && Math.random() < 0.35) v = -v;
         if (sum + v < 0) v = Math.abs(v);
         seq.push(v);
